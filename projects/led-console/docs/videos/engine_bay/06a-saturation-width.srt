@@ -1,0 +1,85 @@
+1
+00:00:02,800 --> 00:00:06,533
+Four knobs shape the light. Tap to step, hold to sweep.
+
+2
+00:00:06,533 --> 00:00:10,133
+MOTION is held here, so the bright patch stays still.
+
+3
+00:00:10,133 --> 00:00:12,300
+STEP 1
+Tap the SATURATION knob.
+
+4
+00:00:12,300 --> 00:00:15,533
+SATURATION steps down a tenth: 82 %.
+
+5
+00:00:15,533 --> 00:00:18,433
+STEP 2
+Hold it.
+
+6
+00:00:18,433 --> 00:00:22,767
+Held, it sweeps down to 0, then turns back up.
+
+7
+00:00:22,767 --> 00:00:26,500
+Low SATURATION: the colours fade towards white.
+
+8
+00:00:26,500 --> 00:00:28,633
+STEP 3
+Tap it.
+
+9
+00:00:28,633 --> 00:00:34,067
+A tap that would go below 15 % jumps back to 100 %.
+
+10
+00:00:34,067 --> 00:00:36,967
+WIDTH sets how long the bright patch is.
+
+11
+00:00:36,967 --> 00:00:40,367
+STEP 4
+Hold the WIDTH knob.
+
+12
+00:00:40,367 --> 00:00:43,167
+Swept up: the patch stretches.
+
+13
+00:00:43,167 --> 00:00:47,733
+Amber label: a longer patch draws more, so the console dims the strip.
+
+14
+00:00:47,733 --> 00:00:49,867
+STEP 5
+Tap it.
+
+15
+00:00:49,867 --> 00:00:54,200
+Past 100 %, a tap wraps to 15 %.
+
+16
+00:00:54,200 --> 00:00:56,333
+STEP 6
+Tap the MOTION switch.
+
+17
+00:00:56,333 --> 00:00:59,133
+Running again.
+
+18
+00:00:59,133 --> 00:01:03,467
+SATURATION sets how colourful; WIDTH sets how long the patch is.
+
+19
+00:01:03,467 --> 00:01:08,033
+Short and colourful for a chase; long and pale for a soft glow.
+
+20
+00:01:08,033 --> 00:01:11,133
+Next: video 6b, BLOOM and SPARKLE.

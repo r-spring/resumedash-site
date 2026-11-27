@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine Bay Console</title>
+<meta name="description" content="Browser port of the Engine Bay touchscreen console: a photographic starship engine panel that drives a simulated LED strip.">
+<style>
+  :root { --bg: #0c0d11; --ink: #e5c68b; --muted: #949b9f; --edge: #3a3a36; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--muted); overflow-x: hidden; }
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         font: 13px/1.4 ui-monospace, "Space Mono", Menlo, Consolas, monospace; padding: 36px 0 28px; }
+  #stage { position: relative; overflow: hidden; touch-action: none; }
+  #surface { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+  #surface canvas { display: block; }
+  #screen { outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .back { position: fixed; top: 8px; left: 8px; z-index: 5; color: var(--ink); background: rgba(18,22,30,.88);
+          border: 1px solid #78869a; border-radius: 6px; padding: 4px 10px; text-decoration: none; font-size: 12px; }
+  .back:hover, .back:focus-visible { background: #303f58; }
+  .note { margin: 10px 16px 0; text-align: center; max-width: 60em; }
+  .turn { display: none; margin: 4px 16px 0; text-align: center; font-size: 12px; }
+  @media (orientation: portrait) and (max-width: 700px) { .turn { display: block; } }
+</style>
+</head>
+<body>
+<a class="back" href="../../index.html">Back to projects</a>
+<div id="stage">
+  <div id="surface">
+    <canvas id="screen" width="1920" height="720" tabindex="0" aria-label="Engine Bay console surface, 1920 by 720"></canvas>
+    <canvas id="strip" width="1920" height="96" aria-label="Simulated LED strip"></canvas>
+  </div>
+</div>
+<p class="note">Browser port of the Pygame console; the LED strip is simulated.</p>
+<p class="turn">Turn the phone sideways for a larger panel.</p>
+<script src="fonts.js"></script>
+<script src="eb-assets.js"></script>
+<script src="engine.js"></script>
+<script src="layers.js"></script>
+<script src="ui.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

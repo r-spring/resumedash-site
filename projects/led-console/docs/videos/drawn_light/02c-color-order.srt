@@ -1,0 +1,88 @@
+1
+00:00:02,800 --> 00:00:07,733
+COLOR ORDER must match how your strip is wired, or colours come out wrong.
+
+2
+00:00:07,733 --> 00:00:11,567
+Segment 1 is painted amber. The strip shows amber.
+
+3
+00:00:11,567 --> 00:00:14,000
+STEP 1
+Tap SETUP.
+
+4
+00:00:14,000 --> 00:00:17,000
+This strip is wired GRB, as most are.
+
+5
+00:00:17,000 --> 00:00:19,367
+STEP 2
+Tap RGB.
+
+6
+00:00:19,367 --> 00:00:22,333
+STEP 3
+Tap SAVE.
+
+7
+00:00:22,333 --> 00:00:26,333
+Red and green swap: amber comes out green.
+
+8
+00:00:26,333 --> 00:00:29,933
+The canvas still shows amber: it shows what you drew.
+
+9
+00:00:29,933 --> 00:00:32,367
+STEP 4
+Tap SETUP.
+
+10
+00:00:32,367 --> 00:00:34,767
+STEP 5
+Tap GRB.
+
+11
+00:00:34,767 --> 00:00:37,467
+STEP 6
+Tap CANCEL.
+
+12
+00:00:37,467 --> 00:00:40,333
+CANCEL throws the change away: still green.
+
+13
+00:00:40,333 --> 00:00:42,767
+STEP 7
+Tap SETUP.
+
+14
+00:00:42,767 --> 00:00:46,600
+BGR, BRG, GBR and RBG are the other wirings.
+
+15
+00:00:46,600 --> 00:00:49,000
+STEP 8
+Tap GRB.
+
+16
+00:00:49,000 --> 00:00:51,800
+STEP 9
+Tap SAVE.
+
+17
+00:00:51,800 --> 00:00:54,600
+Amber again.
+
+18
+00:00:54,600 --> 00:00:58,833
+Wrong colours on a new strip? Try each order until amber looks amber.
+
+19
+00:00:58,833 --> 00:01:03,267
+Recap: COLOR ORDER matches the wiring; only the real strip changes.
+
+20
+00:01:03,267 --> 00:01:05,800
+Next: video 3, Loop mode.

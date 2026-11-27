@@ -1,0 +1,108 @@
+1
+00:00:02,800 --> 00:00:07,000
+BARS sets how long a loop lasts; CLR empties a track.
+
+2
+00:00:07,000 --> 00:00:12,800
+Tracks 2 to 4 are muted for now, so only Track 1 lights the strip.
+
+3
+00:00:12,800 --> 00:00:19,367
+Track 1 is 1 BAR: its violet sweep laps every 2 seconds at 120 BPM.
+
+4
+00:00:19,367 --> 00:00:21,900
+STEP 1
+Tap 1 BAR on Track 1.
+
+5
+00:00:21,900 --> 00:00:27,700
+2 BARS: the same sweep, stretched to 4 seconds a lap.
+
+6
+00:00:27,700 --> 00:00:29,900
+STEP 2
+Tap it twice more.
+
+7
+00:00:29,900 --> 00:00:35,933
+8 BARS: 16 seconds a lap, an eighth of the old speed.
+
+8
+00:00:35,933 --> 00:00:37,967
+STEP 3
+Tap it once more.
+
+9
+00:00:37,967 --> 00:00:41,467
+After 8 it starts again at 1 BAR.
+
+10
+00:00:41,467 --> 00:00:43,633
+STEP 4
+Tap PAUSE.
+
+11
+00:00:43,633 --> 00:00:47,700
+The clock stops and every light holds still. The button reads RUN.
+
+12
+00:00:47,700 --> 00:00:49,733
+STEP 5
+Tap RESET.
+
+13
+00:00:49,733 --> 00:00:54,333
+The clock reads BAR 1.1 00:00.0: back to the start.
+
+14
+00:00:54,333 --> 00:00:58,133
+Each loop restarts from its own offset, so the playheads differ.
+
+15
+00:00:58,133 --> 00:01:00,167
+STEP 6
+Tap RUN.
+
+16
+00:01:00,167 --> 00:01:03,367
+The clock runs again and the button reads PAUSE.
+
+17
+00:01:03,367 --> 00:01:07,333
+STEP 7
+Tap MUTE on Tracks 2, 3 and 4.
+
+18
+00:01:07,333 --> 00:01:11,133
+Tracks 2 to 4 play again.
+
+19
+00:01:11,133 --> 00:01:15,767
+When this label turns amber, the console is dimming the strip to protect it.
+
+20
+00:01:15,767 --> 00:01:18,067
+STEP 8
+Tap CLR on Track 1.
+
+21
+00:01:18,067 --> 00:01:23,400
+Track 1 is EMPTY; Tracks 2, 3 and 4 keep playing.
+
+22
+00:01:23,400 --> 00:01:25,567
+STEP 9
+Tap CLEAR ALL.
+
+23
+00:01:25,567 --> 00:01:30,200
+All four rows are EMPTY and the strip is dark: 0.0 A.
+
+24
+00:01:30,200 --> 00:01:36,400
+Recap: BARS stretches a loop; PAUSE, RESET and RUN work the clock; CLR empties.
+
+25
+00:01:36,400 --> 00:01:40,467
+Next: video 7, reshaping Track 1 in Spline Sculptor.

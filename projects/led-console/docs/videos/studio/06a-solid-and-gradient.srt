@@ -1,0 +1,147 @@
+1
+00:00:02,800 --> 00:00:06,700
+The effect gives a block its look; two sliders shape it.
+
+2
+00:00:06,700 --> 00:00:12,533
+Staged: brightness 145 on an 8 A supply, so no power limit dims the strip.
+
+3
+00:00:12,533 --> 00:00:15,833
+Warm lamp: one Solid block lights the whole strip.
+
+4
+00:00:15,833 --> 00:00:18,033
+STEP 1
+Tap the block.
+
+5
+00:00:18,033 --> 00:00:20,033
+The block editor opens.
+
+6
+00:00:20,033 --> 00:00:24,467
+Solid: the whole lane in the FX colour, the block's first colour.
+
+7
+00:00:24,467 --> 00:00:28,700
+STEP 2
+Drag INTENSITY to 0.
+
+8
+00:00:28,700 --> 00:00:31,867
+The strip dims to a fifth.
+
+9
+00:00:31,867 --> 00:00:35,867
+STEP 3
+Drag INTENSITY to 255.
+
+10
+00:00:35,867 --> 00:00:37,867
+Full brightness again.
+
+11
+00:00:37,867 --> 00:00:42,067
+STEP 4
+Drag SPEED to 255.
+
+12
+00:00:42,067 --> 00:00:47,533
+The colour drifts round the colour wheel.
+
+13
+00:00:47,533 --> 00:00:54,000
+At 255, one full turn every 8 seconds.
+
+14
+00:00:54,000 --> 00:00:58,000
+STEP 5
+Drag SPEED to 128.
+
+15
+00:00:58,000 --> 00:01:05,467
+A new block starts at 128: Solid still drifts, a turn in 17 seconds.
+
+16
+00:01:05,467 --> 00:01:09,467
+STEP 6
+Drag SPEED to 0.
+
+17
+00:01:09,467 --> 00:01:12,333
+Drift stops: back to the FX colour.
+
+18
+00:01:12,333 --> 00:01:17,100
+Use Solid for plain light, with SPEED at 0 to hold its colour.
+
+19
+00:01:17,100 --> 00:01:19,233
+STEP 7
+Tap Gradient.
+
+20
+00:01:19,233 --> 00:01:23,733
+Gradient blends the three colours: orange, dark brown, cream.
+
+21
+00:01:23,733 --> 00:01:27,833
+STEP 8
+Drag SPEED to 128.
+
+22
+00:01:27,833 --> 00:01:33,700
+At 128 it stands still: orange at the start, cream at the end.
+
+23
+00:01:33,700 --> 00:01:37,700
+STEP 9
+Drag SPEED to 255.
+
+24
+00:01:37,700 --> 00:01:43,467
+Above 128 it scrolls toward the start.
+
+25
+00:01:43,467 --> 00:01:47,167
+STEP 10
+Drag SPEED to 150.
+
+26
+00:01:47,167 --> 00:01:52,567
+Slower: the nearer 128, the slower the scroll.
+
+27
+00:01:52,567 --> 00:01:57,533
+Scrolling wraps the colours: cream meets orange at a sharp edge.
+
+28
+00:01:57,533 --> 00:02:01,533
+STEP 11
+Drag SPEED to 0.
+
+29
+00:02:01,533 --> 00:02:07,300
+Below 128 it scrolls the other way.
+
+30
+00:02:07,300 --> 00:02:11,500
+STEP 12
+Drag INTENSITY to 0.
+
+31
+00:02:11,500 --> 00:02:15,367
+No change: Gradient ignores INTENSITY.
+
+32
+00:02:15,367 --> 00:02:19,933
+Use Gradient for a sunset shelf: still at 128, drifting further out.
+
+33
+00:02:19,933 --> 00:02:23,300
+Solid: one colour. Gradient: three, blended and scrolled.
+
+34
+00:02:23,300 --> 00:02:26,100
+Next: video 6b, Rainbow and Wave.

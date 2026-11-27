@@ -1,0 +1,104 @@
+1
+00:00:02,800 --> 00:00:05,833
+Three sliders that lay an effect along its lane.
+
+2
+00:00:05,833 --> 00:00:10,433
+Main: LEDs 60 to 239, a gradient from red to violet.
+
+3
+00:00:10,433 --> 00:00:15,233
+STEP 1
+Drag OFFSET to 90.
+
+4
+00:00:15,233 --> 00:00:19,333
+Red now starts mid-lane; violet wraps round to the start.
+
+5
+00:00:19,333 --> 00:00:23,533
+STEP 2
+Drag OFFSET to the right end.
+
+6
+00:00:23,533 --> 00:00:27,833
+179: red on the last LED; the rest starts again.
+
+7
+00:00:27,833 --> 00:00:31,433
+The slider's top: one light short of a full turn.
+
+8
+00:00:31,433 --> 00:00:35,900
+Use OFFSET to put a colour where you want it, like a corner.
+
+9
+00:00:35,900 --> 00:00:40,100
+STEP 3
+Drag OFFSET back to 0.
+
+10
+00:00:40,100 --> 00:00:44,300
+STEP 4
+Drag GROUP to 20.
+
+11
+00:00:44,300 --> 00:00:48,100
+20 LEDs share each colour: 9 bands.
+
+12
+00:00:48,100 --> 00:00:52,300
+STEP 5
+Drag GROUP to 5.
+
+13
+00:00:52,300 --> 00:00:54,767
+36 bands of 5 LEDs.
+
+14
+00:00:54,767 --> 00:00:58,833
+Use GROUP for bold blocks of colour that read across a room.
+
+15
+00:00:58,833 --> 00:01:03,100
+STEP 6
+Drag SPACE to 5.
+
+16
+00:01:03,100 --> 00:01:07,167
+5 lit, 5 dark, all along the lane.
+
+17
+00:01:07,167 --> 00:01:11,367
+STEP 7
+Drag SPACE to the right end.
+
+18
+00:01:11,367 --> 00:01:15,667
+5 lit, 20 dark: fewer colours, further apart.
+
+19
+00:01:15,667 --> 00:01:17,967
+Use SPACE for a dotted look.
+
+20
+00:01:17,967 --> 00:01:22,167
+STEP 8
+Drag SPACE to 0.
+
+21
+00:01:22,167 --> 00:01:26,433
+STEP 9
+Drag GROUP to the left end.
+
+22
+00:01:26,433 --> 00:01:31,033
+GROUP 1, SPACE 0: every light its own colour again.
+
+23
+00:01:31,033 --> 00:01:35,567
+Recap: OFFSET slides the pattern, GROUP widens it, SPACE adds gaps.
+
+24
+00:01:35,567 --> 00:01:39,667
+Next: video 11c, SEG BRI, REV and MIRROR.

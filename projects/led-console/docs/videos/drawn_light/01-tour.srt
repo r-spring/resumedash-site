@@ -1,0 +1,107 @@
+1
+00:00:02,800 --> 00:00:07,667
+Draw with a finger. The LED strip, laid along a shape, shows your drawing.
+
+2
+00:00:07,667 --> 00:00:10,800
+This band is your strip, as it really looks.
+
+3
+00:00:10,800 --> 00:00:14,967
+Its moving colours are an effect under every drawing, set in MIX.
+
+4
+00:00:14,967 --> 00:00:18,700
+The dotted line is the same strip, laid over the canvas.
+
+5
+00:00:18,700 --> 00:00:23,233
+The strip is cut into three segments, each with its own drawing.
+
+6
+00:00:23,233 --> 00:00:26,267
+Ticks on the dotted line mark where segments meet.
+
+7
+00:00:26,267 --> 00:00:29,267
+The canvas shows the selected segment: 1.
+
+8
+00:00:29,267 --> 00:00:33,733
+STEP 1
+Draw along segment 1.
+
+9
+00:00:33,733 --> 00:00:39,267
+Your stroke replays on its own, at the speed you drew it.
+
+10
+00:00:39,267 --> 00:00:43,467
+Each LED lights with whatever is drawn under it.
+
+11
+00:00:43,467 --> 00:00:46,800
+The hint line says how to draw in this mode.
+
+12
+00:00:46,800 --> 00:00:49,600
+The readout: grid size, LEDs and segments.
+
+13
+00:00:49,600 --> 00:00:52,667
+Four ways to draw. FRAMES hides under MORE.
+
+14
+00:00:52,667 --> 00:00:56,300
+MIRROR and SCAN change how the drawing repeats and shows.
+
+15
+00:00:56,300 --> 00:01:00,233
+DRAW: colour, brush, fade and speed for the selected segment.
+
+16
+00:01:00,233 --> 00:01:02,400
+STEP 2
+Tap STRIP.
+
+17
+00:01:02,400 --> 00:01:06,533
+STRIP: the segments, and the shape the strip is laid in.
+
+18
+00:01:06,533 --> 00:01:08,367
+STEP 3
+Tap MIX.
+
+19
+00:01:08,367 --> 00:01:12,167
+MIX: the effect underneath, the grid size, and brightness.
+
+20
+00:01:12,167 --> 00:01:14,233
+STEP 4
+Tap DRAW.
+
+21
+00:01:14,233 --> 00:01:16,400
+PAUSE ALL freezes every segment.
+
+22
+00:01:16,400 --> 00:01:19,933
+CLEAR SEGMENT, tapped twice, erases what this mode drew.
+
+23
+00:01:19,933 --> 00:01:23,000
+SETUP: strip length, power supply, colour order.
+
+24
+00:01:23,000 --> 00:01:25,867
+CONSOLES: back to the list of consoles.
+
+25
+00:01:25,867 --> 00:01:31,167
+Recap: draw on the canvas; the rail and the three tabs shape how it plays.
+
+26
+00:01:31,167 --> 00:01:34,867
+Next: video 2a, first start and LED COUNT.

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Helm Desk Controls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+
+<style>
+/* Layout: one column. The desk photo is the control surface, the strip glows under it,
+   then the preset board and a plain reference. Single dark look on purpose: a starship helm at night. */
+:root {
+  --bg: #100c16;
+  --panel: #1b1524;
+  --line: #3a2f49;
+  --fg: #eee8f6;
+  --muted: #a99fbc;
+  --brass: #d3ae66;
+  --amethyst: #b98cff;
+  --teal: #46f0dc;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; display: grid; gap: 28px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+h1 { font: 800 clamp(36px, 6vw, 64px)/.95 var(--display); letter-spacing: .02em; margin: 0; text-transform: uppercase; text-wrap: balance; }
+h2 { font: 800 clamp(24px, 3.4vw, 34px)/1 var(--display); letter-spacing: .03em; margin: 0; text-transform: uppercase; }
+.lede { color: var(--muted); max-width: 64ch; margin: 0; }
+
+/* the desk */
+.deskrow { padding-inline: 16px; padding-block: 0; }
+.desk { position: relative; width: 100%; max-width: 2360px; margin-inline: auto; aspect-ratio: 1920 / 720; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line); background: #000 center / cover no-repeat; touch-action: none; user-select: none; }
+.hot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid transparent;
+  background: transparent; cursor: pointer; padding: 0; }
+.hot::after { content: ""; position: absolute; inset: -6px; border-radius: inherit; border: 2px solid var(--ring, var(--teal));
+  opacity: .5; animation: breathe 2.6s ease-in-out infinite; pointer-events: none; }
+.hot:hover::after, .hot:focus-visible::after { opacity: 1; animation: none; }
+.hot.on::after { opacity: 1; animation: none; border-width: 3px; box-shadow: 0 0 14px var(--ring), inset 0 0 10px var(--ring); }
+.hot:focus-visible { outline: none; }
+.hot.dome { width: 3.4%; aspect-ratio: 1; }
+.hot.dome::after { inset: -35%; }
+.hot.dome.big::after { inset: -6px; }
+.hot.dome.pill { border-radius: 999px; }
+.hot.stick { width: 13%; aspect-ratio: 1; cursor: grab; --ring: var(--amethyst); }
+.hot.stick.held { cursor: grabbing; }
+.hot.jar { width: 19%; aspect-ratio: .8; border-radius: 40%; --ring: #ff8ad8; }
+.hot .tag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 10px); white-space: nowrap; z-index: 2;
+  font: 500 14px/1 var(--mono); letter-spacing: .06em; color: var(--fg); background: rgba(10, 8, 14, .85);
+  border: 1px solid var(--ring, var(--line)); padding: 4px 7px; border-radius: 999px; pointer-events: none; }
+.hot.dome .tag { opacity: 0; transition: opacity .15s; }
+.hot.dome:hover .tag, .hot.dome:focus-visible .tag, .hot.dome.on .tag { opacity: 1; }
+.hot.stick .arrow { position: absolute; inset: 0; display: grid; place-items: center; font: 800 68px/1 var(--display);
+  color: var(--teal); text-shadow: 0 0 12px rgba(70, 240, 220, .9); pointer-events: none; }
+@keyframes breathe { 50% { opacity: .28; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .hot::after { animation: none; } }
+
+/* the strip */
+.strip-box { display: grid; gap: 10px; }
+.readout { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; font: 500 14px/1.3 var(--mono); color: var(--muted); }
+.readout b { color: var(--fg); font-weight: 500; }
+.chip { display: inline-block; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); }
+.chip.live { border-color: var(--teal); color: var(--teal); }
+canvas { width: 100%; height: 64px; display: block; background: #07050a; border-radius: 10px; border: 1px solid var(--line); }
+.toast { min-height: 1.5em; font: 500 14px/1.4 var(--mono); color: var(--teal); }
+
+/* preset board */
+.board { display: grid; gap: 14px; }
+.board-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 18px; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+button.preset { text-align: left; display: grid; gap: 6px; align-content: start; padding: 10px 12px 12px; min-width: 0;
+  background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font: inherit; }
+button.preset:hover, button.preset:focus-visible { border-color: var(--brass); outline: none; }
+button.preset.on { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal) inset; }
+.preset .bar { height: 10px; border-radius: 999px; }
+.preset .nm { display: flex; justify-content: space-between; gap: 8px; font: 600 15px/1.2 var(--body); }
+.preset .where { font: 500 11px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preset .ds { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+
+/* reference */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.card h3 { margin: 0; font: 600 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; }
+dt { font-weight: 600; white-space: nowrap; }
+dd { margin: 0; color: var(--muted); min-width: 0; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+button.plain { font: 500 14px/1 var(--body); color: var(--fg); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+button.plain:hover, button.plain:focus-visible { border-color: var(--brass); outline: none; }
+.note { color: var(--muted); font-size: 14px; margin: 0; max-width: 70ch; }
+kbd { font: 500 12px/1 var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 5px; }
+@media (max-width: 560px) { .hot .tag { display: none; } dl { grid-template-columns: 1fr; gap: 2px 0; } dd { margin-bottom: 8px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">pikiosk · helm desk · preset layout</span>
+    <h1>Helm Desk Controls</h1>
+    <p class="lede">Every button on the desk is its own light show: 23 buttons, 23 different effects, each with its own colour combination. Press one to switch. Hold a joystick to steer the motion. Try it here: the strip under the photo runs the effect live.</p>
+  </header>
+</div>
+
+<div class="deskrow">
+  <section class="desk" id="desk" aria-label="Helm desk photo with live controls">
+    <div class="hot stick" id="stick_c" tabindex="0" role="slider" aria-label="Centre joystick: hold and drag to steer" style="left:60.6%;top:55%"><span class="arrow"></span><span class="tag">HOLD + DRAG</span></div>
+    <div class="hot stick" id="stick_r" tabindex="0" role="slider" aria-label="Right ball stick: hold and drag to steer" style="left:83.5%;top:60%;width:7.5%"><span class="arrow"></span><span class="tag" style="transform:translate(-50%,2px)">HOLD + DRAG</span></div>
+    <button class="hot jar" id="jar" style="left:6.3%;top:17%" aria-label="Left jellyfish jar: tap three times for lights on"><span class="tag">TAP ×3: LIGHTS ON</span></button>
+  </section>
+</div>
+
+<div class="wrap" style="padding-block: 28px 56px">
+
+  <section class="strip-box" aria-label="Simulated LED strip">
+    <canvas id="strip" width="1200" height="64"></canvas>
+    <div class="readout">
+      <span>Effect <b id="anim">helm glow</b></span>
+      <span>Steering <span class="chip" id="flowchip">none</span></span>
+      <span>Lamp 0 is the left end</span>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <section class="board" aria-label="All presets">
+    <div class="board-head">
+      <h2>23 buttons · 23 presets</h2>
+      <p class="note">Same presets as the desk. The line under each name says which button holds it.</p>
+    </div>
+    <div class="presets" id="presets"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h3>Two joysticks · steer while held</h3>
+      <dl>
+        <dt>Left / right</dt><dd>The effect travels toward that end of the strip.</dd>
+        <dt>Up</dt><dd>Both halves flow toward the centre.</dd>
+        <dt>Down</dt><dd>Both halves flow out to the ends.</dd>
+        <dt>Let go</dt><dd>Back to the preset's own motion. Nothing is saved.</dd>
+      </dl>
+      <p class="note">Steering moves anything that travels (waves, comets, rings, rain). Effects that stand still, like Heartbeat or Cabin White, ignore it. If both sticks are held, the big centre grip wins. Keyboard here: focus a stick, then hold <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>.</p>
+    </section>
+
+    <section class="card">
+      <h3>Hidden codes</h3>
+      <dl>
+        <dt>Lights on</dt><dd>Tap the top-left jellyfish jar 3 times quickly. Back to Helm Glow, every setting at its default.</dd>
+        <dt>System menu</dt><dd>Tap the same top-left corner 4 times quickly.</dd>
+        <dt>Flip screen</dt><dd>Tap <b>CONSOLES</b> (top right), then <b>FLIP SCREEN</b> beside BACK. Every console follows, touch included.</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h3>Still fine-tuning</h3>
+      <dl>
+        <dt>Thrust lever</dt><dd>Brightness.</dd>
+        <dt>Top levers</dt><dd>Mains, limiter.</dd>
+        <dt>Left levers</dt><dd>Each third of the strip on or off.</dd>
+        <dt>White gauge</dt><dd>Opacity (at zero the strip goes dark).</dd>
+      </dl>
+      <p class="note">Every button press starts clean, so a preset always looks the same and the strip is always lit afterwards.</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3>Try the recovery</h3>
+    <p class="note">The white gauge at zero makes the strip go dark. Darken it here, then bring it back with the jar or any button.</p>
+    <div class="btnrow">
+      <button class="plain" id="darken" type="button">Turn the white gauge to zero</button>
+      <button class="plain" id="reset" type="button">Restart the simulation</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const N = 120, TAU = Math.PI * 2, FLOW_TILT = .25, FLOW_MIN_SPEED = .22;
+
+  // ---------- helpers ----------
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+  const frac = x => x - Math.floor(x);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
+  const sc = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const add = (...cs) => cs.reduce((p, c) => [p[0] + c[0], p[1] + c[1], p[2] + c[2]], [0, 0, 0]);
+  const hash = n => frac(Math.sin(n * 127.1 + 311.7) * 43758.5453);
+  function noise(x) { const i = Math.floor(x), f = x - i, s = f * f * (3 - 2 * f); return hash(i) + (hash(i + 1) - hash(i)) * s; }
+  function ramp(st, x) { x = clamp(x) * (st.length - 1); const i = Math.min(st.length - 2, Math.floor(x)); return mix(st[i], st[i + 1], x - i); }
+  function loop(st, x) { x = frac(x) * st.length; const i = Math.floor(x) % st.length; return mix(st[i], st[(i + 1) % st.length], x - Math.floor(x)); }
+  function hsv(h, s, v) {
+    h = frac(h) * 6; const i = Math.floor(h), f = h - i, p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f));
+    return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i % 6];
+  }
+  const tri = x => 1 - Math.abs(2 * frac(x) - 1);
+  const cdist = (a, b) => { const d = Math.abs(frac(a) - frac(b)); return Math.min(d, 1 - d); };
+  const mod = (a, n) => ((a % n) + n) % n;
+
+  // per-pixel scratch memory shared by the stateful effects (reset on every press)
+  const A = new Float64Array(N), spark = new Float64Array(N), K = Array.from({ length: N }, () => [0, 0, 0]);
+  let items = [];   // bolts, meteors, drops
+
+  function drops(o) {   // meteor-style effects: heads that fly, trails that flicker out
+    return {
+      frame(x) {
+        if (!items.length || Math.random() < o.rate * x.dt) items.push({ p: x.dir > 0 ? -.05 : 1.05, v: .7 + .8 * Math.random() });
+        items.forEach(m => (m.p += Math.sign(x.dir || 1) * m.v * x.speed * x.dt * (x.flow ? 1 : 1)));
+        items = items.filter(m => m.p > -.2 && m.p < 1.2);
+      },
+      px(i, U, u, x, c) {
+        let head = 0; for (const m of items) head = Math.max(head, Math.exp(-(((U - m.p) / o.head) ** 2)));
+        if (Math.random() < .5) A[i] *= Math.exp(-o.fade * x.dt);
+        A[i] = Math.max(A[i], head);
+        return add(c[2], sc(mix(c[1], c[0], head), A[i]), sc(c[0], head * .6));
+      },
+    };
+  }
+
+  // ---------- the presets: one per button ----------
+  // speed = cycles per second of the travelling pattern; dir/mirror = its own motion when nobody steers.
+  const FX = {
+    home: { name: "Helm Glow", desc: "The desk's resting look: one violet-to-warm-white band gliding along.", colors: ["#c45cff", "#fff6ee"], speed: .27, sparkle: .18,
+      px(i, U, u, x, c) { const d = cdist(U, x.pos), w = .22, E = clamp((w - d) / (.5 * w)); return sc(mix(c[0], c[1], frac(U - x.pos)), E + .22 * (1 - E)); } },
+    ocean: { name: "Ocean", desc: "Slow blue-to-teal swells with white foam.", colors: ["#0b2a7a", "#3aa0ff", "#3dffe0", "#e8fffb"], speed: .12, sparkle: .08, spark: 3,
+      px(i, U, u, x, c) { const a = .5 + .5 * Math.sin(TAU * (U * 2 - x.pos)), b = .5 + .5 * Math.sin(TAU * (U * 3.3 - x.pos * .7) + 1.3), v = a * .65 + b * .35;
+        return sc(ramp(c.slice(0, 3), v), .2 + .8 * v * v); } },
+    comets: { name: "Comets", desc: "Three gold-headed comets with teal tails racing the strip.", colors: ["#3dffe0", "#ffe14a", "#061a1c"], speed: .35, sparkle: .2, spark: 1,
+      px(i, U, u, x, c) { let E = 0, G = 1; for (let h = 0; h < 3; h++) { const g = frac(x.pos + h / 3 - U) / .3; const e = Math.max(0, 1 - g) ** 2; if (e > E) { E = e; G = g; } }
+        return add(sc(c[2], .5), sc(mix(c[1], c[0], clamp(G * 1.6)), E)); } },
+    nebula: { name: "Nebula", desc: "Violet, rose and indigo clouds, mirrored from the centre, breathing.", colors: ["#c45cff", "#ff5ea8", "#5a2bff", "#b388ff"], speed: .08, mirror: true, sparkle: .3, spark: 3,
+      px(i, U, u, x, c) { const br = .6 + .4 * Math.cos(TAU * .4 * x.t), fine = .7 + .3 * noise(U * 9 - x.pos * 3); return sc(loop(c.slice(0, 3), U * 1.2 - x.pos), br * fine); } },
+    rainbow: { name: "Rainbow", desc: "The full spectrum rolling, launched with a burst of sparks.", colors: ["#ff3b3b", "#ffe14a", "#3dff8a", "#3aa0ff", "#c45cff"], speed: .3, sparkle: .35, burst: true,
+      px(i, U, u, x) { return hsv(U * 1.4 - x.pos, 1, 1); } },
+    fire: { name: "Fire", desc: "Flames licking in from both ends: ember red, orange, yellow, white-hot tips.", colors: ["#000000", "#9a0a00", "#ff4a00", "#ffb21a", "#fff3c4"], speed: .6, mirror: true,
+      px(i, U, u, x, c) { const h = noise(U * 7 - x.pos * 3) * .55 + noise(U * 19 - x.pos * 5 + x.t * 1.7) * .45;
+        return ramp(c, clamp((h ** 1.6) * (1.6 - U * 1.2) + .05 * Math.sin(x.t * 13 + U * 40))); } },
+    aurora: { name: "Aurora", desc: "Green and teal curtains drifting over a violet glow.", colors: ["#3dff8a", "#3dffe0", "#9b5cff", "#06121a"], speed: .05,
+      px(i, U, u, x, c) { const a = Math.max(0, Math.sin(TAU * (U * 1.3 - x.pos))) ** 1.5, b = Math.max(0, Math.sin(TAU * (U * 2.1 + x.pos * .6) + 2)) ** 2, v = noise(U * 5 - x.pos * 2 + x.t * .2);
+        return add(sc(c[3], .5), sc(c[0], a * (.4 + .6 * v)), sc(c[1], b * .7), sc(c[2], (1 - a) * v * v * .8)); } },
+    lightning: { name: "Lightning", desc: "Dark storm clouds with violet-white strikes.", colors: ["#140a33", "#5a3cff", "#f4ecff"], speed: .05,
+      frame(x) { if (Math.random() < x.dt * 1.4) items.push({ p: Math.random(), w: .05 + .25 * Math.random(), life: 1 });
+        items.forEach(b => (b.life -= x.dt * 3.2)); items = items.filter(b => b.life > 0); },
+      px(i, U, u, x, c) { const cl = .25 + .35 * noise(U * 6 - x.pos * 2 + x.t * .15); let col = sc(mix(c[0], c[1], cl * .5), cl + .3);
+        for (const b of items) { const d = Math.abs(U - b.p); if (d < b.w) col = add(col, sc(c[2], b.life * (Math.sin(x.t * 60 + b.p * 99) > -.3 ? 1.4 : .4) * (1 - d / b.w))); }
+        return col; } },
+    starfield: { name: "Starfield", desc: "Deep navy sky with white, gold and ice-blue stars twinkling.", colors: ["#03061a", "#1a2a6c", "#fff6ee", "#ffd27a", "#9fd8ff"], speed: .02,
+      frame(x, c) { for (let i = 0; i < N; i++) { if (Math.random() < x.dt * .5) { A[i] = 1; K[i] = c[2 + Math.floor(Math.random() * 3)]; } A[i] *= Math.exp(-1.2 * x.dt); } },
+      px(i, U, u, x, c) { return add(sc(mix(c[0], c[1], noise(U * 4 - x.pos * 4) * .6), .7), sc(K[i], A[i] * A[i])); } },
+    scanner: { name: "Scanner", desc: "A red-amber eye sweeping end to end, leaving an afterglow.", colors: ["#ff1a0a", "#ffb03c", "#1a0200"], speed: .45,
+      px(i, U, u, x, c) { const d = (U - tri(x.pos)) / .035, core = Math.exp(-d * d); A[i] = Math.max(A[i] * Math.exp(-4 * x.dt), core);
+        return add(c[2], sc(c[0], A[i]), sc(c[1], core * core * .8)); } },
+    heartbeat: { name: "Heartbeat", desc: "A rose-red double pulse beating out from the centre.", colors: ["#ff1f4f", "#ff8aa6", "#2a0010"], speed: 0,
+      px(i, U, u, x, c) { const b = frac(x.t * 1.15 - Math.abs(u - .5) * .7), e = Math.exp(-(((b - .06) / .035) ** 2)) + .65 * Math.exp(-(((b - .24) / .04) ** 2));
+        return add(sc(c[2], .7), sc(mix(c[0], c[1], e * e * .6), e)); } },
+    redalert: { name: "Red Alert", desc: "Twin red beacon beams sweeping over a pulsing klaxon glow.", colors: ["#ff1010", "#ff7a2a", "#200000"], speed: .5,
+      px(i, U, u, x, c) { const v = Math.max(0, Math.cos(TAU * (U * 2 - x.pos))) ** 10, k = .5 + .5 * Math.sin(TAU * x.t * 1.2);
+        return add(c[2], sc(c[0], v + .18 * k), sc(c[1], v ** 3 * .6)); } },
+    plasma: { name: "Plasma", desc: "Magenta, cyan, indigo and amber melting into each other.", colors: ["#ff3df0", "#3dffe0", "#5a3cff", "#ff9a3c"], speed: .15,
+      px(i, U, u, x, c) { const v = (Math.sin(TAU * (U * 1.7 - x.pos)) + Math.sin(TAU * (U * 3.1 + x.pos * .7) + 1.7) + Math.sin(TAU * x.t * .11 + U * 9)) / 3;
+        return sc(loop(c, v * .5 + .5 + x.pos * .2), .6 + .4 * (v * .5 + .5)); } },
+    marquee: { name: "Marquee", desc: "Theatre-sign chase lights in gold and warm white.", colors: ["#ffcf5a", "#fff1dc", "#2a1600"], speed: .9,
+      px(i, U, u, x, c) { const s = Math.floor(U * (N - 1) / 2) - Math.floor(x.pos * 6);
+        return mod(s, 3) === 0 ? (mod(Math.floor(s / 3), 2) ? c[0] : c[1]) : sc(c[2], .8); } },
+    meteors: { name: "Meteor Shower", desc: "Ice-blue meteors streaking across with crackling trails.", colors: ["#e6f6ff", "#4d9dff", "#020818"], speed: .7, ...drops({ rate: 1.3, head: .012, fade: 7 }) },
+    rain: { name: "Emerald Rain", desc: "Lots of small green drops falling with soft trails.", colors: ["#c8ffd9", "#1fd67a", "#001a0c"], speed: .4, ...drops({ rate: 4, head: .008, fade: 4 }) },
+    jelly: { name: "Jellyfish", desc: "Pink and violet bells drifting and pulsing in deep water.", colors: ["#ff7ad9", "#8a5cff", "#050828", "#ffd6f4"], speed: .035,
+      px(i, U, u, x, c) { let col = sc(c[2], .9);
+        for (let k = 0; k < 5; k++) { const cen = k / 5 + x.pos + .04 * Math.sin(x.t * .4 + k * 2), p = (.5 + .5 * Math.sin(x.t * (1.1 + .17 * k) + k * 1.9)) ** 3, w = .045 * (1 + .5 * p);
+          const e = Math.exp(-((cdist(U, cen) / w) ** 2)) * (.35 + .65 * p); col = add(col, sc(mix(c[1], c[0], clamp(e * 1.4)), e), sc(c[3], Math.max(0, e - .7) * 2)); }
+        return col; } },
+    warp: { name: "Warp Speed", desc: "White-blue star streaks flying out from a glowing centre.", colors: ["#ffffff", "#7ab8ff", "#1a2a8a", "#000514"], speed: .35, mirror: true, dir: -1,
+      px(i, U, u, x, c) { let e = 0;
+        for (let k = 0; k < 14; k++) { const p = frac(hash(k * 7.3) + x.pos * (.6 + .8 * hash(k * 3.1 + 1))), L = .02 + .12 * (1 - p), g = (U - p) / L; if (g >= 0 && g < 1) e = Math.max(e, (1 - g) ** 2 * (1.1 - p)); }
+        return add(c[3], sc(c[2], U ** 4 * .9), sc(mix(c[1], c[0], clamp(e)), e)); } },
+    lantern: { name: "Lantern", desc: "Warm amber candlelight with a gentle flicker.", colors: ["#ff6a10", "#ffc070", "#ffe9c4"], speed: .02,
+      px(i, U, u, x, c) { const v = .62 + .25 * noise(U * 5 - x.pos * 3 + x.t * 1.9) + .13 * noise(x.t * 8.5 + U * 31); return sc(ramp(c, v * .9), v); } },
+    confetti: { name: "Confetti", desc: "Pink, gold, teal, violet, lime and orange pops all over.", colors: ["#ff5ea8", "#ffe14a", "#3dffe0", "#b98cff", "#7dff5a", "#ff7a3c"], speed: 0,
+      frame(x, c) { for (let i = 0; i < N; i++) { if (Math.random() < x.dt * 2.2) { A[i] = 1; K[i] = c[Math.floor(Math.random() * c.length)]; } A[i] *= Math.exp(-2.4 * x.dt); } },
+      px(i, U, u, x, c) { return add([.02, .01, .03], sc(K[i], A[i])); } },
+    sunset: { name: "Sunset", desc: "Plum, magenta, coral and gold rolling slowly.", colors: ["#2a0a4a", "#9b1f8a", "#ff4f6a", "#ff9a3c", "#ffd27a"], speed: .05,
+      px(i, U, u, x, c) { const v = .5 + .5 * Math.sin(TAU * (U * .6 - x.pos)); return sc(ramp(c, v * .8 + .2 * noise(U * 3 + x.t * .1)), .75 + .25 * v); } },
+    sonar: { name: "Sonar", desc: "Teal pings rippling out from the centre.", colors: ["#46f0dc", "#e6fffb", "#021a1c"], speed: .45, mirror: true, dir: -1,
+      px(i, U, u, x, c) { const f = frac(U * 1.2 - x.pos), e = Math.max(0, 1 - f / .25) ** 3; return add(c[2], sc(mix(c[0], c[1], e * e), e)); } },
+    cabin: { name: "Cabin White", desc: "Steady warm white, all lamps. For working at the desk.", colors: ["#fff1dc", "#ffe2bd"], speed: 0,
+      px(i, U, u, x, c) { return sc(c[0], .95 + .03 * Math.sin(x.t * .7)); } },
+    tricolour: { name: "Tricolour", desc: "Teal, amber and lavender thirds, blended at the seams, slowly turning.", colors: ["#3dffe0", "#ffb067", "#b98cff"], speed: .03,
+      px(i, U, u, x, c) { const z = frac(U - x.pos) * 3, k = Math.floor(z) % 3, f = z - Math.floor(z), s = f < .8 ? 0 : ((f - .8) / .2) ** 2 * (3 - 2 * (f - .8) / .2);
+        return sc(mix(c[k], c[(k + 1) % 3], s), .85 + .15 * Math.sin(x.t * .8)); } },
+  };
+  for (const f of Object.values(FX)) f.c = f.colors.map(rgb);
+
+  // ---------- which button holds which preset (positions in % of the photo) ----------
+  const HOT = [
+    { fx: "starfield", where: "Left porthole", x: 10.8, y: 58.3, w: 7.4, big: true },
+    { fx: "sonar", where: "Top-left teal dome", x: 16, y: 25.4, w: 4.4 },
+    { fx: "rainbow", where: "Small gem", x: 20.26, y: 29.44 },
+    { fx: "jelly", where: "Amethyst 1 (left trio)", x: 15.8, y: 56.9, w: 3.2 },
+    { fx: "plasma", where: "Amethyst 2 (left trio)", x: 19.2, y: 56.9, w: 3.2 },
+    { fx: "aurora", where: "Amethyst 3 (left trio)", x: 22.7, y: 56.9, w: 3.2 },
+    { fx: "rain", where: "Low teal dome, left", x: 31.6, y: 83.7, w: 3 },
+    { fx: "lightning", where: "Low violet dome, left", x: 36.9, y: 83.3, w: 3 },
+    { fx: "lantern", where: "Black knob by the tube", x: 43, y: 85.2, w: 3.4 },
+    { fx: "scanner", where: "Teal dome in brass ring", x: 80, y: 31.5, w: 3.6 },
+    { fx: "tricolour", where: "Teal dome on the cross", x: 88.5, y: 30.9, w: 3 },
+    { fx: "cabin", where: "Teal dome, upper right", x: 81.4, y: 42.6, w: 3.4 },
+    { fx: "warp", where: "Caged globe", x: 89.9, y: 53.7, w: 8, big: true },
+    { fx: "heartbeat", where: "Bottom row 1 (violet)", x: 60.8, y: 81.9, w: 3 },
+    { fx: "marquee", where: "Bottom row 2 (teal)", x: 64.7, y: 82.4, w: 3 },
+    { fx: "sunset", where: "Bottom row 3 (violet)", x: 68.8, y: 81.9, w: 3 },
+    { fx: "meteors", where: "Bottom row 4 (blue)", x: 72.7, y: 82.4, w: 3 },
+    { fx: "fire", where: "White-cap knob", x: 78.1, y: 81.5, w: 3 },
+    { fx: "redalert", where: "Big amethyst knob", x: 83.7, y: 80, w: 4.4 },
+    { fx: "ocean", where: "Right cluster: blue", x: 89.95, y: 72.5 },
+    { fx: "comets", where: "Right cluster: teal", x: 92.19, y: 72.5 },
+    { fx: "nebula", where: "Right cluster: violet", x: 94.64, y: 72.5 },
+    { fx: "confetti", where: "Glowing capsule", x: 93.9, y: 84.6, w: 6.8, big: true, pill: true },
+  ];
+
+  // ---------- build the hotspots and the preset board ----------
+  const desk = document.getElementById("desk"), board = document.getElementById("presets");
+  const ringOf = f => f.ring || f.colors.find(h => { const [r, g, b] = rgb(h); return Math.max(r, g, b) > .55; }) || f.colors[0];
+  const gradOf = f => `linear-gradient(90deg, ${f.colors.join(", ")})`;
+  const hotEls = {}, cardEls = {};
+  HOT.forEach(h => {
+    const f = FX[h.fx], b = document.createElement("button");
+    b.type = "button"; b.className = "hot dome" + (h.big ? " big" : "") + (h.pill ? " pill" : "");
+    b.style.cssText = `left:${h.x}%;top:${h.y}%;--ring:${ringOf(f)}` + (h.w ? `;width:${h.w}%` : "") + (h.pill ? ";aspect-ratio:3.2" : "");
+    b.setAttribute("aria-label", `${h.where}: ${f.name}`);
+    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = f.name.toUpperCase();
+    if (h.y > 78) { tag.style.top = "auto"; tag.style.bottom = "100%"; tag.style.transform = "translate(-50%,-10px)"; }
+    if (h.x > 92) tag.style.transform = (h.y > 78 ? "translate(-90%,-10px)" : "translate(-90%,10px)");
+    b.append(tag); b.addEventListener("click", () => launch(h.fx));
+    desk.insertBefore(b, desk.firstChild); hotEls[h.fx] = b;
+
+    const card = document.createElement("button"); card.type = "button"; card.className = "preset";
+    card.innerHTML = `<span class="bar" style="background:${gradOf(f)}"></span><span class="nm"><span></span></span><span class="where"></span><span class="ds"></span>`;
+    card.querySelector(".nm span").textContent = f.name; card.querySelector(".where").textContent = h.where; card.querySelector(".ds").textContent = f.desc;
+    card.addEventListener("click", () => launch(h.fx)); board.append(card); cardEls[h.fx] = card;
+  });
+
+  // ---------- engine ----------
+  const DEFAULTS = { brightness: 255, opacity: 1, mains: true, limiter: false, third0: true, third1: true, third2: true };
+  let S = { ...DEFAULTS }, cur = "home", pos = 0;
+  const held = { stick_c: null, stick_r: null };
+  const flowNow = () => held.stick_c || held.stick_r || null;   // the centre grip wins
+
+  function compute(t, dt) {
+    const fx = FX[cur], flow = flowNow();
+    let dir = fx.dir || 1, mirror = !!fx.mirror, speed = fx.speed;
+    if (flow) { dir = flow === "in" || flow === "right" ? 1 : -1; mirror = flow === "in" || flow === "out"; speed = Math.max(speed, FLOW_MIN_SPEED); }
+    pos += dir * speed * dt;
+    const x = { t, dt, pos, dir, speed, flow };
+    if (fx.frame) fx.frame(x, fx.c);
+    let master = S.brightness / 255 * (S.limiter ? .35 : 1) * S.opacity;
+    if (!S.mains) master = 0;
+    const chance = (fx.sparkle || 0) * dt * 14, decay = Math.exp(-4.5 * dt), sp = fx.c[fx.spark ?? 0] || [1, 1, 1];
+    const pig = fx.sparkle && fx.spark === undefined && cur !== "comets" ? [1, .96, .93] : sp;
+    const out = [];
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1), U = mirror ? 1 - Math.abs(2 * u - 1) : u;
+      let c = fx.px(i, U, u, x, fx.c);
+      if (Math.random() < chance) spark[i] = 1; else spark[i] *= decay;
+      c = c.map((v, k) => clamp(v + spark[i] * pig[k] * .9) * master);
+      out.push(S["third" + Math.floor(i * 3 / N)] ? c : [0, 0, 0]);
+    }
+    return out;
+  }
+
+  // ---------- drawing ----------
+  const cv = document.getElementById("strip"), cx = cv.getContext("2d");
+  function fit() { const r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * devicePixelRatio); cv.height = Math.round(r.height * devicePixelRatio); }
+  function draw(lamps) {
+    const W = cv.width, H = cv.height, step = W / N, r = Math.min(step * .42, H * .3);
+    cx.fillStyle = "#07050a"; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = "lighter";
+    lamps.forEach((c, i) => {
+      const x = step * (i + .5), y = H / 2, col = c.map(v => Math.round(v * 255)).join(",");
+      const g = cx.createRadialGradient(x, y, 0, x, y, r * 2.6);
+      g.addColorStop(0, `rgba(${col},.32)`); g.addColorStop(1, `rgba(${col},0)`);
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r * 2.6, 0, 7); cx.fill();
+      cx.fillStyle = `rgb(${col})`; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill();
+    });
+    cx.globalCompositeOperation = "source-over";
+  }
+
+  const toastEl = document.getElementById("toast"), animEl = document.getElementById("anim"), chip = document.getElementById("flowchip");
+  let toastT = 0;
+  function toast(msg) { toastEl.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => (toastEl.textContent = ""), 3200); }
+  function setCur(key) {
+    cur = key; pos = 0; items = []; A.fill(0); spark.fill(0); K.forEach(k => k.fill(0));
+    for (const k in hotEls) { hotEls[k].classList.toggle("on", k === key); cardEls[k].classList.toggle("on", k === key); }
+    animEl.textContent = FX[key].name.toLowerCase();
+  }
+  function launch(key) {
+    S = { ...DEFAULTS }; setCur(key);
+    if (FX[key].burst) spark.fill(1);
+    toast(`${FX[key].name} launched. The strip always starts lit.`);
+  }
+
+  // lights-on jar: three quick taps
+  let taps = [];
+  document.getElementById("jar").addEventListener("click", () => {
+    const now = performance.now(); taps = taps.filter(t => now - t < 1500 && now - taps[0] < 5000); taps.push(now);
+    if (taps.length >= 3) { taps = []; S = { ...DEFAULTS }; setCur("home"); toast("Lights on: back to Helm Glow, every setting at its default."); }
+    else toast(`Jar tap ${taps.length} of 3`);
+  });
+  document.getElementById("darken").addEventListener("click", () => { S.opacity = 0; toast("White gauge at zero: the strip is dark. Tap the jar 3 times, or press any button."); });
+  document.getElementById("reset").addEventListener("click", () => { S = { ...DEFAULTS }; setCur("home"); toast("Simulation restarted."); });
+
+  // joysticks: hold and drag; the dominant direction past the lean threshold steers
+  const DIRS = { e: "right", w: "left", n: "in", s: "out" }, ARROW = { right: "→", left: "←", in: "↑", out: "↓" };
+  function setHeld(id, flow) {
+    held[id] = flow; const el = document.getElementById(id);
+    el.querySelector(".arrow").textContent = flow ? ARROW[flow] : "";
+    el.classList.toggle("held", !!flow);
+  }
+  ["stick_c", "stick_r"].forEach(id => {
+    const el = document.getElementById(id);
+    let start = null;
+    el.addEventListener("pointerdown", e => { start = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); el.classList.add("held"); e.preventDefault(); });
+    el.addEventListener("pointermove", e => {
+      if (!start) return;
+      const dx = e.clientX - start[0], dy = e.clientY - start[1], reach = Math.max(60, el.getBoundingClientRect().width * .6);
+      const lean = Math.min(1, Math.max(Math.abs(dx), Math.abs(dy)) / reach);
+      if (lean < FLOW_TILT) return setHeld(id, null);
+      setHeld(id, Math.abs(dx) > Math.abs(dy) ? DIRS[dx > 0 ? "e" : "w"] : DIRS[dy < 0 ? "n" : "s"]);
+    });
+    const end = () => { start = null; setHeld(id, null); el.classList.remove("held"); };
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); el.addEventListener("lostpointercapture", end);
+    const KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "in", ArrowDown: "out" };
+    el.addEventListener("keydown", e => { if (KEYS[e.key]) { setHeld(id, KEYS[e.key]); e.preventDefault(); } });
+    el.addEventListener("keyup", e => { if (KEYS[e.key]) setHeld(id, null); });
+    el.addEventListener("blur", () => setHeld(id, null));
+  });
+
+  // loop
+  addEventListener("resize", fit); fit();
+  setCur("home");
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    draw(compute(now / 1000, dt));
+    const flow = flowNow();
+    chip.textContent = flow ? { left: "left", right: "right", in: "to centre", out: "to ends" }[flow] : "none";
+    chip.classList.toggle("live", !!flow);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.getElementById("desk").style.backgroundImage = "url(img-1.jpg)";
+})();
+</script>
+
+<a href="../../index.html" class="rd-back-link" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:rgba(17,17,20,.85);padding:9px 13px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.35)">&larr; Back to projects</a>
+</body>
+</html>

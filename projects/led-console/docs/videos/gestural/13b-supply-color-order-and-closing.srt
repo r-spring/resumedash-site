@@ -1,0 +1,182 @@
+1
+00:00:02,800 --> 00:00:07,733
+SUPPLY keeps the strip within your power supply; COLOR ORDER gets colours right.
+
+2
+00:00:07,733 --> 00:00:12,867
+Four red loops fill the strip here, at MASTER 100%: bright, plain red.
+
+3
+00:00:12,867 --> 00:00:15,333
+STEP 1
+Tap SETUP.
+
+4
+00:00:15,333 --> 00:00:20,867
+POWER SUPPLY CAPACITY: 7500 mA. The console uses at most 94% of it.
+
+5
+00:00:20,867 --> 00:00:23,133
+STEP 2
+Tap 3.0A.
+
+6
+00:00:23,133 --> 00:00:25,700
+STEP 3
+Tap SAVE & APPLY.
+
+7
+00:00:25,700 --> 00:00:31,567
+A 3 A supply: the whole strip dims to stay under 2.8 A.
+
+8
+00:00:31,567 --> 00:00:35,833
+The amber label says how much: the console is protecting the supply.
+
+9
+00:00:35,833 --> 00:00:38,167
+STEP 4
+Tap SETUP.
+
+10
+00:00:38,167 --> 00:00:40,767
+STEP 5
+Tap KEYPAD under POWER SUPPLY CAPACITY.
+
+11
+00:00:40,767 --> 00:00:44,533
+It takes milliamps: 500 up to the console's ceiling.
+
+12
+00:00:44,533 --> 00:00:46,533
+STEP 6
+Tap CLR.
+
+13
+00:00:46,533 --> 00:00:50,733
+STEP 7
+Type 7, 5, 0, 0.
+
+14
+00:00:50,733 --> 00:00:52,867
+STEP 8
+Tap OK.
+
+15
+00:00:52,867 --> 00:00:55,333
+STEP 9
+Tap SAVE & APPLY.
+
+16
+00:00:55,333 --> 00:01:00,300
+Back to 7.5 A: full brightness, and the label is grey.
+
+17
+00:01:00,300 --> 00:01:03,600
+Set SUPPLY to your supply's label rating, never higher.
+
+18
+00:01:03,600 --> 00:01:08,133
+SUBPIXEL COLOR ORDER must match your strip's wiring. This one is GRB.
+
+19
+00:01:08,133 --> 00:01:10,467
+STEP 10
+Tap SETUP.
+
+20
+00:01:10,467 --> 00:01:12,867
+STEP 11
+Tap RGB.
+
+21
+00:01:12,867 --> 00:01:15,500
+STEP 12
+Tap SAVE & APPLY.
+
+22
+00:01:15,500 --> 00:01:20,567
+Red comes out green: the strip reads the colours in the wrong order.
+
+23
+00:01:20,567 --> 00:01:24,467
+The screen still shows red: only the real strip is wrong.
+
+24
+00:01:24,467 --> 00:01:26,800
+STEP 13
+Tap SETUP.
+
+25
+00:01:26,800 --> 00:01:29,233
+STEP 14
+Tap GRB.
+
+26
+00:01:29,233 --> 00:01:31,933
+STEP 15
+Tap SAVE & APPLY.
+
+27
+00:01:31,933 --> 00:01:34,700
+Red again. Try orders until red looks red.
+
+28
+00:01:34,700 --> 00:01:37,033
+STEP 16
+Tap SETUP.
+
+29
+00:01:37,033 --> 00:01:39,300
+STEP 17
+Tap 3.0A.
+
+30
+00:01:39,300 --> 00:01:41,633
+STEP 18
+Tap CANCEL.
+
+31
+00:01:41,633 --> 00:01:46,233
+CANCEL closes SETUP and saves nothing: still 7.5 A, still bright.
+
+32
+00:01:46,233 --> 00:01:48,733
+STEP 19
+Tap SETUP.
+
+33
+00:01:48,733 --> 00:01:53,167
+STEP 20
+Tap 144, 3.0A and RGB.
+
+34
+00:01:53,167 --> 00:01:55,333
+STEP 21
+Tap DEFAULTS.
+
+35
+00:01:55,333 --> 00:02:00,367
+DEFAULTS puts back 300 LEDs, 7500 mA and GRB, not yet saved.
+
+36
+00:02:00,367 --> 00:02:02,733
+STEP 22
+Tap 60.
+
+37
+00:02:02,733 --> 00:02:05,000
+STEP 23
+Tap X.
+
+38
+00:02:05,000 --> 00:02:09,867
+X closes SETUP without saving, like CANCEL: all 300 LEDs still lit.
+
+39
+00:02:09,867 --> 00:02:15,600
+Recap: SUPPLY caps the current, COLOR ORDER fixes colours; CANCEL and X keep all.
+
+40
+00:02:15,600 --> 00:02:17,600
+That completes the Gestural guide.

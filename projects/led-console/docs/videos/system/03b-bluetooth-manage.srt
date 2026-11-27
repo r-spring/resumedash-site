@@ -1,0 +1,99 @@
+1
+00:00:02,800 --> 00:00:06,567
+A paired device can be disconnected, connected again, or forgotten.
+
+2
+00:00:06,567 --> 00:00:08,900
+STEP 1
+Tap BLUETOOTH.
+
+3
+00:00:08,900 --> 00:00:10,967
+Two paired devices, both connected.
+
+4
+00:00:10,967 --> 00:00:12,967
+STEP 2
+Tap JBL Flip 6.
+
+5
+00:00:12,967 --> 00:00:15,467
+Picked: outlined, with its own buttons.
+
+6
+00:00:15,467 --> 00:00:19,200
+STEP 3
+Tap DISCONNECT.
+
+7
+00:00:19,200 --> 00:00:23,600
+PAIRED, not connected: the Pi lets it go, but remembers it.
+
+8
+00:00:23,600 --> 00:00:27,200
+Devices here are invented; the label shows the command sent.
+
+9
+00:00:27,200 --> 00:00:30,267
+A speaker stops playing; a controller stops working.
+
+10
+00:00:30,267 --> 00:00:32,300
+The button now offers CONNECT.
+
+11
+00:00:32,300 --> 00:00:36,533
+STEP 4
+Tap CONNECT.
+
+12
+00:00:36,533 --> 00:00:38,867
+Connected again, with no pairing needed.
+
+13
+00:00:38,867 --> 00:00:40,867
+STEP 5
+Tap FORGET.
+
+14
+00:00:40,867 --> 00:00:42,867
+It asks first.
+
+15
+00:00:42,867 --> 00:00:44,800
+STEP 6
+Tap KEEP.
+
+16
+00:00:44,800 --> 00:00:46,800
+KEEP: nothing changes.
+
+17
+00:00:46,800 --> 00:00:48,800
+STEP 7
+Tap FORGET.
+
+18
+00:00:48,800 --> 00:00:52,367
+STEP 8
+Tap FORGET again to confirm.
+
+19
+00:00:52,367 --> 00:00:56,267
+Gone from MY DEVICES; the Pi no longer knows it.
+
+20
+00:00:56,267 --> 00:01:00,500
+To use it again: pairing mode, SCAN, and pair it afresh.
+
+21
+00:01:00,500 --> 00:01:04,967
+Use FORGET for a device given away, or one that will not connect.
+
+22
+00:01:04,967 --> 00:01:09,000
+Recap: tap a device, then DISCONNECT, CONNECT or FORGET.
+
+23
+00:01:09,000 --> 00:01:11,533
+Next: video 4, the password.

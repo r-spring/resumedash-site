@@ -1,0 +1,142 @@
+1
+00:00:02,800 --> 00:00:06,100
+No save button: Studio saves each change by itself.
+
+2
+00:00:06,100 --> 00:00:10,333
+It writes to the memory card half a second after your finger lifts.
+
+3
+00:00:10,333 --> 00:00:14,667
+A power cut leaves the old file or the new one, never half.
+
+4
+00:00:14,667 --> 00:00:17,000
+STEP 1
+Tap STOP.
+
+5
+00:00:17,000 --> 00:00:21,100
+STEP 2
+Drag BRIGHTNESS to the middle.
+
+6
+00:00:21,100 --> 00:00:23,500
+STEP 3
+Tap +5s.
+
+7
+00:00:23,500 --> 00:00:25,900
+STEP 4
+Tap the Fire block.
+
+8
+00:00:25,900 --> 00:00:28,133
+STEP 5
+Tap Plasma.
+
+9
+00:00:28,133 --> 00:00:30,567
+STEP 6
+Tap SEGMENTS.
+
+10
+00:00:30,567 --> 00:00:32,667
+STEP 7
+Tap the Right lane.
+
+11
+00:00:32,667 --> 00:00:37,167
+Stopped, dimmer, 45 s, Plasma on the left: all saved already.
+
+12
+00:00:37,167 --> 00:00:40,167
+Stopped means the playhead; the effects still move.
+
+13
+00:00:40,167 --> 00:00:45,533
+Now the power is cut, with no warning.
+
+14
+00:00:45,533 --> 00:00:47,667
+Power back: Studio starts again.
+
+15
+00:00:47,667 --> 00:00:50,767
+Kept: the show, and that it was stopped.
+
+16
+00:00:50,767 --> 00:00:54,133
+Kept: the brightness and the 45 s length.
+
+17
+00:00:54,133 --> 00:00:56,533
+Kept: Plasma on the first block.
+
+18
+00:00:56,533 --> 00:00:59,800
+Not kept: the playhead starts at 0:00.
+
+19
+00:00:59,800 --> 00:01:03,633
+Not kept: the page and selection. It opens on SHOW.
+
+20
+00:01:03,633 --> 00:01:06,367
+STEP 8
+Tap ON.
+
+21
+00:01:06,367 --> 00:01:12,200
+Now the power is cut while the strip is off.
+
+22
+00:01:12,200 --> 00:01:14,767
+Kept: OFF. The strip stays dark.
+
+23
+00:01:14,767 --> 00:01:17,300
+STEP 9
+Tap OFF.
+
+24
+00:01:17,300 --> 00:01:20,733
+Back at 120, the level from before the cut.
+
+25
+00:01:20,733 --> 00:01:23,367
+STEP 10
+Slide BRIGHTNESS right and keep the finger down.
+
+26
+00:01:23,367 --> 00:01:26,467
+242, finger still down: not saved yet.
+
+27
+00:01:26,467 --> 00:01:28,967
+The power is cut before the finger lifts.
+
+28
+00:01:28,967 --> 00:01:33,733
+After the cut: 120. A change with the finger down can be lost.
+
+29
+00:01:33,733 --> 00:01:36,033
+STEP 11
+Tap SHOWS.
+
+30
+00:01:36,033 --> 00:01:39,167
+All four shows are back, in the same order.
+
+31
+00:01:39,167 --> 00:01:44,100
+Leaving with CONSOLES or the corner saves on the way out: video 15a.
+
+32
+00:01:44,100 --> 00:01:49,967
+Recap: Studio saves once your finger lifts; after a cut the playhead starts at 0:00.
+
+33
+00:01:49,967 --> 00:01:53,333
+Next: 15c, limits: show length and lanes.

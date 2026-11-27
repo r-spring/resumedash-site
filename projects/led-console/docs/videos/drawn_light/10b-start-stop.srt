@@ -1,0 +1,116 @@
+1
+00:00:02,800 --> 00:00:06,733
+START and STOP set where the selected segment begins and ends.
+
+2
+00:00:06,733 --> 00:00:10,667
+A segment is a stretch of the strip with its own drawing.
+
+3
+00:00:10,667 --> 00:00:15,300
+The colour under the drawings is the MIX effect: it lights every segment.
+
+4
+00:00:15,300 --> 00:00:17,567
+STEP 1
+Tap STRIP.
+
+5
+00:00:17,567 --> 00:00:19,600
+STEP 2
+Tap block 3.
+
+6
+00:00:19,600 --> 00:00:24,100
+Segment 3 runs from LED 377 to 564, the last.
+
+7
+00:00:24,100 --> 00:00:29,167
+STOP is the first LED after the segment: 565 means to the end.
+
+8
+00:00:29,167 --> 00:00:32,633
+STEP 3
+Press and hold STOP −.
+
+9
+00:00:32,633 --> 00:00:35,000
+Held, it repeats, then speeds up.
+
+10
+00:00:35,000 --> 00:00:40,233
+The 109 LEDs after STOP are free: in no segment, so dark.
+
+11
+00:00:40,233 --> 00:00:42,700
+On the canvas they show as dashes.
+
+12
+00:00:42,700 --> 00:00:48,033
+STEP 4
+Tap STOP + ten times.
+
+13
+00:00:48,033 --> 00:00:50,833
+STOP + takes free LEDs back.
+
+14
+00:00:50,833 --> 00:00:53,133
+STEP 5
+Tap + ADD 99 FREE.
+
+15
+00:00:53,133 --> 00:00:58,467
+A new segment 4 on the free LEDs, starting with one ripple.
+
+16
+00:00:58,467 --> 00:01:01,433
+STEP 6
+Press and hold START −.
+
+17
+00:01:01,433 --> 00:01:04,833
+START − takes LEDs from segment 3.
+
+18
+00:01:04,833 --> 00:01:08,833
+STEP 7
+Drag the line between blocks 1 and 2.
+
+19
+00:01:08,833 --> 00:01:15,000
+Segment 1 now ends at LED 99, and segment 2 starts at 100.
+
+20
+00:01:15,000 --> 00:01:17,300
+STEP 8
+Tap block 1.
+
+21
+00:01:17,300 --> 00:01:22,367
+Segment 1 always starts at LED 0: its START keys are dimmed.
+
+22
+00:01:22,367 --> 00:01:28,033
+STEP 9
+Press and hold STOP +.
+
+23
+00:01:28,033 --> 00:01:32,633
+Segment 1 grows until segment 2 has only one LED.
+
+24
+00:01:32,633 --> 00:01:36,833
+There STOP + dims: every segment keeps at least one LED.
+
+25
+00:01:36,833 --> 00:01:41,533
+Use free LEDs to keep the end of a strip dark, behind furniture say.
+
+26
+00:01:41,533 --> 00:01:47,533
+Recap: START and STOP move a segment's ends; LEDs past the last are free and dark.
+
+27
+00:01:47,533 --> 00:01:50,367
+Next: video 11, STRIP SHAPE.

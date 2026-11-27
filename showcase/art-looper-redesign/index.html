@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Looper Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+</head>
+<body>
+
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #0c1017; --panel: #131923; --raised: #1a2230; --line: #2a3446;
+  --ink: #e7edf5; --muted: #a6b3c5; --accent: #27d5ee; --good: #34e39b; --bad: #ff8a95; --warn: #ffb84d;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--body); padding-inline: 16px; padding-block: 36px 60px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 30px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(32px, 4.6vw, 48px); }
+h2 { font-size: 26px; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 19px; color: var(--muted); max-width: 70ch; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fact { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.fact b { font: 700 28px/1.1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.fact span { color: var(--muted); font-size: 16px; }
+figure { margin: 0; display: grid; gap: 10px; }
+.shot { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #05070a; }
+.shot img { display: block; width: 100%; min-width: 900px; max-width: none; height: auto; }
+figcaption { color: var(--muted); font-size: 16px; }
+figcaption b { color: var(--ink); font-family: var(--display); font-size: 18px; margin-right: 8px; }
+.tag { font-family: var(--mono); font-size: 16px; padding: 1px 8px; border-radius: 6px; margin-right: 8px; }
+.tag.new { background: #123f2e; color: #c9ffe5; }
+.tag.old { background: #3b1c22; color: #ffd0d5; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; min-width: 760px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 16px; }
+th { font-family: var(--mono); font-weight: 500; color: var(--muted); background: var(--panel); letter-spacing: .04em; }
+td.old { color: var(--bad); font-family: var(--mono); }
+td.new { color: var(--good); font-family: var(--mono); }
+tr:last-child td { border-bottom: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; }
+.card ol, .card ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.card.ask { border-color: #5a4a22; background: #19160f; }
+.card.ask h2 { color: var(--warn); }
+.note { color: var(--muted); font-size: 16px; }
+@media (max-width: 900px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:14px">
+    <span class="eyebrow">Gestural console · Looper · proposal, version 2</span>
+    <h1>Looper redesign for the 10.3 inch panel</h1>
+    <p class="lede">Readable text, no wasted space. Every button is only as big as its label, the track buttons stack in two rows, PLAY is gone and CLEAR ALL is a plain tap. The ribbons get almost all of their width back.</p>
+  </header>
+
+  <div class="facts">
+    <div class="fact"><b>240 × 90 mm</b><span>Image area, read from the panel's own EDID data. Sold as 10.3 inch, not 8.</span></div>
+    <div class="fact"><b>8 px per mm</b><span>1920 pixels across 240 mm, about 203 pixels per inch.</span></div>
+    <div class="fact"><b>2.6 mm letters</b><span>30 px labels. Readable at arm's length (55 cm): the HFES 100 minimum is 16 arcminutes.</span></div>
+    <div class="fact"><b>158 mm ribbons</b><span>1264 px wide, against 166 mm today and 115 mm in the first proposal.</span></div>
+  </div>
+
+  <figure>
+    <div class="shot"><img src="looper-redesign-v2.png" width="1920" height="720" alt="Proposed Looper, version 2: a top band with ENGINE BAY, four panel tabs and SAVE, LOAD, PRESET, SETUP; a transport band with PAUSE, RESET, CLEAR ALL, the bar clock, TAP, minus, 120.0 BPM, plus, QUANTIZE 1/16 and 4.6 A of 7.5 A; four track rows, each with REC, DUB, CLR above MUTE, SOLO, BARS, and a wide ribbon; and the LED preview along the bottom."></div>
+    <figcaption><span class="tag new">PROPOSED</span><b>Version 2</b>A true 1920 × 720 render with the console's own fonts. Track 2 is recording and track 3 is muted.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="shot"><img src="looper-before.png" width="1920" height="720" alt="Current Looper for comparison: small buttons and labels, with the nav bar and toolbar covering the top row of controls."></div>
+    <figcaption><span class="tag old">TODAY</span><b>Current layout</b>Same scale. The nav bar and toolbar sit on top of TAP, DEC, INC, the quantize buttons and the clock.</figcaption>
+  </figure>
+
+  <section style="display:grid;gap:14px">
+    <h2>What changes, in numbers</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Element</th><th>Today</th><th>Version 2</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Button labels</td><td class="old">11 to 12 px · letters ≈ 1 mm</td><td class="new">30 px · letters ≈ 2.6 mm</td><td>Readable at arm's length.</td></tr>
+          <tr><td>Track buttons</td><td class="old">7 in a row · 58 × 52 px</td><td class="new">6 in two rows · 109 to 136 × 52 px</td><td>13 to 17 mm wide, 6.5 mm tall, 6 px apart.</td></tr>
+          <tr><td>Top bar buttons</td><td class="old">44 px tall, half covered</td><td class="new">50 px tall, nothing covers them</td><td>Tabs and toolbar get their own band.</td></tr>
+          <tr><td>Panel tabs</td><td class="old">120 × 28 px · 11 px text</td><td class="new">149 to 212 × 50 px · 30 px text</td><td>Each tab as wide as its name.</td></tr>
+          <tr><td>Smallest text anywhere</td><td class="old">9 px</td><td class="new">24 px</td><td>Only the small units (BPM, time, OF 7.5 A).</td></tr>
+          <tr><td>Ribbon width</td><td class="old">1326 px · 166 mm</td><td class="new">1264 px · 158 mm</td><td>Almost no loss, because the buttons stack.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="two">
+    <div class="card">
+      <h2>What moved and why</h2>
+      <ol>
+        <li><b>Tight buttons.</b> 13 px of padding either side of the label and about 11 px above and below, instead of large empty boxes.</li>
+        <li><b>Track buttons in two rows:</b> REC, DUB, CLR on top, MUTE, SOLO and the bar length below. PLAY is removed.</li>
+        <li><b>The frame gets its own band.</b> ENGINE BAY, the four tabs and SAVE, LOAD, PRESET, SETUP no longer cover any Looper control, so the ▲ collapse button goes away.</li>
+        <li><b>One transport band:</b> PAUSE, RESET, CLEAR ALL (a plain tap), the bar clock, TAP with − and + around a big tempo, then one QUANTIZE button that cycles FREE, 1/16, 1/8, 1/4, 1 BAR. Its snapping bug gets fixed at the same time.</li>
+        <li><b>The amps readout shows your real supply</b> from SETUP instead of a fixed 7.5 A.</li>
+        <li><b>Status in words</b> (PLAYING, RECORDING, MUTED) under each track name.</li>
+      </ol>
+    </div>
+    <div class="card ask">
+      <h2>Before I build it</h2>
+      <ul>
+        <li>Happy with this version for the Looper?</li>
+        <li>Should the Sculptor, Mixer and Cockpit get the same treatment afterwards? Their text is just as small.</li>
+      </ul>
+      <p class="note">The trade: buttons are 6.5 mm tall, about today's height, so they rely on their width and spacing for easy taps. This is a picture of the layout only; the console code has not changed yet.</p>
+    </div>
+  </div>
+</div>
+
+<a href="../../index.html" class="rd-back-link" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:rgba(17,17,20,.85);padding:9px 13px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.35)">&larr; Back to projects</a>
+</body>
+</html>

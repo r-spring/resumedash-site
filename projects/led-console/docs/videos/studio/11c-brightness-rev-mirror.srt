@@ -1,0 +1,130 @@
+1
+00:00:02,800 --> 00:00:06,733
+Three settings that shape one lane's light and leave the others alone.
+
+2
+00:00:06,733 --> 00:00:10,333
+Main plays a rainbow gradient; Left and Right play blue.
+
+3
+00:00:10,333 --> 00:00:14,867
+STEP 1
+Drag SEG BRI to 64.
+
+4
+00:00:14,867 --> 00:00:17,367
+Only Main dims.
+
+5
+00:00:17,367 --> 00:00:19,833
+Left and Right stay as they were.
+
+6
+00:00:19,833 --> 00:00:24,033
+STEP 2
+Drag SEG BRI to 0.
+
+7
+00:00:24,033 --> 00:00:28,033
+Black, but still on (video 12a shows why that matters).
+
+8
+00:00:28,033 --> 00:00:32,233
+STEP 3
+Drag SEG BRI back to 255.
+
+9
+00:00:32,233 --> 00:00:36,267
+Use it to dim one area, like the lane by the bed.
+
+10
+00:00:36,267 --> 00:00:38,600
+STEP 4
+Tap REV.
+
+11
+00:00:38,600 --> 00:00:41,600
+Gradient flipped: violet first, red last.
+
+12
+00:00:41,600 --> 00:00:44,600
+STEP 5
+Tap REV again.
+
+13
+00:00:44,600 --> 00:00:47,067
+The show moves on to a comet.
+
+14
+00:00:47,067 --> 00:00:50,567
+It runs left to right.
+
+15
+00:00:50,567 --> 00:00:52,500
+STEP 6
+Tap REV.
+
+16
+00:00:52,500 --> 00:00:56,167
+Now it runs right to left.
+
+17
+00:00:56,167 --> 00:00:59,133
+Use REV when a strip is mounted backwards.
+
+18
+00:00:59,133 --> 00:01:01,167
+STEP 7
+Tap REV to turn it off.
+
+19
+00:01:01,167 --> 00:01:03,100
+STEP 8
+Tap MIRROR.
+
+20
+00:01:03,100 --> 00:01:07,600
+Lane folded at its middle: two comets meet.
+
+21
+00:01:07,600 --> 00:01:09,533
+STEP 9
+Tap REV too.
+
+22
+00:01:09,533 --> 00:01:14,033
+Each half reversed: the comets leave the middle.
+
+23
+00:01:14,033 --> 00:01:16,067
+STEP 10
+Tap REV to turn it off.
+
+24
+00:01:16,067 --> 00:01:19,667
+The show loops back to the gradient, MIRROR still on.
+
+25
+00:01:19,667 --> 00:01:24,000
+MIRROR alone: red at both ends, violet in the middle.
+
+26
+00:01:24,000 --> 00:01:26,167
+STEP 11
+Tap REV.
+
+27
+00:01:26,167 --> 00:01:30,967
+MIRROR and REV: red in the middle, violet at both ends.
+
+28
+00:01:30,967 --> 00:01:34,467
+Use MIRROR for light that spreads from a shelf's middle.
+
+29
+00:01:34,467 --> 00:01:39,433
+Recap: SEG BRI dims one lane, REV flips it, MIRROR folds it.
+
+30
+00:01:39,433 --> 00:01:43,133
+Next: video 12a, which lane wins where lanes overlap.

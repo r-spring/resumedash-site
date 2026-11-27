@@ -1,0 +1,106 @@
+1
+00:00:02,800 --> 00:00:07,033
+LOOP LENGTH sets how long a show runs before it starts again.
+
+2
+00:00:07,033 --> 00:00:10,667
+This show is 40 s. Its blocks reach the end.
+
+3
+00:00:10,667 --> 00:00:14,833
+Amber label: Studio is dimming the strip to protect the power supply.
+
+4
+00:00:14,833 --> 00:00:17,000
+STEP 1
+Tap -5s.
+
+5
+00:00:17,000 --> 00:00:20,000
+Refused: a block ends after that. Nothing changes.
+
+6
+00:00:20,000 --> 00:00:22,033
+STEP 2
+Tap +5s.
+
+7
+00:00:22,033 --> 00:00:25,667
+45 s. The ruler now runs to the new end.
+
+8
+00:00:25,667 --> 00:00:28,133
+After 40 s no block plays.
+
+9
+00:00:28,133 --> 00:00:32,667
+STEP 3
+Tap the ruler at 36 s.
+
+10
+00:00:32,667 --> 00:00:35,700
+At 40 s the blocks end and fade out.
+
+11
+00:00:35,700 --> 00:00:39,000
+Dark: an empty stretch of a lane is dark.
+
+12
+00:00:39,000 --> 00:00:41,000
+Then the loop starts again.
+
+13
+00:00:41,000 --> 00:00:43,767
+STEP 4
+Tap -5s.
+
+14
+00:00:43,767 --> 00:00:47,667
+Back to 40 s: no block ends after it now.
+
+15
+00:00:47,667 --> 00:00:50,433
+The playhead stays put through the length change.
+
+16
+00:00:50,433 --> 00:00:59,233
+STEP 5
+Tap +5s many times.
+
+17
+00:00:59,233 --> 00:01:04,067
+130 s. Past two minutes, the ruler marks every 30 s.
+
+18
+00:01:04,067 --> 00:01:07,767
+Cut: +5s tapped on, up to 595 s.
+
+19
+00:01:07,767 --> 00:01:10,267
+STEP 6
+Tap +5s.
+
+20
+00:01:10,267 --> 00:01:13,067
+600 s, ten minutes: the longest.
+
+21
+00:01:13,067 --> 00:01:15,200
+STEP 7
+Tap +5s again.
+
+22
+00:01:15,200 --> 00:01:20,667
+Still 600 s, and no message. The shortest is 5 s: video 15c.
+
+23
+00:01:20,667 --> 00:01:24,200
+Longer for slow change, shorter for a quick repeating pattern.
+
+24
+00:01:24,200 --> 00:01:30,267
+Recap: -5s and +5s change the loop in 5 s steps, never cutting a block.
+
+25
+00:01:30,267 --> 00:01:34,067
+Next: video 5a, lanes, blocks and adding a block.

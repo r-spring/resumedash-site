@@ -1,0 +1,95 @@
+1
+00:00:02,800 --> 00:00:07,567
+Pick a colour and draw on the line: the strip lights where you draw.
+
+2
+00:00:07,567 --> 00:00:09,800
+STEP 1
+Tap ORANGE.
+
+3
+00:00:09,800 --> 00:00:11,800
+The tick moves to Orange.
+
+4
+00:00:11,800 --> 00:00:15,867
+STEP 2
+Draw from the left end.
+
+5
+00:00:15,867 --> 00:00:18,733
+The start of the strip turns orange.
+
+6
+00:00:18,733 --> 00:00:22,067
+Left on the screen is the start of the strip.
+
+7
+00:00:22,067 --> 00:00:24,267
+STEP 3
+Tap once on the line.
+
+8
+00:00:24,267 --> 00:00:28,100
+One touch lights a short stretch, soft at the edges.
+
+9
+00:00:28,100 --> 00:00:32,000
+STEP 4
+Draw just beside the line.
+
+10
+00:00:32,000 --> 00:00:35,733
+Beside the line the light is faint. Draw on it.
+
+11
+00:00:35,733 --> 00:00:38,133
+STEP 5
+Tap GREEN.
+
+12
+00:00:38,133 --> 00:00:41,967
+STEP 6
+Draw over part of the orange.
+
+13
+00:00:41,967 --> 00:00:44,533
+Green replaces orange where you draw.
+
+14
+00:00:44,533 --> 00:00:47,500
+Where they meet, the two colours blend.
+
+15
+00:00:47,500 --> 00:00:49,800
+STEP 7
+Tap PINK.
+
+16
+00:00:49,800 --> 00:00:55,700
+STEP 8
+Draw down off the panel, and back.
+
+17
+00:00:55,700 --> 00:00:59,300
+Over the buttons nothing is pressed: Pink is still picked.
+
+18
+00:00:59,300 --> 00:01:02,267
+Back on the line, it draws again.
+
+19
+00:01:02,267 --> 00:01:05,933
+Painted light stays. It never fades.
+
+20
+00:01:05,933 --> 00:01:08,100
+Two fingers can paint at once.
+
+21
+00:01:08,100 --> 00:01:12,200
+Recap: pick a colour, draw on the line, the strip follows.
+
+22
+00:01:12,200 --> 00:01:16,733
+Next: video 3, UNDO, START OVER and LIGHT ON.

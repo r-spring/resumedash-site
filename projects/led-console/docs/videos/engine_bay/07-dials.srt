@@ -1,0 +1,98 @@
+1
+00:00:02,800 --> 00:00:07,233
+Two dials: OPACITY dims the light, HUE DRIFT makes colours wander.
+
+2
+00:00:07,233 --> 00:00:12,100
+STEP 1
+Drag the OPACITY needle to the start, and on past it.
+
+3
+00:00:12,100 --> 00:00:15,267
+At 0 % the strip is dark.
+
+4
+00:00:15,267 --> 00:00:18,400
+Past the end, the needle stays on its stop.
+
+5
+00:00:18,400 --> 00:00:20,533
+It says why: layer muted.
+
+6
+00:00:20,533 --> 00:00:22,667
+STEP 2
+Tap the dial.
+
+7
+00:00:22,667 --> 00:00:24,833
+Each tap adds 15 %.
+
+8
+00:00:24,833 --> 00:00:29,233
+STEP 3
+Drag the needle round to 100 %.
+
+9
+00:00:29,233 --> 00:00:31,233
+Full again.
+
+10
+00:00:31,233 --> 00:00:35,700
+Amber label: the console is dimming the strip to protect the power supply.
+
+11
+00:00:35,700 --> 00:00:37,833
+STEP 4
+Tap the dial.
+
+12
+00:00:37,833 --> 00:00:41,567
+From the top, a tap drops it to 35 %.
+
+13
+00:00:41,567 --> 00:00:45,567
+STEP 5
+Drag the needle back to 100 %.
+
+14
+00:00:45,567 --> 00:00:48,767
+OPACITY fades the light without losing the lever's setting.
+
+15
+00:00:48,767 --> 00:00:52,967
+HUE DRIFT at 0: the colours stay violet into blue.
+
+16
+00:00:52,967 --> 00:00:57,400
+STEP 6
+Drag the HUE DRIFT needle round to the top.
+
+17
+00:00:57,400 --> 00:01:05,333
+At 100 % the colours wander round the circle, once every 9 seconds.
+
+18
+00:01:05,333 --> 00:01:07,467
+STEP 7
+Tap the dial.
+
+19
+00:01:07,467 --> 00:01:11,167
+From the top, a tap stops it: 0 %.
+
+20
+00:01:11,167 --> 00:01:14,233
+The colours stay where they drifted to.
+
+21
+00:01:14,233 --> 00:01:18,267
+OPACITY dims the light; HUE DRIFT makes its colours wander.
+
+22
+00:01:18,267 --> 00:01:22,500
+A little HUE DRIFT keeps a show slowly changing on its own.
+
+23
+00:01:22,500 --> 00:01:25,300
+Next: video 8, the strip zones.

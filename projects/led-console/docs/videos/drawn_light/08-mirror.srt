@@ -1,0 +1,99 @@
+1
+00:00:02,800 --> 00:00:06,767
+MIRROR copies what you draw round the centre, like a kaleidoscope.
+
+2
+00:00:06,767 --> 00:00:10,400
+STEP 1
+Draw a short stroke.
+
+3
+00:00:10,400 --> 00:00:14,667
+One stroke lights one stretch of the strip.
+
+4
+00:00:14,667 --> 00:00:17,000
+STEP 2
+Tap MIRROR.
+
+5
+00:00:17,000 --> 00:00:22,200
+Twelve copies: six turns of the stroke, each also flipped.
+
+6
+00:00:22,200 --> 00:00:26,467
+The copies light far more of the strip.
+
+7
+00:00:26,467 --> 00:00:30,500
+SYMMETRY: how many times the stroke is repeated round the centre.
+
+8
+00:00:30,500 --> 00:00:32,767
+STEP 3
+Tap 2.
+
+9
+00:00:32,767 --> 00:00:38,267
+Two turns, each flipped: four copies. Often none crosses the strip.
+
+10
+00:00:38,267 --> 00:00:40,567
+STEP 4
+Tap 3.
+
+11
+00:00:40,567 --> 00:00:43,567
+Three turns: six copies.
+
+12
+00:00:43,567 --> 00:00:45,867
+STEP 5
+Tap 4.
+
+13
+00:00:45,867 --> 00:00:48,867
+Four turns: eight copies.
+
+14
+00:00:48,867 --> 00:00:51,333
+The hint line says Mirror ×4.
+
+15
+00:00:51,333 --> 00:00:53,600
+STEP 6
+Tap RIPPLES.
+
+16
+00:00:53,600 --> 00:00:55,967
+STEP 7
+Tap near the strip.
+
+17
+00:00:55,967 --> 00:01:00,467
+Ripple sources are copied too: the small dots.
+
+18
+00:01:00,467 --> 00:01:06,400
+The copies turn slowly round the centre, all the time.
+
+19
+00:01:06,400 --> 00:01:08,733
+STEP 8
+Tap MIRROR to turn it off.
+
+20
+00:01:08,733 --> 00:01:11,200
+Back to the one source you placed.
+
+21
+00:01:11,200 --> 00:01:15,567
+Use MIRROR to fill the whole strip with a pattern from one gesture.
+
+22
+00:01:15,567 --> 00:01:20,300
+Recap: MIRROR copies and turns the drawing; SYMMETRY sets how many copies.
+
+23
+00:01:20,300 --> 00:01:22,667
+Next: video 9, SCAN.

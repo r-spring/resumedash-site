@@ -1,0 +1,175 @@
+1
+00:00:02,800 --> 00:00:06,733
+LED SETUP tells Engine Bay how many LEDs your strip has.
+
+2
+00:00:06,733 --> 00:00:11,200
+First start: the strip stays dark and LED SETUP opens by itself.
+
+3
+00:00:11,200 --> 00:00:15,833
+LED COUNT starts at 565, the strip this panel was built for.
+
+4
+00:00:15,833 --> 00:00:17,967
+STEP 1
+Tap CANCEL.
+
+5
+00:00:17,967 --> 00:00:20,567
+The strip stays dark until you SAVE.
+
+6
+00:00:20,567 --> 00:00:24,467
+The tubes on screen glow anyway: only the real strip waits.
+
+7
+00:00:24,467 --> 00:00:26,567
+STEP 2
+Tap SETUP.
+
+8
+00:00:26,567 --> 00:00:29,333
+STEP 3
+Tap SAVE.
+
+9
+00:00:29,333 --> 00:00:32,700
+The strip lights, all 565 LEDs.
+
+10
+00:00:32,700 --> 00:00:37,167
+Amber label: the console is dimming the strip to protect the power supply.
+
+11
+00:00:37,167 --> 00:00:39,533
+STEP 4
+Tap SETUP.
+
+12
+00:00:39,533 --> 00:00:41,633
+STEP 5
+Tap -100.
+
+13
+00:00:41,633 --> 00:00:44,333
+465, but nothing changes until SAVE.
+
+14
+00:00:44,333 --> 00:00:46,967
+STEP 6
+Tap SAVE.
+
+15
+00:00:46,967 --> 00:00:52,533
+The light now fits in 465 LEDs; the last 100 stay dark.
+
+16
+00:00:52,533 --> 00:00:54,900
+STEP 7
+Tap SETUP.
+
+17
+00:00:54,900 --> 00:00:56,767
+STEP 8
+Tap +100 twice.
+
+18
+00:00:56,767 --> 00:00:59,767
+665: more LEDs than the strip has.
+
+19
+00:00:59,767 --> 00:01:02,300
+STEP 9
+Tap SAVE.
+
+20
+00:01:02,300 --> 00:01:07,367
+665 is more than the strip: the last 100 go past its end.
+
+21
+00:01:07,367 --> 00:01:09,767
+STEP 10
+Tap zone 16.
+
+22
+00:01:09,767 --> 00:01:13,367
+Nothing changes: zone 16 lies past the strip's end.
+
+23
+00:01:13,367 --> 00:01:15,400
+STEP 11
+Tap it again.
+
+24
+00:01:15,400 --> 00:01:17,833
+STEP 12
+Tap SETUP.
+
+25
+00:01:17,833 --> 00:01:19,933
+STEP 13
+Tap -100.
+
+26
+00:01:19,933 --> 00:01:22,000
+STEP 14
+Tap +10.
+
+27
+00:01:22,000 --> 00:01:27,300
+575: -10, -1, +1 and +10 make the fine steps.
+
+28
+00:01:27,300 --> 00:01:29,300
+STEP 15
+Tap -10.
+
+29
+00:01:29,300 --> 00:01:31,900
+STEP 16
+Tap SAVE.
+
+30
+00:01:31,900 --> 00:01:35,700
+565 again: the light fills the strip exactly.
+
+31
+00:01:35,700 --> 00:01:38,067
+STEP 17
+Tap SETUP.
+
+32
+00:01:38,067 --> 00:01:41,667
+STEP 18
+Tap -100 six times.
+
+33
+00:01:41,667 --> 00:01:44,533
+It stops at 1, the smallest count.
+
+34
+00:01:44,533 --> 00:01:46,800
+STEP 19
+Tap zone 1.
+
+35
+00:01:46,800 --> 00:01:50,400
+Nothing happens: the panel behind LED SETUP ignores touches.
+
+36
+00:01:50,400 --> 00:01:52,933
+STEP 20
+Tap CANCEL.
+
+37
+00:01:52,933 --> 00:01:56,100
+CANCEL throws the change away: still 565.
+
+38
+00:01:56,100 --> 00:02:00,000
+Set LED COUNT to your strip's exact length, then SAVE.
+
+39
+00:02:00,000 --> 00:02:02,367
+Next: video 2b, SUPPLY.

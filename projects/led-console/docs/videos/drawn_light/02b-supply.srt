@@ -1,0 +1,116 @@
+1
+00:00:02,800 --> 00:00:06,600
+SUPPLY keeps the strip within what your power supply can give.
+
+2
+00:00:06,600 --> 00:00:10,833
+This strip draws under 4 A of the 5.6 A supply.
+
+3
+00:00:10,833 --> 00:00:13,267
+STEP 1
+Tap SETUP.
+
+4
+00:00:13,267 --> 00:00:17,400
+SUPPLY is in milliamps: 5600 mA is 5.6 A.
+
+5
+00:00:17,400 --> 00:00:19,700
+STEP 2
+Tap −1000 three times.
+
+6
+00:00:19,700 --> 00:00:22,733
+STEP 3
+Tap SAVE.
+
+7
+00:00:22,733 --> 00:00:28,200
+Amber label: the strip is dimmed to protect a 2.6 A supply.
+
+8
+00:00:28,200 --> 00:00:31,800
+The canvas stays bright: only the real strip is limited.
+
+9
+00:00:31,800 --> 00:00:34,233
+STEP 4
+Tap SETUP.
+
+10
+00:00:34,233 --> 00:00:36,533
+STEP 5
+Tap −1000 three times.
+
+11
+00:00:36,533 --> 00:00:39,400
+It stops at 500 mA, the lowest.
+
+12
+00:00:39,400 --> 00:00:42,433
+STEP 6
+Tap SAVE.
+
+13
+00:00:42,433 --> 00:00:47,033
+Half an amp: the whole strip is held very dim.
+
+14
+00:00:47,033 --> 00:00:49,467
+STEP 7
+Tap SETUP.
+
+15
+00:00:49,467 --> 00:00:52,633
+STEP 8
+Tap +1000 five times.
+
+16
+00:00:52,633 --> 00:00:54,800
+STEP 9
+Tap +100.
+
+17
+00:00:54,800 --> 00:00:57,700
+STEP 10
+Tap SAVE.
+
+18
+00:00:57,700 --> 00:01:00,900
+Back to 5.6 A: no dimming.
+
+19
+00:01:00,900 --> 00:01:04,500
+Set SUPPLY to the rating on your supply, never higher.
+
+20
+00:01:04,500 --> 00:01:06,933
+STEP 11
+Tap SETUP.
+
+21
+00:01:06,933 --> 00:01:09,233
+STEP 12
+Tap +1000 three times.
+
+22
+00:01:09,233 --> 00:01:13,267
+It stops at 8000 mA, the highest. Nothing is saved yet.
+
+23
+00:01:13,267 --> 00:01:16,200
+STEP 13
+Tap CANCEL.
+
+24
+00:01:16,200 --> 00:01:19,500
+Change thrown away: still a 5.6 A supply.
+
+25
+00:01:19,500 --> 00:01:24,967
+Recap: SUPPLY is your supply's rating; the console dims the strip to stay inside it.
+
+26
+00:01:24,967 --> 00:01:27,800
+Next: video 2c, COLOR ORDER.

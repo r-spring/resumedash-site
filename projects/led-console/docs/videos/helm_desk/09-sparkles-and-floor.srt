@@ -1,0 +1,158 @@
+1
+00:00:02,800 --> 00:00:06,833
+Add glints of light over the bands, and a glow between them.
+
+2
+00:00:06,833 --> 00:00:09,300
+This dial sets how often sparkles appear.
+
+3
+00:00:09,300 --> 00:00:12,733
+STEP 1
+Turn sparkle up a little.
+
+4
+00:00:12,733 --> 00:00:16,367
+Short white glints pop up all along the strip.
+
+5
+00:00:16,367 --> 00:00:20,800
+Amber label: bright sparks are dimmed a little to protect the LEDs.
+
+6
+00:00:20,800 --> 00:00:23,200
+Decay: how long each spark lingers.
+
+7
+00:00:23,200 --> 00:00:26,500
+STEP 2
+Turn decay up.
+
+8
+00:00:26,500 --> 00:00:30,233
+Each spark fades slowly, so more glow at once.
+
+9
+00:00:30,233 --> 00:00:32,700
+This row of jacks colours the sparks.
+
+10
+00:00:32,700 --> 00:00:35,033
+STEP 3
+Tap the red jack.
+
+11
+00:00:35,033 --> 00:00:37,833
+The sparks turn red.
+
+12
+00:00:37,833 --> 00:00:39,833
+STEP 4
+Tap this lever.
+
+13
+00:00:39,833 --> 00:00:42,400
+A dark third gets no sparks.
+
+14
+00:00:42,400 --> 00:00:44,333
+STEP 5
+Tap it again.
+
+15
+00:00:44,333 --> 00:00:46,367
+STEP 6
+Tap the black jack.
+
+16
+00:00:46,367 --> 00:00:48,900
+Black: no sparks at all.
+
+17
+00:00:48,900 --> 00:00:50,867
+STEP 7
+Tap the red jack again.
+
+18
+00:00:50,867 --> 00:00:54,533
+STEP 8
+Turn sparkle down to zero.
+
+19
+00:00:54,533 --> 00:00:58,233
+The gem fires every spark at once and stirs the jellyfish.
+
+20
+00:00:58,233 --> 00:01:00,767
+STEP 9
+Tap the gem: watch the strip.
+
+21
+00:01:00,767 --> 00:01:04,533
+It flashed red and faded; both jellyfish jars stir.
+
+22
+00:01:04,533 --> 00:01:06,667
+STEP 10
+Tap the motion switch.
+
+23
+00:01:06,667 --> 00:01:08,800
+STEP 11
+Tap the gem again.
+
+24
+00:01:08,800 --> 00:01:13,633
+Motion off: the sparks hold; they fade only once motion is back.
+
+25
+00:01:13,633 --> 00:01:15,967
+STEP 12
+Tap motion again.
+
+26
+00:01:15,967 --> 00:01:17,967
+Motion on: they fade.
+
+27
+00:01:17,967 --> 00:01:20,733
+Floor lights the dark gaps between the bands.
+
+28
+00:01:20,733 --> 00:01:24,367
+STEP 13
+Turn floor up.
+
+29
+00:01:24,367 --> 00:01:27,233
+The gaps glow with the band colours.
+
+30
+00:01:27,233 --> 00:01:29,700
+This row of jacks tints the floor.
+
+31
+00:01:29,700 --> 00:01:31,667
+STEP 14
+Tap the amber jack.
+
+32
+00:01:31,667 --> 00:01:34,067
+The gaps glow amber.
+
+33
+00:01:34,067 --> 00:01:36,000
+STEP 15
+Tap the black jack.
+
+34
+00:01:36,000 --> 00:01:39,400
+Black: the gaps echo the band colours again.
+
+35
+00:01:39,400 --> 00:01:43,833
+Sparkle for shimmer, the gem for accents, floor so the walls stay lit.
+
+36
+00:01:43,833 --> 00:01:47,500
+Next: video 10, pulse, jellyfish, thirds and reset.

@@ -1,0 +1,203 @@
+1
+00:00:02,800 --> 00:00:07,267
+Select a block to edit it; drag it to change when it plays.
+
+2
+00:00:07,267 --> 00:00:10,400
+The Left lane holds red, green and blue blocks.
+
+3
+00:00:10,400 --> 00:00:12,600
+STEP 1
+Tap the red block.
+
+4
+00:00:12,600 --> 00:00:14,600
+Blue outline: selected.
+
+5
+00:00:14,600 --> 00:00:17,067
+The editor now changes the red block.
+
+6
+00:00:17,067 --> 00:00:19,133
+STEP 2
+Tap the blue block.
+
+7
+00:00:19,133 --> 00:00:21,300
+Outline and editor move to blue.
+
+8
+00:00:21,300 --> 00:00:23,667
+STEP 3
+Tap DONE.
+
+9
+00:00:23,667 --> 00:00:26,467
+Deselected: the timeline is full width again.
+
+10
+00:00:26,467 --> 00:00:28,900
+STEP 4
+Tap the red block.
+
+11
+00:00:28,900 --> 00:00:31,500
+STEP 5
+Tap an empty part of the editor.
+
+12
+00:00:31,500 --> 00:00:34,800
+Still selected: a tap inside the editor keeps it.
+
+13
+00:00:34,800 --> 00:00:37,533
+STEP 6
+Tap the corner square once.
+
+14
+00:00:37,533 --> 00:00:40,533
+Still selected: the corner square keeps it too.
+
+15
+00:00:40,533 --> 00:00:42,700
+STEP 7
+Tap below the lanes.
+
+16
+00:00:42,700 --> 00:00:45,233
+A tap on no control also deselects.
+
+17
+00:00:45,233 --> 00:00:47,433
+STEP 8
+Tap the red block.
+
+18
+00:00:47,433 --> 00:00:49,867
+STEP 9
+Tap the Right lane at 34 s.
+
+19
+00:00:49,867 --> 00:00:53,300
+Empty track adds a block, even while one is selected.
+
+20
+00:00:53,300 --> 00:00:55,567
+STEP 10
+Tap DONE.
+
+21
+00:00:55,567 --> 00:00:59,867
+STEP 11
+Drag along the empty Right lane.
+
+22
+00:00:59,867 --> 00:01:03,167
+No block: a drag on empty track does nothing.
+
+23
+00:01:03,167 --> 00:01:08,033
+STEP 12
+Drag the blue block right.
+
+24
+00:01:08,033 --> 00:01:10,600
+Same length, now from 26 s.
+
+25
+00:01:10,600 --> 00:01:15,433
+STEP 13
+Drag green left, onto red.
+
+26
+00:01:15,433 --> 00:01:18,300
+It stops against red, at 13 s.
+
+27
+00:01:18,300 --> 00:01:22,200
+A lane shows one block at a time: blocks never overlap.
+
+28
+00:01:22,200 --> 00:01:24,600
+STEP 14
+Tap the ruler at 11 s.
+
+29
+00:01:24,600 --> 00:01:26,633
+STEP 15
+Tap PLAY.
+
+30
+00:01:26,633 --> 00:01:29,700
+Red hands straight to green at 13 s.
+
+31
+00:01:29,700 --> 00:01:34,900
+Green ends at 17 s: dark from there.
+
+32
+00:01:34,900 --> 00:01:39,400
+Blue used to start at 20 s. Now it waits...
+
+33
+00:01:39,400 --> 00:01:43,000
+...until 26 s: moving a block moves its light.
+
+34
+00:01:43,000 --> 00:01:45,233
+STEP 16
+Tap STOP.
+
+35
+00:01:45,233 --> 00:01:48,833
+STEP 17
+Drag green half a second right.
+
+36
+00:01:48,833 --> 00:01:50,833
+A half-second gap.
+
+37
+00:01:50,833 --> 00:01:52,867
+STEP 18
+Tap the gap.
+
+38
+00:01:52,867 --> 00:01:54,867
+Refused: no room.
+
+39
+00:01:54,867 --> 00:01:58,500
+A new block needs at least 1 s of room.
+
+40
+00:01:58,500 --> 00:02:02,933
+STEP 19
+Drag blue far right.
+
+41
+00:02:02,933 --> 00:02:07,400
+It stops at 40 s: no block runs past the show's end.
+
+42
+00:02:07,400 --> 00:02:11,000
+The strip goes dark: blue now starts after the playhead.
+
+43
+00:02:11,000 --> 00:02:15,367
+STEP 20
+Drag red far left.
+
+44
+00:02:15,367 --> 00:02:18,800
+And it stops at 0 s, the show's start.
+
+45
+00:02:18,800 --> 00:02:22,733
+Recap: tap to select, DONE to deselect, drag to retime.
+
+46
+00:02:22,733 --> 00:02:25,833
+Next: video 5c, changing a block's length.

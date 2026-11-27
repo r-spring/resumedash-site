@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#141715" />
+    <title>Shader Studio · Make stillness move</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      #pi-btn, #export-btn, #pi-dialog { display: none !important; }
+      #rdBack { position: fixed; z-index: 1000; left: 8px; bottom: 8px; font: 13px/1.3 system-ui, sans-serif; color: #fff;
+        background: rgba(17, 21, 27, 0.9); border: 1px solid rgba(160, 190, 215, 0.5); border-radius: 8px; padding: 6px 12px; text-decoration: none; }
+      #rdNote { margin: 0; padding: 6px 16px; font: 12px/1.4 system-ui, sans-serif; color: #c9d3dc; background: #0c0f13; border-bottom: 1px solid #2a323b; }
+    </style>
+  </head>
+  <body>
+    <a id="rdBack" href="../../index.html">&larr; Back to projects</a>
+    <p id="rdNote">Portfolio copy of Shader Studio, the WebGL2 editor for the console&rsquo;s animated backgrounds. Add, reorder and tune effects live. The Upload-to-Pi and file-export buttons are removed; nothing is simulated.</p>
+    <header class="topbar">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">≈</span
+        ><span>SHADER <b>STUDIO</b><small>Make stillness move.</small></span></a
+      ><span class="local-badge"><i></i> Local, private, yours</span>
+      <nav>
+        <button id="pi-btn" class="primary">Upload to Pi</button>
+        <button id="export-btn" class="text-button">Export shaders ↗</button>
+      </nav>
+    </header>
+    <main class="workspace">
+      <aside class="library panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">THE COLLECTION</span>
+            <h2>Motion library</h2>
+          </div>
+          <span class="count">10</span>
+        </div>
+        <p class="muted intro">A little movement. A different feeling.</p>
+        <label class="search"
+          ><span>⌕</span
+          ><input
+            id="search"
+            type="search"
+            placeholder="Find an effect…"
+            aria-label="Search effects"
+        /></label>
+        <div id="catalog" class="catalog"></div>
+        <button id="import-btn" class="outline wide">＋ Import a shader</button>
+        <p class="library-note">
+          Single-pass GLSL · your source, your controls
+        </p>
+      </aside>
+      <section class="center">
+        <div class="preview-heading">
+          <div>
+            <span class="eyebrow">YOUR CANVAS</span>
+            <h1 id="project-title">Aureon’s nebula</h1>
+          </div>
+          <div class="background-actions">
+            <button id="background-btn" class="primary">Choose background</button>
+          </div>
+        </div>
+        <div
+          id="stage"
+          class="stage"
+          tabindex="0"
+          aria-label="Live shader preview for the selected background"
+        >
+          <canvas id="preview" aria-label="Processed image preview"></canvas>
+          <div class="preview-caption">
+            <span id="image-name">Loading nebula…</span
+            ><span id="image-dimensions"></span><span id="resolution"></span>
+          </div>
+        </div>
+        <div class="preview-tools">
+          <div class="segmented">
+            <button id="fit-btn" class="active">Fit</button
+            ><button id="fill-btn">Fill</button>
+          </div>
+          <label class="compare"
+            >Before
+            <input
+              id="compare"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0"
+              aria-label="Before after comparison"
+            />
+            After</label
+          ><button
+            id="fullscreen-btn"
+            title="Fullscreen preview"
+            aria-label="Fullscreen preview"
+          >
+            ⛶
+          </button>
+        </div>
+        <div class="transport">
+          <button id="play-btn" class="play" aria-label="Pause animation">
+            Ⅱ</button
+          ><button id="reset-time" title="Reset time" aria-label="Reset time">
+            ↺</button
+          ><label class="time-control"
+            ><input
+              id="time"
+              type="number"
+              min="0"
+              step="0.1"
+              value="0"
+              aria-label="Animation time in seconds"
+            /><span>s</span></label
+          >
+          <div class="transport-rule"></div>
+          <label class="global-speed"
+            >Speed
+            <input
+              id="global-speed"
+              type="range"
+              min="0"
+              max="3"
+              step="0.05"
+              value="1"
+            /><output id="speed-value">1.00×</output></label
+          ><span class="fps"><i></i><span id="fps">Measuring</span></span>
+        </div>
+        <div class="under-preview">
+          <span>3 backgrounds · 1920 × 1920 sources · 1920 × 720 screen</span
+          ><label
+            >Preview
+            <select id="quality">
+              <option value="adaptive">Adaptive</option>
+              <option value="512">Draft · 512 px</option>
+              <option value="800">Balanced · 800 px</option>
+              <option value="1200">Fine · 1200 px</option>
+              <option value="native">Original size</option>
+            </select></label
+          ><label
+            ><input id="actual-size" type="checkbox" /> Actual size
+            (1:1)</label
+          ><span id="scale-note" class="scale-note"></span>
+        </div>
+        <div id="status" role="status" aria-live="polite">
+          Preparing your canvas…
+        </div>
+      </section>
+      <aside class="inspector panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">BUILD YOUR LOOK</span>
+            <h2>Effect stack</h2>
+          </div>
+          <span id="stack-count" class="count">0</span>
+        </div>
+        <p class="muted intro">Flows from top to bottom.</p>
+        <div id="stack" class="stack"></div>
+        <div id="controls" class="controls"></div>
+        <details id="advanced" class="advanced">
+          <summary>Source & details <span>↗</span></summary>
+          <p id="effect-provenance"></p>
+          <button id="edit-source" class="outline wide">
+            Edit GLSL & parameters</button
+          ><label class="seed-control"
+            >Random seed
+            <input
+              id="seed"
+              type="number"
+              min="0"
+              max="999999"
+              step="1"
+              value="42"
+          /></label>
+          <p class="muted">
+            iChannel0 = previous result<br />iChannel1 = original image
+          </p>
+          <p id="diagnostics" class="muted"></p>
+          <a href="credits.txt" target="_blank" rel="noopener"
+            >Sources & licenses ↗</a
+          >
+        </details>
+      </aside>
+    </main>
+    <footer>
+      <span
+        >SHADER STUDIO <span class="footer-dot">·</span> IMAGE / MOTION /
+        EXPERIMENT</span
+      ><span>Images stay local.</span>
+    </footer>
+    <input
+      id="shader-input"
+      type="file"
+      accept=".glsl,.frag,.fsh,.txt"
+      hidden
+    />
+    <dialog id="background-dialog" class="background-dialog" aria-labelledby="background-title">
+      <form method="dialog" class="dialog-heading">
+        <div><span class="eyebrow">A WORLD TO MAKE YOUR OWN</span><h2 id="background-title">Choose a background</h2></div>
+        <button aria-label="Close background library">×</button>
+      </form>
+      <p class="background-intro">Choose background 1, 2 or 3. Each uses its original artwork at 1920 × 1920 and uploads to its matching background on the Pi.</p>
+      <p id="background-current" class="muted"></p>
+      <div id="background-gallery" class="background-gallery"></div>
+      <div class="background-footer">
+        <p id="background-message" role="status">Your shader effects stay in place when you choose a background.</p>
+      </div>
+    </dialog>
+    <dialog id="export-dialog">
+      <form method="dialog" class="dialog-heading">
+        <div>
+          <span class="eyebrow">TAKE IT WITH YOU</span>
+          <h2>Export your creation</h2>
+        </div>
+        <button aria-label="Close export">×</button>
+      </form>
+      <div class="export-options">
+        <button id="export-project">
+          <b>Portable project <span>JSON ↗</span></b
+          ><small
+            >Image, ordered effects, source, controls and exact time.</small
+          ></button
+        ><button id="export-png">
+          <b>Current frame <span>PNG ↗</span></b
+          ><small
+            >Processed image with transparency, at preview resolution.</small
+          ></button
+        ><button id="export-runner">
+          <b>Shader package <span>HTML ↗</span></b
+          ><small
+            >Self-contained runner, image, editable source and credits.</small
+          >
+        </button>
+      </div>
+      <p class="muted">
+        Raspberry Pi playback is available from the top toolbar. Animation video export is a future extension.
+      </p>
+    </dialog>
+    <dialog id="source-dialog" class="source-dialog">
+      <form method="dialog" class="dialog-heading">
+        <div>
+          <span class="eyebrow">UNDER THE SURFACE</span>
+          <h2 id="source-title">Import a shader</h2>
+        </div>
+        <button aria-label="Close shader editor">×</button>
+      </form>
+      <div class="source-toolbar">
+        <label
+          >Name
+          <input id="shader-name" value="My shader" maxlength="100" /></label
+        ><button id="shader-file-btn">Open .glsl</button
+        ><button id="sample-btn">Load example</button>
+      </div>
+      <p class="muted">
+        Single-pass <code>mainImage</code> · iTime, iResolution, iMouse ·
+        iChannel0 previous / iChannel1 original. Buffer passes, audio and
+        external textures are unsupported.
+      </p>
+      <label class="code-label" for="shader-code">Fragment source</label
+      ><textarea
+        id="shader-code"
+        class="code"
+        spellcheck="false"
+        aria-label="GLSL shader source"
+      ></textarea>
+      <div class="parameter-heading">
+        <h3>Parameter controls</h3>
+        <button id="add-parameter">＋ Uniform</button>
+      </div>
+      <p class="muted">
+        Declare a float or vec3 uniform, then assign its control here. Controls
+        never come from guessed variables.
+      </p>
+      <div id="parameter-rows"></div>
+      <div class="attribution-fields">
+        <label>Author<input id="shader-author" placeholder="Your name" /></label
+        ><label
+          >Source URL<input id="shader-url" placeholder="https://…" /></label
+        ><label
+          >License<input
+            id="shader-license"
+            placeholder="Original / MIT / CC0 / …"
+        /></label>
+      </div>
+      <pre id="shader-errors" role="alert"></pre>
+      <div class="dialog-actions">
+        <span class="muted">Failed compilation keeps your working preview.</span
+        ><button id="apply-shader" class="primary">Compile & apply</button>
+      </div>
+    </dialog>
+    
+    <script src="studio.js"></script>
+  </body>
+</html>

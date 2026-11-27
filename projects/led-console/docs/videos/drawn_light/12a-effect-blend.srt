@@ -1,0 +1,108 @@
+1
+00:00:02,800 --> 00:00:06,900
+EFFECT UNDERNEATH runs colour under the whole strip, beneath every drawing.
+
+2
+00:00:06,900 --> 00:00:09,200
+STEP 1
+Tap MIX.
+
+3
+00:00:09,200 --> 00:00:13,733
+The drawing is one amber block. The rest of the light is the effect.
+
+4
+00:00:13,733 --> 00:00:19,067
+WAVE: a rainbow laid across the canvas, slowly shifting colour.
+
+5
+00:00:19,067 --> 00:00:21,467
+STEP 2
+Tap PLASMA.
+
+6
+00:00:21,467 --> 00:00:26,900
+PLASMA: soft blobs of colour that drift and swirl.
+
+7
+00:00:26,900 --> 00:00:29,233
+STEP 3
+Tap OFF.
+
+8
+00:00:29,233 --> 00:00:34,867
+OFF: only the drawing lights the strip. LEVEL and BLEND grey out.
+
+9
+00:00:34,867 --> 00:00:37,133
+STEP 4
+Tap WAVE.
+
+10
+00:00:37,133 --> 00:00:40,433
+STEP 5
+Drag LEVEL to the right end.
+
+11
+00:00:40,433 --> 00:00:45,033
+Stops at 60%: the effect never drowns the drawing.
+
+12
+00:00:45,033 --> 00:00:49,200
+Amber label: that much light is dimmed to protect the power supply.
+
+13
+00:00:49,200 --> 00:00:52,867
+STEP 6
+Drag LEVEL to 0.
+
+14
+00:00:52,867 --> 00:00:57,400
+At 0% the effect is still on, but sends no light.
+
+15
+00:00:57,400 --> 00:01:00,767
+STEP 7
+Drag LEVEL to the right end again.
+
+16
+00:01:00,767 --> 00:01:06,133
+Use a low LEVEL for a hint of colour, a high one to fill the room.
+
+17
+00:01:06,133 --> 00:01:09,633
+BLEND decides what happens where the drawing and effect meet.
+
+18
+00:01:09,633 --> 00:01:14,567
+OVER: under a drawing the effect dims out, so amber stays pure.
+
+19
+00:01:14,567 --> 00:01:16,900
+STEP 8
+Tap ADD.
+
+20
+00:01:16,900 --> 00:01:21,633
+ADD: the two add up. Amber turns pale and bright.
+
+21
+00:01:21,633 --> 00:01:24,000
+STEP 9
+Tap SCREEN.
+
+22
+00:01:24,000 --> 00:01:28,900
+SCREEN: a softer ADD. More of the amber shows through.
+
+23
+00:01:28,900 --> 00:01:33,667
+Use OVER to keep drawn colours pure, ADD or SCREEN for a glow.
+
+24
+00:01:33,667 --> 00:01:39,467
+Recap: EFFECT picks the colour underneath, LEVEL how strong, BLEND how it meets the drawing.
+
+25
+00:01:39,467 --> 00:01:42,667
+Next: video 12b, GRID and BRIGHTNESS.

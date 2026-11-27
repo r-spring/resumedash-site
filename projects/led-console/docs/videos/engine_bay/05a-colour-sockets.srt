@@ -1,0 +1,85 @@
+1
+00:00:02,800 --> 00:00:07,133
+Two rows of sockets pick the strip's two colours, NEAR and FAR.
+
+2
+00:00:07,133 --> 00:00:10,433
+MOTION is held here, so the strip stands still.
+
+3
+00:00:10,433 --> 00:00:14,367
+From this edge, violet (NEAR) blends into blue (FAR).
+
+4
+00:00:14,367 --> 00:00:18,067
+Where FAR ends, NEAR starts again: a sharp edge.
+
+5
+00:00:18,067 --> 00:00:22,533
+Amber label: the console is dimming the strip to protect the power supply.
+
+6
+00:00:22,533 --> 00:00:24,767
+STEP 1
+Tap PATCH.
+
+7
+00:00:24,767 --> 00:00:27,533
+A lit ring marks each socket in use.
+
+8
+00:00:27,533 --> 00:00:29,933
+STEP 2
+Tap the yellow socket.
+
+9
+00:00:29,933 --> 00:00:34,467
+Its ring lights yellow, and the strip blends yellow into blue.
+
+10
+00:00:34,467 --> 00:00:36,633
+Each swatch is a socket's colour.
+
+11
+00:00:36,633 --> 00:00:38,967
+STEP 3
+Tap the lavender FAR swatch.
+
+12
+00:00:38,967 --> 00:00:42,233
+Yellow into lavender now. Its socket lights.
+
+13
+00:00:42,233 --> 00:00:44,667
+STEP 4
+Tap PANEL.
+
+14
+00:00:44,667 --> 00:00:48,167
+STEP 5
+Push the stick left and hold.
+
+15
+00:00:48,167 --> 00:00:53,433
+The bright patch moves one way; the colours and their edge the other.
+
+16
+00:00:53,433 --> 00:00:55,533
+STEP 6
+Tap the MOTION switch.
+
+17
+00:00:55,533 --> 00:00:59,900
+Running, the colours flow against the bright patch.
+
+18
+00:00:59,900 --> 00:01:04,667
+NEAR and FAR set the two colours; the blend spans the strip once.
+
+19
+00:01:04,667 --> 00:01:08,567
+Six colours in each row: pick two that sit well together.
+
+20
+00:01:08,567 --> 00:01:12,133
+Next: video 5b, the hue wheel and SPECTRUM.

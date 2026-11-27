@@ -1,0 +1,6280 @@
+1
+00:00:02,800 --> 00:00:08,067
+Studio builds a show out of blocks of light and loops it on your LED strip.
+
+2
+00:00:08,067 --> 00:00:11,200
+This band is your strip, as it really looks.
+
+3
+00:00:11,200 --> 00:00:13,967
+The screen draws its own preview of it.
+
+4
+00:00:13,967 --> 00:00:18,133
+Amber label: Studio is dimming the strip to protect the power supply.
+
+5
+00:00:18,133 --> 00:00:21,567
+STEP 1
+Drag BRIGHTNESS left.
+
+6
+00:00:21,567 --> 00:00:24,167
+The whole strip dims.
+
+7
+00:00:24,167 --> 00:00:27,567
+STEP 2
+Drag it back.
+
+8
+00:00:27,567 --> 00:00:29,333
+STEP 3
+Tap ON.
+
+9
+00:00:29,333 --> 00:00:31,633
+Strip off. The button reads OFF.
+
+10
+00:00:31,633 --> 00:00:33,467
+STEP 4
+Tap OFF.
+
+11
+00:00:33,467 --> 00:00:36,533
+SETUP: strip length, power supply, colour order.
+
+12
+00:00:36,533 --> 00:00:39,400
+CONSOLES: back to the list of consoles.
+
+13
+00:00:39,400 --> 00:00:42,500
+Three pages. SHOW, open now, is the timeline.
+
+14
+00:00:42,500 --> 00:00:45,533
+The ruler is time. The orange playhead is now.
+
+15
+00:00:45,533 --> 00:00:47,467
+STEP 5
+Tap STOP.
+
+16
+00:00:47,467 --> 00:00:51,600
+The playhead stops. The effects on the strip keep moving.
+
+17
+00:00:51,600 --> 00:00:53,433
+STEP 6
+Tap PLAY.
+
+18
+00:00:53,433 --> 00:00:58,067
+LENGTH: the show gets 5 seconds shorter or longer. It always loops.
+
+19
+00:00:58,067 --> 00:01:02,467
+Each row is a lane: one stretch of the strip.
+
+20
+00:01:02,467 --> 00:01:07,633
+A bar is a block: one effect, playing from its left edge to its right.
+
+21
+00:01:07,633 --> 00:01:09,767
+STEP 7
+Tap SEGMENTS.
+
+22
+00:01:09,767 --> 00:01:12,933
+SEGMENTS: where each lane sits on the strip.
+
+23
+00:01:12,933 --> 00:01:15,033
+STEP 8
+Tap SHOWS.
+
+24
+00:01:15,033 --> 00:01:17,200
+Every saved show is a card.
+
+25
+00:01:17,200 --> 00:01:19,367
+STEP 9
+Tap SHOW.
+
+26
+00:01:19,367 --> 00:01:24,400
+No save button: Studio saves a moment after your finger lifts (video 15b).
+
+27
+00:01:24,400 --> 00:01:30,267
+Recap: the top row sets the light, the tabs pick a page, the timeline holds the show.
+
+28
+00:01:30,267 --> 00:01:33,967
+Next: video 2a, first start and LED COUNT.
+
+29
+00:01:36,767 --> 00:01:41,000
+LED COUNT spreads each show over exactly the LEDs your strip has.
+
+30
+00:01:41,000 --> 00:01:44,434
+On a new kiosk, LED SETUP opens by itself.
+
+31
+00:01:44,434 --> 00:01:47,567
+Until it is saved, the strip gets only black.
+
+32
+00:01:47,567 --> 00:01:49,900
+STEP 1
+Tap CANCEL.
+
+33
+00:01:49,900 --> 00:01:53,234
+The show plays on the screen. The strip stays dark.
+
+34
+00:01:53,234 --> 00:01:56,134
+Cut: Studio restarts, still with nothing saved.
+
+35
+00:01:56,134 --> 00:01:59,734
+Until a SAVE, the panel opens again at every start.
+
+36
+00:01:59,734 --> 00:02:03,100
+It starts at 565. This strip has 300.
+
+37
+00:02:03,100 --> 00:02:13,634
+STEP 2
+Tap +100 until it stops.
+
+38
+00:02:13,634 --> 00:02:16,800
+Stops at 2709, the most Studio can drive.
+
+39
+00:02:16,800 --> 00:02:29,934
+STEP 3
+Tap -100 until it stops.
+
+40
+00:02:29,934 --> 00:02:32,200
+Stops at 1, the least.
+
+41
+00:02:32,200 --> 00:02:36,000
+STEP 4
+Tap +100 three times, then -1.
+
+42
+00:02:36,000 --> 00:02:38,900
+300. Nothing reaches the strip until SAVE.
+
+43
+00:02:38,900 --> 00:02:41,867
+STEP 5
+Tap SAVE.
+
+44
+00:02:41,867 --> 00:02:46,800
+The strip lights: red at the first LED, violet at the last.
+
+45
+00:02:46,800 --> 00:02:50,967
+Amber label: Studio is dimming the strip to protect the power supply.
+
+46
+00:02:50,967 --> 00:02:52,967
+The corner shows the count.
+
+47
+00:02:52,967 --> 00:02:56,700
+A wrong count shows on the strip, not on the screen.
+
+48
+00:02:56,700 --> 00:02:59,000
+STEP 6
+Tap SETUP.
+
+49
+00:02:59,000 --> 00:03:00,734
+STEP 7
+Tap -100.
+
+50
+00:03:00,734 --> 00:03:03,567
+STEP 8
+Tap SAVE.
+
+51
+00:03:03,567 --> 00:03:07,967
+Count 200: the whole rainbow squeezed onto 200 LEDs.
+
+52
+00:03:07,967 --> 00:03:09,967
+The preview still looks complete.
+
+53
+00:03:09,967 --> 00:03:12,267
+STEP 9
+Tap SETUP.
+
+54
+00:03:12,267 --> 00:03:14,434
+STEP 10
+Tap +100 twice.
+
+55
+00:03:14,434 --> 00:03:17,167
+STEP 11
+Tap SAVE.
+
+56
+00:03:17,167 --> 00:03:21,867
+Count 400: the show runs past the end. Violet is lost.
+
+57
+00:03:21,867 --> 00:03:27,234
+The whole strip dims too: power is budgeted for 100 LEDs that are not there.
+
+58
+00:03:27,234 --> 00:03:29,534
+STEP 12
+Tap SETUP.
+
+59
+00:03:29,534 --> 00:03:31,267
+STEP 13
+Tap -100.
+
+60
+00:03:31,267 --> 00:03:34,100
+STEP 14
+Tap SAVE.
+
+61
+00:03:34,100 --> 00:03:36,800
+Count 300: red to violet again.
+
+62
+00:03:36,800 --> 00:03:41,467
+Recap: dark at the end, count too low. Show cut off, too high.
+
+63
+00:03:41,467 --> 00:03:45,400
+Count the LEDs or read the reel. Recount after cutting a strip.
+
+64
+00:03:45,400 --> 00:03:47,767
+Next: video 2b, SUPPLY.
+
+65
+00:03:50,567 --> 00:03:54,367
+SUPPLY keeps the strip within what your power supply can give.
+
+66
+00:03:54,367 --> 00:04:00,100
+Full orange at full brightness would need about 10 A: POWER LIMIT 52 %.
+
+67
+00:04:00,100 --> 00:04:04,867
+Studio dims the whole strip evenly, to stay under 94 % of SUPPLY.
+
+68
+00:04:04,867 --> 00:04:07,167
+STEP 1
+Tap SETUP.
+
+69
+00:04:07,167 --> 00:04:11,300
+SUPPLY is in milliamps: 5600 mA is 5.6 A.
+
+70
+00:04:11,300 --> 00:04:14,467
+STEP 2
+Tap -1000 five times.
+
+71
+00:04:14,467 --> 00:04:16,334
+STEP 3
+Tap -100 twice.
+
+72
+00:04:16,334 --> 00:04:18,900
+Stops at 500 mA, the minimum.
+
+73
+00:04:18,900 --> 00:04:21,834
+STEP 4
+Tap SAVE.
+
+74
+00:04:21,834 --> 00:04:25,267
+Strip almost dark: 5 %.
+
+75
+00:04:25,267 --> 00:04:28,867
+The preview stays bright: only the real strip is limited.
+
+76
+00:04:28,867 --> 00:04:31,067
+STEP 5
+Tap SETUP.
+
+77
+00:04:31,067 --> 00:04:35,100
+STEP 6
+Tap +1000 seven times.
+
+78
+00:04:35,100 --> 00:04:37,100
+7500 mA.
+
+79
+00:04:37,100 --> 00:04:39,234
+STEP 7
+Tap +500.
+
+80
+00:04:39,234 --> 00:04:41,367
+STEP 8
+Tap +100.
+
+81
+00:04:41,367 --> 00:04:43,800
+Still 8000 mA: the maximum.
+
+82
+00:04:43,800 --> 00:04:46,700
+STEP 9
+Tap SAVE.
+
+83
+00:04:46,700 --> 00:04:51,000
+Strip bright again: dimmed only to 74 %.
+
+84
+00:04:51,000 --> 00:04:55,234
+300 orange LEDs at full want more than even 8 A.
+
+85
+00:04:55,234 --> 00:04:57,434
+STEP 10
+Tap SETUP.
+
+86
+00:04:57,434 --> 00:04:59,767
+STEP 11
+Tap -500.
+
+87
+00:04:59,767 --> 00:05:03,067
+7500 mA, but nothing is saved until SAVE.
+
+88
+00:05:03,067 --> 00:05:05,800
+STEP 12
+Tap CANCEL.
+
+89
+00:05:05,800 --> 00:05:09,100
+Change thrown away: still an 8 A supply.
+
+90
+00:05:09,100 --> 00:05:13,000
+Cut: the show is now a few white LEDs on black.
+
+91
+00:05:13,000 --> 00:05:18,067
+Plenty of supply, yet 83 %: full white is always held back.
+
+92
+00:05:18,067 --> 00:05:23,034
+No LED may draw more than 50 mA. The whole strip dims to match.
+
+93
+00:05:23,034 --> 00:05:26,334
+Set SUPPLY to your supply's label rating, never higher.
+
+94
+00:05:26,334 --> 00:05:29,267
+An overloaded supply sags, flickers or shuts down.
+
+95
+00:05:29,267 --> 00:05:35,267
+Recap: SUPPLY, 500 to 8000 mA, and Studio dims the strip to stay under it.
+
+96
+00:05:35,267 --> 00:05:38,100
+Next: video 2c, COLOR ORDER.
+
+97
+00:05:40,900 --> 00:05:44,833
+COLOR ORDER makes the colours on your strip match the screen.
+
+98
+00:05:44,833 --> 00:05:48,333
+The preview shows what Studio means: red, green, blue.
+
+99
+00:05:48,333 --> 00:05:52,633
+This strip is wired GRB, and GRB is saved: they match.
+
+100
+00:05:52,633 --> 00:05:54,933
+STEP 1
+Tap SETUP.
+
+101
+00:05:54,933 --> 00:05:57,400
+Six orders. The saved one is outlined.
+
+102
+00:05:57,400 --> 00:05:59,733
+STEP 2
+Tap RGB.
+
+103
+00:05:59,733 --> 00:06:02,600
+Only marked: the strip waits for SAVE.
+
+104
+00:06:02,600 --> 00:06:05,333
+STEP 3
+Tap SAVE.
+
+105
+00:06:05,333 --> 00:06:08,300
+Red and green swapped on the strip.
+
+106
+00:06:08,300 --> 00:06:11,600
+The preview did not change: this order is wrong.
+
+107
+00:06:11,600 --> 00:06:13,867
+The other orders, the same way.
+
+108
+00:06:13,867 --> 00:06:15,967
+STEP 4
+Tap SETUP.
+
+109
+00:06:15,967 --> 00:06:18,067
+STEP 5
+Tap BGR.
+
+110
+00:06:18,067 --> 00:06:20,367
+STEP 6
+Tap SAVE.
+
+111
+00:06:20,367 --> 00:06:22,367
+BGR: all three wrong.
+
+112
+00:06:22,367 --> 00:06:24,567
+STEP 7
+Tap SETUP.
+
+113
+00:06:24,567 --> 00:06:26,667
+STEP 8
+Tap BRG.
+
+114
+00:06:26,667 --> 00:06:28,933
+STEP 9
+Tap SAVE.
+
+115
+00:06:28,933 --> 00:06:31,200
+BRG: green and blue swap.
+
+116
+00:06:31,200 --> 00:06:33,400
+STEP 10
+Tap SETUP.
+
+117
+00:06:33,400 --> 00:06:35,467
+STEP 11
+Tap GBR.
+
+118
+00:06:35,467 --> 00:06:37,700
+STEP 12
+Tap SAVE.
+
+119
+00:06:37,700 --> 00:06:39,967
+GBR: red and blue swap.
+
+120
+00:06:39,967 --> 00:06:42,167
+STEP 13
+Tap SETUP.
+
+121
+00:06:42,167 --> 00:06:44,200
+STEP 14
+Tap RBG.
+
+122
+00:06:44,200 --> 00:06:46,433
+STEP 15
+Tap SAVE.
+
+123
+00:06:46,433 --> 00:06:48,433
+RBG: all three wrong.
+
+124
+00:06:48,433 --> 00:06:50,633
+STEP 16
+Tap SETUP.
+
+125
+00:06:50,633 --> 00:06:52,800
+STEP 17
+Tap GRB.
+
+126
+00:06:52,800 --> 00:06:55,200
+STEP 18
+Tap SAVE.
+
+127
+00:06:55,200 --> 00:06:58,267
+GRB: strip and preview match again.
+
+128
+00:06:58,267 --> 00:07:00,600
+Most WS2812B strips are GRB.
+
+129
+00:07:00,600 --> 00:07:04,533
+Wrong colours on a new strip? Try each order until they match.
+
+130
+00:07:04,533 --> 00:07:09,000
+Recap: set COLOR ORDER so the strip shows what the preview shows.
+
+131
+00:07:09,000 --> 00:07:13,133
+Next: video 2d, a new LED count and your shows.
+
+132
+00:07:15,933 --> 00:07:20,766
+A new LED COUNT moves the lanes of your shows to fit the strip.
+
+133
+00:07:20,766 --> 00:07:25,300
+A lane is one stretch of the strip. Its LEDs are under its name.
+
+134
+00:07:25,300 --> 00:07:27,966
+Left is red, Middle green, Right blue.
+
+135
+00:07:27,966 --> 00:07:32,833
+The strip was made longer: 400 LEDs, but the count is 300.
+
+136
+00:07:32,833 --> 00:07:35,133
+STEP 1
+Tap SETUP.
+
+137
+00:07:35,133 --> 00:07:37,066
+STEP 2
+Tap +100.
+
+138
+00:07:37,066 --> 00:07:39,800
+STEP 3
+Tap SAVE.
+
+139
+00:07:39,800 --> 00:07:43,966
+Amber label: Studio is dimming the strip to protect the power supply.
+
+140
+00:07:43,966 --> 00:07:49,333
+Right ran to the end, so it follows it: 200 to 400.
+
+141
+00:07:49,333 --> 00:07:51,500
+Left and Middle keep their LEDs.
+
+142
+00:07:51,500 --> 00:07:53,800
+STEP 4
+Tap SETUP.
+
+143
+00:07:53,800 --> 00:07:56,166
+STEP 5
+Tap -100 twice.
+
+144
+00:07:56,166 --> 00:07:59,000
+STEP 6
+Tap SAVE.
+
+145
+00:07:59,000 --> 00:08:02,300
+Count 200. Middle already ended there: it stays.
+
+146
+00:08:02,300 --> 00:08:06,600
+Right follows the end and is squeezed to one LED.
+
+147
+00:08:06,600 --> 00:08:08,900
+STEP 7
+Tap SETUP.
+
+148
+00:08:08,900 --> 00:08:11,266
+STEP 8
+Tap +100 twice.
+
+149
+00:08:11,266 --> 00:08:14,000
+STEP 9
+Tap SAVE.
+
+150
+00:08:14,000 --> 00:08:18,633
+Count 400. Now Middle ends at the end too, so it follows.
+
+151
+00:08:18,633 --> 00:08:22,433
+Right paints over Middle: green stops at 199.
+
+152
+00:08:22,433 --> 00:08:25,200
+So growing back does not put lanes back.
+
+153
+00:08:25,200 --> 00:08:28,600
+Blocks are times, not LEDs: none of them moved.
+
+154
+00:08:28,600 --> 00:08:32,800
+Shows you have changed, like this recoloured one, are refitted this way.
+
+155
+00:08:32,800 --> 00:08:35,100
+STEP 10
+Tap SHOWS.
+
+156
+00:08:35,100 --> 00:08:37,533
+STEP 11
+Tap Ember to twinkle.
+
+157
+00:08:37,533 --> 00:08:40,266
+STEP 12
+Tap LOAD.
+
+158
+00:08:40,266 --> 00:08:45,533
+A ready-made show you never changed is rebuilt to fit: halves of 400.
+
+159
+00:08:45,533 --> 00:08:49,733
+Set LED COUNT first. After a change, fix lanes on SEGMENTS.
+
+160
+00:08:49,733 --> 00:08:55,033
+Recap: a lane at the end follows the new end; the others keep their LEDs.
+
+161
+00:08:55,033 --> 00:08:58,133
+Next: video 3a, ON / OFF.
+
+162
+00:09:00,933 --> 00:09:05,766
+ON / OFF darkens the strip and brings it back at the same level.
+
+163
+00:09:05,766 --> 00:09:08,200
+STEP 1
+Tap ON.
+
+164
+00:09:08,200 --> 00:09:11,100
+Strip dark at once. The button reads OFF.
+
+165
+00:09:11,100 --> 00:09:14,300
+The bar keeps the level ON will bring back.
+
+166
+00:09:14,300 --> 00:09:19,466
+The show runs on unseen: the clock and the playhead keep moving.
+
+167
+00:09:19,466 --> 00:09:21,900
+STEP 2
+Tap OFF.
+
+168
+00:09:21,900 --> 00:09:26,333
+Back at 200, the level from before, and the show plays on.
+
+169
+00:09:26,333 --> 00:09:28,600
+Brightness 0 is off too.
+
+170
+00:09:28,600 --> 00:09:31,066
+STEP 3
+Tap the bar's left end.
+
+171
+00:09:31,066 --> 00:09:33,066
+Strip dark, button OFF.
+
+172
+00:09:33,066 --> 00:09:35,500
+STEP 4
+Tap OFF.
+
+173
+00:09:35,500 --> 00:09:38,666
+Back at 200, the level before the tap.
+
+174
+00:09:38,666 --> 00:09:41,033
+STEP 5
+Tap the middle of the bar.
+
+175
+00:09:41,033 --> 00:09:43,733
+Level 128: the strip is dimmer.
+
+176
+00:09:43,733 --> 00:09:49,166
+STEP 6
+Slide the bar slowly to its left end.
+
+177
+00:09:49,166 --> 00:09:52,166
+Off again: the slide ended at 0.
+
+178
+00:09:52,166 --> 00:09:54,600
+STEP 7
+Tap OFF.
+
+179
+00:09:54,600 --> 00:09:58,700
+Back at 128: the level the slide began at.
+
+180
+00:09:58,700 --> 00:10:00,733
+Use OFF for the night.
+
+181
+00:10:00,733 --> 00:10:05,066
+OFF only sends black: the power supply and the strip stay live.
+
+182
+00:10:05,066 --> 00:10:08,700
+Unplug the supply before you touch or work on the strip.
+
+183
+00:10:08,700 --> 00:10:13,766
+ON or OFF and the level are kept through a restart: video 15b.
+
+184
+00:10:13,766 --> 00:10:19,933
+Recap: OFF darkens, ON brings back your level; 0 on the bar is OFF too.
+
+185
+00:10:19,933 --> 00:10:22,966
+Next: video 3b, the BRIGHTNESS bar.
+
+186
+00:10:25,766 --> 00:10:28,733
+BRIGHTNESS sets how bright the whole strip is.
+
+187
+00:10:28,733 --> 00:10:33,066
+Left end 0, right end 255. The number is the level.
+
+188
+00:10:33,066 --> 00:10:35,566
+STEP 1
+Tap the right end.
+
+189
+00:10:35,566 --> 00:10:39,466
+255, full: the strip draws 5.0 A.
+
+190
+00:10:39,466 --> 00:10:41,866
+STEP 2
+Tap the middle.
+
+191
+00:10:41,866 --> 00:10:46,066
+Half the level, about half the current: 2.5 A.
+
+192
+00:10:46,066 --> 00:10:52,266
+STEP 3
+Drag slowly left, then right.
+
+193
+00:10:52,266 --> 00:10:55,599
+The strip follows the finger and stays where it lifts.
+
+194
+00:10:55,599 --> 00:10:59,299
+STEP 4
+Drag right, past the end.
+
+195
+00:10:59,299 --> 00:11:01,766
+Past the end is still 255.
+
+196
+00:11:01,766 --> 00:11:04,333
+STEP 5
+Tap the left end.
+
+197
+00:11:04,333 --> 00:11:07,499
+0 is off: the button reads OFF.
+
+198
+00:11:07,499 --> 00:11:11,699
+STEP 6
+Drag from the left end to the middle.
+
+199
+00:11:11,699 --> 00:11:15,033
+Any level above 0 turns the strip back on.
+
+200
+00:11:15,033 --> 00:11:19,899
+Cut: Warm lamp is back to its own orange, as on a new kiosk.
+
+201
+00:11:19,899 --> 00:11:22,366
+STEP 7
+Tap a little right of the middle.
+
+202
+00:11:22,366 --> 00:11:26,366
+140: 5.2 A, already all this supply allows.
+
+203
+00:11:26,366 --> 00:11:28,866
+STEP 8
+Tap the right end.
+
+204
+00:11:28,866 --> 00:11:32,766
+255, yet still 5.2 A: no brighter.
+
+205
+00:11:32,766 --> 00:11:36,933
+Amber label: Studio holds the strip back to protect the power supply.
+
+206
+00:11:36,933 --> 00:11:41,266
+With this show and supply, nothing above about 130 changes the strip.
+
+207
+00:11:41,266 --> 00:11:45,599
+Low for a quiet evening, high for a party. Lower draws less power.
+
+208
+00:11:45,599 --> 00:11:50,399
+Recap: tap or drag for 0 to 255. 0 is off.
+
+209
+00:11:50,399 --> 00:11:54,199
+Next: video 4a, PLAY, STOP and the ruler.
+
+210
+00:11:56,999 --> 00:12:01,466
+PLAY and STOP run the show; the ruler jumps to any moment.
+
+211
+00:12:01,466 --> 00:12:05,499
+The orange playhead is now. Under it, each lane plays its block.
+
+212
+00:12:05,499 --> 00:12:08,932
+Each row is a lane, one stretch of the strip.
+
+213
+00:12:08,932 --> 00:12:11,266
+STEP 1
+Tap STOP.
+
+214
+00:12:11,266 --> 00:12:14,166
+Button reads PLAY. Playhead and clock stand still.
+
+215
+00:12:14,166 --> 00:12:17,866
+The light keeps moving: Fire still flickers.
+
+216
+00:12:17,866 --> 00:12:22,032
+Amber label: Studio is dimming the strip to protect the power supply.
+
+217
+00:12:22,032 --> 00:12:24,466
+STEP 2
+Tap the ruler at 30 s.
+
+218
+00:12:24,466 --> 00:12:27,032
+The playhead jumps there, even while stopped.
+
+219
+00:12:27,032 --> 00:12:30,666
+Left now plays a blue Gradient, Right a Twinkle.
+
+220
+00:12:30,666 --> 00:12:36,866
+STEP 3
+Drag the ruler slowly back to 5 s.
+
+221
+00:12:36,866 --> 00:12:40,299
+Fire and Chase are back at once, with no fade.
+
+222
+00:12:40,299 --> 00:12:42,399
+STEP 4
+Tap PLAY.
+
+223
+00:12:42,399 --> 00:12:45,366
+The show plays on from the playhead.
+
+224
+00:12:45,366 --> 00:12:47,666
+STEP 5
+Tap the ruler at 17 s.
+
+225
+00:12:47,666 --> 00:12:52,832
+At 20 s Left fades from Fire into the blue Gradient.
+
+226
+00:12:52,832 --> 00:12:58,332
+Playing into a block blends: this one has a 2 s FADE. A jump cuts.
+
+227
+00:12:58,332 --> 00:13:00,499
+STEP 6
+Tap the ruler at 36 s.
+
+228
+00:13:00,499 --> 00:13:04,999
+At the end, the show starts again from 0:00.
+
+229
+00:13:04,999 --> 00:13:07,766
+Fire and Chase again. A show always loops.
+
+230
+00:13:07,766 --> 00:13:12,132
+Use STOP and the ruler to hold a moment while you edit it.
+
+231
+00:13:12,132 --> 00:13:17,499
+Recap: STOP holds the playhead, the ruler jumps, PLAY runs on, the show loops.
+
+232
+00:13:17,499 --> 00:13:20,466
+Next: video 4b, the loop LENGTH.
+
+233
+00:13:23,266 --> 00:13:27,499
+LOOP LENGTH sets how long a show runs before it starts again.
+
+234
+00:13:27,499 --> 00:13:31,133
+This show is 40 s. Its blocks reach the end.
+
+235
+00:13:31,133 --> 00:13:35,299
+Amber label: Studio is dimming the strip to protect the power supply.
+
+236
+00:13:35,299 --> 00:13:37,466
+STEP 1
+Tap -5s.
+
+237
+00:13:37,466 --> 00:13:40,466
+Refused: a block ends after that. Nothing changes.
+
+238
+00:13:40,466 --> 00:13:42,499
+STEP 2
+Tap +5s.
+
+239
+00:13:42,499 --> 00:13:46,133
+45 s. The ruler now runs to the new end.
+
+240
+00:13:46,133 --> 00:13:48,599
+After 40 s no block plays.
+
+241
+00:13:48,599 --> 00:13:53,133
+STEP 3
+Tap the ruler at 36 s.
+
+242
+00:13:53,133 --> 00:13:56,166
+At 40 s the blocks end and fade out.
+
+243
+00:13:56,166 --> 00:13:59,466
+Dark: an empty stretch of a lane is dark.
+
+244
+00:13:59,466 --> 00:14:01,466
+Then the loop starts again.
+
+245
+00:14:01,466 --> 00:14:04,233
+STEP 4
+Tap -5s.
+
+246
+00:14:04,233 --> 00:14:08,133
+Back to 40 s: no block ends after it now.
+
+247
+00:14:08,133 --> 00:14:10,899
+The playhead stays put through the length change.
+
+248
+00:14:10,899 --> 00:14:19,699
+STEP 5
+Tap +5s many times.
+
+249
+00:14:19,699 --> 00:14:24,533
+130 s. Past two minutes, the ruler marks every 30 s.
+
+250
+00:14:24,533 --> 00:14:28,233
+Cut: +5s tapped on, up to 595 s.
+
+251
+00:14:28,233 --> 00:14:30,733
+STEP 6
+Tap +5s.
+
+252
+00:14:30,733 --> 00:14:33,533
+600 s, ten minutes: the longest.
+
+253
+00:14:33,533 --> 00:14:35,666
+STEP 7
+Tap +5s again.
+
+254
+00:14:35,666 --> 00:14:41,133
+Still 600 s, and no message. The shortest is 5 s: video 15c.
+
+255
+00:14:41,133 --> 00:14:44,666
+Longer for slow change, shorter for a quick repeating pattern.
+
+256
+00:14:44,666 --> 00:14:50,733
+Recap: -5s and +5s change the loop in 5 s steps, never cutting a block.
+
+257
+00:14:50,733 --> 00:14:54,533
+Next: video 5a, lanes, blocks and adding a block.
+
+258
+00:14:57,333 --> 00:15:01,900
+Blocks put light on the strip: one effect, for a stretch of time.
+
+259
+00:15:01,900 --> 00:15:05,500
+Each row is a lane: one stretch of the strip.
+
+260
+00:15:05,500 --> 00:15:10,433
+ALL covers the whole strip. ALL LANE switches it on (video 12b).
+
+261
+00:15:10,433 --> 00:15:14,633
+The playhead is the moment the strip shows. Stopped at 0:00.
+
+262
+00:15:14,633 --> 00:15:17,266
+STEP 1
+Tap the Left lane at 3 s.
+
+263
+00:15:17,266 --> 00:15:19,266
+A 10-second block.
+
+264
+00:15:19,266 --> 00:15:22,966
+It plays Solid: the last effect picked, Solid at first.
+
+265
+00:15:22,966 --> 00:15:24,966
+Selected: the editor opens.
+
+266
+00:15:24,966 --> 00:15:27,300
+STEP 2
+Tap DONE.
+
+267
+00:15:27,300 --> 00:15:30,033
+STEP 3
+Tap the ruler at 8 s.
+
+268
+00:15:30,033 --> 00:15:33,033
+Playhead in the block: the Left half lights.
+
+269
+00:15:33,033 --> 00:15:36,033
+Right has no block: its half stays dark.
+
+270
+00:15:36,033 --> 00:15:40,900
+The colour drifts: a new Solid starts at middle SPEED (video 6a).
+
+271
+00:15:40,900 --> 00:15:43,266
+STEP 4
+Tap the ruler at 2 s.
+
+272
+00:15:43,266 --> 00:15:45,266
+Before the block: dark.
+
+273
+00:15:45,266 --> 00:15:47,800
+STEP 5
+Tap the Left lane at 20 s.
+
+274
+00:15:47,800 --> 00:15:50,066
+STEP 6
+Tap DONE.
+
+275
+00:15:50,066 --> 00:15:52,800
+STEP 7
+Tap the Left lane at 16 s.
+
+276
+00:15:52,800 --> 00:15:56,700
+Only 4 seconds: it stops where the next block starts.
+
+277
+00:15:56,700 --> 00:16:00,733
+New blocks run 10 s, or up to the next block.
+
+278
+00:16:00,733 --> 00:16:03,066
+STEP 8
+Tap DONE.
+
+279
+00:16:03,066 --> 00:16:05,400
+STEP 9
+Tap the ruler at the start.
+
+280
+00:16:05,400 --> 00:16:07,133
+STEP 10
+Tap PLAY.
+
+281
+00:16:07,133 --> 00:16:09,600
+Dark before the first block.
+
+282
+00:16:09,600 --> 00:16:19,600
+Lit for exactly the block's span.
+
+283
+00:16:19,600 --> 00:16:22,600
+Dark in the gap.
+
+284
+00:16:22,600 --> 00:16:28,900
+Two blocks back to back: lit straight through.
+
+285
+00:16:28,900 --> 00:16:32,133
+STEP 11
+Tap the ruler at 29 s.
+
+286
+00:16:32,133 --> 00:16:34,300
+Dark again until the show loops.
+
+287
+00:16:34,300 --> 00:16:36,533
+STEP 12
+Tap STOP.
+
+288
+00:16:36,533 --> 00:16:39,366
+STEP 13
+Tap the Left lane at 39.5 s.
+
+289
+00:16:39,366 --> 00:16:41,466
+STEP 14
+Tap DONE.
+
+290
+00:16:41,466 --> 00:16:43,933
+STEP 15
+Tap the ruler at 39.2 s.
+
+291
+00:16:43,933 --> 00:16:48,800
+Lit at 39.2 s: the block starts at 39, before the tap.
+
+292
+00:16:48,800 --> 00:16:54,166
+Pulled back so that it lasts at least 1 s: 39 to 40.
+
+293
+00:16:54,166 --> 00:16:57,466
+Tap where light should start; then pick its effect.
+
+294
+00:16:57,466 --> 00:17:02,233
+Recap: tap empty track to add a block. Its lane lights for its span.
+
+295
+00:17:02,233 --> 00:17:05,433
+Next: video 5b, selecting and moving blocks.
+
+296
+00:17:08,233 --> 00:17:12,700
+Select a block to edit it; drag it to change when it plays.
+
+297
+00:17:12,700 --> 00:17:15,833
+The Left lane holds red, green and blue blocks.
+
+298
+00:17:15,833 --> 00:17:18,033
+STEP 1
+Tap the red block.
+
+299
+00:17:18,033 --> 00:17:20,033
+Blue outline: selected.
+
+300
+00:17:20,033 --> 00:17:22,500
+The editor now changes the red block.
+
+301
+00:17:22,500 --> 00:17:24,566
+STEP 2
+Tap the blue block.
+
+302
+00:17:24,566 --> 00:17:26,733
+Outline and editor move to blue.
+
+303
+00:17:26,733 --> 00:17:29,100
+STEP 3
+Tap DONE.
+
+304
+00:17:29,100 --> 00:17:31,900
+Deselected: the timeline is full width again.
+
+305
+00:17:31,900 --> 00:17:34,333
+STEP 4
+Tap the red block.
+
+306
+00:17:34,333 --> 00:17:36,933
+STEP 5
+Tap an empty part of the editor.
+
+307
+00:17:36,933 --> 00:17:40,233
+Still selected: a tap inside the editor keeps it.
+
+308
+00:17:40,233 --> 00:17:42,966
+STEP 6
+Tap the corner square once.
+
+309
+00:17:42,966 --> 00:17:45,966
+Still selected: the corner square keeps it too.
+
+310
+00:17:45,966 --> 00:17:48,133
+STEP 7
+Tap below the lanes.
+
+311
+00:17:48,133 --> 00:17:50,666
+A tap on no control also deselects.
+
+312
+00:17:50,666 --> 00:17:52,866
+STEP 8
+Tap the red block.
+
+313
+00:17:52,866 --> 00:17:55,300
+STEP 9
+Tap the Right lane at 34 s.
+
+314
+00:17:55,300 --> 00:17:58,733
+Empty track adds a block, even while one is selected.
+
+315
+00:17:58,733 --> 00:18:01,000
+STEP 10
+Tap DONE.
+
+316
+00:18:01,000 --> 00:18:05,300
+STEP 11
+Drag along the empty Right lane.
+
+317
+00:18:05,300 --> 00:18:08,600
+No block: a drag on empty track does nothing.
+
+318
+00:18:08,600 --> 00:18:13,466
+STEP 12
+Drag the blue block right.
+
+319
+00:18:13,466 --> 00:18:16,033
+Same length, now from 26 s.
+
+320
+00:18:16,033 --> 00:18:20,866
+STEP 13
+Drag green left, onto red.
+
+321
+00:18:20,866 --> 00:18:23,733
+It stops against red, at 13 s.
+
+322
+00:18:23,733 --> 00:18:27,633
+A lane shows one block at a time: blocks never overlap.
+
+323
+00:18:27,633 --> 00:18:30,033
+STEP 14
+Tap the ruler at 11 s.
+
+324
+00:18:30,033 --> 00:18:32,066
+STEP 15
+Tap PLAY.
+
+325
+00:18:32,066 --> 00:18:35,133
+Red hands straight to green at 13 s.
+
+326
+00:18:35,133 --> 00:18:40,333
+Green ends at 17 s: dark from there.
+
+327
+00:18:40,333 --> 00:18:44,833
+Blue used to start at 20 s. Now it waits...
+
+328
+00:18:44,833 --> 00:18:48,433
+...until 26 s: moving a block moves its light.
+
+329
+00:18:48,433 --> 00:18:50,666
+STEP 16
+Tap STOP.
+
+330
+00:18:50,666 --> 00:18:54,266
+STEP 17
+Drag green half a second right.
+
+331
+00:18:54,266 --> 00:18:56,266
+A half-second gap.
+
+332
+00:18:56,266 --> 00:18:58,300
+STEP 18
+Tap the gap.
+
+333
+00:18:58,300 --> 00:19:00,300
+Refused: no room.
+
+334
+00:19:00,300 --> 00:19:03,933
+A new block needs at least 1 s of room.
+
+335
+00:19:03,933 --> 00:19:08,366
+STEP 19
+Drag blue far right.
+
+336
+00:19:08,366 --> 00:19:12,833
+It stops at 40 s: no block runs past the show's end.
+
+337
+00:19:12,833 --> 00:19:16,433
+The strip goes dark: blue now starts after the playhead.
+
+338
+00:19:16,433 --> 00:19:20,800
+STEP 20
+Drag red far left.
+
+339
+00:19:20,800 --> 00:19:24,233
+And it stops at 0 s, the show's start.
+
+340
+00:19:24,233 --> 00:19:28,166
+Recap: tap to select, DONE to deselect, drag to retime.
+
+341
+00:19:28,166 --> 00:19:31,266
+Next: video 5c, changing a block's length.
+
+342
+00:19:34,066 --> 00:19:37,399
+A block's length is how long its light stays on.
+
+343
+00:19:37,399 --> 00:19:41,299
+Four blocks on the Left lane: red, green, blue, yellow.
+
+344
+00:19:41,299 --> 00:19:44,733
+The grey line marks the handle, the block's right end.
+
+345
+00:19:44,733 --> 00:19:49,366
+STEP 1
+Drag red's handle left to 8 s.
+
+346
+00:19:49,366 --> 00:19:53,266
+Red now ends at 8 s; its start stays put.
+
+347
+00:19:53,266 --> 00:19:55,299
+STEP 2
+Tap PLAY.
+
+348
+00:19:55,299 --> 00:19:57,833
+Red goes out at 8 s...
+
+349
+00:19:57,833 --> 00:20:05,633
+...and the lane stays dark until green.
+
+350
+00:20:05,633 --> 00:20:07,866
+STEP 3
+Tap STOP.
+
+351
+00:20:07,866 --> 00:20:12,166
+STEP 4
+Drag the handle far left.
+
+352
+00:20:12,166 --> 00:20:16,199
+It stops at 1 second, the shortest a block can be.
+
+353
+00:20:16,199 --> 00:20:21,299
+STEP 5
+Drag the handle far right, over green.
+
+354
+00:20:21,299 --> 00:20:24,299
+It stops where green starts: blocks never overlap.
+
+355
+00:20:24,299 --> 00:20:26,699
+STEP 6
+Tap the ruler at 14 s.
+
+356
+00:20:26,699 --> 00:20:28,733
+STEP 7
+Tap PLAY.
+
+357
+00:20:28,733 --> 00:20:32,666
+Red now lasts to 16 s and hands straight to green.
+
+358
+00:20:32,666 --> 00:20:34,899
+STEP 8
+Tap STOP.
+
+359
+00:20:34,899 --> 00:20:37,666
+A short block's handle is its right half.
+
+360
+00:20:37,666 --> 00:20:40,033
+STEP 9
+Tap the yellow block.
+
+361
+00:20:40,033 --> 00:20:43,933
+The editor squeezes the timeline: now too narrow for a handle.
+
+362
+00:20:43,933 --> 00:20:48,333
+STEP 10
+Drag the yellow block left.
+
+363
+00:20:48,333 --> 00:20:51,499
+Pressed anywhere, it moves. Still 1 second long.
+
+364
+00:20:51,499 --> 00:20:53,833
+STEP 11
+Tap DONE.
+
+365
+00:20:53,833 --> 00:20:56,233
+Wider again: the handle is back.
+
+366
+00:20:56,233 --> 00:21:00,733
+STEP 12
+Drag yellow's handle far right.
+
+367
+00:21:00,733 --> 00:21:05,199
+It stops at 40 s: no block runs past the show's end.
+
+368
+00:21:05,199 --> 00:21:09,133
+Use the handle to make a look last longer or end sooner.
+
+369
+00:21:09,133 --> 00:21:13,866
+Recap: drag the right end; 1 s up to the next block.
+
+370
+00:21:13,866 --> 00:21:17,999
+Next: video 5d, the ALL lane and the block limit.
+
+371
+00:21:20,799 --> 00:21:25,266
+ALL is a lane over the whole strip, on top of the others.
+
+372
+00:21:25,266 --> 00:21:29,899
+A new show has none: ALL LANE on SEGMENTS switches it on.
+
+373
+00:21:29,899 --> 00:21:32,366
+Left and Right each have one block.
+
+374
+00:21:32,366 --> 00:21:34,999
+STEP 1
+Tap the ALL lane at 24 s.
+
+375
+00:21:34,999 --> 00:21:38,599
+A block on ALL, 24 to 34 s.
+
+376
+00:21:38,599 --> 00:21:40,766
+STEP 2
+Tap Rainbow.
+
+377
+00:21:40,766 --> 00:21:44,366
+Labelled Rainbow; you will see it at 24 s.
+
+378
+00:21:44,366 --> 00:21:46,499
+STEP 3
+Tap DONE.
+
+379
+00:21:46,499 --> 00:21:48,999
+STEP 4
+Tap the Right lane at 34 s.
+
+380
+00:21:48,999 --> 00:21:52,599
+Also Rainbow: a new block gets the last effect picked.
+
+381
+00:21:52,599 --> 00:21:56,799
+Only 6 s long: the show ends at 40 s.
+
+382
+00:21:56,799 --> 00:21:58,899
+STEP 5
+Tap DONE.
+
+383
+00:21:58,899 --> 00:22:01,366
+STEP 6
+Tap the ruler at 21 s.
+
+384
+00:22:01,366 --> 00:22:03,399
+STEP 7
+Tap PLAY.
+
+385
+00:22:03,399 --> 00:22:06,066
+Right's block lights the right half.
+
+386
+00:22:06,066 --> 00:22:09,866
+At 24 s the ALL block covers the whole strip.
+
+387
+00:22:09,866 --> 00:22:12,499
+The lanes' blocks still play underneath, hidden.
+
+388
+00:22:12,499 --> 00:22:16,066
+Amber label: dimmed to protect the power supply.
+
+389
+00:22:16,066 --> 00:22:19,799
+At 34 s ALL ends: the lanes show through.
+
+390
+00:22:19,799 --> 00:22:22,032
+STEP 8
+Tap STOP.
+
+391
+00:22:22,032 --> 00:22:27,066
+Use ALL for a moment that takes the whole strip: a flash, a finale.
+
+392
+00:22:27,066 --> 00:22:29,132
+STEP 9
+Tap the name Right.
+
+393
+00:22:29,132 --> 00:22:31,166
+SEGMENTS opens with Right chosen.
+
+394
+00:22:31,166 --> 00:22:34,899
+START and STOP LED: the LEDs its blocks light.
+
+395
+00:22:34,899 --> 00:22:40,966
+Lit blue: ALL LANE is on. It shows or hides the ALL row (video 12b).
+
+396
+00:22:40,966 --> 00:22:43,032
+STEP 10
+Tap SHOW.
+
+397
+00:22:43,032 --> 00:22:47,499
+ALL's name is not a button: ALL is always the whole strip.
+
+398
+00:22:47,499 --> 00:22:51,432
+A show holds 64 blocks. This one was filled off camera.
+
+399
+00:22:51,432 --> 00:22:54,032
+STEP 11
+Tap the Left lane at 15 s.
+
+400
+00:22:54,032 --> 00:22:56,166
+Refused: the show is full.
+
+401
+00:22:56,166 --> 00:22:59,466
+Delete a block to make room (video 9b).
+
+402
+00:22:59,466 --> 00:23:03,766
+Recap: ALL covers every lane; new blocks reuse the last effect.
+
+403
+00:23:03,766 --> 00:23:06,566
+Next: video 6a, Solid and Gradient.
+
+404
+00:23:09,366 --> 00:23:13,266
+The effect gives a block its look; two sliders shape it.
+
+405
+00:23:13,266 --> 00:23:19,099
+Staged: brightness 145 on an 8 A supply, so no power limit dims the strip.
+
+406
+00:23:19,099 --> 00:23:22,399
+Warm lamp: one Solid block lights the whole strip.
+
+407
+00:23:22,399 --> 00:23:24,599
+STEP 1
+Tap the block.
+
+408
+00:23:24,599 --> 00:23:26,599
+The block editor opens.
+
+409
+00:23:26,599 --> 00:23:31,033
+Solid: the whole lane in the FX colour, the block's first colour.
+
+410
+00:23:31,033 --> 00:23:35,266
+STEP 2
+Drag INTENSITY to 0.
+
+411
+00:23:35,266 --> 00:23:38,433
+The strip dims to a fifth.
+
+412
+00:23:38,433 --> 00:23:42,433
+STEP 3
+Drag INTENSITY to 255.
+
+413
+00:23:42,433 --> 00:23:44,433
+Full brightness again.
+
+414
+00:23:44,433 --> 00:23:48,633
+STEP 4
+Drag SPEED to 255.
+
+415
+00:23:48,633 --> 00:23:54,099
+The colour drifts round the colour wheel.
+
+416
+00:23:54,099 --> 00:24:00,566
+At 255, one full turn every 8 seconds.
+
+417
+00:24:00,566 --> 00:24:04,566
+STEP 5
+Drag SPEED to 128.
+
+418
+00:24:04,566 --> 00:24:12,033
+A new block starts at 128: Solid still drifts, a turn in 17 seconds.
+
+419
+00:24:12,033 --> 00:24:16,033
+STEP 6
+Drag SPEED to 0.
+
+420
+00:24:16,033 --> 00:24:18,899
+Drift stops: back to the FX colour.
+
+421
+00:24:18,899 --> 00:24:23,666
+Use Solid for plain light, with SPEED at 0 to hold its colour.
+
+422
+00:24:23,666 --> 00:24:25,799
+STEP 7
+Tap Gradient.
+
+423
+00:24:25,799 --> 00:24:30,299
+Gradient blends the three colours: orange, dark brown, cream.
+
+424
+00:24:30,299 --> 00:24:34,399
+STEP 8
+Drag SPEED to 128.
+
+425
+00:24:34,399 --> 00:24:40,266
+At 128 it stands still: orange at the start, cream at the end.
+
+426
+00:24:40,266 --> 00:24:44,266
+STEP 9
+Drag SPEED to 255.
+
+427
+00:24:44,266 --> 00:24:50,033
+Above 128 it scrolls toward the start.
+
+428
+00:24:50,033 --> 00:24:53,733
+STEP 10
+Drag SPEED to 150.
+
+429
+00:24:53,733 --> 00:24:59,133
+Slower: the nearer 128, the slower the scroll.
+
+430
+00:24:59,133 --> 00:25:04,099
+Scrolling wraps the colours: cream meets orange at a sharp edge.
+
+431
+00:25:04,099 --> 00:25:08,099
+STEP 11
+Drag SPEED to 0.
+
+432
+00:25:08,099 --> 00:25:13,866
+Below 128 it scrolls the other way.
+
+433
+00:25:13,866 --> 00:25:18,066
+STEP 12
+Drag INTENSITY to 0.
+
+434
+00:25:18,066 --> 00:25:21,933
+No change: Gradient ignores INTENSITY.
+
+435
+00:25:21,933 --> 00:25:26,499
+Use Gradient for a sunset shelf: still at 128, drifting further out.
+
+436
+00:25:26,499 --> 00:25:29,866
+Solid: one colour. Gradient: three, blended and scrolled.
+
+437
+00:25:29,866 --> 00:25:32,666
+Next: video 6b, Rainbow and Wave.
+
+438
+00:25:35,466 --> 00:25:38,899
+Rainbow and Wave fill the strip with moving, many-coloured light.
+
+439
+00:25:38,899 --> 00:25:42,133
+One block, dimmed for now, lights the whole strip.
+
+440
+00:25:42,133 --> 00:25:44,333
+STEP 1
+Tap the block.
+
+441
+00:25:44,333 --> 00:25:46,333
+The block editor opens.
+
+442
+00:25:46,333 --> 00:25:48,566
+STEP 2
+Tap Rainbow.
+
+443
+00:25:48,566 --> 00:25:52,466
+Amber label: the console dims the strip to protect the supply.
+
+444
+00:25:52,466 --> 00:25:57,166
+Rainbow: the colour wheel, two and a half times over.
+
+445
+00:25:57,166 --> 00:26:01,333
+STEP 3
+Drag INTENSITY to 255.
+
+446
+00:26:01,333 --> 00:26:06,533
+INTENSITY stretches it: a third of the wheel fills the lane.
+
+447
+00:26:06,533 --> 00:26:10,733
+STEP 4
+Drag SPEED to 128.
+
+448
+00:26:10,733 --> 00:26:13,733
+Still at 128.
+
+449
+00:26:13,733 --> 00:26:17,733
+STEP 5
+Drag SPEED to 255.
+
+450
+00:26:17,733 --> 00:26:22,499
+Above 128 it scrolls toward the start.
+
+451
+00:26:22,499 --> 00:26:26,499
+STEP 6
+Drag SPEED to 0.
+
+452
+00:26:26,499 --> 00:26:30,766
+Below 128, toward the end.
+
+453
+00:26:30,766 --> 00:26:34,333
+Use Rainbow for a party: stretched wide, scrolling slowly.
+
+454
+00:26:34,333 --> 00:26:36,399
+STEP 7
+Tap Wave.
+
+455
+00:26:36,399 --> 00:26:40,199
+Wave: ten bright bands, dark gaps between.
+
+456
+00:26:40,199 --> 00:26:44,366
+STEP 8
+Drag INTENSITY to 0.
+
+457
+00:26:44,366 --> 00:26:48,899
+INTENSITY is the wave length: now one long wave.
+
+458
+00:26:48,899 --> 00:26:52,899
+STEP 9
+Drag INTENSITY to 128.
+
+459
+00:26:52,899 --> 00:26:56,666
+Two waves, running toward the start.
+
+460
+00:26:56,666 --> 00:27:00,733
+STEP 10
+Drag SPEED to 255.
+
+461
+00:27:00,733 --> 00:27:06,933
+Above 128 they run toward the end: the opposite of Rainbow.
+
+462
+00:27:06,933 --> 00:27:10,933
+STEP 11
+Drag SPEED to 128.
+
+463
+00:27:10,933 --> 00:27:13,933
+Still again.
+
+464
+00:27:13,933 --> 00:27:18,099
+Each band shades purple to yellow; the colour slots play no part.
+
+465
+00:27:18,099 --> 00:27:21,899
+Use Wave for lively light, like behind a television during music.
+
+466
+00:27:21,899 --> 00:27:25,966
+Rainbow and Wave: INTENSITY sizes the pattern, SPEED moves it.
+
+467
+00:27:25,966 --> 00:27:28,766
+Next: video 6c, Pulse and Chase.
+
+468
+00:27:31,566 --> 00:27:36,133
+Pulse and Chase lead the eye: to the middle, or along the strip.
+
+469
+00:27:36,133 --> 00:27:39,133
+Warm lamp: one block lights the whole strip.
+
+470
+00:27:39,133 --> 00:27:41,333
+STEP 1
+Tap the block.
+
+471
+00:27:41,333 --> 00:27:43,333
+The block editor opens.
+
+472
+00:27:43,333 --> 00:27:45,466
+STEP 2
+Tap Pulse.
+
+473
+00:27:45,466 --> 00:27:50,066
+Pulse: rings mirrored round the middle, moving in.
+
+474
+00:27:50,066 --> 00:27:54,099
+STEP 3
+Drag INTENSITY to 0.
+
+475
+00:27:54,099 --> 00:27:59,599
+Label flashing amber: the console dims the strip to protect the supply.
+
+476
+00:27:59,599 --> 00:28:04,433
+INTENSITY is how many: now half a ring each side.
+
+477
+00:28:04,433 --> 00:28:08,433
+STEP 4
+Drag INTENSITY to 255.
+
+478
+00:28:08,433 --> 00:28:11,433
+Seven rings each side.
+
+479
+00:28:11,433 --> 00:28:15,633
+STEP 5
+Drag SPEED to 128.
+
+480
+00:28:15,633 --> 00:28:18,633
+Still at 128.
+
+481
+00:28:18,633 --> 00:28:22,633
+STEP 6
+Drag SPEED to 255.
+
+482
+00:28:22,633 --> 00:28:27,966
+Above 128 the rings spread out from the middle.
+
+483
+00:28:27,966 --> 00:28:32,599
+Use Pulse to draw the eye to the middle, over a bed or mirror.
+
+484
+00:28:32,599 --> 00:28:34,666
+STEP 7
+Tap Chase.
+
+485
+00:28:34,666 --> 00:28:40,999
+Chase: a stretch of the FX colour, the block's first colour, runs round.
+
+486
+00:28:40,999 --> 00:28:44,599
+It is half the lane wide; the rest is unlit.
+
+487
+00:28:44,599 --> 00:28:48,633
+STEP 8
+Drag INTENSITY to 0.
+
+488
+00:28:48,633 --> 00:28:51,999
+Narrow: INTENSITY sets the width.
+
+489
+00:28:51,999 --> 00:28:56,199
+STEP 9
+Drag SPEED to 128.
+
+490
+00:28:56,199 --> 00:29:01,399
+At 128 it stands still: park it where you want it.
+
+491
+00:29:01,399 --> 00:29:05,399
+STEP 10
+Drag SPEED to 0.
+
+492
+00:29:05,399 --> 00:29:10,166
+Below 128 it runs toward the start.
+
+493
+00:29:10,166 --> 00:29:14,499
+Use Chase to lead the eye along a path, say to a door.
+
+494
+00:29:14,499 --> 00:29:18,333
+Pulse: rings round the middle. Chase: one stretch running round.
+
+495
+00:29:18,333 --> 00:29:21,133
+Next: video 6d, Comet and Twinkle.
+
+496
+00:29:23,933 --> 00:29:27,933
+Comet and Twinkle: a shooting star, or a sky of stars.
+
+497
+00:29:27,933 --> 00:29:30,933
+Warm lamp: one block lights the whole strip.
+
+498
+00:29:30,933 --> 00:29:33,133
+STEP 1
+Tap the block.
+
+499
+00:29:33,133 --> 00:29:35,133
+The block editor opens.
+
+500
+00:29:35,133 --> 00:29:37,266
+STEP 2
+Tap Comet.
+
+501
+00:29:37,266 --> 00:29:41,333
+STEP 3
+Drag SPEED to 255.
+
+502
+00:29:41,333 --> 00:29:47,966
+Comet: a head in the FX colour, the block's first, and a fading tail.
+
+503
+00:29:47,966 --> 00:29:52,100
+STEP 4
+Drag INTENSITY to 255.
+
+504
+00:29:52,100 --> 00:29:56,633
+INTENSITY is the tail: now it fills the lane.
+
+505
+00:29:56,633 --> 00:30:00,633
+STEP 5
+Drag INTENSITY to 0.
+
+506
+00:30:00,633 --> 00:30:04,033
+A short tail: a quick streak.
+
+507
+00:30:04,033 --> 00:30:08,233
+STEP 6
+Drag SPEED to 128.
+
+508
+00:30:08,233 --> 00:30:11,233
+Still at 128.
+
+509
+00:30:11,233 --> 00:30:15,233
+STEP 7
+Drag SPEED to 0.
+
+510
+00:30:15,233 --> 00:30:20,100
+Below 128 it turns back, tail behind.
+
+511
+00:30:20,100 --> 00:30:24,866
+Use Comet for a shooting star; the side of 128 sets the way.
+
+512
+00:30:24,866 --> 00:30:26,900
+STEP 8
+Tap Twinkle.
+
+513
+00:30:26,900 --> 00:30:31,633
+Twinkle: LEDs flash in the FX colour and fade fast.
+
+514
+00:30:31,633 --> 00:30:35,633
+STEP 9
+Drag SPEED to 255.
+
+515
+00:30:35,633 --> 00:30:39,533
+Amber label: the console dims the strip to protect the supply.
+
+516
+00:30:39,533 --> 00:30:42,700
+SPEED is how many: now nearly every light.
+
+517
+00:30:42,700 --> 00:30:46,700
+STEP 10
+Drag SPEED to 0.
+
+518
+00:30:46,700 --> 00:30:49,700
+Back to a sprinkle.
+
+519
+00:30:49,700 --> 00:30:53,700
+STEP 11
+Drag INTENSITY to 255.
+
+520
+00:30:53,700 --> 00:30:59,533
+INTENSITY is how long: each fades over about three seconds.
+
+521
+00:30:59,533 --> 00:31:03,600
+Use Twinkle for a starry sky: low SPEED, high INTENSITY.
+
+522
+00:31:03,600 --> 00:31:08,733
+Comet: INTENSITY is the tail. Twinkle: SPEED how many, INTENSITY how long.
+
+523
+00:31:08,733 --> 00:31:11,533
+Next: video 6e, Fire and Plasma.
+
+524
+00:31:14,333 --> 00:31:18,666
+Fire and Plasma: restless light for a fireplace or a calm background.
+
+525
+00:31:18,666 --> 00:31:21,900
+One block, dimmed for now, lights the whole strip.
+
+526
+00:31:21,900 --> 00:31:24,100
+STEP 1
+Tap the block.
+
+527
+00:31:24,100 --> 00:31:26,100
+The block editor opens.
+
+528
+00:31:26,100 --> 00:31:28,333
+STEP 2
+Tap Fire.
+
+529
+00:31:28,333 --> 00:31:33,633
+Fire: flickering flame colours. At INTENSITY 0, dim red embers.
+
+530
+00:31:33,633 --> 00:31:37,800
+STEP 3
+Drag INTENSITY to 255.
+
+531
+00:31:37,800 --> 00:31:41,700
+Amber label: the console dims the strip to protect the supply.
+
+532
+00:31:41,700 --> 00:31:47,200
+INTENSITY is the heat: yellow and white, hottest in the far half.
+
+533
+00:31:47,200 --> 00:31:51,400
+STEP 4
+Drag SPEED to 255.
+
+534
+00:31:51,400 --> 00:31:55,466
+SPEED is the flicker: now fast.
+
+535
+00:31:55,466 --> 00:31:59,466
+STEP 5
+Drag SPEED to 0.
+
+536
+00:31:59,466 --> 00:32:03,533
+Slow at 0, but never still.
+
+537
+00:32:03,533 --> 00:32:07,166
+Use Fire for a fireplace: low SPEED, middling heat.
+
+538
+00:32:07,166 --> 00:32:09,200
+STEP 6
+Tap Plasma.
+
+539
+00:32:09,200 --> 00:32:13,700
+Plasma: patches of colour, slowly drifting.
+
+540
+00:32:13,700 --> 00:32:17,700
+STEP 7
+Drag SPEED to 255.
+
+541
+00:32:17,700 --> 00:32:22,466
+Above 128 it drifts toward the start.
+
+542
+00:32:22,466 --> 00:32:26,466
+STEP 8
+Drag SPEED to 128.
+
+543
+00:32:26,466 --> 00:32:28,466
+Still at 128.
+
+544
+00:32:28,466 --> 00:32:32,533
+STEP 9
+Drag INTENSITY to 0.
+
+545
+00:32:32,533 --> 00:32:37,366
+INTENSITY is the patch size: now a few large patches.
+
+546
+00:32:37,366 --> 00:32:41,366
+STEP 10
+Drag INTENSITY to 255.
+
+547
+00:32:41,366 --> 00:32:44,366
+Back to small, busy patches.
+
+548
+00:32:44,366 --> 00:32:47,966
+Its colours come from the palette chips: video 7b.
+
+549
+00:32:47,966 --> 00:32:52,866
+Use Plasma for a slow, calm background: large patches, SPEED near 128.
+
+550
+00:32:52,866 --> 00:32:57,666
+Fire: INTENSITY heat, SPEED flicker. Plasma: SPEED drifts, INTENSITY sizes.
+
+551
+00:32:57,666 --> 00:33:00,466
+Next: video 7a, the twelve palettes.
+
+552
+00:33:03,266 --> 00:33:07,199
+A palette gives a block a ready-made colour scheme in one tap.
+
+553
+00:33:07,199 --> 00:33:13,033
+Staged: brightness 145 on an 8 A supply, so no power limit dims a palette.
+
+554
+00:33:13,033 --> 00:33:17,233
+One Gradient block (video 6a) blends its colours along the strip.
+
+555
+00:33:17,233 --> 00:33:19,433
+STEP 1
+Tap the block.
+
+556
+00:33:19,433 --> 00:33:21,433
+The block editor opens.
+
+557
+00:33:21,433 --> 00:33:24,466
+Twelve palette chips. The lit one is the block's.
+
+558
+00:33:24,466 --> 00:33:28,066
+Slots: the block's own colours, orange, dark brown, cream.
+
+559
+00:33:28,066 --> 00:33:32,699
+The colours run in order, from the start of the lane to its end.
+
+560
+00:33:32,699 --> 00:33:34,833
+STEP 2
+Tap Rainbow.
+
+561
+00:33:34,833 --> 00:33:38,533
+Rainbow: red, orange, yellow, green, blue, purple.
+
+562
+00:33:38,533 --> 00:33:40,566
+STEP 3
+Tap Party.
+
+563
+00:33:40,566 --> 00:33:44,266
+Party: pink, orange, yellow, aqua, blue, violet.
+
+564
+00:33:44,266 --> 00:33:46,299
+STEP 4
+Tap Ocean.
+
+565
+00:33:46,299 --> 00:33:49,799
+Ocean: navy, blue, bright cyan, pale aqua.
+
+566
+00:33:49,799 --> 00:33:51,833
+STEP 5
+Tap Forest.
+
+567
+00:33:51,833 --> 00:33:55,933
+Forest: near black, dark green, leaf green, pale lime.
+
+568
+00:33:55,933 --> 00:33:57,966
+STEP 6
+Tap Heat.
+
+569
+00:33:57,966 --> 00:34:01,766
+Heat: near black, dark red, red orange, amber.
+
+570
+00:34:01,766 --> 00:34:03,966
+STEP 7
+Tap Aurora.
+
+571
+00:34:03,966 --> 00:34:07,466
+Aurora: deep indigo, green, sky blue, violet.
+
+572
+00:34:07,466 --> 00:34:09,499
+STEP 8
+Tap Lava.
+
+573
+00:34:09,499 --> 00:34:13,599
+Lava: near black, dark red brown, orange red, peach.
+
+574
+00:34:13,599 --> 00:34:15,633
+STEP 9
+Tap Ice.
+
+575
+00:34:15,633 --> 00:34:19,733
+Ice: near black, steel blue, pale ice blue, white.
+
+576
+00:34:19,733 --> 00:34:21,766
+STEP 10
+Tap Magenta.
+
+577
+00:34:21,766 --> 00:34:25,866
+Magenta: dark plum, deep pink, hot pink, pale pink.
+
+578
+00:34:25,866 --> 00:34:27,899
+STEP 11
+Tap Sunset.
+
+579
+00:34:27,899 --> 00:34:31,699
+Sunset: deep purple, red orange, amber, pale yellow.
+
+580
+00:34:31,699 --> 00:34:33,733
+STEP 12
+Tap Cloud.
+
+581
+00:34:33,733 --> 00:34:38,133
+Cloud: dark blue grey, grey blue, pale grey, warm white.
+
+582
+00:34:38,133 --> 00:34:40,333
+STEP 13
+Tap Slots.
+
+583
+00:34:40,333 --> 00:34:42,799
+Back to the block's own three colours.
+
+584
+00:34:42,799 --> 00:34:47,133
+Use a palette for a finished scheme, Slots for colours of your own.
+
+585
+00:34:47,133 --> 00:34:50,266
+One tap on a chip recolours the whole block.
+
+586
+00:34:50,266 --> 00:34:53,666
+Next: video 7b, which effects use the palette.
+
+587
+00:34:56,466 --> 00:35:00,533
+A palette recolours Gradient, Plasma and Twinkle; the others ignore it.
+
+588
+00:35:00,533 --> 00:35:06,366
+Staged: brightness 145 on an 8 A supply, so no power limit dims a palette.
+
+589
+00:35:06,366 --> 00:35:09,966
+One Plasma block (video 6e) lights the whole strip.
+
+590
+00:35:09,966 --> 00:35:12,166
+STEP 1
+Tap the block.
+
+591
+00:35:12,166 --> 00:35:14,166
+The block editor opens.
+
+592
+00:35:14,166 --> 00:35:18,933
+On Slots, Plasma has a warm scheme of its own: purple, orange, cream.
+
+593
+00:35:18,933 --> 00:35:21,166
+STEP 2
+Tap Forest.
+
+594
+00:35:21,166 --> 00:35:24,066
+Forest: the patches take its greens.
+
+595
+00:35:24,066 --> 00:35:26,133
+STEP 3
+Tap Ice.
+
+596
+00:35:26,133 --> 00:35:29,733
+Ice: steel blue, pale ice blue and white.
+
+597
+00:35:29,733 --> 00:35:33,166
+Use Plasma with Ice or Ocean for calm, watery light.
+
+598
+00:35:33,166 --> 00:35:35,266
+STEP 4
+Tap Twinkle.
+
+599
+00:35:35,266 --> 00:35:39,866
+Twinkle on Ice: each twinkle takes one of its colours.
+
+600
+00:35:39,866 --> 00:35:41,933
+STEP 5
+Tap Slots.
+
+601
+00:35:41,933 --> 00:35:46,933
+On Slots, every twinkle is the FX colour, the block's first.
+
+602
+00:35:46,933 --> 00:35:49,066
+STEP 6
+Tap Forest.
+
+603
+00:35:49,066 --> 00:35:52,766
+Forest: every twinkle one of its greens.
+
+604
+00:35:52,766 --> 00:35:57,099
+Use a palette on Twinkle for mixed fairy lights, Slots for one colour.
+
+605
+00:35:57,099 --> 00:35:59,166
+STEP 7
+Tap Fire.
+
+606
+00:35:59,166 --> 00:36:02,599
+Forest is still lit, but Fire keeps its flame colours.
+
+607
+00:36:02,599 --> 00:36:04,733
+STEP 8
+Tap Ice.
+
+608
+00:36:04,733 --> 00:36:07,133
+No change: Fire ignores the palette.
+
+609
+00:36:07,133 --> 00:36:10,866
+Solid, Rainbow, Wave, Pulse, Chase and Comet ignore it too.
+
+610
+00:36:10,866 --> 00:36:12,933
+STEP 9
+Tap Plasma.
+
+611
+00:36:12,933 --> 00:36:16,833
+Plasma is back in Ice: the palette stays with the block.
+
+612
+00:36:16,833 --> 00:36:20,733
+Gradient and Plasma blend a palette; Twinkle picks colours from it.
+
+613
+00:36:20,733 --> 00:36:24,533
+Next: video 8a, the colour slots, ring and square.
+
+614
+00:36:27,333 --> 00:36:31,066
+Each block has three colours of its own, in three slots.
+
+615
+00:36:31,066 --> 00:36:36,900
+Staged: brightness 145 on an 8 A supply, so no power limit dims the strip.
+
+616
+00:36:36,900 --> 00:36:39,933
+One Gradient block blends all three along the strip.
+
+617
+00:36:39,933 --> 00:36:42,133
+STEP 1
+Tap the block.
+
+618
+00:36:42,133 --> 00:36:44,333
+STEP 2
+Tap COLOR.
+
+619
+00:36:44,333 --> 00:36:48,866
+The slots: FX, BG, CS. The outlined one is being edited.
+
+620
+00:36:48,866 --> 00:36:51,766
+Gradient blends them: orange, dark brown, cream.
+
+621
+00:36:51,766 --> 00:36:55,533
+The ring sets the hue; the square, strength and brightness.
+
+622
+00:36:55,533 --> 00:37:01,033
+STEP 3
+Drag round the ring to blue.
+
+623
+00:37:01,033 --> 00:37:03,733
+The orange turns blue; the rest stays.
+
+624
+00:37:03,733 --> 00:37:07,933
+STEP 4
+Drag to the square's left edge.
+
+625
+00:37:07,933 --> 00:37:10,633
+White: the left edge has no colour.
+
+626
+00:37:10,633 --> 00:37:16,033
+STEP 5
+Drag round the ring to green.
+
+627
+00:37:16,033 --> 00:37:19,933
+No change on the strip: white has no hue to show.
+
+628
+00:37:19,933 --> 00:37:24,166
+STEP 6
+Drag to the square's right edge.
+
+629
+00:37:24,166 --> 00:37:26,866
+Full green: the ring's hue was kept.
+
+630
+00:37:26,866 --> 00:37:31,200
+So set a white slot's hue first, then drag right for the colour.
+
+631
+00:37:31,200 --> 00:37:35,400
+STEP 7
+Drag down the square.
+
+632
+00:37:35,400 --> 00:37:38,800
+Dark: down is less bright, black at the bottom.
+
+633
+00:37:38,800 --> 00:37:43,000
+STEP 8
+Drag back to the top.
+
+634
+00:37:43,000 --> 00:37:45,000
+Full brightness.
+
+635
+00:37:45,000 --> 00:37:47,100
+STEP 9
+Tap BG.
+
+636
+00:37:47,100 --> 00:37:51,900
+STEP 10
+Drag in the square to the top right.
+
+637
+00:37:51,900 --> 00:37:55,200
+Dark brown becomes full orange: the middle lights up.
+
+638
+00:37:55,200 --> 00:37:58,900
+Find a colour by eye: drag, and watch the strip.
+
+639
+00:37:58,900 --> 00:38:00,966
+STEP 11
+Tap EFFECT.
+
+640
+00:38:00,966 --> 00:38:03,100
+STEP 12
+Tap Chase.
+
+641
+00:38:03,100 --> 00:38:07,233
+Chase uses FX only: green on an unlit lane, no orange.
+
+642
+00:38:07,233 --> 00:38:11,266
+Solid and Comet use only FX too; Twinkle does on Slots.
+
+643
+00:38:11,266 --> 00:38:15,933
+Tap a slot; the ring sets its hue, the square strength and brightness.
+
+644
+00:38:15,933 --> 00:38:20,166
+Next: video 8b, R G B, KELVIN and recent colours.
+
+645
+00:38:22,966 --> 00:38:26,599
+For exact colours, whites by temperature, and colours used before.
+
+646
+00:38:26,599 --> 00:38:32,433
+Staged: brightness 145 on an 8 A supply, so no power limit dims the strip.
+
+647
+00:38:32,433 --> 00:38:36,066
+One Gradient block blends its three colour slots along the strip.
+
+648
+00:38:36,066 --> 00:38:38,266
+STEP 1
+Tap the block.
+
+649
+00:38:38,266 --> 00:38:40,466
+STEP 2
+Tap COLOR.
+
+650
+00:38:40,466 --> 00:38:42,499
+STEP 3
+Tap BG, the middle slot.
+
+651
+00:38:42,499 --> 00:38:47,566
+R, G and B: its red, green and blue, 0 to 255.
+
+652
+00:38:47,566 --> 00:38:51,766
+STEP 4
+Drag G to 255.
+
+653
+00:38:51,766 --> 00:38:55,666
+BG turns green, and the middle of the strip with it.
+
+654
+00:38:55,666 --> 00:38:58,699
+Use R G B to match a colour exactly.
+
+655
+00:38:58,699 --> 00:39:00,733
+STEP 5
+Tap CS, the right slot.
+
+656
+00:39:00,733 --> 00:39:04,099
+KELVIN gives a white by temperature, warm to cool.
+
+657
+00:39:04,099 --> 00:39:08,366
+STEP 6
+Drag KELVIN to 2000.
+
+658
+00:39:08,366 --> 00:39:10,499
+Candle white: a deep orange.
+
+659
+00:39:10,499 --> 00:39:15,199
+STEP 7
+Drag KELVIN to 6500.
+
+660
+00:39:15,199 --> 00:39:17,199
+Cool white, almost pure.
+
+661
+00:39:17,199 --> 00:39:19,966
+An ordinary warm bulb is about 2700.
+
+662
+00:39:19,966 --> 00:39:23,866
+Recent colours: each one you set goes in at the left.
+
+663
+00:39:23,866 --> 00:39:25,966
+STEP 8
+Tap FX, the left slot.
+
+664
+00:39:25,966 --> 00:39:28,066
+STEP 9
+Tap the blue chip.
+
+665
+00:39:28,066 --> 00:39:31,966
+FX turns blue, and the start of the blend with it.
+
+666
+00:39:31,966 --> 00:39:35,866
+The chip moves to the front: no colour is kept twice.
+
+667
+00:39:35,866 --> 00:39:40,133
+STEP 10
+Drag R to 255.
+
+668
+00:39:40,133 --> 00:39:42,699
+R adds red: FX turns pink.
+
+669
+00:39:42,699 --> 00:39:45,399
+An eighth chip: the row is full.
+
+670
+00:39:45,399 --> 00:39:49,599
+STEP 11
+Drag B to 0.
+
+671
+00:39:49,599 --> 00:39:52,899
+B to 0 takes the blue out: orange.
+
+672
+00:39:52,899 --> 00:39:56,799
+A ninth colour: the oldest chip has dropped off the right.
+
+673
+00:39:56,799 --> 00:40:00,633
+Its hex code, to note down. A readout, not a button.
+
+674
+00:40:00,633 --> 00:40:02,733
+STEP 12
+Tap EFFECT.
+
+675
+00:40:02,733 --> 00:40:04,866
+STEP 13
+Tap Rainbow.
+
+676
+00:40:04,866 --> 00:40:06,899
+STEP 14
+Tap COLOR.
+
+677
+00:40:06,899 --> 00:40:08,999
+STEP 15
+Tap the green chip.
+
+678
+00:40:08,999 --> 00:40:12,299
+FX turns green, but the strip does not change.
+
+679
+00:40:12,299 --> 00:40:15,933
+Rainbow, Wave, Pulse, Fire and Plasma use no slot colour.
+
+680
+00:40:15,933 --> 00:40:20,199
+R G B for exact colours, KELVIN for whites, chips to reuse.
+
+681
+00:40:20,199 --> 00:40:22,566
+Next: video 9a, FADE.
+
+682
+00:40:25,366 --> 00:40:28,866
+FADE sets how smoothly the strip changes into a block.
+
+683
+00:40:28,866 --> 00:40:31,766
+One lane: red, then blue, then nothing.
+
+684
+00:40:31,766 --> 00:40:33,966
+STEP 1
+Tap the blue block.
+
+685
+00:40:33,966 --> 00:40:38,899
+FADE: 0 to 5 s. A new block has 0.5 s.
+
+686
+00:40:38,899 --> 00:40:42,699
+STEP 2
+Drag FADE to 0.
+
+687
+00:40:42,699 --> 00:40:45,166
+STEP 3
+Tap the ruler at 7 s.
+
+688
+00:40:45,166 --> 00:40:47,499
+Blue's FADE is 0.0 s.
+
+689
+00:40:47,499 --> 00:40:51,099
+At 10 s: red to blue in one frame.
+
+690
+00:40:51,099 --> 00:40:53,499
+STEP 4
+Tap the ruler at 18 s.
+
+691
+00:40:53,499 --> 00:40:57,199
+At 20 s, into the gap: dark at once.
+
+692
+00:40:57,199 --> 00:41:01,466
+STEP 5
+Drag FADE to 5.
+
+693
+00:41:01,466 --> 00:41:04,033
+STEP 6
+Tap the ruler at 7 s.
+
+694
+00:41:04,033 --> 00:41:06,499
+Blue's FADE is 5.0 s.
+
+695
+00:41:06,499 --> 00:41:09,266
+At 10 s red starts to blend...
+
+696
+00:41:09,266 --> 00:41:11,266
+...through purple...
+
+697
+00:41:11,266 --> 00:41:13,733
+...to full blue at 15 s.
+
+698
+00:41:13,733 --> 00:41:16,499
+The fade belongs to the block faded into.
+
+699
+00:41:16,499 --> 00:41:19,366
+Into a gap the strip fades to dark,
+
+700
+00:41:19,366 --> 00:41:22,833
+over the ending block's FADE: here 5 s.
+
+701
+00:41:22,833 --> 00:41:25,233
+STEP 7
+Tap the ruler at 14 s.
+
+702
+00:41:25,233 --> 00:41:28,233
+Straight to blue: a ruler tap never fades.
+
+703
+00:41:28,233 --> 00:41:30,633
+STEP 8
+Tap the ruler at 25 s.
+
+704
+00:41:30,633 --> 00:41:33,799
+In the gap: dark.
+
+705
+00:41:33,799 --> 00:41:37,133
+At 30 s the show loops back into red...
+
+706
+00:41:37,133 --> 00:41:41,066
+...with red's own FADE, 0: a cut, no fade.
+
+707
+00:41:41,066 --> 00:41:43,533
+STEP 9
+Tap the ruler at 2 s.
+
+708
+00:41:43,533 --> 00:41:50,999
+Off camera: blue cut to 1 s, FADE still 5, then plain blue.
+
+709
+00:41:50,999 --> 00:41:56,766
+Red to blue now takes 1 s, not 5: full blue by 11 s.
+
+710
+00:41:56,766 --> 00:41:59,533
+A fade never lasts longer than its block.
+
+711
+00:41:59,533 --> 00:42:05,466
+Use 0 for a cut on a beat; a long fade for a slow change of mood.
+
+712
+00:42:05,466 --> 00:42:10,599
+Recap: FADE, 0 to 5 s, blends the strip into a block.
+
+713
+00:42:10,599 --> 00:42:14,266
+Next: video 9b, DUP, DELETE and DONE.
+
+714
+00:42:17,066 --> 00:42:20,866
+Three buttons: copy a block, delete it, close the editor.
+
+715
+00:42:20,866 --> 00:42:23,766
+One lane: red, then blue, then nothing.
+
+716
+00:42:23,766 --> 00:42:25,966
+STEP 1
+Tap the red block.
+
+717
+00:42:25,966 --> 00:42:29,233
+DUP copies it: same effect, colours and fade.
+
+718
+00:42:29,233 --> 00:42:31,599
+STEP 2
+Tap DUP.
+
+719
+00:42:31,599 --> 00:42:35,333
+No room after red, so the copy fills the first gap.
+
+720
+00:42:35,333 --> 00:42:38,033
+The copy is now selected: blue outline.
+
+721
+00:42:38,033 --> 00:42:40,533
+STEP 3
+Tap the ruler at 17 s.
+
+722
+00:42:40,533 --> 00:42:42,666
+Blue until 20 s...
+
+723
+00:42:42,666 --> 00:42:44,799
+...then the copy: red again.
+
+724
+00:42:44,799 --> 00:42:47,033
+STEP 4
+Tap DUP again.
+
+725
+00:42:47,033 --> 00:42:49,033
+Refused: no gap left.
+
+726
+00:42:49,033 --> 00:42:51,133
+STEP 5
+Tap the blue block.
+
+727
+00:42:51,133 --> 00:42:53,499
+STEP 6
+Tap DELETE.
+
+728
+00:42:53,499 --> 00:42:55,633
+Armed: tap again to delete.
+
+729
+00:42:55,633 --> 00:43:00,333
+After 3 s it turns grey and the message goes: disarmed.
+
+730
+00:43:00,333 --> 00:43:02,699
+STEP 7
+Tap DELETE.
+
+731
+00:43:02,699 --> 00:43:04,899
+STEP 8
+Tap the red block.
+
+732
+00:43:04,899 --> 00:43:08,333
+Red's DELETE is grey: arming belongs to one block.
+
+733
+00:43:08,333 --> 00:43:10,633
+STEP 9
+Tap the blue block.
+
+734
+00:43:10,633 --> 00:43:14,033
+STEP 10
+Tap DELETE twice.
+
+735
+00:43:14,033 --> 00:43:16,433
+Blue is gone; the editor closes.
+
+736
+00:43:16,433 --> 00:43:18,999
+STEP 11
+Tap the ruler at 8 s.
+
+737
+00:43:18,999 --> 00:43:22,399
+Red until 10 s, then dark: a gap.
+
+738
+00:43:22,399 --> 00:43:25,099
+Deleting is final: there is no undo.
+
+739
+00:43:25,099 --> 00:43:29,766
+STEP 12
+Drag the red copy left, to 16 s.
+
+740
+00:43:29,766 --> 00:43:32,833
+A 6-second gap after the first red block.
+
+741
+00:43:32,833 --> 00:43:35,033
+STEP 13
+Tap the first red block.
+
+742
+00:43:35,033 --> 00:43:37,399
+STEP 14
+Tap DUP.
+
+743
+00:43:37,399 --> 00:43:41,733
+The copy goes right after red, cut to 6 s to fit.
+
+744
+00:43:41,733 --> 00:43:44,066
+STEP 15
+Tap DONE.
+
+745
+00:43:44,066 --> 00:43:46,066
+Editor closed, timeline full width.
+
+746
+00:43:46,066 --> 00:43:48,666
+STEP 16
+Tap the ruler at 8 s.
+
+747
+00:43:48,666 --> 00:43:52,266
+Red straight through 10 s: the gap is filled.
+
+748
+00:43:52,266 --> 00:43:55,766
+Use DUP to repeat a look later in the show.
+
+749
+00:43:55,766 --> 00:43:59,966
+Off camera: two switched-off lanes filled the show to 64 blocks.
+
+750
+00:43:59,966 --> 00:44:02,166
+STEP 17
+Tap the first red block.
+
+751
+00:44:02,166 --> 00:44:04,533
+STEP 18
+Tap DUP.
+
+752
+00:44:04,533 --> 00:44:08,133
+Refused: 64 blocks is the most a show holds.
+
+753
+00:44:08,133 --> 00:44:12,066
+Recap: DUP copies, DELETE takes two taps, DONE closes.
+
+754
+00:44:12,066 --> 00:44:15,033
+Next: video 10a, lanes and ADD.
+
+755
+00:44:17,833 --> 00:44:21,466
+Lanes let each part of the strip play its own light.
+
+756
+00:44:21,466 --> 00:44:25,433
+A lane plays blocks: stretches of light on its timeline row.
+
+757
+00:44:25,433 --> 00:44:28,533
+Two lanes: Left is red, Right is blue.
+
+758
+00:44:28,533 --> 00:44:31,533
+LEDs between them belong to no lane: dark.
+
+759
+00:44:31,533 --> 00:44:33,866
+STEP 1
+Tap SEGMENTS.
+
+760
+00:44:33,866 --> 00:44:36,566
+The lane list: one button per lane.
+
+761
+00:44:36,566 --> 00:44:39,000
+STEP 2
+Tap 2 Right.
+
+762
+00:44:39,000 --> 00:44:42,600
+Selected: its button turns blue. The sliders now show Right.
+
+763
+00:44:42,600 --> 00:44:45,233
+STEP 3
+Tap the green square.
+
+764
+00:44:45,233 --> 00:44:48,233
+Red: Right is off. Its LEDs go dark.
+
+765
+00:44:48,233 --> 00:44:50,666
+STEP 4
+Tap SHOW.
+
+766
+00:44:50,666 --> 00:44:54,466
+Its row is dimmed and marked OFF. Its blocks are kept.
+
+767
+00:44:54,466 --> 00:44:56,633
+Use it to rest one area.
+
+768
+00:44:56,633 --> 00:44:58,966
+STEP 5
+Tap SEGMENTS.
+
+769
+00:44:58,966 --> 00:45:02,466
+ADD makes a lane on LEDs that no lane owns.
+
+770
+00:45:02,466 --> 00:45:04,866
+STEP 6
+Tap ADD.
+
+771
+00:45:04,866 --> 00:45:09,000
+Lane 3, LEDs 100 to 200, joins the bottom.
+
+772
+00:45:09,000 --> 00:45:12,300
+Not Right's LEDs: an off lane still owns them.
+
+773
+00:45:12,300 --> 00:45:15,466
+No blocks yet, so Lane 3 stays dark.
+
+774
+00:45:15,466 --> 00:45:17,900
+STEP 7
+Tap Right's red square.
+
+775
+00:45:17,900 --> 00:45:22,633
+Back on: it fades in over its block's FADE, 3 s here.
+
+776
+00:45:22,633 --> 00:45:24,633
+Switching off was instant.
+
+777
+00:45:24,633 --> 00:45:27,066
+STEP 8
+Tap SHOW.
+
+778
+00:45:27,066 --> 00:45:29,533
+Lane 3 has its own row.
+
+779
+00:45:29,533 --> 00:45:31,733
+STEP 9
+Tap the Lane 3 row.
+
+780
+00:45:31,733 --> 00:45:34,200
+A block appears and its editor opens.
+
+781
+00:45:34,200 --> 00:45:36,733
+STEP 10
+Tap Rainbow.
+
+782
+00:45:36,733 --> 00:45:38,866
+STEP 11
+Tap DONE.
+
+783
+00:45:38,866 --> 00:45:41,533
+Lane 3 lights the middle.
+
+784
+00:45:41,533 --> 00:45:45,433
+Amber label: the console dims the strip to protect the supply.
+
+785
+00:45:45,433 --> 00:45:47,766
+STEP 12
+Tap SEGMENTS.
+
+786
+00:45:47,766 --> 00:45:49,800
+STEP 13
+Tap 2 Right.
+
+787
+00:45:49,800 --> 00:45:51,933
+STEP 14
+Tap ADD.
+
+788
+00:45:51,933 --> 00:45:56,066
+No free LEDs: ADD halves the selected lane, and says so.
+
+789
+00:45:56,066 --> 00:45:59,666
+Lane 4 has no blocks: its half goes dark.
+
+790
+00:45:59,666 --> 00:46:04,200
+STEP 15
+Tap ADD three times.
+
+791
+00:46:04,200 --> 00:46:07,800
+Six lanes is the limit: the third tap is refused.
+
+792
+00:46:07,800 --> 00:46:10,233
+STEP 16
+Tap SHOW.
+
+793
+00:46:10,233 --> 00:46:12,233
+Six rows, in list order.
+
+794
+00:46:12,233 --> 00:46:14,400
+STEP 17
+Tap the name Right.
+
+795
+00:46:14,400 --> 00:46:16,433
+SEGMENTS opens with Right selected.
+
+796
+00:46:16,433 --> 00:46:20,800
+Add a lane for each area: a shelf, a door, a window.
+
+797
+00:46:20,800 --> 00:46:26,500
+Recap: tap a lane to select it; the square turns it off; ADD adds one.
+
+798
+00:46:26,500 --> 00:46:29,033
+Next: video 10b, deleting lanes.
+
+799
+00:46:31,833 --> 00:46:35,733
+DEL removes a lane you no longer need, blocks and all.
+
+800
+00:46:35,733 --> 00:46:39,533
+Blocks are a lane's stretches of light, on its timeline row.
+
+801
+00:46:39,533 --> 00:46:42,833
+Four lanes. Lane 4 is empty: no blocks.
+
+802
+00:46:42,833 --> 00:46:45,200
+STEP 1
+Tap the name Lane 4.
+
+803
+00:46:45,200 --> 00:46:47,800
+SEGMENTS opens with Lane 4 selected.
+
+804
+00:46:47,800 --> 00:46:49,733
+STEP 2
+Tap DEL.
+
+805
+00:46:49,733 --> 00:46:52,433
+Red: armed. Tap again to delete.
+
+806
+00:46:52,433 --> 00:46:57,066
+After 3 s DEL is grey and the message gone: nothing deleted.
+
+807
+00:46:57,066 --> 00:46:59,000
+STEP 3
+Tap DEL.
+
+808
+00:46:59,000 --> 00:47:01,033
+STEP 4
+Tap 3 Right.
+
+809
+00:47:01,033 --> 00:47:04,466
+Right's DEL is grey: arming belongs to one lane.
+
+810
+00:47:04,466 --> 00:47:06,733
+STEP 5
+Tap 4 Lane 4.
+
+811
+00:47:06,733 --> 00:47:09,600
+STEP 6
+Tap DEL twice.
+
+812
+00:47:09,600 --> 00:47:13,833
+Lane 4 is gone from the list. The message counts its blocks.
+
+813
+00:47:13,833 --> 00:47:15,766
+STEP 7
+Tap 2 Middle.
+
+814
+00:47:15,766 --> 00:47:18,633
+STEP 8
+Tap DEL twice.
+
+815
+00:47:18,633 --> 00:47:21,100
+Its 2 blocks went with it.
+
+816
+00:47:21,100 --> 00:47:24,700
+Its LEDs go to no other lane: they stay dark.
+
+817
+00:47:24,700 --> 00:47:26,800
+STEP 9
+Tap SHOW.
+
+818
+00:47:26,800 --> 00:47:29,200
+Two rows left: Left and Right.
+
+819
+00:47:29,200 --> 00:47:31,366
+STEP 10
+Tap the name Right.
+
+820
+00:47:31,366 --> 00:47:34,233
+STEP 11
+Tap DEL twice.
+
+821
+00:47:34,233 --> 00:47:36,233
+Only Left is left.
+
+822
+00:47:36,233 --> 00:47:38,166
+STEP 12
+Tap DEL.
+
+823
+00:47:38,166 --> 00:47:41,166
+Refused: a show keeps at least one lane.
+
+824
+00:47:41,166 --> 00:47:45,466
+To keep the blocks, switch the lane off instead (video 10a).
+
+825
+00:47:45,466 --> 00:47:50,100
+Recap: DEL twice within 3 seconds deletes a lane and its blocks.
+
+826
+00:47:50,100 --> 00:47:52,900
+Next: video 10c, naming a lane.
+
+827
+00:47:55,700 --> 00:47:59,867
+Name lanes after what they light: the timeline reads like the room.
+
+828
+00:47:59,867 --> 00:48:02,533
+Lane 2, the rainbow, is selected.
+
+829
+00:48:02,533 --> 00:48:04,867
+STEP 1
+Tap NAME.
+
+830
+00:48:04,867 --> 00:48:07,333
+The keyboard opens on the lane's name.
+
+831
+00:48:07,333 --> 00:48:09,867
+STEP 2
+Tap clear.
+
+832
+00:48:09,867 --> 00:48:11,867
+The box is empty.
+
+833
+00:48:11,867 --> 00:48:14,100
+STEP 3
+Tap done.
+
+834
+00:48:14,100 --> 00:48:17,400
+An empty name is ignored: Lane 2 stays.
+
+835
+00:48:17,400 --> 00:48:19,633
+STEP 4
+Tap NAME.
+
+836
+00:48:19,633 --> 00:48:22,067
+STEP 5
+Tap clear.
+
+837
+00:48:22,067 --> 00:48:25,300
+STEP 6
+Tap space twice.
+
+838
+00:48:25,300 --> 00:48:27,767
+STEP 7
+Tap done.
+
+839
+00:48:27,767 --> 00:48:30,767
+Only spaces: ignored too. Lane 2 stays.
+
+840
+00:48:30,767 --> 00:48:33,000
+STEP 8
+Tap NAME.
+
+841
+00:48:33,000 --> 00:48:35,433
+STEP 9
+Tap clear.
+
+842
+00:48:35,433 --> 00:48:37,867
+STEP 10
+Tap shift.
+
+843
+00:48:37,867 --> 00:48:40,300
+STEP 11
+Tap P.
+
+844
+00:48:40,300 --> 00:48:42,867
+Shift gives one capital, then turns off.
+
+845
+00:48:42,867 --> 00:48:46,533
+STEP 12
+Type orch and a space.
+
+846
+00:48:46,533 --> 00:48:48,800
+STEP 13
+Tap 123.
+
+847
+00:48:48,800 --> 00:48:51,700
+Digits and symbols. ABC goes back to letters.
+
+848
+00:48:51,700 --> 00:48:53,900
+STEP 14
+Tap 2.
+
+849
+00:48:53,900 --> 00:48:56,433
+STEP 15
+Tap done.
+
+850
+00:48:56,433 --> 00:48:58,600
+Porch 2 in the list.
+
+851
+00:48:58,600 --> 00:49:01,067
+STEP 16
+Tap SHOW.
+
+852
+00:49:01,067 --> 00:49:03,833
+Its timeline row has the new name too.
+
+853
+00:49:03,833 --> 00:49:06,000
+STEP 17
+Tap the name Porch 2.
+
+854
+00:49:06,000 --> 00:49:08,133
+STEP 18
+Tap NAME.
+
+855
+00:49:08,133 --> 00:49:10,567
+STEP 19
+Tap clear.
+
+856
+00:49:10,567 --> 00:49:23,533
+STEP 20
+Type Kitchen window left sides.
+
+857
+00:49:23,533 --> 00:49:27,667
+The last s is refused: FULL. 24 characters at most.
+
+858
+00:49:27,667 --> 00:49:30,033
+STEP 21
+Tap done.
+
+859
+00:49:30,033 --> 00:49:32,500
+The list shows as much as fits.
+
+860
+00:49:32,500 --> 00:49:34,833
+STEP 22
+Tap NAME.
+
+861
+00:49:34,833 --> 00:49:37,267
+STEP 23
+Tap clear.
+
+862
+00:49:37,267 --> 00:49:41,267
+STEP 24
+Type Oops.
+
+863
+00:49:41,267 --> 00:49:43,267
+The box reads Oops.
+
+864
+00:49:43,267 --> 00:49:45,800
+STEP 25
+Tap cancel.
+
+865
+00:49:45,800 --> 00:49:48,500
+cancel keeps the old name: no Oops.
+
+866
+00:49:48,500 --> 00:49:50,967
+STEP 26
+Tap SHOW.
+
+867
+00:49:50,967 --> 00:49:54,100
+The row shows the long name, cut to fit.
+
+868
+00:49:54,100 --> 00:49:58,767
+Recap: NAME opens the keyboard; done saves, cancel keeps the old name.
+
+869
+00:49:58,767 --> 00:50:02,333
+Next: video 11a, START and STOP LED.
+
+870
+00:50:05,133 --> 00:50:10,100
+START and STOP LED fit a lane to a real place on the strip.
+
+871
+00:50:10,100 --> 00:50:13,366
+Main, the only lane, covers all 300 LEDs.
+
+872
+00:50:13,366 --> 00:50:16,500
+Its gradient runs red to violet, end to end.
+
+873
+00:50:16,500 --> 00:50:20,400
+Amber label: the console dims the strip to protect the supply.
+
+874
+00:50:20,400 --> 00:50:24,566
+Tap or drag a slider: the value goes where the finger is.
+
+875
+00:50:24,566 --> 00:50:29,000
+STEP 1
+Drag START to 100.
+
+876
+00:50:29,000 --> 00:50:32,900
+LEDs 0 to 99 have no lane now: dark.
+
+877
+00:50:32,900 --> 00:50:35,366
+The whole gradient squeezes into the rest.
+
+878
+00:50:35,366 --> 00:50:38,766
+Fewer LEDs lit, less power: the amber label goes.
+
+879
+00:50:38,766 --> 00:50:43,266
+STEP 2
+Drag STOP LED to 200.
+
+880
+00:50:43,266 --> 00:50:48,066
+STOP LED is one past the end: lane 100 to 199.
+
+881
+00:50:48,066 --> 00:50:52,400
+STEP 3
+Drag START to 250.
+
+882
+00:50:52,400 --> 00:50:55,700
+START pushes STOP LED along, to 251.
+
+883
+00:50:55,700 --> 00:50:59,900
+STEP 4
+Drag START to the right end.
+
+884
+00:50:59,900 --> 00:51:04,100
+299 to 300: a lane of just the last light.
+
+885
+00:51:04,100 --> 00:51:06,833
+STEP 5
+Tap ADD.
+
+886
+00:51:06,833 --> 00:51:11,166
+Lane 2 takes every free LED: 0 to 298.
+
+887
+00:51:11,166 --> 00:51:13,533
+STEP 6
+Tap 1 Main.
+
+888
+00:51:13,533 --> 00:51:15,666
+STEP 7
+Tap ADD.
+
+889
+00:51:15,666 --> 00:51:19,500
+Refused: no free LEDs, and one LED cannot be halved.
+
+890
+00:51:19,500 --> 00:51:23,533
+Lane 2 stays. It has no blocks, so it lights nothing.
+
+891
+00:51:23,533 --> 00:51:28,333
+STEP 8
+Drag STOP LED to the left end.
+
+892
+00:51:28,333 --> 00:51:33,866
+STOP LED stops at 1 and pushes START to 0: the first light.
+
+893
+00:51:33,866 --> 00:51:38,066
+STEP 9
+Drag START to 60.
+
+894
+00:51:38,066 --> 00:51:40,366
+STEP 10
+Tap STOP LED at 240.
+
+895
+00:51:40,366 --> 00:51:43,066
+A tap jumps straight there: 240.
+
+896
+00:51:43,066 --> 00:51:46,800
+Main lights LEDs 60 to 239, dark either side.
+
+897
+00:51:46,800 --> 00:51:50,733
+Use them to fit a lane to a shelf or a doorway.
+
+898
+00:51:50,733 --> 00:51:53,200
+STEP 11
+Tap SHOW.
+
+899
+00:51:53,200 --> 00:51:57,533
+The lane's row reads 60–240: START to STOP LED.
+
+900
+00:51:57,533 --> 00:52:02,566
+Recap: START is where a lane begins, STOP LED one past its end.
+
+901
+00:52:02,566 --> 00:52:06,233
+Next: video 11b, OFFSET, GROUP and SPACE.
+
+902
+00:52:09,033 --> 00:52:12,066
+Three sliders that lay an effect along its lane.
+
+903
+00:52:12,066 --> 00:52:16,666
+Main: LEDs 60 to 239, a gradient from red to violet.
+
+904
+00:52:16,666 --> 00:52:21,466
+STEP 1
+Drag OFFSET to 90.
+
+905
+00:52:21,466 --> 00:52:25,566
+Red now starts mid-lane; violet wraps round to the start.
+
+906
+00:52:25,566 --> 00:52:29,766
+STEP 2
+Drag OFFSET to the right end.
+
+907
+00:52:29,766 --> 00:52:34,066
+179: red on the last LED; the rest starts again.
+
+908
+00:52:34,066 --> 00:52:37,666
+The slider's top: one light short of a full turn.
+
+909
+00:52:37,666 --> 00:52:42,133
+Use OFFSET to put a colour where you want it, like a corner.
+
+910
+00:52:42,133 --> 00:52:46,333
+STEP 3
+Drag OFFSET back to 0.
+
+911
+00:52:46,333 --> 00:52:50,533
+STEP 4
+Drag GROUP to 20.
+
+912
+00:52:50,533 --> 00:52:54,333
+20 LEDs share each colour: 9 bands.
+
+913
+00:52:54,333 --> 00:52:58,533
+STEP 5
+Drag GROUP to 5.
+
+914
+00:52:58,533 --> 00:53:01,000
+36 bands of 5 LEDs.
+
+915
+00:53:01,000 --> 00:53:05,066
+Use GROUP for bold blocks of colour that read across a room.
+
+916
+00:53:05,066 --> 00:53:09,333
+STEP 6
+Drag SPACE to 5.
+
+917
+00:53:09,333 --> 00:53:13,400
+5 lit, 5 dark, all along the lane.
+
+918
+00:53:13,400 --> 00:53:17,600
+STEP 7
+Drag SPACE to the right end.
+
+919
+00:53:17,600 --> 00:53:21,900
+5 lit, 20 dark: fewer colours, further apart.
+
+920
+00:53:21,900 --> 00:53:24,200
+Use SPACE for a dotted look.
+
+921
+00:53:24,200 --> 00:53:28,400
+STEP 8
+Drag SPACE to 0.
+
+922
+00:53:28,400 --> 00:53:32,666
+STEP 9
+Drag GROUP to the left end.
+
+923
+00:53:32,666 --> 00:53:37,266
+GROUP 1, SPACE 0: every light its own colour again.
+
+924
+00:53:37,266 --> 00:53:41,800
+Recap: OFFSET slides the pattern, GROUP widens it, SPACE adds gaps.
+
+925
+00:53:41,800 --> 00:53:45,900
+Next: video 11c, SEG BRI, REV and MIRROR.
+
+926
+00:53:48,700 --> 00:53:52,633
+Three settings that shape one lane's light and leave the others alone.
+
+927
+00:53:52,633 --> 00:53:56,233
+Main plays a rainbow gradient; Left and Right play blue.
+
+928
+00:53:56,233 --> 00:54:00,767
+STEP 1
+Drag SEG BRI to 64.
+
+929
+00:54:00,767 --> 00:54:03,267
+Only Main dims.
+
+930
+00:54:03,267 --> 00:54:05,733
+Left and Right stay as they were.
+
+931
+00:54:05,733 --> 00:54:09,933
+STEP 2
+Drag SEG BRI to 0.
+
+932
+00:54:09,933 --> 00:54:13,933
+Black, but still on (video 12a shows why that matters).
+
+933
+00:54:13,933 --> 00:54:18,133
+STEP 3
+Drag SEG BRI back to 255.
+
+934
+00:54:18,133 --> 00:54:22,167
+Use it to dim one area, like the lane by the bed.
+
+935
+00:54:22,167 --> 00:54:24,500
+STEP 4
+Tap REV.
+
+936
+00:54:24,500 --> 00:54:27,500
+Gradient flipped: violet first, red last.
+
+937
+00:54:27,500 --> 00:54:30,500
+STEP 5
+Tap REV again.
+
+938
+00:54:30,500 --> 00:54:32,967
+The show moves on to a comet.
+
+939
+00:54:32,967 --> 00:54:36,467
+It runs left to right.
+
+940
+00:54:36,467 --> 00:54:38,400
+STEP 6
+Tap REV.
+
+941
+00:54:38,400 --> 00:54:42,067
+Now it runs right to left.
+
+942
+00:54:42,067 --> 00:54:45,033
+Use REV when a strip is mounted backwards.
+
+943
+00:54:45,033 --> 00:54:47,067
+STEP 7
+Tap REV to turn it off.
+
+944
+00:54:47,067 --> 00:54:49,000
+STEP 8
+Tap MIRROR.
+
+945
+00:54:49,000 --> 00:54:53,500
+Lane folded at its middle: two comets meet.
+
+946
+00:54:53,500 --> 00:54:55,433
+STEP 9
+Tap REV too.
+
+947
+00:54:55,433 --> 00:54:59,933
+Each half reversed: the comets leave the middle.
+
+948
+00:54:59,933 --> 00:55:01,967
+STEP 10
+Tap REV to turn it off.
+
+949
+00:55:01,967 --> 00:55:05,567
+The show loops back to the gradient, MIRROR still on.
+
+950
+00:55:05,567 --> 00:55:09,900
+MIRROR alone: red at both ends, violet in the middle.
+
+951
+00:55:09,900 --> 00:55:12,067
+STEP 11
+Tap REV.
+
+952
+00:55:12,067 --> 00:55:16,867
+MIRROR and REV: red in the middle, violet at both ends.
+
+953
+00:55:16,867 --> 00:55:20,367
+Use MIRROR for light that spreads from a shelf's middle.
+
+954
+00:55:20,367 --> 00:55:25,333
+Recap: SEG BRI dims one lane, REV flips it, MIRROR folds it.
+
+955
+00:55:25,333 --> 00:55:29,033
+Next: video 12a, which lane wins where lanes overlap.
+
+956
+00:55:31,833 --> 00:55:35,766
+Lanes can share LEDs. Then one of them is what you see.
+
+957
+00:55:35,766 --> 00:55:38,533
+Red owns LEDs 0 to 199.
+
+958
+00:55:38,533 --> 00:55:41,300
+Blue owns LEDs 100 to 299.
+
+959
+00:55:41,300 --> 00:55:45,500
+LEDs 100 to 199 belong to both: they show blue.
+
+960
+00:55:45,500 --> 00:55:47,833
+STEP 1
+Tap SEGMENTS.
+
+961
+00:55:47,833 --> 00:55:50,233
+The rule: later paints over earlier.
+
+962
+00:55:50,233 --> 00:55:53,666
+Blue is after Red in the list, so Blue wins.
+
+963
+00:55:53,666 --> 00:55:55,833
+STEP 2
+Tap Blue's green square.
+
+964
+00:55:55,833 --> 00:55:57,966
+Blue off: Red shows through.
+
+965
+00:55:57,966 --> 00:56:01,566
+No other lane under 200 to 299: dark.
+
+966
+00:56:01,566 --> 00:56:03,600
+STEP 3
+Tap the red square.
+
+967
+00:56:03,600 --> 00:56:05,533
+STEP 4
+Tap 2 Blue.
+
+968
+00:56:05,533 --> 00:56:09,733
+STEP 5
+Drag SEG BRI to the left end.
+
+969
+00:56:09,733 --> 00:56:14,233
+SEG BRI 0 is not off: Blue paints black over Red.
+
+970
+00:56:14,233 --> 00:56:18,033
+STEP 6
+Drag SEG BRI to the right end.
+
+971
+00:56:18,033 --> 00:56:22,633
+STEP 7
+Drag SPACE to 5.
+
+972
+00:56:22,633 --> 00:56:26,366
+SPACE's gaps are black too: Red does not show through.
+
+973
+00:56:26,366 --> 00:56:30,700
+STEP 8
+Drag SPACE back to 0.
+
+974
+00:56:30,700 --> 00:56:32,833
+STEP 9
+Tap SHOW.
+
+975
+00:56:32,833 --> 00:56:35,300
+Blue's block ends at 20 s.
+
+976
+00:56:35,300 --> 00:56:37,533
+STEP 10
+Tap the ruler at 17 s.
+
+977
+00:56:37,533 --> 00:56:41,866
+STEP 11
+Tap PLAY.
+
+978
+00:56:41,866 --> 00:56:46,633
+At 20 s Blue's block ends: it fades out over 3 s.
+
+979
+00:56:46,633 --> 00:56:49,333
+No Blue block now: Red shows again.
+
+980
+00:56:49,333 --> 00:56:52,333
+An empty moment paints nothing: lanes below show.
+
+981
+00:56:52,333 --> 00:56:54,566
+STEP 12
+Tap STOP.
+
+982
+00:56:54,566 --> 00:56:57,900
+No button reorders lanes. A new lane joins the bottom.
+
+983
+00:56:57,900 --> 00:56:59,933
+STEP 13
+Tap SEGMENTS.
+
+984
+00:56:59,933 --> 00:57:02,133
+STEP 14
+Tap ADD.
+
+985
+00:57:02,133 --> 00:57:05,433
+No free LEDs, so ADD took Blue's second half.
+
+986
+00:57:05,433 --> 00:57:09,533
+STEP 15
+Drag START to 50.
+
+987
+00:57:09,533 --> 00:57:14,133
+STEP 16
+Drag STOP LED to 100.
+
+988
+00:57:14,133 --> 00:57:18,733
+Lane 3: LEDs 50 to 99, last in the list.
+
+989
+00:57:18,733 --> 00:57:21,000
+No block yet, so nothing changes.
+
+990
+00:57:21,000 --> 00:57:23,266
+STEP 17
+Tap SHOW.
+
+991
+00:57:23,266 --> 00:57:26,000
+STEP 18
+Tap the Lane 3 row at the playhead.
+
+992
+00:57:26,000 --> 00:57:28,200
+STEP 19
+Tap Rainbow.
+
+993
+00:57:28,200 --> 00:57:30,333
+STEP 20
+Tap DONE.
+
+994
+00:57:30,333 --> 00:57:35,900
+Lane 3 paints last: on LEDs 50 to 99 it covers Red.
+
+995
+00:57:35,900 --> 00:57:40,233
+Use a late, short lane to accent one spot over a wide one.
+
+996
+00:57:40,233 --> 00:57:44,666
+Recap: later lanes paint over earlier; off or empty lanes paint nothing.
+
+997
+00:57:44,666 --> 00:57:47,633
+Next: video 12b, the ALL lane.
+
+998
+00:57:50,433 --> 00:57:54,333
+The ALL lane lights the whole strip, over every other lane.
+
+999
+00:57:54,333 --> 00:57:56,833
+Two lanes: Left red, Right blue.
+
+1000
+00:57:56,833 --> 00:57:59,166
+STEP 1
+Tap SEGMENTS.
+
+1001
+00:57:59,166 --> 00:58:01,466
+STEP 2
+Tap ALL LANE.
+
+1002
+00:58:01,466 --> 00:58:05,366
+The button turns blue: on. The strip has not changed yet.
+
+1003
+00:58:05,366 --> 00:58:09,533
+It is not in the lane list: no sliders apply to it.
+
+1004
+00:58:09,533 --> 00:58:11,833
+STEP 3
+Tap SHOW.
+
+1005
+00:58:11,833 --> 00:58:16,166
+A new ALL row on top: the whole strip. No blocks yet.
+
+1006
+00:58:16,166 --> 00:58:18,700
+STEP 4
+Tap the ALL row at 3 s.
+
+1007
+00:58:18,700 --> 00:58:21,233
+STEP 5
+Tap Rainbow.
+
+1008
+00:58:21,233 --> 00:58:23,366
+STEP 6
+Tap DONE.
+
+1009
+00:58:23,366 --> 00:58:27,033
+Rainbow on all 300 LEDs, over both lanes.
+
+1010
+00:58:27,033 --> 00:58:30,933
+Amber label: the console dims the strip to protect the supply.
+
+1011
+00:58:30,933 --> 00:58:35,366
+Its row is at the top, but it paints last, over every lane.
+
+1012
+00:58:35,366 --> 00:58:37,666
+STEP 7
+Tap the ruler at 20 s.
+
+1013
+00:58:37,666 --> 00:58:40,833
+No ALL block here: the lanes show again.
+
+1014
+00:58:40,833 --> 00:58:43,000
+STEP 8
+Tap the ruler at 8 s.
+
+1015
+00:58:43,000 --> 00:58:45,133
+Back in the block: rainbow.
+
+1016
+00:58:45,133 --> 00:58:50,000
+Use it when the whole strip should do one thing: a flash, a wash.
+
+1017
+00:58:50,000 --> 00:58:52,133
+STEP 9
+Tap SEGMENTS.
+
+1018
+00:58:52,133 --> 00:58:54,433
+STEP 10
+Tap ALL LANE.
+
+1019
+00:58:54,433 --> 00:58:57,600
+Off: the rainbow is gone, the lanes uncovered.
+
+1020
+00:58:57,600 --> 00:58:59,900
+STEP 11
+Tap SHOW.
+
+1021
+00:58:59,900 --> 00:59:01,933
+The ALL row is hidden.
+
+1022
+00:59:01,933 --> 00:59:03,866
+STEP 12
+Tap SEGMENTS.
+
+1023
+00:59:03,866 --> 00:59:06,166
+STEP 13
+Tap ALL LANE.
+
+1024
+00:59:06,166 --> 00:59:08,566
+Rainbow back: its block was kept.
+
+1025
+00:59:08,566 --> 00:59:10,866
+STEP 14
+Tap SHOWS.
+
+1026
+00:59:10,866 --> 00:59:13,100
+STEP 15
+Tap Three zones.
+
+1027
+00:59:13,100 --> 00:59:15,266
+STEP 16
+Tap LOAD.
+
+1028
+00:59:15,266 --> 00:59:17,366
+STEP 17
+Tap SEGMENTS.
+
+1029
+00:59:17,366 --> 00:59:21,833
+Three zones has ALL LANE off: each show keeps its own switch.
+
+1030
+00:59:21,833 --> 00:59:26,300
+Recap: ALL LANE adds a whole-strip lane that paints over all others.
+
+1031
+00:59:26,300 --> 00:59:29,266
+Next: video 13a, the SHOWS library.
+
+1032
+00:59:32,066 --> 00:59:36,433
+LOAD chooses which show the strip plays. Each saved show is a card.
+
+1033
+00:59:36,433 --> 00:59:40,966
+An amber label means Studio is dimming the strip to stay within the supply.
+
+1034
+00:59:40,966 --> 00:59:43,266
+STEP 1
+Tap SHOWS.
+
+1035
+00:59:43,266 --> 00:59:47,199
+Four ready-made shows to start with. Up to 24 fit here.
+
+1036
+00:59:47,199 --> 00:59:49,999
+Each card: the name, then three numbers.
+
+1037
+00:59:49,999 --> 00:59:52,566
+Three zones is 40 s long,
+
+1038
+00:59:52,566 --> 00:59:55,766
+with 3 lanes: stretches of the strip,
+
+1039
+00:59:55,766 --> 00:59:58,766
+and 5 blocks: effects placed in time.
+
+1040
+00:59:58,766 --> 01:00:01,866
+Blue: the loaded show, playing on the strip.
+
+1041
+01:00:01,866 --> 01:00:04,233
+STEP 2
+Tap Three zones.
+
+1042
+01:00:04,233 --> 01:00:06,366
+White outline: the picked card.
+
+1043
+01:00:06,366 --> 01:00:10,599
+LOAD, DUPLICATE, RENAME and DELETE act on the picked card.
+
+1044
+01:00:10,599 --> 01:00:13,099
+Strip unchanged: picking alone plays nothing.
+
+1045
+01:00:13,099 --> 01:00:15,366
+STEP 3
+Tap LOAD.
+
+1046
+01:00:15,366 --> 01:00:17,366
+Strip changes at once.
+
+1047
+01:00:17,366 --> 01:00:19,533
+STEP 4
+Tap SHOW.
+
+1048
+01:00:19,533 --> 01:00:23,266
+The clock has counted up from 0:00 since LOAD.
+
+1049
+01:00:23,266 --> 01:00:27,833
+As the card said, 3 lanes: one per third of the strip.
+
+1050
+01:00:27,833 --> 01:00:30,599
+Each third plays the block under the playhead.
+
+1051
+01:00:30,599 --> 01:00:32,799
+STEP 5
+Tap the ruler at 18 s.
+
+1052
+01:00:32,799 --> 01:00:36,766
+At 20 s Left turns from fire to ocean blue.
+
+1053
+01:00:36,766 --> 01:00:41,766
+At 25 s Right turns to white twinkles.
+
+1054
+01:00:41,766 --> 01:00:45,799
+Each lane changes on its own, on its own stretch of LEDs.
+
+1055
+01:00:45,799 --> 01:00:48,099
+STEP 6
+Tap SHOWS.
+
+1056
+01:00:48,099 --> 01:00:50,266
+STEP 7
+Tap Warm lamp.
+
+1057
+01:00:50,266 --> 01:00:52,433
+STEP 8
+Tap LOAD.
+
+1058
+01:00:52,433 --> 01:00:54,599
+STEP 9
+Tap SHOW.
+
+1059
+01:00:54,599 --> 01:00:59,333
+Warm lamp is back: one block on the ALL lane, the whole strip.
+
+1060
+01:00:59,333 --> 01:01:04,633
+Use LOAD to switch the room: a steady lamp for reading, a show for guests.
+
+1061
+01:01:04,633 --> 01:01:09,266
+Recap: pick a card, tap LOAD; it plays from 0:00.
+
+1062
+01:01:09,266 --> 01:01:12,066
+Next: 13b, the four ready-made shows.
+
+1063
+01:01:14,866 --> 01:01:18,666
+Four shows come ready-made: play them, copy them, change them.
+
+1064
+01:01:18,666 --> 01:01:22,566
+Amber label: Studio is dimming the strip to protect the supply.
+
+1065
+01:01:22,566 --> 01:01:25,866
+Warm lamp plays at first start: one steady block.
+
+1066
+01:01:25,866 --> 01:01:29,599
+It sits on the ALL lane, which covers every LED.
+
+1067
+01:01:29,599 --> 01:01:31,766
+Use it as a plain lamp.
+
+1068
+01:01:31,766 --> 01:01:34,066
+STEP 1
+Tap SHOWS.
+
+1069
+01:01:34,066 --> 01:01:36,299
+STEP 2
+Tap Three zones.
+
+1070
+01:01:36,299 --> 01:01:38,466
+STEP 3
+Tap LOAD.
+
+1071
+01:01:38,466 --> 01:01:40,633
+STEP 4
+Tap SHOW.
+
+1072
+01:01:40,633 --> 01:01:43,933
+Three zones: one lane per third of the strip.
+
+1073
+01:01:43,933 --> 01:01:46,199
+Fire, rainbow and a blue chase.
+
+1074
+01:01:46,199 --> 01:01:51,266
+At 20 s and 25 s the outer thirds change: video 13a.
+
+1075
+01:01:51,266 --> 01:01:53,566
+STEP 5
+Tap SHOWS.
+
+1076
+01:01:53,566 --> 01:01:55,899
+STEP 6
+Tap Ocean drift.
+
+1077
+01:01:55,899 --> 01:01:58,133
+STEP 7
+Tap LOAD.
+
+1078
+01:01:58,133 --> 01:02:00,299
+STEP 8
+Tap SHOW.
+
+1079
+01:02:00,299 --> 01:02:04,599
+Ocean drift: ocean blues on the whole strip, all 40 s.
+
+1080
+01:02:04,599 --> 01:02:08,699
+An ALL lane block plays from 20 to 30 s.
+
+1081
+01:02:08,699 --> 01:02:10,899
+STEP 9
+Tap the ruler at 17 s.
+
+1082
+01:02:10,899 --> 01:02:16,366
+At 20 s the blues fade into white twinkles on black.
+
+1083
+01:02:16,366 --> 01:02:19,666
+The ALL lane paints last, over every other lane.
+
+1084
+01:02:19,666 --> 01:02:25,366
+At 30 s they fade out and the blues return.
+
+1085
+01:02:25,366 --> 01:02:27,666
+STEP 10
+Tap SHOWS.
+
+1086
+01:02:27,666 --> 01:02:30,099
+STEP 11
+Tap Ember to twinkle.
+
+1087
+01:02:30,099 --> 01:02:32,433
+STEP 12
+Tap LOAD.
+
+1088
+01:02:32,433 --> 01:02:34,599
+STEP 13
+Tap SHOW.
+
+1089
+01:02:34,599 --> 01:02:38,399
+Ember to twinkle: two lanes, one per half, both fire.
+
+1090
+01:02:38,399 --> 01:02:40,599
+STEP 14
+Tap the ruler at 17 s.
+
+1091
+01:02:40,599 --> 01:02:46,066
+At 20 s both halves fade into warm twinkles.
+
+1092
+01:02:46,066 --> 01:02:50,399
+Each block's FADE (video 9a) sets that 2 s blend.
+
+1093
+01:02:50,399 --> 01:02:54,233
+STEP 15
+Tap the ruler at 38 s.
+
+1094
+01:02:54,233 --> 01:02:58,133
+At 40 s the show loops: the fire fades back.
+
+1095
+01:02:58,133 --> 01:03:02,133
+Start from the closest one: copy it, then change the copy.
+
+1096
+01:03:02,133 --> 01:03:06,866
+Recap: four 40 s shows that loop; edit them like your own.
+
+1097
+01:03:06,866 --> 01:03:09,699
+Next: 13c, NEW and RENAME.
+
+1098
+01:03:12,499 --> 01:03:17,566
+NEW starts an empty show; RENAME names a show so you can find it.
+
+1099
+01:03:17,566 --> 01:03:19,866
+STEP 1
+Tap SHOWS.
+
+1100
+01:03:19,866 --> 01:03:22,099
+STEP 2
+Tap NEW.
+
+1101
+01:03:22,099 --> 01:03:25,899
+A fifth card, Show 5, made and loaded: blue.
+
+1102
+01:03:25,899 --> 01:03:28,899
+Strip goes dark: the new show is empty.
+
+1103
+01:03:28,899 --> 01:03:31,166
+STEP 3
+Tap SHOW.
+
+1104
+01:03:31,166 --> 01:03:33,832
+One lane, Main, over the whole strip.
+
+1105
+01:03:33,832 --> 01:03:36,699
+No blocks yet, and 40 s long.
+
+1106
+01:03:36,699 --> 01:03:40,732
+Use NEW to build a show from scratch: video 14a.
+
+1107
+01:03:40,732 --> 01:03:43,032
+STEP 4
+Tap SHOWS.
+
+1108
+01:03:43,032 --> 01:03:45,532
+STEP 5
+Tap RENAME.
+
+1109
+01:03:45,532 --> 01:03:48,299
+The keyboard opens on the picked show's name.
+
+1110
+01:03:48,299 --> 01:03:50,532
+STEP 6
+Tap CLEAR.
+
+1111
+01:03:50,532 --> 01:03:53,132
+CLEAR empties the box in one tap.
+
+1112
+01:03:53,132 --> 01:04:08,999
+STEP 7
+Type Saturday night back garden.
+
+1113
+01:04:08,999 --> 01:04:12,699
+Full at 24 characters: "gard", no "en".
+
+1114
+01:04:12,699 --> 01:04:15,032
+STEP 8
+Tap DONE.
+
+1115
+01:04:15,032 --> 01:04:17,799
+The card now reads Saturday night back gard.
+
+1116
+01:04:17,799 --> 01:04:19,766
+STEP 9
+Tap DUPLICATE.
+
+1117
+01:04:19,766 --> 01:04:24,432
+The copy is cut to 24 characters too: two cards, one name.
+
+1118
+01:04:24,432 --> 01:04:26,666
+STEP 10
+Tap RENAME.
+
+1119
+01:04:26,666 --> 01:04:30,732
+STEP 11
+Tap backspace ten times.
+
+1120
+01:04:30,732 --> 01:04:33,066
+STEP 12
+Tap DONE.
+
+1121
+01:04:33,066 --> 01:04:35,232
+The copy now reads Saturday night.
+
+1122
+01:04:35,232 --> 01:04:37,466
+STEP 13
+Tap RENAME.
+
+1123
+01:04:37,466 --> 01:04:40,599
+STEP 14
+Type oops.
+
+1124
+01:04:40,599 --> 01:04:42,599
+The box reads "Saturday nightoops".
+
+1125
+01:04:42,599 --> 01:04:45,032
+STEP 15
+Tap CANCEL.
+
+1126
+01:04:45,032 --> 01:04:47,066
+CANCEL keeps the old name.
+
+1127
+01:04:47,066 --> 01:04:49,299
+STEP 16
+Tap RENAME.
+
+1128
+01:04:49,299 --> 01:04:51,532
+STEP 17
+Tap CLEAR.
+
+1129
+01:04:51,532 --> 01:04:53,732
+STEP 18
+Tap DONE.
+
+1130
+01:04:53,732 --> 01:04:57,032
+An empty name is ignored: the old one stays.
+
+1131
+01:04:57,032 --> 01:05:02,066
+Recap: NEW makes and loads an empty show; RENAME names the picked card.
+
+1132
+01:05:02,066 --> 01:05:04,966
+Next: 13d, DUPLICATE and DELETE.
+
+1133
+01:05:07,766 --> 01:05:12,066
+DUPLICATE copies a show to change safely. DELETE removes one for good.
+
+1134
+01:05:12,066 --> 01:05:14,366
+STEP 1
+Tap SHOWS.
+
+1135
+01:05:14,366 --> 01:05:16,533
+Three zones is loaded and picked.
+
+1136
+01:05:16,533 --> 01:05:18,899
+STEP 2
+Tap DUPLICATE.
+
+1137
+01:05:18,899 --> 01:05:23,766
+New card: Three zones copy, the same 3 lanes and 5 blocks.
+
+1138
+01:05:23,766 --> 01:05:27,166
+Picked, not loaded: the strip still plays Three zones.
+
+1139
+01:05:27,166 --> 01:05:29,399
+STEP 3
+Tap LOAD.
+
+1140
+01:05:29,399 --> 01:05:31,566
+STEP 4
+Tap SHOW.
+
+1141
+01:05:31,566 --> 01:05:34,866
+Now change the copy: its middle rainbow becomes fire.
+
+1142
+01:05:34,866 --> 01:05:37,033
+STEP 5
+Tap the Rainbow block.
+
+1143
+01:05:37,033 --> 01:05:39,266
+STEP 6
+Tap Fire.
+
+1144
+01:05:39,266 --> 01:05:42,633
+The middle third burns, in the copy only.
+
+1145
+01:05:42,633 --> 01:05:44,933
+STEP 7
+Tap SHOWS.
+
+1146
+01:05:44,933 --> 01:05:47,166
+STEP 8
+Tap Three zones.
+
+1147
+01:05:47,166 --> 01:05:49,333
+STEP 9
+Tap LOAD.
+
+1148
+01:05:49,333 --> 01:05:51,499
+STEP 10
+Tap SHOW.
+
+1149
+01:05:51,499 --> 01:05:53,499
+The original keeps its rainbow.
+
+1150
+01:05:53,499 --> 01:05:57,099
+Copy a show before big changes; the original stays safe.
+
+1151
+01:05:57,099 --> 01:05:59,399
+STEP 11
+Tap SHOWS.
+
+1152
+01:05:59,399 --> 01:06:01,833
+STEP 12
+Tap Three zones copy.
+
+1153
+01:06:01,833 --> 01:06:03,699
+STEP 13
+Tap DELETE once.
+
+1154
+01:06:03,699 --> 01:06:05,733
+DELETE turns red and asks.
+
+1155
+01:06:05,733 --> 01:06:10,633
+No second tap within 3 s: it turns grey, nothing deleted.
+
+1156
+01:06:10,633 --> 01:06:12,633
+STEP 14
+Tap DELETE once.
+
+1157
+01:06:12,633 --> 01:06:14,666
+STEP 15
+Tap Three zones.
+
+1158
+01:06:14,666 --> 01:06:16,799
+STEP 16
+Tap DELETE.
+
+1159
+01:06:16,799 --> 01:06:19,499
+Nothing deleted: it asks about Three zones.
+
+1160
+01:06:19,499 --> 01:06:21,799
+STEP 17
+Tap Three zones copy.
+
+1161
+01:06:21,799 --> 01:06:24,866
+STEP 18
+Tap DELETE twice.
+
+1162
+01:06:24,866 --> 01:06:28,599
+The copy is gone, file and all. There is no undo.
+
+1163
+01:06:28,599 --> 01:06:32,033
+The outline is back on the loaded show, Three zones.
+
+1164
+01:06:32,033 --> 01:06:35,233
+STEP 19
+Tap DELETE twice.
+
+1165
+01:06:35,233 --> 01:06:38,199
+The first card, Warm lamp, loads at once.
+
+1166
+01:06:38,199 --> 01:06:40,966
+Studio always keeps a show on the strip.
+
+1167
+01:06:40,966 --> 01:06:45,133
+Three zones is gone for good: a ready-made show never comes back.
+
+1168
+01:06:45,133 --> 01:06:47,833
+Use DELETE to clear out old experiments.
+
+1169
+01:06:47,833 --> 01:06:53,233
+Recap: DUPLICATE makes a separate copy; DELETE takes two taps within 3 s.
+
+1170
+01:06:53,233 --> 01:06:57,233
+Next: 13e, the 24-show limit and the last show.
+
+1171
+01:07:00,033 --> 01:07:04,366
+The library holds 24 shows at most, and always at least one.
+
+1172
+01:07:04,366 --> 01:07:06,666
+STEP 1
+Tap SHOWS.
+
+1173
+01:07:06,666 --> 01:07:09,100
+Four cards; room for 24.
+
+1174
+01:07:09,100 --> 01:07:19,933
+STEP 2
+Tap NEW 20 times.
+
+1175
+01:07:19,933 --> 01:07:22,633
+24 cards: the library is full.
+
+1176
+01:07:22,633 --> 01:07:26,533
+Each NEW loaded its empty show, so the strip is dark.
+
+1177
+01:07:26,533 --> 01:07:28,300
+STEP 3
+Tap NEW.
+
+1178
+01:07:28,300 --> 01:07:30,433
+Refused: no 25th show.
+
+1179
+01:07:30,433 --> 01:07:32,200
+STEP 4
+Tap DUPLICATE.
+
+1180
+01:07:32,200 --> 01:07:34,900
+Refused too: a copy is a show.
+
+1181
+01:07:34,900 --> 01:07:37,366
+"The desk" in these messages means Studio.
+
+1182
+01:07:37,366 --> 01:07:41,066
+To make room, delete a show: here the picked one.
+
+1183
+01:07:41,066 --> 01:07:45,933
+STEP 5
+Tap DELETE twice.
+
+1184
+01:07:45,933 --> 01:07:49,866
+Gone. It was loaded, so the first card, Warm lamp, loads.
+
+1185
+01:07:49,866 --> 01:07:51,933
+STEP 6
+Tap NEW.
+
+1186
+01:07:51,933 --> 01:07:53,933
+Room again: NEW works.
+
+1187
+01:07:53,933 --> 01:07:57,633
+Cut: every show but Warm lamp deleted, two taps each.
+
+1188
+01:07:57,633 --> 01:07:59,800
+Deleted ready-made shows never come back.
+
+1189
+01:07:59,800 --> 01:08:01,800
+STEP 7
+Tap DELETE.
+
+1190
+01:08:01,800 --> 01:08:03,933
+Refused: the last show stays.
+
+1191
+01:08:03,933 --> 01:08:06,966
+So the strip always has a show to play.
+
+1192
+01:08:06,966 --> 01:08:12,233
+Recap: NEW and DUPLICATE stop at 24 shows; DELETE stops at one.
+
+1193
+01:08:12,233 --> 01:08:15,333
+Next: 14a, building a show from nothing.
+
+1194
+01:08:18,133 --> 01:08:22,166
+Four parts take one show from empty to finished, all by finger.
+
+1195
+01:08:22,166 --> 01:08:24,466
+STEP 1
+Tap SHOWS.
+
+1196
+01:08:24,466 --> 01:08:26,700
+STEP 2
+Tap NEW.
+
+1197
+01:08:26,700 --> 01:08:29,500
+A new card, loaded: it is blue.
+
+1198
+01:08:29,500 --> 01:08:31,766
+Empty, so the strip goes dark.
+
+1199
+01:08:31,766 --> 01:08:33,900
+STEP 3
+Tap RENAME.
+
+1200
+01:08:33,900 --> 01:08:35,966
+STEP 4
+Tap clear.
+
+1201
+01:08:35,966 --> 01:08:44,500
+STEP 5
+Type Sunset porch.
+
+1202
+01:08:44,500 --> 01:08:46,700
+STEP 6
+Tap DONE.
+
+1203
+01:08:46,700 --> 01:08:48,700
+The card reads Sunset porch.
+
+1204
+01:08:48,700 --> 01:08:52,633
+A lane is a stretch of the strip with its own light.
+
+1205
+01:08:52,633 --> 01:08:55,066
+STEP 7
+Tap SEGMENTS.
+
+1206
+01:08:55,066 --> 01:08:58,033
+One lane, Main, over all 300 LEDs.
+
+1207
+01:08:58,033 --> 01:09:00,233
+STEP 8
+Tap ADD.
+
+1208
+01:09:00,233 --> 01:09:03,933
+No LEDs free, so ADD splits Main, and says so.
+
+1209
+01:09:03,933 --> 01:09:06,400
+Lane 2 gets the right half.
+
+1210
+01:09:06,400 --> 01:09:08,733
+STEP 9
+Tap 1 Main.
+
+1211
+01:09:08,733 --> 01:09:13,466
+Main keeps the left half: START 0, STOP LED 150.
+
+1212
+01:09:13,466 --> 01:09:15,400
+STEP 10
+Tap NAME.
+
+1213
+01:09:15,400 --> 01:09:17,733
+STEP 11
+Tap clear.
+
+1214
+01:09:17,733 --> 01:09:22,000
+STEP 12
+Type Left.
+
+1215
+01:09:22,000 --> 01:09:24,300
+STEP 13
+Tap DONE.
+
+1216
+01:09:24,300 --> 01:09:26,733
+STEP 14
+Tap 2 Lane 2.
+
+1217
+01:09:26,733 --> 01:09:28,666
+STEP 15
+Tap NAME.
+
+1218
+01:09:28,666 --> 01:09:31,000
+STEP 16
+Tap clear.
+
+1219
+01:09:31,000 --> 01:09:35,800
+STEP 17
+Type Right.
+
+1220
+01:09:35,800 --> 01:09:38,100
+STEP 18
+Tap DONE.
+
+1221
+01:09:38,100 --> 01:09:40,800
+Left and Right: one lane per half.
+
+1222
+01:09:40,800 --> 01:09:43,233
+STEP 19
+Tap SHOW.
+
+1223
+01:09:43,233 --> 01:09:45,700
+The timeline has a row per lane.
+
+1224
+01:09:45,700 --> 01:09:49,833
+Still dark: a lane lights only its blocks (video 14b).
+
+1225
+01:09:49,833 --> 01:09:54,066
+Recap: NEW, RENAME, then ADD and NAME on SEGMENTS.
+
+1226
+01:09:54,066 --> 01:09:56,866
+Next: video 14b, the first blocks.
+
+1227
+01:09:59,666 --> 01:10:03,866
+Part 2 of Sunset porch: the Left lane's first two blocks.
+
+1228
+01:10:03,866 --> 01:10:07,166
+One row per lane; time runs left to right.
+
+1229
+01:10:07,166 --> 01:10:09,499
+STEP 1
+Tap STOP.
+
+1230
+01:10:09,499 --> 01:10:11,733
+STEP 2
+Tap the ruler at 0 s.
+
+1231
+01:10:11,733 --> 01:10:16,099
+Stopped: the strip shows the playhead's moment, so edits show at once.
+
+1232
+01:10:16,099 --> 01:10:18,533
+STEP 3
+Tap the Left lane at 0 s.
+
+1233
+01:10:18,533 --> 01:10:23,699
+A block: one effect, here 0 to 10 s. The left half lights.
+
+1234
+01:10:23,699 --> 01:10:28,933
+Its colour drifts: a new Solid starts at middle SPEED.
+
+1235
+01:10:28,933 --> 01:10:33,033
+STEP 4
+Drag SPEED to 0.
+
+1236
+01:10:33,033 --> 01:10:35,033
+The colour holds still.
+
+1237
+01:10:35,033 --> 01:10:38,833
+It is dim, too: on Solid, INTENSITY is brightness.
+
+1238
+01:10:38,833 --> 01:10:42,599
+STEP 5
+Drag INTENSITY to 255.
+
+1239
+01:10:42,599 --> 01:10:44,599
+Full brightness.
+
+1240
+01:10:44,599 --> 01:10:46,733
+STEP 6
+Tap COLOR.
+
+1241
+01:10:46,733 --> 01:10:50,333
+The ring sets the FX colour, the one Solid shows.
+
+1242
+01:10:50,333 --> 01:10:52,433
+STEP 7
+Tap the red of the ring.
+
+1243
+01:10:52,433 --> 01:10:54,433
+The left half glows red.
+
+1244
+01:10:54,433 --> 01:10:57,166
+STEP 8
+Tap the Left lane at 10 s.
+
+1245
+01:10:57,166 --> 01:11:00,333
+A second block, 10 to 20 s.
+
+1246
+01:11:00,333 --> 01:11:02,566
+STEP 9
+Tap the ruler at 15 s.
+
+1247
+01:11:02,566 --> 01:11:05,566
+Playhead inside it: it plays the new block.
+
+1248
+01:11:05,566 --> 01:11:07,833
+STEP 10
+Tap EFFECT.
+
+1249
+01:11:07,833 --> 01:11:09,899
+STEP 11
+Tap Gradient.
+
+1250
+01:11:09,899 --> 01:11:12,933
+Gradient blends the block's three colours along the lane.
+
+1251
+01:11:12,933 --> 01:11:15,066
+STEP 12
+Tap Sunset.
+
+1252
+01:11:15,066 --> 01:11:18,766
+A palette: a ready-made set of colours.
+
+1253
+01:11:18,766 --> 01:11:22,399
+STEP 13
+Drag FADE to 2 s.
+
+1254
+01:11:22,399 --> 01:11:26,133
+FADE: the time to blend in from what played before.
+
+1255
+01:11:26,133 --> 01:11:28,666
+STEP 14
+Tap the ruler at 7 s.
+
+1256
+01:11:28,666 --> 01:11:30,433
+STEP 15
+Tap PLAY.
+
+1257
+01:11:30,433 --> 01:11:33,099
+Red until 10 s...
+
+1258
+01:11:33,099 --> 01:11:36,433
+...then it melts into the sunset over 2 s.
+
+1259
+01:11:36,433 --> 01:11:38,666
+STEP 16
+Tap STOP.
+
+1260
+01:11:38,666 --> 01:11:43,099
+Recap: tap a lane for a block; the editor sets its look.
+
+1261
+01:11:43,099 --> 01:11:45,899
+Next: video 14c, filling both lanes.
+
+1262
+01:11:48,699 --> 01:11:53,566
+Part 3 of Sunset porch: fire on the left, then the Right lane.
+
+1263
+01:11:53,566 --> 01:11:57,799
+Left so far: red, then a sunset. Stopped at 0:00.
+
+1264
+01:11:57,799 --> 01:12:00,399
+STEP 1
+Tap the Left lane at 20 s.
+
+1265
+01:12:00,399 --> 01:12:03,999
+Labelled Gradient: a new block gets the last effect picked.
+
+1266
+01:12:03,999 --> 01:12:06,266
+STEP 2
+Tap the ruler at 25 s.
+
+1267
+01:12:06,266 --> 01:12:08,599
+STEP 3
+Tap Fire.
+
+1268
+01:12:08,599 --> 01:12:12,899
+The left half burns: Fire makes its own colours.
+
+1269
+01:12:12,899 --> 01:12:16,566
+STEP 4
+Drag FADE to 2 s.
+
+1270
+01:12:16,566 --> 01:12:19,332
+STEP 5
+Tap the Right lane at 0 s.
+
+1271
+01:12:19,332 --> 01:12:21,566
+STEP 6
+Tap the ruler at 5 s.
+
+1272
+01:12:21,566 --> 01:12:24,266
+Fire for now: the last effect picked.
+
+1273
+01:12:24,266 --> 01:12:26,466
+STEP 7
+Tap Twinkle.
+
+1274
+01:12:26,466 --> 01:12:29,866
+Twinkle: random LEDs flash and fade.
+
+1275
+01:12:29,866 --> 01:12:32,866
+Amber label: dimmed to protect the power supply.
+
+1276
+01:12:32,866 --> 01:12:34,999
+STEP 8
+Tap COLOR.
+
+1277
+01:12:34,999 --> 01:12:37,166
+STEP 9
+Tap the blue of the ring.
+
+1278
+01:12:37,166 --> 01:12:41,032
+Blue sparks: Twinkle uses the FX colour.
+
+1279
+01:12:41,032 --> 01:12:43,466
+STEP 10
+Tap the ruler at 12 s.
+
+1280
+01:12:43,466 --> 01:12:47,966
+Right is dark at 12 s: its block ends at 10.
+
+1281
+01:12:47,966 --> 01:12:52,366
+STEP 11
+Drag its right end to 15 s.
+
+1282
+01:12:52,366 --> 01:12:58,166
+Now 0 to 15 s: blue twinkles at 12 s too.
+
+1283
+01:12:58,166 --> 01:13:00,599
+STEP 12
+Tap the Right lane at 15 s.
+
+1284
+01:13:00,599 --> 01:13:02,832
+STEP 13
+Tap the ruler at 20 s.
+
+1285
+01:13:02,832 --> 01:13:05,032
+STEP 14
+Tap EFFECT.
+
+1286
+01:13:05,032 --> 01:13:07,166
+STEP 15
+Tap Rainbow.
+
+1287
+01:13:07,166 --> 01:13:11,032
+A rainbow on the right, beside the fire.
+
+1288
+01:13:11,032 --> 01:13:14,732
+STEP 16
+Drag FADE to 2 s.
+
+1289
+01:13:14,732 --> 01:13:17,132
+STEP 17
+Tap the ruler at 27 s.
+
+1290
+01:13:17,132 --> 01:13:21,332
+After 25 s Right has no block: that half is dark.
+
+1291
+01:13:21,332 --> 01:13:25,432
+Recap: each block has its own effect, colour, length and fade.
+
+1292
+01:13:25,432 --> 01:13:28,699
+Next: video 14d, the length and PLAY.
+
+1293
+01:13:31,499 --> 01:13:35,499
+Last part of Sunset porch: set its length, then watch it.
+
+1294
+01:13:35,499 --> 01:13:39,066
+Left: red, sunset, fire. Right: blue twinkles, rainbow.
+
+1295
+01:13:39,066 --> 01:13:43,266
+The blocks end at 30 s; the show runs 40.
+
+1296
+01:13:43,266 --> 01:13:46,666
+STEP 1
+Tap -5s twice.
+
+1297
+01:13:46,666 --> 01:13:50,032
+Now 30 s: the timeline stretches to fit.
+
+1298
+01:13:50,032 --> 01:13:52,066
+STEP 2
+Tap -5s again.
+
+1299
+01:13:52,066 --> 01:13:54,199
+Refused: a block ends later.
+
+1300
+01:13:54,199 --> 01:13:57,232
+A show is never shorter than its last block.
+
+1301
+01:13:57,232 --> 01:13:59,766
+STEP 3
+Tap the ruler at 0 s.
+
+1302
+01:13:59,766 --> 01:14:01,499
+STEP 4
+Tap PLAY.
+
+1303
+01:14:01,499 --> 01:14:05,766
+Red on the left, blue twinkles on the right.
+
+1304
+01:14:05,766 --> 01:14:10,666
+Amber label: dimmed to protect the power supply.
+
+1305
+01:14:10,666 --> 01:14:14,266
+At 10 s red melts into the sunset.
+
+1306
+01:14:14,266 --> 01:14:19,866
+At 15 s the twinkles fade into a rainbow.
+
+1307
+01:14:19,866 --> 01:14:24,466
+At 20 s the sunset turns to fire.
+
+1308
+01:14:24,466 --> 01:14:29,466
+At 25 s the rainbow fades: the right half goes dark.
+
+1309
+01:14:29,466 --> 01:14:32,866
+At 30 s the show loops to the start.
+
+1310
+01:14:32,866 --> 01:14:37,732
+Recap: NEW, two lanes, blocks with looks and fades, the length, PLAY.
+
+1311
+01:14:37,732 --> 01:14:40,266
+Next: video 15a, leaving Studio.
+
+1312
+01:14:43,066 --> 01:14:46,399
+Two ways out of Studio. Both save your work first.
+
+1313
+01:14:46,399 --> 01:14:48,599
+STEP 1
+Tap the Fire block.
+
+1314
+01:14:48,599 --> 01:14:50,799
+STEP 2
+Tap Plasma.
+
+1315
+01:14:50,799 --> 01:14:52,999
+STEP 3
+Tap DONE.
+
+1316
+01:14:52,999 --> 01:14:56,999
+A change to keep: Plasma on the left, where Fire was.
+
+1317
+01:14:56,999 --> 01:15:00,599
+CONSOLES opens the list of consoles, to run another program.
+
+1318
+01:15:00,599 --> 01:15:04,633
+It acts on release, only if the finger is still on it.
+
+1319
+01:15:04,633 --> 01:15:09,199
+STEP 4
+Press CONSOLES, slide off, let go.
+
+1320
+01:15:09,199 --> 01:15:12,199
+Nothing happens: a stray swipe never leaves Studio.
+
+1321
+01:15:12,199 --> 01:15:15,933
+This corner square belongs to the system menu, not to Studio.
+
+1322
+01:15:15,933 --> 01:15:20,699
+Four quick taps in it open the menu: at most 1.5 s apart.
+
+1323
+01:15:20,699 --> 01:15:26,666
+STEP 5
+Tap it three times, pause, tap once.
+
+1324
+01:15:26,666 --> 01:15:29,666
+No menu: the pause started the count again.
+
+1325
+01:15:29,666 --> 01:15:34,899
+STEP 6
+Tap it three times, then once outside it.
+
+1326
+01:15:34,899 --> 01:15:38,799
+No menu: a tap anywhere else starts the count again too.
+
+1327
+01:15:38,799 --> 01:15:41,966
+STEP 7
+Tap it four times, quickly.
+
+1328
+01:15:41,966 --> 01:15:44,533
+Studio saves, blanks the strip and closes.
+
+1329
+01:15:44,533 --> 01:15:49,099
+The system menu opens; this computer has none, so the screen stays black.
+
+1330
+01:15:49,099 --> 01:15:53,533
+Leave the system menu: Studio starts again. Kept: Plasma on the left.
+
+1331
+01:15:53,533 --> 01:15:55,933
+STEP 8
+Tap CONSOLES.
+
+1332
+01:15:55,933 --> 01:15:58,499
+Studio saves, blanks the strip and closes.
+
+1333
+01:15:58,499 --> 01:16:02,666
+The console list opens; the next console starts on a cleared strip.
+
+1334
+01:16:02,666 --> 01:16:06,499
+Recap: CONSOLES or four corner taps leave Studio, saving first.
+
+1335
+01:16:06,499 --> 01:16:09,699
+Next: 15b, automatic saving and power cuts.
+
+1336
+01:16:12,499 --> 01:16:15,799
+No save button: Studio saves each change by itself.
+
+1337
+01:16:15,799 --> 01:16:20,032
+It writes to the memory card half a second after your finger lifts.
+
+1338
+01:16:20,032 --> 01:16:24,366
+A power cut leaves the old file or the new one, never half.
+
+1339
+01:16:24,366 --> 01:16:26,699
+STEP 1
+Tap STOP.
+
+1340
+01:16:26,699 --> 01:16:30,799
+STEP 2
+Drag BRIGHTNESS to the middle.
+
+1341
+01:16:30,799 --> 01:16:33,199
+STEP 3
+Tap +5s.
+
+1342
+01:16:33,199 --> 01:16:35,599
+STEP 4
+Tap the Fire block.
+
+1343
+01:16:35,599 --> 01:16:37,832
+STEP 5
+Tap Plasma.
+
+1344
+01:16:37,832 --> 01:16:40,266
+STEP 6
+Tap SEGMENTS.
+
+1345
+01:16:40,266 --> 01:16:42,366
+STEP 7
+Tap the Right lane.
+
+1346
+01:16:42,366 --> 01:16:46,866
+Stopped, dimmer, 45 s, Plasma on the left: all saved already.
+
+1347
+01:16:46,866 --> 01:16:49,866
+Stopped means the playhead; the effects still move.
+
+1348
+01:16:49,866 --> 01:16:55,232
+Now the power is cut, with no warning.
+
+1349
+01:16:55,232 --> 01:16:57,366
+Power back: Studio starts again.
+
+1350
+01:16:57,366 --> 01:17:00,466
+Kept: the show, and that it was stopped.
+
+1351
+01:17:00,466 --> 01:17:03,832
+Kept: the brightness and the 45 s length.
+
+1352
+01:17:03,832 --> 01:17:06,232
+Kept: Plasma on the first block.
+
+1353
+01:17:06,232 --> 01:17:09,499
+Not kept: the playhead starts at 0:00.
+
+1354
+01:17:09,499 --> 01:17:13,332
+Not kept: the page and selection. It opens on SHOW.
+
+1355
+01:17:13,332 --> 01:17:16,066
+STEP 8
+Tap ON.
+
+1356
+01:17:16,066 --> 01:17:21,899
+Now the power is cut while the strip is off.
+
+1357
+01:17:21,899 --> 01:17:24,466
+Kept: OFF. The strip stays dark.
+
+1358
+01:17:24,466 --> 01:17:26,999
+STEP 9
+Tap OFF.
+
+1359
+01:17:26,999 --> 01:17:30,432
+Back at 120, the level from before the cut.
+
+1360
+01:17:30,432 --> 01:17:33,066
+STEP 10
+Slide BRIGHTNESS right and keep the finger down.
+
+1361
+01:17:33,066 --> 01:17:36,166
+242, finger still down: not saved yet.
+
+1362
+01:17:36,166 --> 01:17:38,666
+The power is cut before the finger lifts.
+
+1363
+01:17:38,666 --> 01:17:43,432
+After the cut: 120. A change with the finger down can be lost.
+
+1364
+01:17:43,432 --> 01:17:45,732
+STEP 11
+Tap SHOWS.
+
+1365
+01:17:45,732 --> 01:17:48,866
+All four shows are back, in the same order.
+
+1366
+01:17:48,866 --> 01:17:53,799
+Leaving with CONSOLES or the corner saves on the way out: video 15a.
+
+1367
+01:17:53,799 --> 01:17:59,666
+Recap: Studio saves once your finger lifts; after a cut the playhead starts at 0:00.
+
+1368
+01:17:59,666 --> 01:18:03,032
+Next: 15c, limits: show length and lanes.
+
+1369
+01:18:05,832 --> 01:18:09,565
+When Studio refuses, a short message near the bottom says why.
+
+1370
+01:18:09,565 --> 01:18:14,465
+Show length: 5 s to 10 minutes, in 5 s steps.
+
+1371
+01:18:14,465 --> 01:18:16,765
+STEP 1
+Tap +5s.
+
+1372
+01:18:16,765 --> 01:18:20,965
+Now 45 s; the blocks still end at 40 s.
+
+1373
+01:18:20,965 --> 01:18:23,732
+STEP 2
+Tap the ruler at 40 s.
+
+1374
+01:18:23,732 --> 01:18:28,232
+No block from 40 to 45 s: the strip goes dark.
+
+1375
+01:18:28,232 --> 01:18:30,499
+STEP 3
+Tap -5s.
+
+1376
+01:18:30,499 --> 01:18:32,499
+40 s again.
+
+1377
+01:18:32,499 --> 01:18:34,565
+STEP 4
+Tap -5s again.
+
+1378
+01:18:34,565 --> 01:18:36,999
+Refused: blocks reach 40 s.
+
+1379
+01:18:36,999 --> 01:18:40,765
+Lanes, stretches of the strip: one to six per show.
+
+1380
+01:18:40,765 --> 01:18:43,099
+STEP 5
+Tap SEGMENTS.
+
+1381
+01:18:43,099 --> 01:18:44,865
+STEP 6
+Tap ADD.
+
+1382
+01:18:44,865 --> 01:18:47,332
+Lane 4 got half of Left.
+
+1383
+01:18:47,332 --> 01:18:50,932
+No LEDs were free, so ADD split the selected lane.
+
+1384
+01:18:50,932 --> 01:18:54,365
+It has no blocks yet, so that half goes dark.
+
+1385
+01:18:54,365 --> 01:18:57,899
+STEP 7
+Tap ADD twice more.
+
+1386
+01:18:57,899 --> 01:19:03,565
+Six lanes: 4, 5 and 6 each cut from the one before.
+
+1387
+01:19:03,565 --> 01:19:05,532
+STEP 8
+Tap ADD once more.
+
+1388
+01:19:05,532 --> 01:19:07,932
+Refused: six lanes is the limit.
+
+1389
+01:19:07,932 --> 01:19:13,265
+DEL asks first: one tap turns it red, a second within 3 s deletes.
+
+1390
+01:19:13,265 --> 01:19:15,899
+STEP 9
+Tap DEL.
+
+1391
+01:19:15,899 --> 01:19:17,932
+STEP 10
+Tap DEL again.
+
+1392
+01:19:17,932 --> 01:19:20,932
+Lane 6 is gone: five lanes left.
+
+1393
+01:19:20,932 --> 01:19:23,232
+STEP 11
+Tap SHOWS.
+
+1394
+01:19:23,232 --> 01:19:25,465
+STEP 12
+Tap NEW.
+
+1395
+01:19:25,465 --> 01:19:27,732
+STEP 13
+Tap SHOW.
+
+1396
+01:19:27,732 --> 01:19:31,532
+A new show: one lane, no blocks, 40 s.
+
+1397
+01:19:31,532 --> 01:19:35,565
+STEP 14
+Tap -5s seven times.
+
+1398
+01:19:35,565 --> 01:19:37,999
+5 s: the shortest show.
+
+1399
+01:19:37,999 --> 01:19:40,365
+STEP 15
+Tap -5s again.
+
+1400
+01:19:40,365 --> 01:19:45,832
+Still 5 s, and no message. 600 s works the same: video 4b.
+
+1401
+01:19:45,832 --> 01:19:48,165
+STEP 16
+Tap SEGMENTS.
+
+1402
+01:19:48,165 --> 01:19:49,999
+STEP 17
+Tap DEL.
+
+1403
+01:19:49,999 --> 01:19:52,132
+Refused: one lane at least.
+
+1404
+01:19:52,132 --> 01:19:58,732
+Recap: 5 s to 10 minutes, never before the last block; 1 to 6 lanes.
+
+1405
+01:19:58,732 --> 01:20:01,799
+Next: 15d, limits: blocks and shows.
+
+1406
+01:20:04,599 --> 01:20:09,532
+A show holds at most 64 blocks, each at least 1 s long.
+
+1407
+01:20:09,532 --> 01:20:12,832
+This one is full: three lanes of short blocks.
+
+1408
+01:20:12,832 --> 01:20:14,799
+STEP 1
+Tap empty track.
+
+1409
+01:20:14,799 --> 01:20:17,499
+Refused: the show has 64 blocks.
+
+1410
+01:20:17,499 --> 01:20:19,732
+STEP 2
+Tap the first short block.
+
+1411
+01:20:19,732 --> 01:20:21,866
+STEP 3
+Tap DUP.
+
+1412
+01:20:21,866 --> 01:20:23,999
+Refused too: the same limit.
+
+1413
+01:20:23,999 --> 01:20:27,499
+STEP 4
+Tap DELETE twice.
+
+1414
+01:20:27,499 --> 01:20:30,199
+63 blocks: room for one more.
+
+1415
+01:20:30,199 --> 01:20:32,099
+STEP 5
+Tap the half-second gap.
+
+1416
+01:20:32,099 --> 01:20:34,532
+Refused: gap under 1 s.
+
+1417
+01:20:34,532 --> 01:20:36,799
+STEP 6
+Tap the long empty stretch.
+
+1418
+01:20:36,799 --> 01:20:41,099
+A new block, up to 10 s long: 64 again.
+
+1419
+01:20:41,099 --> 01:20:43,432
+STEP 7
+Tap DONE.
+
+1420
+01:20:43,432 --> 01:20:47,032
+Cut: empty shows added until the library holds 24.
+
+1421
+01:20:47,032 --> 01:20:49,466
+STEP 8
+Tap SHOWS.
+
+1422
+01:20:49,466 --> 01:20:51,399
+STEP 9
+Tap NEW.
+
+1423
+01:20:51,399 --> 01:20:54,099
+Refused: 24 shows is the limit.
+
+1424
+01:20:54,099 --> 01:20:58,599
+This card shows the 64 blocks. More on shows: video 13e.
+
+1425
+01:20:58,599 --> 01:21:03,166
+Names of shows and lanes stop at 24 characters: video 13c.
+
+1426
+01:21:03,166 --> 01:21:09,199
+Recap: 64 blocks a show, each 1 s or more; 24 shows at most.
+
+1427
+01:21:09,199 --> 01:21:11,966
+That is the end of the Studio series.

@@ -1,0 +1,1422 @@
+1
+00:00:02,800 --> 00:00:06,900
+The System menu sets up the kiosk itself: network, sound, power.
+
+2
+00:00:06,900 --> 00:00:10,600
+From Studio and most consoles: four quick taps, top left.
+
+3
+00:00:10,600 --> 00:00:13,700
+STEP 1
+Tap the corner four times, quickly.
+
+4
+00:00:13,700 --> 00:00:16,467
+The System menu opens in Studio's place.
+
+5
+00:00:16,467 --> 00:00:19,467
+It drives no LEDs: the strip stays dark.
+
+6
+00:00:19,467 --> 00:00:22,200
+WI-FI and BLUETOOTH: the connections.
+
+7
+00:00:22,200 --> 00:00:24,467
+PASSWORD: the Pi's login password.
+
+8
+00:00:24,467 --> 00:00:27,633
+LEDS: strip length and supply for two consoles.
+
+9
+00:00:27,633 --> 00:00:30,733
+SCREEN + VOLUME: screen brightness and sound.
+
+10
+00:00:30,733 --> 00:00:33,000
+GAMES: start a retro game.
+
+11
+00:00:33,000 --> 00:00:35,567
+VERSION: which software the kiosk runs.
+
+12
+00:00:35,567 --> 00:00:38,433
+OLD APP: the earlier LED program.
+
+13
+00:00:38,433 --> 00:00:41,100
+POWER: restart, reboot or switch off.
+
+14
+00:00:41,100 --> 00:00:43,267
+STEP 2
+Tap SCREEN + VOLUME.
+
+15
+00:00:43,267 --> 00:00:45,433
+Each tile opens its own screen.
+
+16
+00:00:45,433 --> 00:00:47,833
+STEP 3
+Tap BACK.
+
+17
+00:00:47,833 --> 00:00:49,867
+BACK returns to the tiles.
+
+18
+00:00:49,867 --> 00:00:53,367
+EXIT leaves the menu for the console you came from.
+
+19
+00:00:53,367 --> 00:00:55,100
+STEP 4
+Tap EXIT TO STUDIO.
+
+20
+00:00:55,100 --> 00:00:58,167
+Studio comes back, with its saved work.
+
+21
+00:00:58,167 --> 00:01:03,133
+Recap: corner taps open it, tiles lead in, BACK and EXIT lead out.
+
+22
+00:01:03,133 --> 00:01:05,367
+Next: video 2a, Wi-Fi.
+
+23
+00:01:08,167 --> 00:01:12,200
+Wi-Fi joins the kiosk to a network, for the remote and updates.
+
+24
+00:01:12,200 --> 00:01:14,334
+STEP 1
+Tap WI-FI.
+
+25
+00:01:14,334 --> 00:01:16,800
+It scans for networks as it opens.
+
+26
+00:01:16,800 --> 00:01:21,167
+Networks, names and addresses here are invented; the label shows each command.
+
+27
+00:01:21,167 --> 00:01:23,967
+Green: joined to HomeNet, at this address.
+
+28
+00:01:23,967 --> 00:01:26,600
+The joined network first, then the strongest.
+
+29
+00:01:26,600 --> 00:01:28,867
+LOCK: it needs a password.
+
+30
+00:01:28,867 --> 00:01:31,434
+Signal, in bars out of 4.
+
+31
+00:01:31,434 --> 00:01:33,800
+SAVED: networks the Pi remembers.
+
+32
+00:01:33,800 --> 00:01:36,000
+STEP 2
+Tap SCAN.
+
+33
+00:01:36,000 --> 00:01:38,900
+The heading reads SCANNING until it is done.
+
+34
+00:01:38,900 --> 00:01:41,100
+STEP 3
+Tap SCAN again meanwhile.
+
+35
+00:01:41,100 --> 00:01:45,800
+Ignored while a scan runs: no message, no second scan.
+
+36
+00:01:45,800 --> 00:01:48,834
+A network that came in range since shows up.
+
+37
+00:01:48,834 --> 00:01:50,867
+STEP 4
+Tap HomeNet.
+
+38
+00:01:50,867 --> 00:01:53,000
+Already joined: nothing to do.
+
+39
+00:01:53,000 --> 00:01:54,834
+STEP 5
+Tap Cafe Free WiFi.
+
+40
+00:01:54,834 --> 00:01:56,667
+STEP 6
+Tap another one at once.
+
+41
+00:01:56,667 --> 00:01:59,067
+Refused: one job at a time.
+
+42
+00:01:59,067 --> 00:02:03,134
+Meanwhile the first join carries on.
+
+43
+00:02:03,134 --> 00:02:06,567
+Joined with no password asked: Cafe has no LOCK.
+
+44
+00:02:06,567 --> 00:02:09,800
+CONNECTED moves to it, and it joins SAVED.
+
+45
+00:02:09,800 --> 00:02:13,234
+Use it when the kiosk moves, or the router changes.
+
+46
+00:02:13,234 --> 00:02:17,234
+Recap: SCAN looks again; tap a network to join it.
+
+47
+00:02:17,234 --> 00:02:20,334
+Next: video 2b, networks with a password.
+
+48
+00:02:23,134 --> 00:02:25,734
+A network marked LOCK needs its password.
+
+49
+00:02:25,734 --> 00:02:30,167
+STEP 1
+Tap WI-FI.
+
+50
+00:02:30,167 --> 00:02:32,801
+Networks, names and addresses here are invented.
+
+51
+00:02:32,801 --> 00:02:34,967
+STEP 2
+Tap Neighbour Net.
+
+52
+00:02:34,967 --> 00:02:37,534
+A keyboard opens, named for the network.
+
+53
+00:02:37,534 --> 00:02:43,134
+STEP 3
+Type lantern, then tap DONE.
+
+54
+00:02:43,134 --> 00:02:46,901
+Refused: Wi-Fi passwords are 8 to 63 characters.
+
+55
+00:02:46,901 --> 00:02:48,901
+Stars hide what you type.
+
+56
+00:02:48,901 --> 00:02:51,267
+STEP 4
+Tap SHOW.
+
+57
+00:02:51,267 --> 00:02:53,267
+Now it is readable.
+
+58
+00:02:53,267 --> 00:02:55,634
+STEP 5
+Tap HIDE.
+
+59
+00:02:55,634 --> 00:02:57,634
+The stars are back.
+
+60
+00:02:57,634 --> 00:02:59,967
+STEP 6
+Tap CLEAR.
+
+61
+00:02:59,967 --> 00:03:02,534
+The field is empty, in one tap.
+
+62
+00:03:02,534 --> 00:03:04,934
+STEP 7
+Tap CANCEL.
+
+63
+00:03:04,934 --> 00:03:07,734
+Keyboard gone, nothing joined: still on HomeNet.
+
+64
+00:03:07,734 --> 00:03:09,901
+STEP 8
+Tap Neighbour Net.
+
+65
+00:03:09,901 --> 00:03:17,834
+STEP 9
+Type a wrong password.
+
+66
+00:03:17,834 --> 00:03:20,067
+STEP 10
+Tap DONE.
+
+67
+00:03:20,067 --> 00:03:22,867
+It tries.
+
+68
+00:03:22,867 --> 00:03:26,301
+FAILED: wrong password. The Pi's message is cut short.
+
+69
+00:03:26,301 --> 00:03:28,301
+The kiosk stays on HomeNet.
+
+70
+00:03:28,301 --> 00:03:30,467
+STEP 11
+Tap Neighbour Net.
+
+71
+00:03:30,467 --> 00:03:37,867
+STEP 12
+Type the right password.
+
+72
+00:03:37,867 --> 00:03:43,301
+STEP 13
+Tap DONE.
+
+73
+00:03:43,301 --> 00:03:45,567
+Joined, and saved for next time.
+
+74
+00:03:45,567 --> 00:03:47,767
+STEP 14
+Tap HomeNet, to switch back.
+
+75
+00:03:47,767 --> 00:03:51,034
+HomeNet is saved, so no password is asked.
+
+76
+00:03:51,034 --> 00:03:53,601
+Back on HomeNet, with its own address.
+
+77
+00:03:53,601 --> 00:03:58,367
+Recap: tap a LOCK network, type at least 8 characters, DONE.
+
+78
+00:03:58,367 --> 00:04:01,267
+Next: video 2c, forgetting a network.
+
+79
+00:04:04,067 --> 00:04:07,967
+FORGET removes a saved network, so the kiosk stops joining it.
+
+80
+00:04:07,967 --> 00:04:12,400
+STEP 1
+Tap WI-FI.
+
+81
+00:04:12,400 --> 00:04:15,034
+Networks, names and addresses here are invented.
+
+82
+00:04:15,034 --> 00:04:17,300
+Joined to HomeNet, which is saved.
+
+83
+00:04:17,300 --> 00:04:19,400
+STEP 2
+Tap HomeNet under SAVED.
+
+84
+00:04:19,400 --> 00:04:21,400
+It asks first.
+
+85
+00:04:21,400 --> 00:04:23,534
+STEP 3
+Tap KEEP.
+
+86
+00:04:23,534 --> 00:04:25,534
+KEEP: nothing changes.
+
+87
+00:04:25,534 --> 00:04:27,634
+STEP 4
+Tap HomeNet again.
+
+88
+00:04:27,634 --> 00:04:29,567
+STEP 5
+Tap FORGET.
+
+89
+00:04:29,567 --> 00:04:31,967
+The Pi deletes it.
+
+90
+00:04:31,967 --> 00:04:33,967
+Gone from SAVED.
+
+91
+00:04:33,967 --> 00:04:38,000
+It was the joined network, so the kiosk is now off it.
+
+92
+00:04:38,000 --> 00:04:41,600
+Do this at the kiosk: the phone remote drops too.
+
+93
+00:04:41,600 --> 00:04:43,600
+HomeNet is still nearby.
+
+94
+00:04:43,600 --> 00:04:46,400
+To rejoin: tap it, type its password.
+
+95
+00:04:46,400 --> 00:04:50,034
+Use it for a network the kiosk should never join again.
+
+96
+00:04:50,034 --> 00:04:54,434
+Recap: tap a SAVED row, then FORGET; KEEP backs out.
+
+97
+00:04:54,434 --> 00:04:56,734
+Next: video 3a, Bluetooth.
+
+98
+00:04:59,534 --> 00:05:02,734
+Bluetooth connects game controllers and speakers to the kiosk.
+
+99
+00:05:02,734 --> 00:05:05,067
+STEP 1
+Tap BLUETOOTH.
+
+100
+00:05:05,067 --> 00:05:07,767
+MY DEVICES: paired ones. None yet.
+
+101
+00:05:07,767 --> 00:05:10,334
+First, put the device in pairing mode.
+
+102
+00:05:10,334 --> 00:05:12,534
+STEP 2
+Tap SCAN.
+
+103
+00:05:12,534 --> 00:05:16,967
+It listens for 10 seconds, counting up; FOUND fills in after.
+
+104
+00:05:16,967 --> 00:05:19,167
+STEP 3
+Tap SCAN again meanwhile.
+
+105
+00:05:19,167 --> 00:05:21,567
+Refused: one job at a time.
+
+106
+00:05:21,567 --> 00:05:23,867
+The first scan carries on.
+
+107
+00:05:23,867 --> 00:05:27,467
+Devices here are invented; the label shows the command sent.
+
+108
+00:05:27,467 --> 00:05:31,601
+FOUND: what is nearby, with what kind of device it is.
+
+109
+00:05:31,601 --> 00:05:33,667
+STEP 4
+Tap 8BitDo Pro 2.
+
+110
+00:05:33,667 --> 00:05:37,301
+Pairing: pair, trust, connect, in one go.
+
+111
+00:05:37,301 --> 00:05:40,767
+It moves to MY DEVICES: a connected controller.
+
+112
+00:05:40,767 --> 00:05:43,834
+Trusted too: it may reconnect by itself later.
+
+113
+00:05:43,834 --> 00:05:49,534
+STEP 5
+Tap the speaker, the Flip 6.
+
+114
+00:05:49,534 --> 00:05:52,067
+No limit on how many are connected.
+
+115
+00:05:52,067 --> 00:05:55,867
+Recap: pairing mode, SCAN, tap the device under FOUND.
+
+116
+00:05:55,867 --> 00:05:58,834
+Next: video 3b, disconnecting and forgetting.
+
+117
+00:06:01,634 --> 00:06:05,401
+A paired device can be disconnected, connected again, or forgotten.
+
+118
+00:06:05,401 --> 00:06:07,734
+STEP 1
+Tap BLUETOOTH.
+
+119
+00:06:07,734 --> 00:06:09,801
+Two paired devices, both connected.
+
+120
+00:06:09,801 --> 00:06:11,801
+STEP 2
+Tap JBL Flip 6.
+
+121
+00:06:11,801 --> 00:06:14,301
+Picked: outlined, with its own buttons.
+
+122
+00:06:14,301 --> 00:06:18,034
+STEP 3
+Tap DISCONNECT.
+
+123
+00:06:18,034 --> 00:06:22,434
+PAIRED, not connected: the Pi lets it go, but remembers it.
+
+124
+00:06:22,434 --> 00:06:26,034
+Devices here are invented; the label shows the command sent.
+
+125
+00:06:26,034 --> 00:06:29,101
+A speaker stops playing; a controller stops working.
+
+126
+00:06:29,101 --> 00:06:31,134
+The button now offers CONNECT.
+
+127
+00:06:31,134 --> 00:06:35,367
+STEP 4
+Tap CONNECT.
+
+128
+00:06:35,367 --> 00:06:37,701
+Connected again, with no pairing needed.
+
+129
+00:06:37,701 --> 00:06:39,701
+STEP 5
+Tap FORGET.
+
+130
+00:06:39,701 --> 00:06:41,701
+It asks first.
+
+131
+00:06:41,701 --> 00:06:43,634
+STEP 6
+Tap KEEP.
+
+132
+00:06:43,634 --> 00:06:45,634
+KEEP: nothing changes.
+
+133
+00:06:45,634 --> 00:06:47,634
+STEP 7
+Tap FORGET.
+
+134
+00:06:47,634 --> 00:06:51,201
+STEP 8
+Tap FORGET again to confirm.
+
+135
+00:06:51,201 --> 00:06:55,101
+Gone from MY DEVICES; the Pi no longer knows it.
+
+136
+00:06:55,101 --> 00:06:59,334
+To use it again: pairing mode, SCAN, and pair it afresh.
+
+137
+00:06:59,334 --> 00:07:03,801
+Use FORGET for a device given away, or one that will not connect.
+
+138
+00:07:03,801 --> 00:07:07,834
+Recap: tap a device, then DISCONNECT, CONNECT or FORGET.
+
+139
+00:07:07,834 --> 00:07:10,367
+Next: video 4, the password.
+
+140
+00:07:13,167 --> 00:07:16,967
+PASSWORD sets the password for logging in to the Pi itself.
+
+141
+00:07:16,967 --> 00:07:19,300
+STEP 1
+Tap PASSWORD.
+
+142
+00:07:19,300 --> 00:07:21,634
+Always for the Pi's user, fireplace.
+
+143
+00:07:21,634 --> 00:07:23,967
+STEP 2
+Tap CHANGE PASSWORD.
+
+144
+00:07:23,967 --> 00:07:27,667
+STEP 3
+Type abc, then tap DONE.
+
+145
+00:07:27,667 --> 00:07:31,267
+Too short: at least 4. The keyboard stays open.
+
+146
+00:07:31,267 --> 00:07:34,034
+STEP 4
+Type one more letter, then DONE.
+
+147
+00:07:34,034 --> 00:07:36,600
+Asked again, to catch a typing slip.
+
+148
+00:07:36,600 --> 00:07:40,967
+STEP 5
+Type abce, then DONE.
+
+149
+00:07:40,967 --> 00:07:43,934
+They differ: back at PASSWORD, nothing sent.
+
+150
+00:07:43,934 --> 00:07:46,267
+STEP 6
+Tap CHANGE PASSWORD.
+
+151
+00:07:46,267 --> 00:07:48,700
+STEP 7
+Tap CANCEL.
+
+152
+00:07:48,700 --> 00:07:51,267
+CANCEL closes it; nothing is changed.
+
+153
+00:07:51,267 --> 00:07:53,600
+STEP 8
+Tap CHANGE PASSWORD.
+
+154
+00:07:53,600 --> 00:08:00,067
+STEP 9
+Type ab:cd. The colon is under 123.
+
+155
+00:08:00,067 --> 00:08:02,300
+STEP 10
+Tap DONE.
+
+156
+00:08:02,300 --> 00:08:05,300
+Refused at once: no colon in a password.
+
+157
+00:08:05,300 --> 00:08:07,767
+A fresh NEW PASSWORD keyboard opens.
+
+158
+00:08:07,767 --> 00:08:13,700
+STEP 11
+Type harbour, then DONE.
+
+159
+00:08:13,700 --> 00:08:19,634
+STEP 12
+Type harbour again, then DONE.
+
+160
+00:08:19,634 --> 00:08:23,434
+CHANGING while the Pi works.
+
+161
+00:08:23,434 --> 00:08:26,767
+Changed. The label shows the command the stand-in Pi ran.
+
+162
+00:08:26,767 --> 00:08:29,800
+The old password no longer works for logging in.
+
+163
+00:08:29,800 --> 00:08:34,267
+The kiosk screens never ask for it; logging in to the Pi does.
+
+164
+00:08:34,267 --> 00:08:39,500
+Recap: CHANGE PASSWORD, then type it twice; at least 4, no colon.
+
+165
+00:08:39,500 --> 00:08:42,167
+Next: video 5a, LED settings.
+
+166
+00:08:44,967 --> 00:08:49,134
+LEDS sets the strip for Engine Bay and Gestural, without opening them.
+
+167
+00:08:49,134 --> 00:08:51,400
+STEP 1
+Tap LEDS.
+
+168
+00:08:51,400 --> 00:08:54,700
+Engine Bay is not set up yet: defaults shown.
+
+169
+00:08:54,700 --> 00:08:58,534
+Gestural has no brightness here: its MASTER fader sets it.
+
+170
+00:08:58,534 --> 00:09:00,767
+STEP 2
+Tap Engine Bay's LED COUNT.
+
+171
+00:09:00,767 --> 00:09:02,767
+The first change asks first.
+
+172
+00:09:02,767 --> 00:09:07,834
+CONTINUE saves every default with it, and Engine Bay skips its own LED SETUP.
+
+173
+00:09:07,834 --> 00:09:09,967
+STEP 3
+Tap CONTINUE.
+
+174
+00:09:09,967 --> 00:09:13,367
+A keypad: the value now, and what is allowed.
+
+175
+00:09:13,367 --> 00:09:18,967
+STEP 4
+Type 3000, then DONE.
+
+176
+00:09:18,967 --> 00:09:22,367
+Out of range: refused, and the keypad stays open.
+
+177
+00:09:22,367 --> 00:09:24,734
+STEP 5
+Tap CLEAR.
+
+178
+00:09:24,734 --> 00:09:26,734
+Emptied in one tap.
+
+179
+00:09:26,734 --> 00:09:31,567
+STEP 6
+Type 300, then DONE.
+
+180
+00:09:31,567 --> 00:09:35,267
+Saved at once: 300 LEDs, and SAVED SETTINGS.
+
+181
+00:09:35,267 --> 00:09:38,034
+Engine Bay reads it when it next starts.
+
+182
+00:09:38,034 --> 00:09:40,434
+STEP 7
+Tap BACK.
+
+183
+00:09:40,434 --> 00:09:42,534
+STEP 8
+Tap EXIT TO ENGINE BAY.
+
+184
+00:09:42,534 --> 00:09:47,234
+Engine Bay starts straight away: no LED SETUP of its own.
+
+185
+00:09:47,234 --> 00:09:51,167
+This strip has 565 LEDs. Only the first 300 light.
+
+186
+00:09:51,167 --> 00:09:54,900
+The other 265 are not driven, so they stay dark.
+
+187
+00:09:54,900 --> 00:09:59,134
+Set LED COUNT to the number of LEDs your strip really has.
+
+188
+00:09:59,134 --> 00:10:04,467
+Recap: LEDS, tap a value, type, DONE; it applies at the next start.
+
+189
+00:10:04,467 --> 00:10:08,534
+Next: video 5b, MAX BRIGHTNESS and SUPPLY LIMIT.
+
+190
+00:10:11,334 --> 00:10:15,934
+MAX BRIGHTNESS and SUPPLY LIMIT cap how bright Engine Bay can go.
+
+191
+00:10:15,934 --> 00:10:21,501
+Engine Bay now: MAX BRIGHTNESS 255 of 255, drawing about 3 A.
+
+192
+00:10:21,501 --> 00:10:24,901
+STEP 1
+Tap the top-left corner four times.
+
+193
+00:10:24,901 --> 00:10:27,667
+The System menu opens in Engine Bay's place.
+
+194
+00:10:27,667 --> 00:10:29,934
+STEP 2
+Tap LEDS.
+
+195
+00:10:29,934 --> 00:10:32,001
+STEP 3
+Tap Engine Bay's MAX BRIGHTNESS.
+
+196
+00:10:32,001 --> 00:10:36,567
+STEP 4
+Type 128, then DONE.
+
+197
+00:10:36,567 --> 00:10:39,001
+Saved: 128 of 255.
+
+198
+00:10:39,001 --> 00:10:41,401
+STEP 5
+Tap BACK.
+
+199
+00:10:41,401 --> 00:10:44,001
+STEP 6
+Tap EXIT TO ENGINE BAY.
+
+200
+00:10:44,001 --> 00:10:48,201
+Engine Bay starts again: half as bright, half the current.
+
+201
+00:10:48,201 --> 00:10:51,234
+Use it to keep a room-sized strip from glaring.
+
+202
+00:10:51,234 --> 00:10:54,634
+STEP 7
+Tap the top-left corner four times.
+
+203
+00:10:54,634 --> 00:10:56,901
+STEP 8
+Tap LEDS.
+
+204
+00:10:56,901 --> 00:10:58,967
+STEP 9
+Tap Engine Bay's SUPPLY LIMIT.
+
+205
+00:10:58,967 --> 00:11:04,401
+STEP 10
+Type 1000, then DONE.
+
+206
+00:11:04,401 --> 00:11:06,834
+Saved: a 1 A supply.
+
+207
+00:11:06,834 --> 00:11:09,234
+STEP 11
+Tap BACK.
+
+208
+00:11:09,234 --> 00:11:12,134
+STEP 12
+Tap EXIT TO ENGINE BAY.
+
+209
+00:11:12,134 --> 00:11:16,534
+Amber label: Engine Bay dims the strip to protect the supply.
+
+210
+00:11:16,534 --> 00:11:22,067
+The two multiply: half brightness, then dimmed to 60 % to fit 1 A.
+
+211
+00:11:22,067 --> 00:11:25,701
+Set SUPPLY LIMIT to what your power supply can give.
+
+212
+00:11:25,701 --> 00:11:30,734
+Recap: corner taps, LEDS, the value, DONE, then EXIT to see it.
+
+213
+00:11:30,734 --> 00:11:33,934
+Next: video 6, screen brightness and volume.
+
+214
+00:11:36,734 --> 00:11:40,701
+Two settings for the kiosk itself: screen brightness and sound volume.
+
+215
+00:11:40,701 --> 00:11:43,267
+STEP 1
+Tap SCREEN + VOLUME.
+
+216
+00:11:43,267 --> 00:11:47,401
+STEP 2
+Tap - three times.
+
+217
+00:11:47,401 --> 00:11:51,634
+The whole screen dims at once, 10 % a tap.
+
+218
+00:11:51,634 --> 00:11:58,667
+STEP 3
+Keep tapping -.
+
+219
+00:11:58,667 --> 00:12:03,067
+It stops at 20%: the screen never goes fully dark.
+
+220
+00:12:03,067 --> 00:12:12,334
+STEP 4
+Tap + until it stops.
+
+221
+00:12:12,334 --> 00:12:14,967
+It stops at 100%, full brightness.
+
+222
+00:12:14,967 --> 00:12:20,701
+STEP 5
+Tap - five times.
+
+223
+00:12:20,701 --> 00:12:22,967
+Saved at once, at 50%.
+
+224
+00:12:22,967 --> 00:12:26,567
+Dim it for a dark room; brighten it in daylight.
+
+225
+00:12:26,567 --> 00:12:30,101
+VOLUME: the Pi's sound output, which games play through.
+
+226
+00:12:30,101 --> 00:12:34,434
+The sound here is a stand-in Pi's, set to 90% to start.
+
+227
+00:12:34,434 --> 00:12:38,467
+STEP 6
+Tap + three times.
+
+228
+00:12:38,467 --> 00:12:42,501
+Up in steps of 5, to 100% and no further.
+
+229
+00:12:42,501 --> 00:12:44,734
+STEP 7
+Tap - once.
+
+230
+00:12:44,734 --> 00:12:47,767
+Each tap is sent to the Pi at once.
+
+231
+00:12:47,767 --> 00:12:50,167
+STEP 8
+Tap BACK.
+
+232
+00:12:50,167 --> 00:12:52,267
+STEP 9
+Tap EXIT TO STUDIO.
+
+233
+00:12:52,267 --> 00:12:55,901
+Studio starts at the same 50% screen brightness.
+
+234
+00:12:55,901 --> 00:12:58,667
+So do the picker and every other console.
+
+235
+00:12:58,667 --> 00:13:05,367
+Recap: - and + for brightness, 20 to 100 %; volume 0 to 100 %.
+
+236
+00:13:05,367 --> 00:13:07,601
+Next: video 7a, games.
+
+237
+00:13:10,401 --> 00:13:14,734
+GAMES starts a retro game; the kiosk hands the screen to it.
+
+238
+00:13:14,734 --> 00:13:17,001
+STEP 1
+Tap GAMES.
+
+239
+00:13:17,001 --> 00:13:20,434
+One row per system, with how many games it has.
+
+240
+00:13:20,434 --> 00:13:23,201
+The games here are samples with invented names.
+
+241
+00:13:23,201 --> 00:13:25,434
+STEP 2
+Tap NINTENDO.
+
+242
+00:13:25,434 --> 00:13:28,101
+Its games, ten to a column, numbered.
+
+243
+00:13:28,101 --> 00:13:31,801
+A file called order.txt can put favourites in a band first.
+
+244
+00:13:31,801 --> 00:13:36,001
+In it, a line ## BEST FOR TWO names the band.
+
+245
+00:13:36,001 --> 00:13:38,568
+Every other game follows, A to Z.
+
+246
+00:13:38,568 --> 00:13:42,601
+STEP 3
+Drag the list up.
+
+247
+00:13:42,601 --> 00:13:46,768
+More games below; the bar at the right shows where you are.
+
+248
+00:13:46,768 --> 00:13:48,934
+STEP 4
+Tap YETI SKI.
+
+249
+00:13:48,934 --> 00:13:52,268
+The menu closes and hands the game to the launcher.
+
+250
+00:13:52,268 --> 00:13:56,901
+This panel is the video's: the game is not run on this PC.
+
+251
+00:13:56,901 --> 00:14:01,401
+On the kiosk, RetroArch plays it. Quit it, and the menu comes back.
+
+252
+00:14:01,401 --> 00:14:04,534
+The same list, scrolled to where you left it.
+
+253
+00:14:04,534 --> 00:14:06,568
+STEP 5
+Tap BACK TO SYSTEMS.
+
+254
+00:14:06,568 --> 00:14:08,601
+STEP 6
+Tap BACK TO MENU.
+
+255
+00:14:08,601 --> 00:14:10,868
+STEP 7
+Tap GAMES.
+
+256
+00:14:10,868 --> 00:14:14,768
+It opens on the systems: the list was kept only once.
+
+257
+00:14:14,768 --> 00:14:18,468
+Recap: system, then game. Quitting the game comes back here.
+
+258
+00:14:18,468 --> 00:14:21,868
+Next: video 7b, empty folders and getting out.
+
+259
+00:14:24,668 --> 00:14:28,468
+GAMES lists what is in each system's folder on the Pi.
+
+260
+00:14:28,468 --> 00:14:30,735
+STEP 1
+Tap GAMES.
+
+261
+00:14:30,735 --> 00:14:33,501
+The games here are samples with invented names.
+
+262
+00:14:33,501 --> 00:14:36,101
+GAME BOY ADVANCE has none yet.
+
+263
+00:14:36,101 --> 00:14:38,168
+STEP 2
+Tap GAME BOY ADVANCE.
+
+264
+00:14:38,168 --> 00:14:40,935
+It names the folder to copy games into.
+
+265
+00:14:40,935 --> 00:14:45,368
+The system's own game files, or .zip, appear the next time it opens.
+
+266
+00:14:45,368 --> 00:14:47,401
+STEP 3
+Tap BACK TO SYSTEMS.
+
+267
+00:14:47,401 --> 00:14:49,535
+STEP 4
+Tap SUPER NINTENDO.
+
+268
+00:14:49,535 --> 00:14:53,601
+A short list: no scrolling, so the hint just says tap.
+
+269
+00:14:53,601 --> 00:14:57,101
+STEP 5
+Drag MEGA KART down, then let go.
+
+270
+00:14:57,101 --> 00:15:00,701
+A drag never starts a game; the list springs back.
+
+271
+00:15:00,701 --> 00:15:02,735
+STEP 6
+Tap BACK TO SYSTEMS.
+
+272
+00:15:02,735 --> 00:15:04,735
+The systems again.
+
+273
+00:15:04,735 --> 00:15:06,768
+STEP 7
+Tap BACK TO MENU.
+
+274
+00:15:06,768 --> 00:15:08,768
+Back at the tiles.
+
+275
+00:15:08,768 --> 00:15:13,501
+Recap: an empty system names its folder; a drag never plays a game.
+
+276
+00:15:13,501 --> 00:15:17,068
+Next: video 8, VERSION and OLD APP.
+
+277
+00:15:19,868 --> 00:15:22,468
+VERSION says which software the kiosk runs.
+
+278
+00:15:22,468 --> 00:15:25,201
+STEP 1
+Tap VERSION.
+
+279
+00:15:25,201 --> 00:15:29,101
+Sample values from a stand-in Pi; name and address are invented.
+
+280
+00:15:29,101 --> 00:15:33,001
+COMMIT and DEPLOYED: the last software update sent to it.
+
+281
+00:15:33,001 --> 00:15:36,901
+IMAGE: the SD card image it was first built from.
+
+282
+00:15:36,901 --> 00:15:41,235
+HOSTNAME and IP ADDRESS: how to reach it on the network.
+
+283
+00:15:41,235 --> 00:15:44,401
+UPTIME: how long since the Pi last started.
+
+284
+00:15:44,401 --> 00:15:47,001
+Quote COMMIT when you report a problem.
+
+285
+00:15:47,001 --> 00:15:49,401
+STEP 2
+Tap BACK.
+
+286
+00:15:49,401 --> 00:15:51,768
+STEP 3
+Tap OLD APP.
+
+287
+00:15:51,768 --> 00:15:56,135
+OLD APP runs the LED program the kiosk had before the consoles.
+
+288
+00:15:56,135 --> 00:15:59,501
+Not installed on this Pi: the button is grey.
+
+289
+00:15:59,501 --> 00:16:01,835
+STEP 4
+Tap NOT INSTALLED.
+
+290
+00:16:01,835 --> 00:16:04,835
+Nothing happens: the screen stays as it is.
+
+291
+00:16:04,835 --> 00:16:08,935
+Now the same, on a kiosk where the old app is installed.
+
+292
+00:16:08,935 --> 00:16:11,335
+STEP 5
+Tap BACK.
+
+293
+00:16:11,335 --> 00:16:13,701
+STEP 6
+Tap OLD APP.
+
+294
+00:16:13,701 --> 00:16:17,701
+Read this first: the way back is four taps, top left.
+
+295
+00:16:17,701 --> 00:16:20,035
+STEP 7
+Tap START OLD APP.
+
+296
+00:16:20,035 --> 00:16:23,968
+The menu closes and asks the launcher to run the old app.
+
+297
+00:16:23,968 --> 00:16:27,301
+Beside it runs a watcher for the four corner taps.
+
+298
+00:16:27,301 --> 00:16:32,235
+This panel is the video's: the old app is not run on this PC.
+
+299
+00:16:32,235 --> 00:16:36,268
+After the corner taps the menu comes back, on OLD APP.
+
+300
+00:16:36,268 --> 00:16:41,135
+Recap: VERSION to identify the software; OLD APP for the earlier program.
+
+301
+00:16:41,135 --> 00:16:43,501
+Next: video 9, POWER.
+
+302
+00:16:46,301 --> 00:16:50,301
+POWER restarts the consoles, reboots the Pi, or switches it off.
+
+303
+00:16:50,301 --> 00:16:52,534
+STEP 1
+Tap POWER.
+
+304
+00:16:52,534 --> 00:16:57,268
+A stand-in Pi answers here; the label shows any command sent: none yet.
+
+305
+00:16:57,268 --> 00:16:59,401
+STEP 2
+Tap REBOOT.
+
+306
+00:16:59,401 --> 00:17:01,801
+Nothing happens yet: it asks first.
+
+307
+00:17:01,801 --> 00:17:04,801
+CONFIRM would do it; CANCEL backs out.
+
+308
+00:17:04,801 --> 00:17:07,134
+STEP 3
+Tap CANCEL.
+
+309
+00:17:07,134 --> 00:17:09,834
+The question is gone; still no command.
+
+310
+00:17:09,834 --> 00:17:11,968
+STEP 4
+Tap POWER OFF.
+
+311
+00:17:11,968 --> 00:17:15,301
+Off stays off until the power is cut and restored.
+
+312
+00:17:15,301 --> 00:17:17,168
+STEP 5
+Tap RESTART CONSOLE instead.
+
+313
+00:17:17,168 --> 00:17:19,168
+Another action replaces the question.
+
+314
+00:17:19,168 --> 00:17:21,234
+STEP 6
+Tap BACK.
+
+315
+00:17:21,234 --> 00:17:23,668
+STEP 7
+Tap POWER again.
+
+316
+00:17:23,668 --> 00:17:26,368
+Leaving cleared the question: nothing is armed.
+
+317
+00:17:26,368 --> 00:17:28,501
+STEP 8
+Tap RESTART CONSOLE.
+
+318
+00:17:28,501 --> 00:17:30,501
+STEP 9
+Tap CONFIRM RESTART CONSOLE.
+
+319
+00:17:30,501 --> 00:17:32,668
+The request goes to the Pi.
+
+320
+00:17:32,668 --> 00:17:37,001
+On the kiosk the consoles restart, on the one the kiosk starts with.
+
+321
+00:17:37,001 --> 00:17:39,768
+Here the stand-in Pi only records the request.
+
+322
+00:17:39,768 --> 00:17:41,901
+STEP 10
+Tap REBOOT.
+
+323
+00:17:41,901 --> 00:17:43,901
+STEP 11
+Tap CONFIRM REBOOT.
+
+324
+00:17:43,901 --> 00:17:47,534
+REBOOTING: the Pi restarts, then the consoles start again.
+
+325
+00:17:47,534 --> 00:17:51,934
+Use RESTART CONSOLE when the screen misbehaves; REBOOT if that fails.
+
+326
+00:17:51,934 --> 00:17:56,634
+Recap: pick an action, then CONFIRM; CANCEL or BACK backs out.
+
+327
+00:17:56,634 --> 00:18:00,934
+Next: the picker videos, or start again at System video 1.

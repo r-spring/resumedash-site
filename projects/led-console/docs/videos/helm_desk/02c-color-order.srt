@@ -1,0 +1,80 @@
+1
+00:00:02,800 --> 00:00:06,833
+COLOR ORDER matches how your strip reads red, green and blue.
+
+2
+00:00:06,833 --> 00:00:09,833
+On the usual GRB order, red stays red.
+
+3
+00:00:09,833 --> 00:00:12,100
+STEP 1
+Tap SETUP.
+
+4
+00:00:12,100 --> 00:00:15,433
+Six orders cover every way a strip can be wired.
+
+5
+00:00:15,433 --> 00:00:17,533
+STEP 2
+Tap RGB.
+
+6
+00:00:17,533 --> 00:00:19,800
+STEP 3
+Tap SAVE.
+
+7
+00:00:19,800 --> 00:00:24,133
+Wrong order: the strip turns green; the desk stays red.
+
+8
+00:00:24,133 --> 00:00:26,267
+STEP 4
+Tap SETUP.
+
+9
+00:00:26,267 --> 00:00:28,333
+STEP 5
+Tap BGR.
+
+10
+00:00:28,333 --> 00:00:30,533
+STEP 6
+Tap SAVE.
+
+11
+00:00:30,533 --> 00:00:33,433
+On BGR, red comes out blue.
+
+12
+00:00:33,433 --> 00:00:35,567
+STEP 7
+Tap SETUP.
+
+13
+00:00:35,567 --> 00:00:37,700
+STEP 8
+Tap GRB.
+
+14
+00:00:37,700 --> 00:00:40,000
+STEP 9
+Tap SAVE.
+
+15
+00:00:40,000 --> 00:00:42,667
+Back on GRB: red again.
+
+16
+00:00:42,667 --> 00:00:46,000
+Colours wrong after wiring? Try orders until red shows red.
+
+17
+00:00:46,000 --> 00:00:49,900
+COLOR ORDER fixes swapped colours; the desk itself never changes.
+
+18
+00:00:49,900 --> 00:00:53,200
+Next: video 3, brightness, mains and limiter.

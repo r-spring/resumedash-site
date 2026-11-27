@@ -1,0 +1,76 @@
+1
+00:00:02,800 --> 00:00:07,267
+DUB adds a new stroke to a loop; REC replaces the loop.
+
+2
+00:00:07,267 --> 00:00:11,733
+Only Track 1 plays here: a violet sweep over the left half.
+
+3
+00:00:11,733 --> 00:00:16,267
+Its ribbon graphs that: time across, strip position up; low means left.
+
+4
+00:00:16,267 --> 00:00:18,567
+STEP 1
+Tap DUB on Track 1.
+
+5
+00:00:18,567 --> 00:00:22,633
+The row reads OVERDUB. Your next stroke is added to the loop.
+
+6
+00:00:22,633 --> 00:00:26,800
+STEP 2
+Paint a wide flare on the right.
+
+7
+00:00:26,800 --> 00:00:32,400
+Still one light per track: each lap it visits the flare, then the sweep.
+
+8
+00:00:32,400 --> 00:00:34,567
+Here it is on the flare...
+
+9
+00:00:34,567 --> 00:00:36,733
+...and here back on the sweep.
+
+10
+00:00:36,733 --> 00:00:41,700
+REC starts a new take at the tap. The old loop plays until you lift.
+
+11
+00:00:41,700 --> 00:00:44,133
+STEP 3
+Tap REC on Track 1.
+
+12
+00:00:44,133 --> 00:00:46,133
+The row reads RECORDING.
+
+13
+00:00:46,133 --> 00:00:49,933
+STEP 4
+Draw a short stroke on the right.
+
+14
+00:00:49,933 --> 00:00:55,400
+The sweep and the flare are gone; only the new short stroke plays.
+
+15
+00:00:55,400 --> 00:00:57,600
+STEP 5
+Tap REC twice.
+
+16
+00:00:57,600 --> 00:01:01,300
+Nothing drawn, so nothing replaced: the short stroke still plays.
+
+17
+00:01:01,300 --> 00:01:05,433
+Recap: DUB builds a loop up; REC starts it over.
+
+18
+00:01:05,433 --> 00:01:10,100
+Next: video 4, hiding and isolating loops with MUTE and SOLO.

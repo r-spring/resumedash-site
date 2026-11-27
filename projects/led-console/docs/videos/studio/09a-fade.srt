@@ -1,0 +1,136 @@
+1
+00:00:02,800 --> 00:00:06,300
+FADE sets how smoothly the strip changes into a block.
+
+2
+00:00:06,300 --> 00:00:09,200
+One lane: red, then blue, then nothing.
+
+3
+00:00:09,200 --> 00:00:11,400
+STEP 1
+Tap the blue block.
+
+4
+00:00:11,400 --> 00:00:16,333
+FADE: 0 to 5 s. A new block has 0.5 s.
+
+5
+00:00:16,333 --> 00:00:20,133
+STEP 2
+Drag FADE to 0.
+
+6
+00:00:20,133 --> 00:00:22,600
+STEP 3
+Tap the ruler at 7 s.
+
+7
+00:00:22,600 --> 00:00:24,933
+Blue's FADE is 0.0 s.
+
+8
+00:00:24,933 --> 00:00:28,533
+At 10 s: red to blue in one frame.
+
+9
+00:00:28,533 --> 00:00:30,933
+STEP 4
+Tap the ruler at 18 s.
+
+10
+00:00:30,933 --> 00:00:34,633
+At 20 s, into the gap: dark at once.
+
+11
+00:00:34,633 --> 00:00:38,900
+STEP 5
+Drag FADE to 5.
+
+12
+00:00:38,900 --> 00:00:41,467
+STEP 6
+Tap the ruler at 7 s.
+
+13
+00:00:41,467 --> 00:00:43,933
+Blue's FADE is 5.0 s.
+
+14
+00:00:43,933 --> 00:00:46,700
+At 10 s red starts to blend...
+
+15
+00:00:46,700 --> 00:00:48,700
+...through purple...
+
+16
+00:00:48,700 --> 00:00:51,167
+...to full blue at 15 s.
+
+17
+00:00:51,167 --> 00:00:53,933
+The fade belongs to the block faded into.
+
+18
+00:00:53,933 --> 00:00:56,800
+Into a gap the strip fades to dark,
+
+19
+00:00:56,800 --> 00:01:00,267
+over the ending block's FADE: here 5 s.
+
+20
+00:01:00,267 --> 00:01:02,667
+STEP 7
+Tap the ruler at 14 s.
+
+21
+00:01:02,667 --> 00:01:05,667
+Straight to blue: a ruler tap never fades.
+
+22
+00:01:05,667 --> 00:01:08,067
+STEP 8
+Tap the ruler at 25 s.
+
+23
+00:01:08,067 --> 00:01:11,233
+In the gap: dark.
+
+24
+00:01:11,233 --> 00:01:14,567
+At 30 s the show loops back into red...
+
+25
+00:01:14,567 --> 00:01:18,500
+...with red's own FADE, 0: a cut, no fade.
+
+26
+00:01:18,500 --> 00:01:20,967
+STEP 9
+Tap the ruler at 2 s.
+
+27
+00:01:20,967 --> 00:01:28,433
+Off camera: blue cut to 1 s, FADE still 5, then plain blue.
+
+28
+00:01:28,433 --> 00:01:34,200
+Red to blue now takes 1 s, not 5: full blue by 11 s.
+
+29
+00:01:34,200 --> 00:01:36,967
+A fade never lasts longer than its block.
+
+30
+00:01:36,967 --> 00:01:42,900
+Use 0 for a cut on a beat; a long fade for a slow change of mood.
+
+31
+00:01:42,900 --> 00:01:48,033
+Recap: FADE, 0 to 5 s, blends the strip into a block.
+
+32
+00:01:48,033 --> 00:01:51,700
+Next: video 9b, DUP, DELETE and DONE.

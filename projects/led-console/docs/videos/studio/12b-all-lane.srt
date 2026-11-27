@@ -1,0 +1,152 @@
+1
+00:00:02,800 --> 00:00:06,700
+The ALL lane lights the whole strip, over every other lane.
+
+2
+00:00:06,700 --> 00:00:09,200
+Two lanes: Left red, Right blue.
+
+3
+00:00:09,200 --> 00:00:11,533
+STEP 1
+Tap SEGMENTS.
+
+4
+00:00:11,533 --> 00:00:13,833
+STEP 2
+Tap ALL LANE.
+
+5
+00:00:13,833 --> 00:00:17,733
+The button turns blue: on. The strip has not changed yet.
+
+6
+00:00:17,733 --> 00:00:21,900
+It is not in the lane list: no sliders apply to it.
+
+7
+00:00:21,900 --> 00:00:24,200
+STEP 3
+Tap SHOW.
+
+8
+00:00:24,200 --> 00:00:28,533
+A new ALL row on top: the whole strip. No blocks yet.
+
+9
+00:00:28,533 --> 00:00:31,067
+STEP 4
+Tap the ALL row at 3 s.
+
+10
+00:00:31,067 --> 00:00:33,600
+STEP 5
+Tap Rainbow.
+
+11
+00:00:33,600 --> 00:00:35,733
+STEP 6
+Tap DONE.
+
+12
+00:00:35,733 --> 00:00:39,400
+Rainbow on all 300 LEDs, over both lanes.
+
+13
+00:00:39,400 --> 00:00:43,300
+Amber label: the console dims the strip to protect the supply.
+
+14
+00:00:43,300 --> 00:00:47,733
+Its row is at the top, but it paints last, over every lane.
+
+15
+00:00:47,733 --> 00:00:50,033
+STEP 7
+Tap the ruler at 20 s.
+
+16
+00:00:50,033 --> 00:00:53,200
+No ALL block here: the lanes show again.
+
+17
+00:00:53,200 --> 00:00:55,367
+STEP 8
+Tap the ruler at 8 s.
+
+18
+00:00:55,367 --> 00:00:57,500
+Back in the block: rainbow.
+
+19
+00:00:57,500 --> 00:01:02,367
+Use it when the whole strip should do one thing: a flash, a wash.
+
+20
+00:01:02,367 --> 00:01:04,500
+STEP 9
+Tap SEGMENTS.
+
+21
+00:01:04,500 --> 00:01:06,800
+STEP 10
+Tap ALL LANE.
+
+22
+00:01:06,800 --> 00:01:09,967
+Off: the rainbow is gone, the lanes uncovered.
+
+23
+00:01:09,967 --> 00:01:12,267
+STEP 11
+Tap SHOW.
+
+24
+00:01:12,267 --> 00:01:14,300
+The ALL row is hidden.
+
+25
+00:01:14,300 --> 00:01:16,233
+STEP 12
+Tap SEGMENTS.
+
+26
+00:01:16,233 --> 00:01:18,533
+STEP 13
+Tap ALL LANE.
+
+27
+00:01:18,533 --> 00:01:20,933
+Rainbow back: its block was kept.
+
+28
+00:01:20,933 --> 00:01:23,233
+STEP 14
+Tap SHOWS.
+
+29
+00:01:23,233 --> 00:01:25,467
+STEP 15
+Tap Three zones.
+
+30
+00:01:25,467 --> 00:01:27,633
+STEP 16
+Tap LOAD.
+
+31
+00:01:27,633 --> 00:01:29,733
+STEP 17
+Tap SEGMENTS.
+
+32
+00:01:29,733 --> 00:01:34,200
+Three zones has ALL LANE off: each show keeps its own switch.
+
+33
+00:01:34,200 --> 00:01:38,667
+Recap: ALL LANE adds a whole-strip lane that paints over all others.
+
+34
+00:01:38,667 --> 00:01:41,633
+Next: video 13a, the SHOWS library.

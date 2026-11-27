@@ -1,0 +1,156 @@
+1
+00:00:02,800 --> 00:00:05,400
+MAINS turns the strip off and on.
+
+2
+00:00:05,400 --> 00:00:07,633
+STEP 1
+Tap the MAINS switch.
+
+3
+00:00:07,633 --> 00:00:11,067
+Strip dark at once. The switch lever points down.
+
+4
+00:00:11,067 --> 00:00:13,067
+Its button says Off.
+
+5
+00:00:13,067 --> 00:00:15,833
+The left column says what to do next.
+
+6
+00:00:15,833 --> 00:00:19,800
+STEP 2
+Drag the lever up a little.
+
+7
+00:00:19,800 --> 00:00:24,167
+Brightness set, 75 %, but nothing lights while MAINS is off.
+
+8
+00:00:24,167 --> 00:00:26,433
+STEP 3
+Tap MAINS.
+
+9
+00:00:26,433 --> 00:00:28,933
+On, at the new level.
+
+10
+00:00:28,933 --> 00:00:33,400
+Amber label: the console is dimming the strip to protect the power supply.
+
+11
+00:00:33,400 --> 00:00:35,800
+STEP 4
+Slide the switch down.
+
+12
+00:00:35,800 --> 00:00:37,967
+Sliding it down turns it off.
+
+13
+00:00:37,967 --> 00:00:40,367
+STEP 5
+Slide it down again.
+
+14
+00:00:40,367 --> 00:00:42,367
+Already off: nothing changes.
+
+15
+00:00:42,367 --> 00:00:44,767
+STEP 6
+Slide it up.
+
+16
+00:00:44,767 --> 00:00:47,333
+Sliding it up turns it on.
+
+17
+00:00:47,333 --> 00:00:49,433
+STEP 7
+Tap Mains.
+
+18
+00:00:49,433 --> 00:00:51,567
+The same switch: off again.
+
+19
+00:00:51,567 --> 00:00:53,600
+STEP 8
+Tap it again.
+
+20
+00:00:53,600 --> 00:00:58,233
+Back on at the same level: MAINS leaves the lever where it is.
+
+21
+00:00:58,233 --> 00:01:02,033
+LIMITER caps the strip at about a third of the lever.
+
+22
+00:01:02,033 --> 00:01:04,200
+Master level is 75 %.
+
+23
+00:01:04,200 --> 00:01:06,367
+STEP 9
+Tap the LIMITER switch.
+
+24
+00:01:06,367 --> 00:01:12,033
+Master level drops to 26 %: 35 % of what the lever asks.
+
+25
+00:01:12,033 --> 00:01:14,033
+Its button reads Dim.
+
+26
+00:01:14,033 --> 00:01:18,200
+STEP 10
+Drag the lever to the top.
+
+27
+00:01:18,200 --> 00:01:22,833
+Full lever, but only 35 %: LIMITER sets the ceiling.
+
+28
+00:01:22,833 --> 00:01:26,567
+Under that ceiling the label stays grey, even at full lever.
+
+29
+00:01:26,567 --> 00:01:28,733
+STEP 11
+Tap MAINS.
+
+30
+00:01:28,733 --> 00:01:30,933
+STEP 12
+Tap Limiter.
+
+31
+00:01:30,933 --> 00:01:34,000
+LIMITER turns off even while MAINS is off.
+
+32
+00:01:34,000 --> 00:01:36,200
+STEP 13
+Tap MAINS.
+
+33
+00:01:36,200 --> 00:01:40,000
+On at the full lever: the supply limit returns.
+
+34
+00:01:40,000 --> 00:01:44,200
+MAINS turns the strip off; LIMITER caps it at a third.
+
+35
+00:01:44,200 --> 00:01:48,100
+Use LIMITER at night, or to keep a small supply cool.
+
+36
+00:01:48,100 --> 00:01:51,900
+Next: video 4, the stick, MOTION and REVERSE.

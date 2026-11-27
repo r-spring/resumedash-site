@@ -1,0 +1,143 @@
+# Shader sources and reuse record
+
+Sources were opened and their license statements checked on 2026-09-16. Six
+catalog effects reuse explicitly licensed shader code; four use original image
+adapters. The catalog is static and needs no third-party service at runtime.
+Every effect's exported GLSL contains its author/source/license metadata; MIT
+notices are embedded in the GLSL so portable projects retain them.
+
+| Effect | Reused source | Author | License | Adaptation |
+| --- | --- | --- | --- | --- |
+| Nebula fold (`domain-warp`) | [Nebula Flow](https://gm2shaders.com/shaders/nebula-flow) | grncd | CC0-1.0 upstream, MIT adapter | Reuses hash/noise/fbm and two-stage field warping. Samples the input image instead of generating a colored nebula. |
+| Velvet flow (`flowing-noise`) | [Nebula Flow](https://gm2shaders.com/shaders/nebula-flow) | grncd | CC0-1.0 upstream, MIT adapter | Reuses noise/fbm as a directional displacement field. |
+| Liquid glass (`liquid-morph`) | [noise2D.glsl](https://github.com/ashima/webgl-noise/blob/master/src/noise2D.glsl) | Ian McEwan / Ashima Arts; maintainer Stefan Gustavson | MIT | Reuses 2D simplex noise in an original animated domain-warp image adapter. |
+| Silk billow (`fabric-billow`) | [Local effects.js](effects.js) | Shader Studio | MIT | Original trigonometric image displacement. |
+| Quiet ripple (`ripple`) | [Local effects.js](effects.js) | Shader Studio | MIT | Original radial wave displacement, safe at the center and corrected for aspect ratio. |
+| Slow vortex (`swirl`) | [glfx.js swirl.js](https://github.com/evanw/glfx.js/blob/master/src/filters/warp/swirl.js) | Evan Wallace | MIT | Reuses percent-squared radial rotation; adds slow animation and an image adapter. |
+| Warm mirage (`heat-haze`) | [noise2D.glsl](https://github.com/ashima/webgl-noise/blob/master/src/noise2D.glsl) | Ian McEwan / Ashima Arts; maintainer Stefan Gustavson | MIT | Reuses simplex noise to produce elongated rising distortion. |
+| Drift current (`directional-drift`) | [noise2D.glsl](https://github.com/ashima/webgl-noise/blob/master/src/noise2D.glsl) | Ian McEwan / Ashima Arts; maintainer Stefan Gustavson | MIT | Reuses simplex noise for a directional image current. |
+| Soft breathing (`breathing`) | [Local effects.js](effects.js) | Shader Studio | MIT | Original animated scale and rotational sway. |
+| Wandering glow (`moving-glow`) | [Local effects.js](effects.js) | Shader Studio | MIT | Original moving Gaussian light overlay; preserves sampled alpha. |
+
+## License evidence and snapshots
+
+- Nebula Flow's source page explicitly labels it **CC0** beside the author. The
+  linked dedication is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+  [Local reuse note](licenses/Nebula-Flow-CC0.txt).
+- Ashima's [source file](https://raw.githubusercontent.com/ashima/webgl-noise/master/src/noise2D.glsl)
+  identifies the MIT license; the repository [LICENSE](https://github.com/ashima/webgl-noise/blob/master/LICENSE)
+  supplies its full grant and copyright notices. [Bundled license](licenses/Ashima-MIT.txt)
+  and [unmodified downloaded source snapshot](licenses/Ashima-noise2D.glsl).
+- Evan Wallace's [repository LICENSE](https://github.com/evanw/glfx.js/blob/master/LICENSE)
+  supplies the MIT grant. [Bundled license](licenses/glfx-MIT.txt) and
+  [unmodified downloaded swirl source snapshot](licenses/glfx-swirl.js).
+- [Original effects license](licenses/Shader-Studio-Effects-MIT.txt).
+
+## References consulted, without copying code
+
+- [The Book of Shaders, chapter 13](https://thebookofshaders.com/13/) by Patricio
+  Gonzalez Vivo and Jen Lowe: fBm and domain-warping explanation. No code is
+  copied from this page; the reused noise code comes from the licensed sources above.
+- [Voidless GLSL Shader Playground](https://www.voidless.dev/tools/shader-playground/):
+  image-input/editor interaction reference. No code is copied from this site.
+- [WebGL2 Fundamentals: Image Processing Continued](https://webgl2fundamentals.org/webgl/lessons/webgl-image-processing-continued.html):
+  reference for alternating framebuffer textures across an effect stack.
+- Shadertoy-style `mainImage` is the supported entry point. No Shadertoy shader
+  was bundled without its own explicit reuse license.
+
+## Small-model delegation receipt
+
+A bounded drafting task for three simple image motions was submitted with
+`provider-cli` to explicit `claude --model haiku`, installed Claude Code
+2.1.273. The complete UTF-8 prompt and run artifacts are ignored locally under
+`.work/`. The call timed out after 90.48 seconds, returned no usable content or
+model identity, and was **not integrated**. Requested model: `haiku`; reported
+model: unknown; usage: not reported. No provider/model fallback was used.
+The original motion adapters were then implemented and reviewed locally.
+
+Receipt: `.work/provider-runs/20260916T091234Z-claude-9c9bf492/result.json`.
+This is a failed delegation attempt, not a completed Haiku task.
+
+==== licenses/Ashima-MIT.txt
+Copyright (C) 2011 by Ashima Arts (Simplex noise)
+Copyright (C) 2011-2016 by Stefan Gustavson (Classic noise and others)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==== licenses/Nebula-Flow-CC0.txt
+Nebula Flow by grncd
+Source: https://gm2shaders.com/shaders/nebula-flow
+License identified explicitly by the source page: CC0
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Verified by opening the source page on 2026-09-16.
+
+Reused portions: hash(vec2), noise(vec2), fbm loop, and nested domain-warp structure.
+Changes: fixed four-octave fbm, mainImage and metadata uniform adaptation,
+aspect-aware image displacement, boundary fade and texture sampling.
+The upstream generated palette and opaque-alpha output are not used.
+
+CC0 public-domain dedication applies to the upstream portions. The original
+Shader Studio image adapters are provided under the MIT notice embedded in
+their exported source and in Shader-Studio-Effects-MIT.txt.
+
+==== licenses/Shader-Studio-Effects-MIT.txt
+Copyright (c) 2026 Shader Studio contributors
+
+Applies to original code in effects.js and its original image adapter functions.
+Third-party snippets retain the notices described in CREDITS.md.
+Does not license the user's bundled nebula image.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+==== licenses/glfx-MIT.txt
+Copyright (C) 2011 by Evan Wallace
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

@@ -1,0 +1,96 @@
+1
+00:00:02,800 --> 00:00:05,567
+Three buttons fix mistakes and pause the light.
+
+2
+00:00:05,567 --> 00:00:07,767
+STEP 1
+Tap YELLOW.
+
+3
+00:00:07,767 --> 00:00:11,767
+STEP 2
+Draw a second stroke.
+
+4
+00:00:11,767 --> 00:00:13,933
+A yellow stroke joins the pink.
+
+5
+00:00:13,933 --> 00:00:16,300
+STEP 3
+Tap UNDO.
+
+6
+00:00:16,300 --> 00:00:19,167
+The yellow stroke is gone. Pink stays.
+
+7
+00:00:19,167 --> 00:00:22,900
+UNDO is grey now: it goes back one step only.
+
+8
+00:00:22,900 --> 00:00:25,367
+STEP 4
+Tap START OVER.
+
+9
+00:00:25,367 --> 00:00:28,767
+The drawing is cleared: the strip goes dark.
+
+10
+00:00:28,767 --> 00:00:30,767
+UNDO is lit again.
+
+11
+00:00:30,767 --> 00:00:33,133
+STEP 5
+Tap UNDO.
+
+12
+00:00:33,133 --> 00:00:35,533
+The drawing comes back.
+
+13
+00:00:35,533 --> 00:00:38,133
+STEP 6
+Tap LIGHT ON.
+
+14
+00:00:38,133 --> 00:00:40,600
+Strip dark. The button reads Light off.
+
+15
+00:00:40,600 --> 00:00:43,467
+The drawing stays on screen, in full colour.
+
+16
+00:00:43,467 --> 00:00:45,600
+STEP 7
+Tap GREEN.
+
+17
+00:00:45,600 --> 00:00:49,533
+STEP 8
+Draw while the light is off.
+
+18
+00:00:49,533 --> 00:00:52,000
+The new stroke shows on screen only.
+
+19
+00:00:52,000 --> 00:00:54,600
+STEP 9
+Tap LIGHT OFF.
+
+20
+00:00:54,600 --> 00:00:58,333
+All of it lights up, the new stroke too.
+
+21
+00:00:58,333 --> 00:01:04,333
+Recap: UNDO for a slip, START OVER for a fresh page, LIGHT ON for bedtime.
+
+22
+00:01:04,333 --> 00:01:06,700
+Next: video 4a, EFFECTS.

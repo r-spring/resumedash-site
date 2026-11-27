@@ -1,0 +1,124 @@
+1
+00:00:02,800 --> 00:00:07,200
+Little Painter is drawing and colouring for a child, on the screen alone.
+
+2
+00:00:07,200 --> 00:00:10,933
+The LED strip stays dark: Little Painter drives no LEDs.
+
+3
+00:00:10,933 --> 00:00:15,000
+Three ways to paint. FREESTYLE, open now, is a blank page.
+
+4
+00:00:15,000 --> 00:00:19,467
+STEP 1
+Draw on the page.
+
+5
+00:00:19,467 --> 00:00:22,267
+Four brushes, the ERASER, and the size.
+
+6
+00:00:22,267 --> 00:00:24,433
+STEP 2
+Tap blue on the wheel.
+
+7
+00:00:24,433 --> 00:00:28,900
+Three brushes and the size knob turn blue: the next stroke is blue.
+
+8
+00:00:28,900 --> 00:00:32,533
+The bar under the wheel makes the colour darker or lighter.
+
+9
+00:00:32,533 --> 00:00:36,567
+STEP 3
+Draw again.
+
+10
+00:00:36,567 --> 00:00:40,200
+UNDO takes back the last stroke. CLEAR empties the page.
+
+11
+00:00:40,200 --> 00:00:43,533
+SAVE keeps a drawing. GALLERY shows the kept ones.
+
+12
+00:00:43,533 --> 00:00:45,600
+STEP 4
+Tap DONE!
+
+13
+00:00:45,600 --> 00:00:50,133
+Her drawing puffs up like a balloon and rocks.
+
+14
+00:00:50,133 --> 00:00:52,633
+BACK returns to the drawing, unchanged.
+
+15
+00:00:52,633 --> 00:00:54,933
+STEP 5
+Tap BACK.
+
+16
+00:00:54,933 --> 00:00:57,233
+STEP 6
+Tap EASY.
+
+17
+00:00:57,233 --> 00:01:00,667
+EASY and COMPLEX are colouring pages. Nine pictures each.
+
+18
+00:01:00,667 --> 00:01:02,800
+STEP 7
+Tap the fish.
+
+19
+00:01:02,800 --> 00:01:07,067
+Still blue: the brush, size and colour come along to every mode.
+
+20
+00:01:07,067 --> 00:01:09,367
+STEP 8
+Tap orange.
+
+21
+00:01:09,367 --> 00:01:14,300
+STEP 9
+Colour the fish's body.
+
+22
+00:01:14,300 --> 00:01:19,567
+Half a shape painted: it sparkles and a ting sounds. It counts as coloured in.
+
+23
+00:01:19,567 --> 00:01:22,867
+The lines stay on top: paint never covers them.
+
+24
+00:01:22,867 --> 00:01:24,900
+PICTURES opens the picker again.
+
+25
+00:01:24,900 --> 00:01:29,067
+Volume of the sounds. These videos are silent: captions name each sound.
+
+26
+00:01:29,067 --> 00:01:31,933
+CONSOLES: back to the list of consoles.
+
+27
+00:01:31,933 --> 00:01:35,267
+Four quick taps on the title open the system menu.
+
+28
+00:01:35,267 --> 00:01:39,200
+Recap: pick a mode, paint, tap DONE! for the show.
+
+29
+00:01:39,200 --> 00:01:42,867
+Next: video 2, brushes, size and the ERASER.

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Évora — ossuary console</title>
+<style>
+  @font-face { font-family: "Cormorant"; src: url("fonts/CormorantGaramond-Variable.woff") format("woff"); font-weight: 400 700; }
+  @font-face { font-family: "Mono"; src: url("fonts/DMMono-Regular.ttf") format("truetype"); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  button, input { font: inherit; color: inherit; cursor: pointer; }
+  .stage {
+    width: 1920px; height: 720px; position: absolute; left: 50%; top: 50%; overflow: hidden;
+    font-family: "Cormorant", Georgia, serif; color: #f7f1e4;
+    background: #14110e;
+  }
+  .plate {
+    position: absolute; inset: 0;
+    background: url("plates/evora.jpg") center 84% / cover no-repeat;
+  }
+  .is-off .plate { filter: grayscale(.3) brightness(.4); }
+  .altar-glow {
+    position: absolute; left: 43%; top: 16%; width: 14%; height: 22%;
+    background: radial-gradient(circle, var(--glow, #ffd27a) 0%, transparent 70%);
+    mix-blend-mode: screen; pointer-events: none;
+    opacity: calc(var(--b, 70) / 140);
+  }
+  .is-off .altar-glow { opacity: 0; }
+  header { position: absolute; left: 22px; top: 14px; z-index: 4; text-shadow: 0 2px 8px #000; }
+  h1 { margin: 0; font-family: "Fell", Georgia, serif; font-size: 34px; font-weight: 400; }
+  header p { margin: 2px 0 0; font-size: 18px; max-width: 34ch; }
+  .note { position: absolute; right: 16px; top: 14px; z-index: 4; text-align: right; font-family: "Mono", monospace; font-size: 11px; letter-spacing: .08em; color: rgba(247,241,228,.75); text-shadow: 0 1px 6px #000; }
+  .altar {
+    position: absolute; left: 42%; top: 20%; width: 16%; height: 24%; z-index: 3;
+    background: transparent; border: 0;
+  }
+  .altar span {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    background: rgba(20,12,8,.8); border: 1px solid rgba(247,241,228,.4);
+    border-radius: 999px; padding: 4px 12px; font-size: 18px; font-weight: 600; white-space: nowrap;
+  }
+  .altar[aria-pressed="false"] span { background: #3a1010; }
+  body.debug .altar { outline: 1px dashed rgba(255,220,160,.8); }
+  .aisle {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: min(1180px, 86%); z-index: 4;
+    padding: 12px 16px 14px;
+    background: linear-gradient(180deg, rgba(12,10,8,.2), rgba(12,10,8,.88));
+    border-radius: 18px 18px 0 0;
+    display: grid; gap: 8px;
+  }
+  .line { margin: 0; text-align: center; font-size: 20px; }
+  canvas { width: 100%; height: 22px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+  .motions, .setups, .colors { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .k { font-family: "Fell", Georgia, serif; font-size: 16px; color: #e7d7b8; width: 100%; }
+  .motions button, .setups button, .hold {
+    background: rgba(247,241,228,.1); border: 1px solid rgba(247,241,228,.35);
+    border-radius: 999px; padding: 5px 10px; font-size: 18px; font-weight: 600;
+  }
+  .motions button[aria-pressed="true"], .setups button[aria-pressed="true"] {
+    background: #f4efe4; color: #1c140e;
+  }
+  .colors button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(247,241,228,.45); padding: 0; }
+  .colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px #111, 0 0 0 4px #f4efe4; }
+  .sliders { display: flex; gap: 16px; align-items: center; }
+  .sliders label { display: grid; grid-template-columns: auto 120px auto; gap: 8px; align-items: center; font-size: 17px; }
+  output { font-family: "Mono", monospace; font-size: 14px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 120px; height: 20px; background: transparent; }
+  input[type=range]::-webkit-slider-runnable-track { height: 3px; background: rgba(247,241,228,.5); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: #f4efe4; }
+  input[type=range]::-moz-range-track { height: 3px; background: rgba(247,241,228,.5); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #f4efe4; }
+  .hold[aria-pressed="true"] { background: #8c1e18; border-color: #ffc8c0; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #f4efe4; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="plate"></div>
+  <div class="altar-glow"></div>
+  <header>
+    <h1>Évora</h1>
+    <p id="teach">The aisle is the desk. The altar lamp is power.</p>
+  </header>
+  <div class="note">STUDY AFTER THE CAPELA DOS OSSOS<br>ÉVORA</div>
+  <button class="altar" id="power" type="button" aria-pressed="true"><span id="powerLabel">Altar · awake</span></button>
+  <div class="aisle">
+    <p class="line" id="line"></p>
+    <canvas id="spine"></canvas>
+    <div class="grid">
+      <div class="motions" id="motions">
+        <span class="k">Motion</span>
+        <button type="button" data-effect="still">Still</button>
+        <button type="button" data-effect="drift">Drift</button>
+        <button type="button" data-effect="prism">Prism</button>
+        <button type="button" data-effect="sweep">Sweep</button>
+        <button type="button" data-effect="spark">Spark</button>
+        <button type="button" data-effect="comet">Comet</button>
+        <button type="button" data-effect="pyre">Pyre</button>
+        <button type="button" data-effect="veil">Veil</button>
+      </div>
+      <div>
+        <div class="setups" id="setups">
+          <span class="k">Saved</span>
+          <button type="button" data-scene="wake">Wake</button>
+          <button type="button" data-scene="dirge">Dirge</button>
+          <button type="button" data-scene="wisp">Wisp</button>
+          <button type="button" data-scene="rites">Rites</button>
+          <button type="button" data-scene="vault">Vault</button>
+        </div>
+        <div class="colors" id="colors" style="margin-top:8px">
+          <span class="k">Color</span>
+          <button type="button" data-palette="marrow" aria-label="Marrow" style="background:#f3e6cf"></button>
+          <button type="button" data-palette="bruise" aria-label="Bruise" style="background:#5c2d6e"></button>
+          <button type="button" data-palette="embergut" aria-label="Embergut" style="background:#e4572e"></button>
+          <button type="button" data-palette="moss" aria-label="Moss" style="background:#7dcea0"></button>
+          <button type="button" data-palette="moonmilk" aria-label="Moonmilk" style="background:#d5e4f5"></button>
+          <button type="button" data-palette="ichor" aria-label="Ichor" style="background:#e0b15a"></button>
+        </div>
+      </div>
+    </div>
+    <div class="sliders">
+      <label>Brightness<input id="bright" type="range" min="0" max="100" value="74"><output id="brightOut">74</output></label>
+      <label>Pace<input id="pace" type="range" min="40" max="180" value="72"><output id="paceOut">72</output></label>
+      <button class="hold" id="hold" type="button">Hold</button>
+    </div>
+  </div>
+</div>
+<script src="lights.js"></script>
+<script>
+const L = window.BoneLights;
+const state = { power: true, held: false, effect: "pyre", palette: "embergut", brightness: 82, bpm: 90, t: 1.8 };
+const stage = document.getElementById("stage");
+const canvas = document.getElementById("spine");
+function paint() {
+  document.querySelectorAll("[data-effect]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.effect === state.effect)));
+  document.querySelectorAll("[data-palette]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.palette === state.palette)));
+  document.querySelectorAll("[data-scene]").forEach(b => {
+    const s = L.SCENES[b.dataset.scene];
+    b.setAttribute("aria-pressed", String(s.effect === state.effect && s.palette === state.palette && s.bpm === state.bpm));
+  });
+  document.getElementById("power").setAttribute("aria-pressed", String(state.power));
+  document.getElementById("powerLabel").textContent = state.power ? "Altar · awake" : "Altar · dark";
+  document.getElementById("hold").textContent = state.held ? "Held" : "Hold";
+  document.getElementById("hold").setAttribute("aria-pressed", String(state.held));
+  document.getElementById("bright").value = state.brightness;
+  document.getElementById("brightOut").textContent = state.brightness;
+  document.getElementById("pace").value = state.bpm;
+  document.getElementById("paceOut").textContent = state.bpm;
+  stage.classList.toggle("is-off", !state.power);
+  stage.style.setProperty("--b", state.brightness);
+  stage.style.setProperty("--glow", L.PALETTES[state.palette][3]);
+  document.getElementById("teach").textContent = !state.power
+    ? "Dark. Tap the altar to wake the lamp."
+    : state.held ? "Held. The lights stay on this picture."
+    : "The aisle is the desk. The altar lamp is power.";
+  document.getElementById("line").textContent = state.power
+    ? L.LINES[state.effect] + "  " + L.NAMES[state.palette]
+    : "The strip is dark.";
+}
+stage.addEventListener("click", e => {
+  const scene = e.target.closest("[data-scene]");
+  const effect = e.target.closest("[data-effect]");
+  const palette = e.target.closest("[data-palette]");
+  if (scene) Object.assign(state, L.SCENES[scene.dataset.scene]);
+  else if (effect) state.effect = effect.dataset.effect;
+  else if (palette) state.palette = palette.dataset.palette;
+  else return;
+  paint();
+});
+document.getElementById("bright").addEventListener("input", e => { state.brightness = Number(e.target.value); paint(); });
+document.getElementById("pace").addEventListener("input", e => { state.bpm = Number(e.target.value); paint(); });
+document.getElementById("hold").addEventListener("click", () => { state.held = !state.held; paint(); });
+document.getElementById("power").addEventListener("click", () => { state.power = !state.power; paint(); });
+let dpr = 1, cw = 400, ch = 22;
+function measure() {
+  cw = canvas.clientWidth; ch = canvas.clientHeight;
+  if (cw < 2) return false;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  return true;
+}
+function draw() {
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  const n = 36;
+  for (let i = 0; i < n; i++) {
+    const rgb = L.colorAt(state, i, n);
+    const w = (cw - 8) / n - 2;
+    const x = 4 + i * ((cw - 8) / n);
+    ctx.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    ctx.fillRect(x, 6, Math.max(2, w), ch - 12);
+  }
+}
+let last = 0;
+function loop(now) {
+  if (!measure.ok) measure.ok = measure();
+  if (!state.held) state.t += Math.min(0.05, ((now - last) || 16) / 1000);
+  last = now;
+  if (measure.ok) draw();
+  requestAnimationFrame(loop);
+}
+function fit() { stage.style.transform = `translate(-50%, -50%) scale(${Math.min(innerWidth / 1920, innerHeight / 720)})`; }
+addEventListener("resize", () => { measure.ok = false; fit(); });
+if (location.search.includes("debug")) document.body.classList.add("debug");
+paint(); fit(); requestAnimationFrame(loop);
+</script>
+<a id="rdRooms" href="index.html" style="position:fixed;z-index:20;right:10px;bottom:10px;font:12px/1.3 system-ui,sans-serif;color:#fff;text-decoration:none;background:rgba(0,0,0,.7);border:1px solid rgba(224,196,138,.5);border-radius:7px;padding:4px 10px">&larr; Rooms</a>
+<script>if (window.top !== window) document.getElementById("rdRooms").hidden = true;</script>
+</body>
+</html>

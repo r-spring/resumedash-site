@@ -1,0 +1,83 @@
+1
+00:00:02,800 --> 00:00:05,700
+Children colour the LED strip with their fingers.
+
+2
+00:00:05,700 --> 00:00:09,300
+This band is your LED strip, LED by LED.
+
+3
+00:00:09,300 --> 00:00:13,333
+The line in the middle is the same strip, drawn on screen.
+
+4
+00:00:13,333 --> 00:00:18,200
+Grey label: every colour is sent at 29 %, to protect the supply.
+
+5
+00:00:18,200 --> 00:00:20,200
+Five colours to pick from.
+
+6
+00:00:20,200 --> 00:00:22,267
+STEP 1
+Tap BLUE.
+
+7
+00:00:22,267 --> 00:00:26,167
+STEP 2
+Draw along the line.
+
+8
+00:00:26,167 --> 00:00:28,667
+Those LEDs light up blue.
+
+9
+00:00:28,667 --> 00:00:32,833
+UNDO, START OVER and LIGHT ON: video 3.
+
+10
+00:00:32,833 --> 00:00:35,700
+EFFECTS: videos 4a to 4c.
+
+11
+00:00:35,700 --> 00:00:38,033
+STEP 3
+Tap GROWN-UPS.
+
+12
+00:00:38,033 --> 00:00:41,400
+Grown-up settings: the strip's shape, effects, saving, brightness.
+
+13
+00:00:41,400 --> 00:00:46,000
+OTHER CONSOLES and FLIP SCREEN, for the kiosk: video 8.
+
+14
+00:00:46,000 --> 00:00:48,333
+STEP 4
+Tap DONE.
+
+15
+00:00:48,333 --> 00:00:51,467
+The drawing is still there, on screen and strip.
+
+16
+00:00:51,467 --> 00:00:54,500
+It saves itself half a second after each stroke.
+
+17
+00:00:54,500 --> 00:00:59,767
+Here the power is cut, with no warning.
+
+18
+00:00:59,767 --> 00:01:02,967
+Power back: Playground opens with the drawing.
+
+19
+00:01:02,967 --> 00:01:07,500
+Recap: pick a colour, draw on the line; GROWN-UPS for settings.
+
+20
+00:01:07,500 --> 00:01:10,300
+Next: video 2, drawing with colour.

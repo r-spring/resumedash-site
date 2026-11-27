@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine bay</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #120910; color: #f6ecff; }
+body { overflow: hidden; font-family: Georgia, serif; user-select: none; touch-action: none; }
+#back {
+  position: fixed; z-index: 6; left: 16px; top: 12px;
+  color: #f6ecff; font-style: italic; font-size: 16px; text-decoration: none;
+}
+#readout {
+  position: fixed; z-index: 6; left: 16px; top: 44px; max-width: 280px;
+  margin: 0; padding: 6px 10px; border-radius: 10px;
+  background: rgba(18, 9, 16, 0.55);
+  font-style: italic; font-size: 15px; line-height: 1.35;
+  color: #f6ecff; pointer-events: none;
+}
+#fit { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+#stage { position: relative; aspect-ratio: 4 / 3; height: min(100vh, calc(100vw * 3 / 4)); width: min(100vw, calc(100vh * 4 / 3)); }
+#stage .plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+#lamps { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; mix-blend-mode: screen; }
+/* Hit targets are invisible. The physical pose of each part shows its state. */
+button.hit {
+  position: absolute; z-index: 3; padding: 0; margin: 0; border: 0;
+  background: transparent; color: inherit; cursor: pointer; touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button.hit.round { border-radius: 50%; }
+button.hit:focus { outline: none; }
+button.hit:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 220, 160, 0.85), 0 0 0 1px rgba(18, 9, 16, 0.6); }
+#back { background: rgba(18, 9, 16, 0.7); border: 1px solid rgba(231, 200, 255, 0.45); border-radius: 8px; padding: 3px 10px; font-style: normal; font-size: 14px; }
+#rdNote { position: fixed; z-index: 6; left: 16px; right: 16px; bottom: 10px; margin: 0; font-size: 12px; font-style: italic; color: #e7c8ff;
+  text-shadow: 0 1px 3px #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<a id="back" href="../../index.html">&larr; Back to projects</a>
+<p id="rdNote">Engine bay: original web build of the engine-room console. Drag the throttle, spin the wheel, flick switches, push the stick, tap the stones. The lamp glow on the photo stands in for the LED strip.</p>
+<p id="readout">Each control changes a different lamp function.</p>
+<div id="fit"><div id="stage">
+  <img id="plateA" class="plate" src="plate.jpg" alt="Engine bay control bank" draggable="false">
+  <img id="plateB" class="plate" src="plate.jpg" alt="" draggable="false" style="opacity:0">
+  <canvas id="lamps"></canvas>
+</div></div>
+<script src="assets-0.js"></script>
+<script src="manifests.js"></script>
+<script>window.RDA["engine-bay/thrust/f00.jpg"] = "plate.jpg";</script>
+<script src="engine-layers.js"></script>
+<script>
+"use strict";
+// One target, one lamp function. Numbers match the console:
+// brightness 0..255, hue -180..180, speed 0.1..4, effect rainbow or gradient.
+// Geometry is plate pixels (960 by 720), the units of engine-bay/layers/manifest.json.
+// Every animation reads elapsed time, so motion is the same at any frame rate.
+var PW = 960, PH = 720, N = 120;
+var NEAR = [
+  ["violet", "#c45cff"], ["blue", "#3aa0ff"], ["teal", "#3dffe0"],
+  ["gold", "#ffe14a"], ["orange", "#ff7a3c"], ["rose", "#ff5ea8"]
+];
+var FAR = [
+  ["white", "#fff6ee"], ["green", "#7dff5a"], ["red", "#ff4d4d"],
+  ["amethyst", "#b388ff"], ["ice", "#8fd4ff"], ["amber", "#ffb067"]
+];
+var S = {
+  pull: 0, hue: 18, wheelDeg: 0,
+  mains: true, motion: true, limit: false, spectrum: false,
+  forward: 0.55, steer: -0.35,
+  near: 0, far: 4,
+  zones: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+  sat: 0.92, width: 0.38, bloom: 0.9, glitter: 0.18,
+  opacity: 1, drift: 0, reverse: false
+};
+var LY = window.bayLayers || {
+  fetchManifest: function () { return Promise.reject(new Error("layer compositor missing")); },
+  boot: function () {}, setT: function () {}, setAngle: function () {}, setGlow: function () {},
+  show: function () {}, status: function () { return "none"; }, info: function () { return null; },
+  plane: function () { return null; }, ids: function () { return []; },
+  path: function (p) { return p; }
+};
+// ?slow=<factor> (test only) runs every animation clock (snaps, springs, coasting, the thrust
+// lever follow, the jack flash) that many times slower, so a reviewer can screenshot a motion
+// frame by frame. Gesture timing (hold, flick, release speed), value ramps and the lamps stay real.
+function slowFactor() {
+  var m = /[?&]slow=([0-9.]+)/.exec(location.search || "");
+  var f = m ? parseFloat(m[1]) : 1;
+  return f > 0 && isFinite(f) ? f : 1;
+}
+var SLOW = slowFactor();
+function anim(now) { return now / SLOW; }
+var stage = document.getElementById("stage");
+var canvas = document.getElementById("lamps");
+var readout = document.getElementById("readout");
+var ctx = canvas.getContext("2d");
+var pix = new Float32Array(N * 3);
+var sparks = new Float32Array(N);
+var lastT = null;
+var phase = 0, driftPhase = 0;
+var hover = "";
+var note = "";
+var noteUntil = 0;
+
+// Control and layer ids, built once so the frame loop never formats strings.
+var SW_ID = ["sw0", "sw1", "sw2", "sw3"];
+var K_ID = ["k0", "k1", "k2", "k3"];
+var K_GLOW = ["k0_glow", "k1_glow", "k2_glow", "k3_glow"];
+var K_TINT = ["#c890ff", "#7ff5e6", "#c890ff", "#c890ff"];
+var KNOB_NAMES = ["Saturation", "Width", "Bloom", "Sparkle"];
+var ZID = [], NEAR_GLOW = [], FAR_GLOW = [];
+for (var zi0 = 0; zi0 < 16; zi0++) ZID.push("z" + (zi0 < 10 ? "0" : "") + zi0);
+for (var j0 = 0; j0 < 6; j0++) { NEAR_GLOW.push("near" + j0 + "_glow"); FAR_GLOW.push("far" + j0 + "_glow"); }
+var SW_INDEX = {}, K_INDEX = {}, Z_INDEX = {};
+SW_ID.forEach(function (id, i) { SW_INDEX[id] = i; });
+K_ID.forEach(function (id, i) { K_INDEX[id] = i; });
+ZID.forEach(function (id, i) { Z_INDEX[id] = i; });
+var STICK = { n: "stick_n", s: "stick_s", e: "stick_e", w: "stick_w" };
+// Every rotate layer whose id starts with wheel (wheel, wheel_rim) turns with S.wheelDeg.
+var WHEEL_IDS = ["wheel"];
+var OPP = { n: "s", s: "n", e: "w", w: "e" };
+
+// Hit geometry used until the manifest arrives, if it cannot be read, or for a control it leaves out.
+// The wheel circle takes in the outer turquoise ring (radius about 118), the natural place to grab it.
+var DEFAULT_HITS = {
+  thrust: { rect: [154, 72, 307, 403] }, wheel: { circle: [589.4, 194.4, 118] },
+  stick: { rect: [605, 230, 160, 296] }, g1: { circle: [565, 413, 58] },
+  g2: { circle: [870, 481, 50] }, trim: { circle: [499, 652, 30] }
+};
+[741, 798, 854, 909].forEach(function (x, i) { DEFAULT_HITS[SW_ID[i]] = { rect: [x, 140, 54, 132] }; });
+[[769.2, 319.0], [799.2, 316.1], [838.4, 321.8], [874.6, 320.4], [903.4, 319.0], [942.5, 317.5]].forEach(function (c, j) {
+  DEFAULT_HITS["near" + j] = { circle: [c[0], c[1], 14] };
+});
+[[778.4, 342.7], [808.3, 344.9], [843.4, 345.6], [875.8, 344.2], [910.8, 342.7], [941.7, 339.8]].forEach(function (c, j) {
+  DEFAULT_HITS["far" + j] = { circle: [c[0], c[1], 14] };
+});
+[117, 152, 184, 216, 250, 283, 320, 353, 116, 148, 181, 215, 248, 282, 317, 352].forEach(function (x, z) {
+  DEFAULT_HITS[ZID[z]] = { circle: [x, z < 8 ? 646 : 684, 15] };
+});
+[[682, 628, 32], [782, 618, 30], [872, 621, 32], [950, 626, 24]].forEach(function (c, i) { DEFAULT_HITS[K_ID[i]] = { circle: c }; });
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function num(v, d) { return typeof v === "number" && isFinite(v) ? v : d; }
+function nums(a, n) {
+  return Array.isArray(a) && a.length === n && a.every(function (v) { return typeof v === "number" && isFinite(v); });
+}
+function wrapHue(h) {
+  h %= 360;
+  if (h > 180) h -= 360;
+  if (h < -180) h += 360;
+  return h;
+}
+function hexRgb(h) {
+  return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+}
+function hsv(h, s, v) {
+  h = ((h % 1) + 1) % 1;
+  var i = Math.floor(h * 6);
+  var f = h * 6 - i;
+  var p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+  var r, g, b;
+  switch (i % 6) {
+    case 0: r = v; g = t; b = p; break;
+    case 1: r = q; g = v; b = p; break;
+    case 2: r = p; g = v; b = t; break;
+    case 3: r = p; g = q; b = v; break;
+    case 4: r = t; g = p; b = v; break;
+    default: r = v; g = p; b = q;
+  }
+  return [r, g, b];
+}
+function rgbHue(r, g, b) {
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (d < 1e-5) return 0;
+  var h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return ((h / 6) % 1 + 1) % 1;
+}
+function rgbSat(r, g, b) {
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  return mx < 1e-5 ? 0 : (mx - mn) / mx;
+}
+function thrustStep() { return Math.round((1 - S.pull) * 8); }
+function pullWords() {
+  var where = S.pull < 0.04 ? "up" : S.pull > 0.96 ? "down" : "moving";
+  return "Handle " + where + ", brightness " + brightness255();
+}
+function brightness255() {
+  var v = (1 - S.pull) * 255;
+  if (S.limit) v *= 0.35;
+  return Math.round(v);
+}
+function speedValue() { return 0.1 + S.forward * 3.9; }
+function effectName() { return S.spectrum ? "rainbow" : "gradient"; }
+function pct(v) { return Math.round(v * 100) + "%"; }
+function knobValue(i) {
+  return i === 0 ? S.sat : i === 1 ? S.width : i === 2 ? S.bloom : S.glitter;
+}
+function setKnob(i, v) {
+  v = clamp(v, 0, 1);
+  if (i === 0) S.sat = v;
+  else if (i === 1) S.width = v;
+  else if (i === 2) S.bloom = v;
+  else S.glitter = v;
+}
+function setWheel(deg) {
+  S.wheelDeg = deg;
+  S.hue = wrapHue(18 + deg);
+}
+function swDown(i) { return i === 0 ? !S.mains : i === 1 ? !S.motion : i === 2 ? S.limit : S.spectrum; }
+function stickWords() {
+  var side = S.steer < -0.15 ? "left" : S.steer > 0.15 ? "right" : "center";
+  return "Stick sets speed to " + speedValue().toFixed(1) + ", steer " + side;
+}
+
+// Motion primitives. Tweens and envelopes read absolute time; springs step analytically by
+// elapsed seconds, so every pose depends only on time, never on how many frames were drawn.
+var EASE_IN = 1, EASE_OUT = 2;
+function tween(v) { return { v: v, from: v, to: v, t0: 0, dur: 0, ease: EASE_OUT, settle: 0, amp: 0, pulse: false }; }
+function pose(tw, v) { tw.v = tw.from = tw.to = v; tw.dur = 0; tw.settle = 0; tw.pulse = false; }
+function tweenAt(tw, now) {
+  if (tw.dur <= 0 && tw.settle <= 0) return (tw.v = tw.to);
+  var u = tw.dur > 0 ? Math.max(0, (now - tw.t0) / tw.dur) : 1;
+  if (u < 1) {
+    var e = tw.ease === EASE_IN ? u * u : u * (2 - u);
+    return (tw.v = tw.from + (tw.to - tw.from) * e);
+  }
+  var s = tw.settle > 0 ? (now - tw.t0 - tw.dur) / tw.settle : 1;
+  if (s < 1) return (tw.v = tw.to - (tw.to > tw.from ? 1 : -1) * tw.amp * Math.sin(Math.PI * s));
+  tw.dur = 0; tw.settle = 0;
+  return (tw.v = tw.to);
+}
+// Duration scales with the distance left, so a reversal mid swing is quick and continuous.
+function tweenTo(tw, to, ms, now, ease, settle, amp) {
+  tweenAt(tw, now);
+  var dist = Math.abs(to - tw.v);
+  tw.from = tw.v; tw.to = to; tw.t0 = now; tw.ease = ease;
+  if (dist < 1e-4) { tw.v = to; tw.dur = 0; tw.settle = 0; return; }
+  tw.dur = Math.max(1, ms * dist);
+  tw.settle = settle || 0;
+  tw.amp = (amp || 0) * Math.min(1, dist);
+}
+function env() { return { v: 0, from: 0, t0: 0, on: false, busy: false }; }
+function envPose(e, on) { e.busy = false; e.on = on; e.v = on ? 1 : 0; }
+function envTo(e, on, now) { envAt(e, now); e.from = e.v; e.on = on; e.t0 = now; e.busy = true; }
+// Jack ring: rises to a brief 1.35 flash, settles at 1 by 200 ms. Off fades to 0 in 200 ms.
+function envAt(e, now) {
+  if (!e.busy) return e.v;
+  var u = Math.max(0, (now - e.t0) / 200);
+  if (u >= 1) { e.busy = false; return (e.v = e.on ? 1 : 0); }
+  if (!e.on) return (e.v = e.from * (1 - u * (2 - u)));
+  if (u < 0.35) { var a = u / 0.35; return (e.v = e.from + (1.35 - e.from) * a * (2 - a)); }
+  var b = (u - 0.35) / 0.65;
+  return (e.v = 1.35 - 0.35 * b * b * (3 - 2 * b));
+}
+// Exact step of an underdamped spring toward a fixed target over dt seconds.
+function springStep(st, target, dt, w, z) {
+  if (!(dt > 0)) return;
+  var x = st.x - target, v = st.v;
+  if (x === 0 && v === 0) return;
+  var a = z * w, wd = w * Math.sqrt(1 - z * z), k = Math.exp(-a * dt);
+  var c = Math.cos(wd * dt), s = Math.sin(wd * dt), B = (v + a * x) / wd;
+  var nx = k * (x * c + B * s);
+  var nv = k * ((B * wd - a * x) * c - (x * wd + a * B) * s);
+  // Snap once the residue is far below one frame step of any layer (0.05 percent of travel).
+  if (Math.abs(nx) < 5e-4 && Math.abs(nv) < 5e-3) { st.x = target; st.v = 0; return; }
+  st.x = target + nx;
+  st.v = nv;
+}
+var STICK_W = 20, STICK_Z = 0.62;      // settles in about 0.3 s, overshoot about 7 percent
+var STICK_HYST = 1.4;                  // the other axis must beat the held one by this factor to take over
+var STICK_FADE_MS = 80, STICK_FADE_MIN = 0.15; // direction switch crossfade, and the tilt above which it runs
+var NEEDLE_W = 19, NEEDLE_Z = 0.7;     // settles in about 0.3 s, overshoot about 5 percent
+var COAST_TAU = 0.35, COAST_MAX = 900; // wheel coast time constant (s) and speed cap (deg/s)
+var TAP_MS = 250;                      // a still wheel press shorter than this is a tap
+var THRUST_SNAP = 30;                  // rate (1/s) at which a resting thrust lever settles into its nearest frame
+
+var M = {
+  sw: SW_ID.map(function () { return tween(0); }),
+  z: ZID.map(function () { return tween(0); }),
+  k: K_ID.map(function () { return tween(0); }),
+  trim: tween(0),
+  near: NEAR.map(env),
+  far: FAR.map(env),
+  g: [{ x: 1, v: 0 }, { x: 0, v: 0 }],
+  // axis: the drag axis held ("v" north and south, "h" east and west); fade: the pose a direction
+  // switch crossfades away from, {dir, x, t0}.
+  stick: { mode: "rest", dir: "n", x: 0, v: 0, t0: 0, last: 0, from: 0, peak: 1, axis: null, fade: null },
+  // spin: the coast came from a released spin (true) or from nudges (false).
+  wheel: { target: null, last: 0, spin: false }
+};
+
+// Every layer at the pose the state implies, with nothing in flight.
+function restorePoses() {
+  for (var i = 0; i < 4; i++) { pose(M.sw[i], swDown(i) ? 1 : 0); pose(M.k[i], 0); }
+  for (var z = 0; z < 16; z++) pose(M.z[z], S.zones[z] ? 0 : 1);
+  pose(M.trim, S.reverse ? 1 : 0);
+  for (var j = 0; j < 6; j++) { envPose(M.near[j], j === S.near); envPose(M.far[j], j === S.far); }
+  M.g[0].x = S.opacity; M.g[0].v = 0;
+  M.g[1].x = S.drift; M.g[1].v = 0;
+  M.stick.mode = "rest"; M.stick.x = 0; M.stick.v = 0; M.stick.dir = "n"; M.stick.axis = null; M.stick.fade = null;
+  M.wheel.target = null;
+  pullView = S.pull;
+  thrustOff = thrustGoal(pullView);
+}
+
+var GEO = {
+  wheel: { cx: 589.4, cy: 194.4, inv: null },
+  g: [{ cx: 565, cy: 413, min: -120, max: 120, rest: 0, inv: null, zero: 0 },
+    { cx: 870, cy: 481, min: -120, max: 120, rest: 0, inv: null, zero: 0 }]
+};
+function rotateInfo(id) {
+  var d = LY.info(id);
+  return d && d.kind === "rotate" ? d : null;
+}
+// A plate offset carried into a rotate layer's own round plane (inv is A^-1, or null when flat).
+function toPlane(inv, x, y) {
+  return inv ? { x: inv[0][0] * x + inv[0][1] * y, y: inv[1][0] * x + inv[1][1] * y } : { x: x, y: y };
+}
+function clockDeg(v) { return Math.atan2(v.x, -v.y) * 180 / Math.PI; }
+// Gauge needle: the compositor draws it at theta (clockwise degrees in the needle's own plane,
+// relative to the photographed needle). With an affine plane theta runs from plane_min_deg to
+// plane_max_deg; without one from min_deg to max_deg. rest_deg (optional, default 0) is the clock
+// angle the photographed needle points at in the photo, clockwise from 12 o'clock; it is used only
+// to turn a finger position on the dial into a value, measured in the same plane as theta so the
+// needle lands exactly under the finger.
+function readGeometry() {
+  var w = rotateInfo("wheel"), wp = LY.plane("wheel");
+  GEO.wheel = w && nums(w.pivot, 2) ? { cx: w.pivot[0], cy: w.pivot[1] } : { cx: CTRL.wheel.cx, cy: CTRL.wheel.cy };
+  GEO.wheel.inv = w && wp ? wp.inv : null;
+  ["g1", "g2"].forEach(function (id, i) {
+    var d = rotateInfo(id), c = CTRL[id], pv = d && nums(d.pivot, 2) ? d.pivot : [c.cx, c.cy];
+    var P = d ? LY.plane(id) : null, inv = P ? P.inv : null, rest = num(d && d.rest_deg, 0);
+    var flat = !(d && Array.isArray(d.affine) && typeof d.plane_min_deg === "number" && typeof d.plane_max_deg === "number");
+    var r = rest * Math.PI / 180;
+    GEO.g[i] = {
+      cx: pv[0], cy: pv[1],
+      min: flat ? num(d && d.min_deg, -120) : d.plane_min_deg,
+      max: flat ? num(d && d.max_deg, 120) : d.plane_max_deg,
+      rest: rest, inv: inv,
+      // Clock angle of the photographed needle in its own plane.
+      zero: clockDeg(toPlane(inv, Math.sin(r), -Math.cos(r)))
+    };
+  });
+}
+function needleDeg(i) {
+  var g = GEO.g[i];
+  return g.min + M.g[i].x * (g.max - g.min);
+}
+function gaugeFromPoint(i, p, prev) {
+  var g = GEO.g[i];
+  var a = clockDeg(toPlane(g.inv, p.x - g.cx, p.y - g.cy)) - g.zero;
+  var sweep = g.max - g.min, span = Math.abs(sweep);
+  if (span < 1) return prev;
+  var rel = (((sweep < 0 ? -1 : 1) * (a - g.min)) % 360 + 360) % 360;
+  if (rel <= span) return rel / span;
+  // Outside the sweep the needle rests on a stop: the one it came from, else the nearer.
+  if (prev < 0.25) return 0;
+  if (prev > 0.75) return 1;
+  return rel - span < 360 - rel ? 1 : 0;
+}
+// Finger angle about the wheel hub, clockwise, in the wheel's own plane, so the spot under the
+// finger stays under the finger on a wheel photographed at a slant.
+function fingerDeg(p, c) {
+  var v = toPlane(c.inv, p.x - c.cx, p.y - c.cy);
+  return Math.atan2(v.y, v.x) * 180 / Math.PI;
+}
+
+// Hit targets, one button per control, placed from manifest.controls. A hit may also carry
+// "mask": a plate sized grayscale png (relative to the manifest folder), white = hit. Where a
+// control's mask says no, the press goes to the control underneath (the wheel beside the stick).
+function readHit(h) {
+  if (Array.isArray(h)) h = h.length === 3 ? { circle: h } : { rect: h };
+  var mask = h && typeof h.mask === "string" && h.mask ? h.mask : null;
+  if (h && nums(h.circle, 3) && h.circle[2] > 0) {
+    var c = h.circle;
+    return { round: true, x: c[0] - c[2], y: c[1] - c[2], w: c[2] * 2, h: c[2] * 2, cx: c[0], cy: c[1], r: c[2], mask: mask };
+  }
+  if (h && nums(h.rect, 4) && h.rect[2] > 0 && h.rect[3] > 0) {
+    var r = h.rect;
+    return { round: false, x: r[0], y: r[1], w: r[2], h: r[3], cx: r[0] + r[2] / 2, cy: r[1] + r[3] / 2, r: Math.min(r[2], r[3]) / 2, mask: mask };
+  }
+  return mask ? { mask: mask } : null;
+}
+var hits = {};
+var HIT_ORDER = [];
+var HINT = {};
+var CTRL = {};
+var MASKS = {};
+var maskGen = 0;
+var drags = {};
+var busy = {};
+var dragCount = 0;
+function platePt(e) {
+  var r = stage.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / r.width * PW, y: (e.clientY - r.top) / r.height * PH };
+}
+function setHitBox(id, g) {
+  var el = hits[id];
+  CTRL[id] = g;
+  el.style.left = (g.x / PW * 100) + "%";
+  el.style.top = (g.y / PH * 100) + "%";
+  el.style.width = (g.w / PW * 100) + "%";
+  el.style.height = (g.h / PH * 100) + "%";
+  el.classList.toggle("round", g.round);
+}
+function placeHits(controls) {
+  maskGen++;
+  MASKS = {};
+  Object.keys(hits).forEach(function (id) {
+    var m = readHit(controls[id] && controls[id].hit), g = m && m.w ? m : readHit(DEFAULT_HITS[id]);
+    if (m && m.mask) { g.mask = m.mask; loadMask(id, m.mask, !m.w); }
+    setHitBox(id, g);
+  });
+}
+// Decode a hit mask into one byte per mask pixel. If it cannot be read (or read back, as on a
+// page opened from a file) the control keeps its circle or rect.
+function loadMask(id, rel, sizeFromMask) {
+  var gen = maskGen, img = new Image();
+  img.src = LY.path(rel);
+  img.decode().then(function () {
+    if (gen !== maskGen) return;
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (!(w > 0 && h > 0)) return;
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    var c = cv.getContext("2d");
+    c.drawImage(img, 0, 0);
+    var px = c.getImageData(0, 0, w, h).data, bits = new Uint8Array(w * h);
+    var x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (var i = 0, n = w * h; i < n; i++) {
+      if (px[i * 4] > 127 && px[i * 4 + 3] > 127) {
+        bits[i] = 1;
+        var x = i % w, y = (i - x) / w;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    MASKS[id] = { w: w, h: h, bits: bits };
+    // A mask with no circle or rect sizes the button to its white pixels.
+    if (sizeFromMask && x1 >= 0) {
+      var sx = PW / w, sy = PH / h, bx = x0 * sx, by = y0 * sy, bw = (x1 + 1 - x0) * sx, bh = (y1 + 1 - y0) * sy;
+      setHitBox(id, { round: false, x: bx, y: by, w: bw, h: bh, cx: bx + bw / 2, cy: by + bh / 2, r: Math.min(bw, bh) / 2, mask: rel });
+    }
+  }).catch(function () {});
+}
+// true or false where a loaded mask decides, null where there is none.
+function maskSays(id, p) {
+  var m = MASKS[id];
+  if (!m) return null;
+  var x = Math.floor(p.x * m.w / PW), y = Math.floor(p.y * m.h / PH);
+  return x >= 0 && y >= 0 && x < m.w && y < m.h && m.bits[y * m.w + x] === 1;
+}
+function hitContains(id, p) {
+  var c = CTRL[id];
+  if (!c || !(c.w > 0)) return false;
+  if (c.round ? Math.hypot(p.x - c.cx, p.y - c.cy) > c.r : p.x < c.x || p.y < c.y || p.x >= c.x + c.w || p.y >= c.y + c.h) return false;
+  return maskSays(id, p) !== false;
+}
+// The control a press on button id at plate point p belongs to: id itself unless its mask says
+// no, then the topmost control below it in DOM order that contains p, or null.
+function resolveHit(id, p) {
+  if (maskSays(id, p) !== false) return id;
+  for (var i = HIT_ORDER.indexOf(id) - 1; i >= 0; i--) if (hitContains(HIT_ORDER[i], p)) return HIT_ORDER[i];
+  return null;
+}
+function addHit(id, label, hint) {
+  var el = document.createElement("button");
+  el.type = "button";
+  el.className = "hit";
+  el.dataset.id = id;
+  el.setAttribute("aria-label", label);
+  el.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 || drags[e.pointerId]) return;
+    var p = platePt(e), cid = resolveHit(id, p);
+    if (!cid || busy[cid]) return;
+    e.preventDefault();
+    var tel = hits[cid];
+    try { tel.setPointerCapture(e.pointerId); } catch (err) {}
+    var now = performance.now();
+    var d = { id: cid, el: tel, pointer: e.pointerId, x0: p.x, y0: p.y, p: p, t0: now, moved: false, trail: [] };
+    drags[e.pointerId] = d;
+    busy[cid] = d;
+    dragCount++;
+    grab(d, now);
+    sync();
+  });
+  // Keyboard activation (Enter, Space) arrives as a click with detail 0. Pointer clicks are
+  // handled by pointerup, so they are ignored here to avoid counting twice.
+  el.addEventListener("click", function (e) {
+    if (e.detail !== 0 || busy[id]) return;
+    press(id);
+  });
+  el.addEventListener("keydown", function (e) { keyAdjust(id, e); });
+  el.addEventListener("pointerenter", function () { if (!dragCount) { hover = hint; paintReadout(); } });
+  el.addEventListener("pointerleave", function () { if (!dragCount) { hover = ""; paintReadout(); } });
+  // Over a masked control the hint names whichever control a press would reach.
+  el.addEventListener("pointermove", function (e) {
+    if (dragCount || !MASKS[id]) return;
+    var cid = resolveHit(id, platePt(e)), h = cid ? HINT[cid] : "";
+    if (h !== hover) { hover = h; paintReadout(); }
+  });
+  stage.appendChild(el);
+  hits[id] = el;
+  HIT_ORDER.push(id);
+  HINT[id] = hint;
+  return el;
+}
+
+// DOM order is hit priority: later buttons sit on top, so small targets win over large ones.
+addHit("thrust", "Thrust lever", "Thrust lever. Pull down and the handle travels. Brightness follows.");
+addHit("wheel", "Valve wheel", "Valve wheel. Turn it in a circle. One turn is the whole hue circle.");
+addHit("g1", "Opacity gauge", "Opacity gauge. Drag around the dial, or tap. How much of the pattern is let through.");
+addHit("g2", "Drift gauge", "Drift gauge. Drag around the dial, or tap. How fast the hue wanders.");
+addHit("stick", "Joystick", "Stick. Push up for faster, down for slower, left and right steer. A flick is one step.");
+["Mains", "Motion", "Limiter", "Spectrum"].forEach(function (name, i) {
+  var hints = [
+    "Mains. Lever up, the strip can light. Lever down, it stays dark.",
+    "Motion. Lever up, the pattern runs. Lever down, it holds still.",
+    "Limiter. Lever down holds brightness to about a third.",
+    "Spectrum. Lever down, rainbow. Lever up, the patched colors."
+  ];
+  addHit(SW_ID[i], name + " switch", hints[i]);
+});
+for (var ji = 0; ji < 6; ji++) {
+  addHit("near" + ji, "Near pigment " + NEAR[ji][0], "Near jack. " + NEAR[ji][0] + " feeds the start of the strip.");
+  addHit("far" + ji, "Far pigment " + FAR[ji][0], "Far jack. " + FAR[ji][0] + " feeds the end of the strip.");
+}
+for (var zi = 0; zi < 16; zi++) addHit(ZID[zi], "Zone " + (zi + 1), "Zone " + (zi + 1) + ". This sixteenth of the strip.");
+["Saturation", "Width", "Bloom", "Sparkle"].forEach(function (name, i) {
+  var hints = [
+    "Saturation button. Tap to step, hold to sweep. How pure the color stays.",
+    "Width button. Tap to step, hold to sweep. How wide the bright band is, or how many rainbow cycles.",
+    "Bloom button. Tap to step, hold to sweep. The pattern's own brightness, under the thrust lever.",
+    "Sparkle button. Tap to step, hold to sweep. How many lamps glitter."
+  ];
+  addHit(K_ID[i], name + " button", hints[i]);
+});
+addHit("trim", "Polarity button", "Polarity button. Press to latch it down and reverse the travel. Press again to release.");
+placeHits({});
+
+function say(text) {
+  note = text;
+  noteUntil = performance.now() + 1800;
+  hover = "";
+  paintReadout();
+}
+function liveLine() {
+  var z = 0;
+  for (var i = 0; i < 16; i++) z += S.zones[i];
+  var parts = [
+    "Thrust " + thrustStep(),
+    "brightness " + brightness255(),
+    "hue " + Math.round(S.hue),
+    (S.motion ? "speed " : "speed held ") + speedValue().toFixed(1),
+    effectName()
+  ];
+  if (S.reverse) parts.push("reversed");
+  if (!S.mains) parts.push("mains open");
+  if (S.limit) parts.push("limiter on");
+  if (z < 16) parts.push(z + " of 16 zones");
+  return parts.join(", ");
+}
+var shownText = "";
+function paintReadout() {
+  var text = hover || (performance.now() < noteUntil ? note : liveLine());
+  if (text !== shownText) { readout.textContent = text; shownText = text; }
+}
+
+// Discrete actions, shared by pointer and keyboard so both drive the same motion.
+function toggleSwitch(i, now) {
+  if (i === 0) { S.mains = !S.mains; say(S.mains ? "Mains closed" : "Mains open, lamps dark"); }
+  else if (i === 1) { S.motion = !S.motion; say(S.motion ? "Motion running" : "Motion held"); }
+  else if (i === 2) { S.limit = !S.limit; say(S.limit ? "Limiter holding brightness to about a third" : "Limiter open"); }
+  else { S.spectrum = !S.spectrum; say(S.spectrum ? "Spectrum on, rainbow" : "Spectrum off, gradient"); }
+  tweenTo(M.sw[i], swDown(i) ? 1 : 0, 180, anim(now), EASE_IN, 70, 0.05);
+}
+function toggleZone(z, now) {
+  S.zones[z] = S.zones[z] ? 0 : 1;
+  tweenTo(M.z[z], S.zones[z] ? 0 : 1, 140, anim(now), EASE_IN);
+  say("Zone " + (z + 1) + (S.zones[z] ? " closed" : " open"));
+}
+function toggleTrim(now) {
+  S.reverse = !S.reverse;
+  tweenTo(M.trim, S.reverse ? 1 : 0, S.reverse ? 80 : 120, anim(now), EASE_OUT);
+  say(S.reverse ? "Polarity reversed" : "Polarity forward");
+}
+function selectJack(row, j, now) {
+  var prev = S[row];
+  S[row] = j;
+  if (prev !== j) envTo(M[row][prev], false, anim(now));
+  envTo(M[row][j], true, anim(now));
+  say(row === "near" ? "Near pigment " + NEAR[j][0] : "Far pigment " + FAR[j][0]);
+}
+// Saturation steps down and wraps from about 0.2 back to 1.0; the others step up and wrap to 0.15.
+function stepKnob(i) {
+  var old = knobValue(i), v;
+  if (i === 0) { v = old - 0.1; if (v < 0.15 - 1e-9) v = 1; }
+  else { v = old + 0.1; if (v > 1 + 1e-9) v = 0.15; }
+  setKnob(i, Math.round(v * 1000) / 1000);
+  say(KNOB_NAMES[i] + " " + pct(knobValue(i)));
+}
+function stepGauge(id) {
+  if (id === "g1") {
+    S.opacity = S.opacity > 0.92 ? 0.35 : clamp(S.opacity + 0.15, 0, 1);
+    say("Opacity " + pct(S.opacity));
+  } else {
+    S.drift = S.drift > 0.9 ? 0 : clamp(S.drift + 0.15, 0, 1);
+    say("Drift " + pct(S.drift));
+  }
+}
+function nudgeWheel(deg, now) {
+  var w = M.wheel;
+  if (w.target === null) { w.target = S.wheelDeg; w.last = anim(now); w.spin = false; }
+  w.target += deg;
+  say("Wheel sets hue to " + Math.round(wrapHue(18 + w.target)));
+}
+function stickStep(dir) {
+  if (dir === "n") S.forward = clamp(S.forward + 0.08, 0, 1);
+  else if (dir === "s") S.forward = clamp(S.forward - 0.08, 0, 1);
+  else if (dir === "e") S.steer = clamp(S.steer + 0.12, -1, 1);
+  else S.steer = clamp(S.steer - 0.12, -1, 1);
+}
+function stickAim(dx, dy) {
+  return Math.abs(dy) >= Math.abs(dx) ? (dy < 0 ? "n" : "s") : (dx > 0 ? "e" : "w");
+}
+// The pose on screen as a direction and a tilt of 0 or more (an overshoot past center shows the
+// opposite direction).
+function stickPose() {
+  var st = M.stick;
+  return st.x < 0 ? { dir: OPP[st.dir], x: -st.x } : { dir: st.dir, x: st.x };
+}
+// Before the pose jumps (a new direction, or a grab resetting the tilt), remember the pose on
+// screen so pushPoses crossfades away from it over STICK_FADE_MS. Near center the clips agree,
+// so no fade is needed there.
+function stickFadeFrom(now, nextDir, nextX) {
+  var p = stickPose();
+  if (Math.max(p.x, Math.abs(nextX)) > STICK_FADE_MIN && (p.dir !== nextDir || Math.abs(p.x - Math.abs(nextX)) > 1e-3)) {
+    M.stick.fade = { dir: p.dir, x: p.x, t0: anim(now) };
+  }
+}
+// Drag to pose. The drag axis is held until the other axis beats it by STICK_HYST, and the tilt
+// is the component along the held axis, so crossing a diagonal never flips the clip back and forth.
+function stickDrag(dx, dy, now) {
+  var st = M.stick, ax = Math.abs(dx), ay = Math.abs(dy), axis = st.axis;
+  if (!axis) axis = ax > 0 || ay > 0 ? (ay >= ax ? "v" : "h") : null;
+  else if (axis === "v" && ax > STICK_HYST * ay) axis = "h";
+  else if (axis === "h" && ay > STICK_HYST * ax) axis = "v";
+  if (!axis) return;
+  var c = axis === "v" ? -dy : dx;
+  var dir = axis === "v" ? (c >= 0 ? "n" : "s") : (c >= 0 ? "e" : "w");
+  var x = clamp(Math.abs(c) / 60, 0, 1);
+  if (st.axis && axis !== st.axis) stickFadeFrom(now, dir, x);
+  st.axis = axis; st.dir = dir; st.x = x;
+}
+// Tilt to peak in 90 ms, then spring back to center.
+function stickKick(dir, peak, now) {
+  var st = M.stick;
+  st.from = st.dir === dir && st.x > 0 ? Math.min(st.x, peak) : 0;
+  if (stickPose().dir !== dir) stickFadeFrom(now, dir, st.from);
+  st.dir = dir; st.peak = peak; st.t0 = anim(now); st.v = 0; st.mode = "flick";
+}
+function activate(id, now) {
+  if (SW_INDEX[id] !== undefined) toggleSwitch(SW_INDEX[id], now);
+  else if (Z_INDEX[id] !== undefined) toggleZone(Z_INDEX[id], now);
+  else if (/^near\d$/.test(id)) selectJack("near", +id.slice(4), now);
+  else if (/^far\d$/.test(id)) selectJack("far", +id.slice(3), now);
+  else if (id === "trim") toggleTrim(now);
+  else if (K_INDEX[id] !== undefined) {
+    var i = K_INDEX[id];
+    stepKnob(i);
+    tweenTo(M.k[i], 1, 70, anim(now), EASE_OUT);
+    M.k[i].pulse = true;
+  } else if (id === "wheel") nudgeWheel(15, now);
+  else if (id === "g1" || id === "g2") stepGauge(id);
+  else if (id === "thrust") { S.pull = clamp(S.pull + 1 / 23, 0, 1); say(pullWords()); }
+  sync();
+}
+function press(id) {
+  if (!hits[id]) return;
+  activate(id, performance.now());
+  save();
+}
+
+function trailPush(trail, s) {
+  trail.push(s);
+  while (trail.length > 2 && s.t - trail[0].t > 120) trail.shift();
+}
+// Velocity over the last 60 ms of a gesture, per millisecond. Zero if the finger had stopped.
+function trailVel(trail, now) {
+  var last = trail[trail.length - 1], first = null;
+  for (var i = 0; i < trail.length; i++) if (trail[i].t >= now - 60) { first = trail[i]; break; }
+  if (!first || first === last || last.t - first.t < 1) return { x: 0, y: 0, v: 0 };
+  var k = 1 / (last.t - first.t);
+  return { x: (last.x - first.x) * k, y: (last.y - first.y) * k, v: (last.v - first.v) * k };
+}
+
+function grab(d, now) {
+  var id = d.id, p = d.p;
+  if (id === "thrust") d.v0 = S.pull;
+  else if (id === "wheel") {
+    // The finger stops the wheel where it is. Remember what it was doing for the tap rule.
+    d.coast = M.wheel.target === null ? null : { target: M.wheel.target, spin: M.wheel.spin };
+    M.wheel.target = null;
+    d.a = fingerDeg(p, GEO.wheel);
+    trailPush(d.trail, { t: now, v: S.wheelDeg });
+  } else if (id === "stick") {
+    stickFadeFrom(now, M.stick.dir, 0);
+    M.stick.mode = "held"; M.stick.x = 0; M.stick.v = 0; M.stick.axis = null;
+    trailPush(d.trail, { t: now, x: p.x, y: p.y });
+  } else if (id === "g1" || id === "g2") d.v0 = id === "g1" ? S.opacity : S.drift;
+  else if (id === "trim") tweenTo(M.trim, 1, 80, anim(now), EASE_OUT);
+  else if (K_INDEX[id] !== undefined) {
+    var k = M.k[K_INDEX[id]];
+    k.pulse = false;
+    tweenTo(k, 1, 70, anim(now), EASE_OUT);
+  }
+}
+function move(d, p, now) {
+  d.p = p;
+  var dx = p.x - d.x0, dy = p.y - d.y0, id = d.id;
+  if (!d.moved && dx * dx + dy * dy > 36) d.moved = true;
+  if (id === "thrust") {
+    // The handle tracks the finger: a drag of travel_px plate pixels runs the whole travel.
+    S.pull = clamp(d.v0 + dy / TH.travel, 0, 1);
+    say(pullWords());
+  } else if (id === "wheel") {
+    var c = GEO.wheel, a = fingerDeg(p, c);
+    // Near the hub the finger angle is noise, so only turn when the finger is off center.
+    if (Math.hypot(p.x - c.cx, p.y - c.cy) > 8) setWheel(S.wheelDeg + wrapHue(a - d.a));
+    d.a = a;
+    trailPush(d.trail, { t: now, v: S.wheelDeg });
+    say("Wheel sets hue to " + Math.round(S.hue));
+  } else if (id === "stick") {
+    stickDrag(dx, dy, now);
+    trailPush(d.trail, { t: now, x: p.x, y: p.y });
+    say(stickWords());
+  } else if ((id === "g1" || id === "g2") && d.moved) {
+    if (id === "g1") { S.opacity = gaugeFromPoint(0, p, S.opacity); say("Opacity " + pct(S.opacity)); }
+    else { S.drift = gaugeFromPoint(1, p, S.drift); say("Drift " + pct(S.drift)); }
+  }
+  sync();
+}
+function release(d, now, cancelled) {
+  var id = d.id, dx = d.p.x - d.x0, dy = d.p.y - d.y0;
+  if (id === "wheel") {
+    if (cancelled) return;
+    if (!d.moved) {
+      // Only a short still press is a tap. A finger that caught a spinning wheel just stops it;
+      // a tap while a nudge is still turning adds to that nudge.
+      if ((d.coast && d.coast.spin) || now - d.t0 >= TAP_MS) return;
+      if (d.coast) { M.wheel.target = d.coast.target; M.wheel.last = anim(now); M.wheel.spin = false; }
+      nudgeWheel(15, now);
+      return;
+    }
+    var spin = clamp(trailVel(d.trail, now).v * 1000, -COAST_MAX, COAST_MAX);
+    if (Math.abs(spin) > 20) { M.wheel.target = S.wheelDeg + spin * COAST_TAU; M.wheel.last = anim(now); M.wheel.spin = true; }
+  } else if (id === "stick") {
+    M.stick.mode = "spring";
+    M.stick.v = 0;
+    M.stick.last = anim(now);
+    if (cancelled) return;
+    var vel = trailVel(d.trail, now), speed = Math.hypot(vel.x, vel.y);
+    var quick = now - d.t0 < 180 && Math.hypot(dx, dy) >= 12;
+    if (speed > 0.6 || quick) {
+      var dir = speed > 0.6 ? stickAim(vel.x, vel.y) : stickAim(dx, dy);
+      stickStep(dir);
+      stickKick(dir, 1, now);
+      say(stickWords());
+    }
+  } else if (K_INDEX[id] !== undefined) {
+    tweenTo(M.k[K_INDEX[id]], 0, 140, anim(now), EASE_OUT);
+    if (!cancelled && !d.hold && now - d.t0 < 400) stepKnob(K_INDEX[id]);
+  } else if (id === "trim") {
+    if (cancelled) tweenTo(M.trim, S.reverse ? 1 : 0, 120, anim(now), EASE_OUT);
+    else toggleTrim(now);
+  } else if (cancelled) {
+    return;
+  } else if (id === "thrust") {
+    if (!d.moved) { S.pull = clamp(S.pull + (d.y0 < 259.2 ? -1 : 1) / 23, 0, 1); say(pullWords()); }
+  } else if (id === "g1" || id === "g2") {
+    if (!d.moved) stepGauge(id);
+  } else if (SW_INDEX[id] !== undefined) {
+    var i = SW_INDEX[id];
+    // A vertical flick sets the lever the way it went; pushing it further the way it already points does nothing.
+    if (Math.abs(dy) >= 10 && Math.abs(dy) > Math.abs(dx)) { if ((dy > 0) !== swDown(i)) toggleSwitch(i, now); }
+    else toggleSwitch(i, now);
+  } else if (Z_INDEX[id] !== undefined) toggleZone(Z_INDEX[id], now);
+  else if (/^near\d$/.test(id)) selectJack("near", +id.slice(4), now);
+  else if (/^far\d$/.test(id)) selectJack("far", +id.slice(3), now);
+}
+// Pointer up activates. Cancel, lost capture, blur and hiding the page release without activating.
+function finish(e, cancelled) {
+  var d = drags[e.pointerId];
+  if (!d) return;
+  delete drags[e.pointerId];
+  if (busy[d.id] === d) delete busy[d.id];
+  dragCount = Math.max(0, dragCount - 1);
+  var now = performance.now();
+  if (!cancelled && typeof e.clientX === "number") move(d, platePt(e), now);
+  release(d, now, cancelled);
+  try { if (d.el.hasPointerCapture(d.pointer)) d.el.releasePointerCapture(d.pointer); } catch (err) {}
+  sync();
+  save();
+}
+function cancelAll() {
+  Object.keys(drags).forEach(function (k) { finish({ pointerId: drags[k].pointer }, true); });
+}
+window.addEventListener("pointermove", function (e) {
+  var d = drags[e.pointerId];
+  if (d) move(d, platePt(e), performance.now());
+});
+window.addEventListener("pointerup", function (e) { finish(e, false); });
+window.addEventListener("pointercancel", function (e) { finish(e, true); });
+// A press redirected to the control underneath moves the capture off the button first touched;
+// losing that first capture is not the end of the drag.
+window.addEventListener("lostpointercapture", function (e) {
+  var d = drags[e.pointerId];
+  if (d && e.target && e.target !== d.el && e.target !== window) return;
+  finish(e, true);
+});
+window.addEventListener("blur", cancelAll);
+
+function keyAdjust(id, e) {
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.key) < 0 || busy[id]) return;
+  var sign = e.key === "ArrowUp" || e.key === "ArrowRight" ? 1 : -1, now = performance.now();
+  if (id === "thrust") { S.pull = clamp(S.pull - sign / 23, 0, 1); say(pullWords()); }
+  else if (id === "wheel") nudgeWheel(sign * 5, now);
+  else if (K_INDEX[id] !== undefined) {
+    var k = K_INDEX[id];
+    setKnob(k, knobValue(k) + sign * 0.05);
+    say(KNOB_NAMES[k] + " " + pct(knobValue(k)));
+  } else if (id === "g1") { S.opacity = clamp(S.opacity + sign * 0.05, 0, 1); say("Opacity " + pct(S.opacity)); }
+  else if (id === "g2") { S.drift = clamp(S.drift + sign * 0.05, 0, 1); say("Drift " + pct(S.drift)); }
+  else if (id === "stick") {
+    var dir = e.key === "ArrowUp" ? "n" : e.key === "ArrowDown" ? "s" : e.key === "ArrowRight" ? "e" : "w";
+    if (dir === "e" || dir === "w") S.steer = clamp(S.steer + sign * 0.05, -1, 1);
+    else S.forward = clamp(S.forward + sign * 0.05, 0, 1);
+    stickKick(dir, 0.5, now);
+    say(stickWords());
+  } else return;
+  e.preventDefault();
+  sync();
+  save();
+}
+
+// Per frame motion: wheel coast, button hold sweep, joystick rate and spring, needle springs.
+function advance(now, dt) {
+  // rate and the button hold run on real time (they ramp values); a and adt are the animation clock.
+  var rate = Math.min(dt, 0.1), a = anim(now), adt = dt / SLOW;
+  var wh = M.wheel;
+  if (wh.target !== null) {
+    var ws = Math.max(0, a - wh.last) / 1000;
+    wh.last = Math.max(wh.last, a);
+    var rem = wh.target - S.wheelDeg;
+    if (Math.abs(rem) < 0.01) { setWheel(wh.target); wh.target = null; save(); }
+    else setWheel(S.wheelDeg + rem * (1 - Math.exp(-ws / COAST_TAU)));
+  }
+  for (var i = 0; i < 4; i++) {
+    var d = busy[K_ID[i]];
+    if (d) {
+      if (!d.hold && now - d.t0 >= 400) { d.hold = true; d.swept = d.t0 + 400; d.dir = i === 0 ? -1 : 1; }
+      if (d.hold) {
+        var run = Math.max(0, now - d.swept) / 1000;
+        d.swept = Math.max(d.swept, now);
+        var v = knobValue(i) + d.dir * 0.5 * run;
+        while (v > 1 || v < 0) {
+          if (v > 1) { v = 2 - v; d.dir = -1; } else { v = -v; d.dir = 1; }
+        }
+        setKnob(i, v);
+        say(KNOB_NAMES[i] + " " + pct(v));
+      }
+    }
+    var tw = M.k[i];
+    tweenAt(tw, a);
+    if (tw.pulse && tw.dur === 0 && tw.v === 1) { tw.pulse = false; tweenTo(tw, 0, 140, a, EASE_OUT); }
+  }
+  var st = M.stick;
+  if (st.mode === "held") {
+    if (st.x > 0) {
+      var tilt = st.x * rate;
+      if (st.dir === "n") S.forward = clamp(S.forward + 0.45 * tilt, 0, 1);
+      else if (st.dir === "s") S.forward = clamp(S.forward - 0.45 * tilt, 0, 1);
+      else if (st.dir === "e") S.steer = clamp(S.steer + 0.6 * tilt, -1, 1);
+      else S.steer = clamp(S.steer - 0.6 * tilt, -1, 1);
+      say(stickWords());
+    }
+  } else if (st.mode === "flick") {
+    var u = Math.max(0, (a - st.t0) / 90);
+    if (u < 1) st.x = st.from + (st.peak - st.from) * u * (2 - u);
+    else {
+      st.x = st.peak; st.v = 0; st.mode = "spring";
+      springStep(st, 0, (a - st.t0 - 90) / 1000, STICK_W, STICK_Z);
+      st.last = a;
+    }
+  } else if (st.mode === "spring") {
+    springStep(st, 0, Math.max(0, a - st.last) / 1000, STICK_W, STICK_Z);
+    st.last = Math.max(st.last, a);
+    if (st.x === 0 && st.v === 0) st.mode = "rest";
+  }
+  springStep(M.g[0], S.opacity, adt, NEEDLE_W, NEEDLE_Z);
+  springStep(M.g[1], S.drift, adt, NEEDLE_W, NEEDLE_Z);
+}
+// Hand every pose to the compositor. Calls on layers the manifest lacks are no-ops.
+function pushPoses(now) {
+  var a = anim(now);
+  for (var i = 0; i < 4; i++) {
+    LY.setT(SW_ID[i], tweenAt(M.sw[i], a));
+    LY.setT(K_ID[i], tweenAt(M.k[i], a));
+    LY.setGlow(K_GLOW[i], K_TINT[i], knobValue(i));
+  }
+  for (var z = 0; z < 16; z++) LY.setT(ZID[z], tweenAt(M.z[z], a));
+  LY.setT("trim", tweenAt(M.trim, a));
+  for (var j = 0; j < 6; j++) {
+    LY.setGlow(NEAR_GLOW[j], NEAR[j][1], envAt(M.near[j], a));
+    LY.setGlow(FAR_GLOW[j], FAR[j][1], envAt(M.far[j], a));
+  }
+  for (var w = 0; w < WHEEL_IDS.length; w++) LY.setAngle(WHEEL_IDS[w], S.wheelDeg);
+  LY.setAngle("g1", needleDeg(0));
+  LY.setAngle("g2", needleDeg(1));
+  var sp = stickPose(), dir = sp.dir, t = sp.x, fd = M.stick.fade, u = 1;
+  if (fd) {
+    u = (a - fd.t0) / STICK_FADE_MS;
+    if (u >= 1 || u < 0) { M.stick.fade = fd = null; u = 1; }
+    else u = u * u * (3 - 2 * u);
+  }
+  // A jump within one clip slides along that clip instead of fading into itself.
+  if (fd && fd.dir === dir) { t = fd.x + (t - fd.x) * u; fd = null; }
+  if (fd) {
+    LY.setT(STICK[fd.dir], fd.x);
+    LY.setT(STICK[dir], t);
+    LY.show("stick", STICK[dir], STICK[fd.dir], u);
+  } else if (t < 1e-4) { LY.setT("stick_n", 0); LY.show("stick", "stick_n"); }
+  else { LY.setT(STICK[dir], t); LY.show("stick", STICK[dir]); }
+}
+
+function sync() {
+  hits.thrust.setAttribute("aria-label", "Thrust lever, brightness " + brightness255());
+  hits.wheel.setAttribute("aria-label", "Valve wheel, hue " + Math.round(S.hue));
+  hits.stick.setAttribute("aria-label", "Joystick, speed " + speedValue().toFixed(1) + ", steer " + S.steer.toFixed(2));
+  hits.g1.setAttribute("aria-label", "Opacity gauge, " + Math.round(S.opacity * 100) + " percent");
+  hits.g2.setAttribute("aria-label", "Drift gauge, " + Math.round(S.drift * 100) + " percent");
+  for (var k = 0; k < 4; k++) hits[K_ID[k]].setAttribute("aria-label", KNOB_NAMES[k] + " button, " + Math.round(knobValue(k) * 100) + " percent");
+  hits.trim.setAttribute("aria-pressed", String(S.reverse));
+  var on = [S.mains, S.motion, S.limit, S.spectrum];
+  for (var i = 0; i < 4; i++) hits[SW_ID[i]].setAttribute("aria-pressed", String(on[i]));
+  for (var j = 0; j < 6; j++) {
+    hits["near" + j].setAttribute("aria-pressed", String(j === S.near));
+    hits["far" + j].setAttribute("aria-pressed", String(j === S.far));
+  }
+  for (var z = 0; z < 16; z++) hits[ZID[z]].setAttribute("aria-pressed", String(!!S.zones[z]));
+  paintReadout();
+}
+
+var TOP = [[10, 9], [24, 8.8], [32, 9.4], [40, 8.6], [56, 6.3], [64, 8.8], [72, 7.3], [80, 7.4], [96, 7.4]];
+var BOT = [[8, 70], [16, 74.4], [22, 70], [28, 69.1], [40, 70.3], [52, 70.7]];
+function along(path, u) {
+  var lens = [];
+  var total = 0;
+  for (var i = 1; i < path.length; i++) {
+    var dx = (path[i][0] - path[i - 1][0]) * (PW / PH);
+    var dy = path[i][1] - path[i - 1][1];
+    var len = Math.hypot(dx, dy);
+    lens.push(len);
+    total += len;
+  }
+  var dist = clamp(u, 0, 1) * total;
+  for (var s = 0; s < lens.length; s++) {
+    if (dist <= lens[s] || s === lens.length - 1) {
+      var f = lens[s] ? clamp(dist / lens[s], 0, 1) : 0;
+      return [
+        path[s][0] + (path[s + 1][0] - path[s][0]) * f,
+        path[s][1] + (path[s + 1][1] - path[s][1]) * f
+      ];
+    }
+    dist -= lens[s];
+  }
+  return path[path.length - 1];
+}
+function renderFrame(t) {
+  var dt = lastT === null ? 0 : clamp(t - lastT, 0, 0.05);
+  lastT = t;
+  var master = (brightness255() / 255) * S.opacity * S.bloom;
+  if (!S.mains) master = 0;
+  var dir = S.reverse ? -1 : 1;
+  if (S.motion) {
+    phase = (phase + dir * speedValue() * 0.12 * dt) % 1;
+    driftPhase = (driftPhase + S.drift * 0.11 * dt) % 1;
+  }
+  var travel = phase + S.steer * 0.35;
+  var near = hexRgb(NEAR[S.near][1]);
+  var far = hexRgb(FAR[S.far][1]);
+  var hueShift = (S.hue / 360) + driftPhase;
+  for (var i = 0; i < N; i++) {
+    var zone = Math.min(15, Math.floor(i * 16 / N));
+    var r = 0, g = 0, b = 0;
+    if (S.zones[zone] && master > 0) {
+      var u = i / (N - 1);
+      if (S.spectrum) {
+        var col = hsv(u * (0.4 + S.width * 2.6) + travel, S.sat, 1);
+        r = col[0]; g = col[1]; b = col[2];
+      } else {
+        var p = ((u + travel) % 1 + 1) % 1;
+        r = near[0] + (far[0] - near[0]) * p;
+        g = near[1] + (far[1] - near[1]) * p;
+        b = near[2] + (far[2] - near[2]) * p;
+        var gray = (r + g + b) / 3;
+        r = gray + (r - gray) * S.sat;
+        g = gray + (g - gray) * S.sat;
+        b = gray + (b - gray) * S.sat;
+        var width = 0.06 + S.width * 0.42;
+        var center = ((travel % 1) + 1) % 1;
+        var d = Math.abs(u - center);
+        if (d > 0.5) d = 1 - d;
+        var env = 0.22 + 0.78 * clamp(1 - d / width, 0, 1);
+        r *= env; g *= env; b *= env;
+      }
+      var turned = hsv(rgbHue(r, g, b) + hueShift, rgbSat(r, g, b), Math.max(r, g, b));
+      r = turned[0]; g = turned[1]; b = turned[2];
+      if (S.motion) {
+        sparks[i] *= Math.exp(-dt * 4.2);
+        if (Math.random() < S.glitter * dt * 14) sparks[i] = 1;
+      }
+      r = Math.min(1, r + sparks[i]);
+      g = Math.min(1, g + sparks[i]);
+      b = Math.min(1, b + sparks[i]);
+      r *= master; g *= master; b *= master;
+    } else if (S.motion) {
+      sparks[i] *= Math.exp(-dt * 4.2);
+    }
+    pix[i * 3] = r; pix[i * 3 + 1] = g; pix[i * 3 + 2] = b;
+  }
+}
+function fitCanvas() {
+  var r = stage.getBoundingClientRect();
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var w = Math.max(1, Math.round(r.width * dpr));
+  var h = Math.max(1, Math.round(r.height * dpr));
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+}
+function drawTube(path, spread) {
+  var w = canvas.width, h = canvas.height;
+  var n = 72;
+  for (var i = 0; i < n; i++) {
+    var u = i / (n - 1);
+    var at = along(path, u);
+    var led = Math.min(N - 1, Math.floor(u * N));
+    var r = pix[led * 3], g = pix[led * 3 + 1], b = pix[led * 3 + 2];
+    var x = at[0] / 100 * w;
+    var y = at[1] / 100 * h;
+    var rad = spread * w;
+    var grd = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    grd.addColorStop(0, "rgba(" + (r * 255 | 0) + "," + (g * 255 | 0) + "," + (b * 255 | 0) + ",0.95)");
+    grd.addColorStop(1, "rgba(" + (r * 255 | 0) + "," + (g * 255 | 0) + "," + (b * 255 | 0) + ",0)");
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(x, y, rad, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+function drawLamps() {
+  fitCanvas();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.globalCompositeOperation = "screen";
+  drawTube(TOP, 0.02);
+  drawTube(BOT, 0.024);
+  ctx.globalCompositeOperation = "source-over";
+}
+
+// Thrust. With a thrust frames layer in the manifest the plate stays on the base photo and the
+// masked layer moves the lever. Without one (or if its frames fail) the full photo crossfade runs.
+// The layer's travel_px is how far the handle travels on screen over the whole pull, so a drag
+// moves it under the finger. Frames farther apart than 4 px must not rest as a mix of two poses:
+// once the lever stops, the drawn pose settles into the nearest frame (brightness stays where the
+// finger left it). "blend": "nearest" never mixes at all.
+var FRAMES = 24;
+var TH = { n: FRAMES, given: 0, travel: 158.4, nearest: false };
+var pullView = 0;
+var thrustOff = 0;
+var shownA = 0;
+var shownB = 1;
+var plateA = document.getElementById("plateA");
+var plateB = document.getElementById("plateB");
+var platesReady = false;
+var platesAsked = false;
+var plateFrames = [];
+var thrustLayer = false;
+var manifestSettled = false;
+function frameSrc(i) {
+  var k = "engine-bay/thrust/f" + (i < 10 ? "0" : "") + i + ".jpg";
+  return (window.RDA && window.RDA[k]) || "plate.jpg";
+}
+function startPlates() {
+  if (platesAsked) return;
+  platesAsked = true;
+  Promise.all(Array.from({ length: FRAMES }, function (_, i) {
+    var img = new Image();
+    img.src = frameSrc(i);
+    return img.decode().then(function () { return img; });
+  })).then(function (frames) { plateFrames = frames; platesReady = true; }).catch(function () {
+    say("Throttle animation unavailable. Brightness controls remain active.");
+  });
+}
+function paintPlates(pull) {
+  if (!platesReady) return;
+  var x = clamp(pull, 0, 1) * (FRAMES - 1);
+  var i = Math.floor(x);
+  var f = x - i;
+  if (i >= FRAMES - 1) { i = FRAMES - 2; f = 1; }
+  if (shownA !== i) { plateA.src = frameSrc(i); shownA = i; }
+  if (shownB !== i + 1) { plateB.src = frameSrc(i + 1); shownB = i + 1; }
+  plateA.style.opacity = "1";
+  plateB.style.opacity = String(f);
+}
+function paintThrust(v) {
+  if (thrustLayer && LY.status("thrust") !== "dead") { LY.setT("thrust", v); return; }
+  if (!manifestSettled) return;
+  startPlates();
+  paintPlates(v);
+}
+function readThrust() {
+  var d = LY.info("thrust"), layer = !!(d && d.kind === "frames"), tr = d && num(d.travel_px, 0) > 0 ? d.travel_px : 0;
+  TH.n = layer ? Math.max(1, Math.floor(d.count)) : FRAMES;
+  TH.given = tr;
+  TH.travel = tr || 158.4;
+  TH.nearest = layer && d.blend === "nearest";
+}
+// Offset from pullView to the pose a resting lever settles into (0 while it moves). The frames
+// counted are the ones drawn: the layer's, or the 24 photo plates once the layer has failed.
+function thrustGoal(v) {
+  var own = thrustLayer && LY.status("thrust") !== "dead", n = own ? TH.n : FRAMES;
+  var spacing = TH.given && n > 1 ? TH.given / (n - 1) : Infinity;
+  if (v !== S.pull || (own && TH.nearest) || spacing <= 4 || n < 2) return 0;
+  return Math.round(v * (n - 1)) / (n - 1) - v;
+}
+var lastPullT = null;
+function followPull(now) {
+  var dt = lastPullT === null ? 0 : Math.max(0, (now - lastPullT) / 1000) / SLOW;
+  lastPullT = now;
+  var d = S.pull - pullView;
+  if (Math.abs(d) < 0.0004) pullView = S.pull;
+  else pullView += d * (1 - Math.exp(-14.91 * dt));
+  var e = thrustGoal(pullView) - thrustOff;
+  if (Math.abs(e) < 1e-4) thrustOff += e;
+  else thrustOff += e * (1 - Math.exp(-THRUST_SNAP * dt));
+  paintThrust(pullView + thrustOff);
+}
+var manifest = null;
+function onManifest(m) {
+  manifest = m && typeof m === "object" ? m : null;
+  placeHits((manifest && manifest.controls) || {});
+  if (manifest) {
+    try { LY.boot(manifest, stage, canvas); } catch (e) { manifest = null; }
+  }
+  var td = LY.info("thrust");
+  thrustLayer = !!(td && td.kind === "frames");
+  readThrust();
+  thrustOff = thrustGoal(pullView);
+  if (thrustLayer) {
+    var base = manifest.plate && typeof manifest.plate.base === "string" ? LY.path(manifest.plate.base) : frameSrc(0);
+    plateA.src = base;
+    plateA.style.opacity = "1";
+    plateB.style.opacity = "0";
+    shownA = -1;
+  }
+  WHEEL_IDS = LY.ids().filter(function (id) { return /^wheel/.test(id) && !!rotateInfo(id); });
+  readGeometry();
+  manifestSettled = true;
+  var now = performance.now();
+  pushPoses(now);
+  paintThrust(pullView + thrustOff);
+}
+
+var running = true;
+var lastNow = null;
+// The frame clock is performance.now(), the same clock the pointer handlers stamp, so a
+// gesture that starts between frames never reads as happening in the future.
+function loop() {
+  var now = performance.now();
+  if (running) {
+    var dt = lastNow === null ? 0 : Math.max(0, (now - lastNow) / 1000);
+    lastNow = now;
+    advance(now, dt);
+    followPull(now);
+    pushPoses(now);
+    renderFrame(now / 1000);
+    drawLamps();
+    if (performance.now() > noteUntil && !hover) paintReadout();
+  }
+  requestAnimationFrame(loop);
+}
+document.addEventListener("visibilitychange", function () {
+  running = !document.hidden;
+  lastT = null; lastPullT = null; lastNow = null;
+  if (!running) cancelAll();
+});
+window.addEventListener("resize", fitCanvas);
+
+function save() {
+  try { localStorage.setItem("engine-bay-v1", JSON.stringify(S)); } catch (e) {}
+}
+function load() {
+  if (/clean/.test(location.search)) return;
+  try {
+    var o = JSON.parse(localStorage.getItem("engine-bay-v1") || "null");
+    if (!o || !o.zones || o.zones.length !== 16) return;
+    ["hue", "forward", "steer", "near", "far", "sat", "width", "bloom", "glitter", "opacity", "drift"].forEach(function (k) {
+      if (typeof o[k] === "number" && isFinite(o[k])) S[k] = o[k];
+    });
+    ["mains", "motion", "limit", "spectrum", "reverse"].forEach(function (k) {
+      if (typeof o[k] === "boolean") S[k] = o[k];
+    });
+    if (typeof o.pull === "number" && isFinite(o.pull)) S.pull = o.pull;
+    if (typeof o.pull !== "number" && typeof o.thrust === "number" && isFinite(o.thrust)) S.pull = 1 - o.thrust / 8;
+    // Older saves have only a hue; the wheel angle is derived from it.
+    var deg = typeof o.wheelDeg === "number" && isFinite(o.wheelDeg) ? o.wheelDeg : wrapHue(S.hue) - 18;
+    setWheel(wrapHue(deg));
+    S.pull = clamp(S.pull, 0, 1);
+    S.forward = clamp(S.forward, 0, 1);
+    S.steer = clamp(S.steer, -1, 1);
+    S.near = clamp(S.near | 0, 0, 5);
+    S.far = clamp(S.far | 0, 0, 5);
+    S.sat = clamp(S.sat, 0, 1);
+    S.width = clamp(S.width, 0, 1);
+    S.bloom = clamp(S.bloom, 0, 1);
+    S.glitter = clamp(S.glitter, 0, 1);
+    S.opacity = clamp(S.opacity, 0, 1);
+    S.drift = clamp(S.drift, 0, 1);
+    for (var i = 0; i < 16; i++) S.zones[i] = o.zones[i] ? 1 : 0;
+  } catch (e) {}
+}
+
+// ?manifest=<url> swaps in another manifest (test fixtures). Asset paths resolve from its folder.
+function manifestUrl() {
+  var m = /[?&]manifest=([^&#]*)/.exec(location.search || "");
+  if (!m) return "engine-bay/layers/manifest.json";
+  try { return decodeURIComponent(m[1].replace(/\+/g, " ")) || "engine-bay/layers/manifest.json"; }
+  catch (e) { return "engine-bay/layers/manifest.json"; }
+}
+
+load();
+restorePoses();
+readGeometry();
+note = "Pull the thrust handle down.";
+noteUntil = performance.now() + 1600;
+sync();
+LY.fetchManifest(manifestUrl()).then(onManifest, function () { onManifest(null); });
+requestAnimationFrame(loop);
+
+window.__bay = {
+  state: S,
+  motion: M,
+  layers: LY,
+  geometry: GEO,
+  slow: SLOW,
+  controls: CTRL,
+  drags: drags,
+  brightness: brightness255,
+  speed: speedValue,
+  effect: effectName,
+  pixels: function () { return pix; },
+  view: function () { return pullView; },
+  thrustShown: function () { return pullView + thrustOff; }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+1
+00:00:02,800 --> 00:00:06,733
+MUTE and SOLO take loops off the strip without erasing them.
+
+2
+00:00:06,733 --> 00:00:13,100
+Track 1 sweeps violet on the left; Track 2 sweeps cyan on the right.
+
+3
+00:00:13,100 --> 00:00:16,267
+MUTE silences one track; its loop is kept.
+
+4
+00:00:16,267 --> 00:00:18,533
+STEP 1
+Tap MUTE on Track 2.
+
+5
+00:00:18,533 --> 00:00:24,067
+Cyan leaves the strip. Track 2 reads MUTED; its curve stays, greyed.
+
+6
+00:00:24,067 --> 00:00:26,400
+STEP 2
+Tap MUTE on Track 2 again.
+
+7
+00:00:26,400 --> 00:00:30,433
+Track 2 is back, still in time with Track 1.
+
+8
+00:00:30,433 --> 00:00:34,600
+SOLO plays one track alone, so you can see it by itself.
+
+9
+00:00:34,600 --> 00:00:36,667
+STEP 3
+Tap SOLO on Track 1.
+
+10
+00:00:36,667 --> 00:00:42,100
+Only Track 1 lights the strip, though Track 2 is not muted.
+
+11
+00:00:42,100 --> 00:00:44,433
+STEP 4
+Tap SOLO on Track 2 too.
+
+12
+00:00:44,433 --> 00:00:46,833
+Two solos: both soloed tracks play.
+
+13
+00:00:46,833 --> 00:00:49,167
+STEP 5
+Tap SOLO on Track 1 again.
+
+14
+00:00:49,167 --> 00:00:53,367
+Only Track 2 is soloed now: Track 1 drops out.
+
+15
+00:00:53,367 --> 00:00:55,700
+STEP 6
+Tap SOLO on Track 2 again.
+
+16
+00:00:55,700 --> 00:00:58,400
+No solo left: every unmuted track plays.
+
+17
+00:00:58,400 --> 00:01:03,133
+Recap: MUTE drops a loop out; SOLO plays only the soloed ones.
+
+18
+00:01:03,133 --> 00:01:06,633
+Next: video 5, tempo, TAP and QUANTIZE.

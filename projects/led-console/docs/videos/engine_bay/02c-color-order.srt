@@ -1,0 +1,88 @@
+1
+00:00:02,800 --> 00:00:07,733
+COLOR ORDER must match how your strip is wired, or colours come out wrong.
+
+2
+00:00:07,733 --> 00:00:10,200
+The panel asks for red and orange.
+
+3
+00:00:10,200 --> 00:00:12,367
+The strip shows red and orange.
+
+4
+00:00:12,367 --> 00:00:14,600
+STEP 1
+Tap SETUP.
+
+5
+00:00:14,600 --> 00:00:18,333
+GRB is chosen: the order this strip is wired in.
+
+6
+00:00:18,333 --> 00:00:20,533
+STEP 2
+Tap RGB.
+
+7
+00:00:20,533 --> 00:00:23,267
+STEP 3
+Tap SAVE.
+
+8
+00:00:23,267 --> 00:00:28,533
+Red comes out green: the strip reads the colours in the wrong order.
+
+9
+00:00:28,533 --> 00:00:32,433
+COMPUTED STRIP stays red: only the real strip is wrong.
+
+10
+00:00:32,433 --> 00:00:34,800
+STEP 4
+Tap SETUP.
+
+11
+00:00:34,800 --> 00:00:37,067
+STEP 5
+Tap BGR.
+
+12
+00:00:37,067 --> 00:00:39,767
+STEP 6
+Tap SAVE.
+
+13
+00:00:39,767 --> 00:00:43,267
+Another wrong order: red comes out violet-blue.
+
+14
+00:00:43,267 --> 00:00:45,633
+STEP 7
+Tap SETUP.
+
+15
+00:00:45,633 --> 00:00:49,267
+Six orders to try. Pick the one where red looks red.
+
+16
+00:00:49,267 --> 00:00:51,433
+STEP 8
+Tap GRB.
+
+17
+00:00:51,433 --> 00:00:54,233
+STEP 9
+Tap SAVE.
+
+18
+00:00:54,233 --> 00:00:56,733
+Red and orange again.
+
+19
+00:00:56,733 --> 00:00:59,733
+Try orders until red looks red, then SAVE.
+
+20
+00:00:59,733 --> 00:01:02,700
+Next: video 3a, the THRUST lever.

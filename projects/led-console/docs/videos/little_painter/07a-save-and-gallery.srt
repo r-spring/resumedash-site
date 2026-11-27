@@ -1,0 +1,164 @@
+1
+00:00:02,800 --> 00:00:06,667
+SAVE keeps a FREESTYLE drawing. GALLERY shows every kept one.
+
+2
+00:00:06,667 --> 00:00:08,867
+STEP 1
+Tap GALLERY.
+
+3
+00:00:08,867 --> 00:00:11,900
+Nothing kept yet. The page says what to do.
+
+4
+00:00:11,900 --> 00:00:14,100
+STEP 2
+Tap GALLERY again to close it.
+
+5
+00:00:14,100 --> 00:00:16,433
+STEP 3
+Tap yellow.
+
+6
+00:00:16,433 --> 00:00:24,967
+STEP 4
+Draw a sun.
+
+7
+00:00:24,967 --> 00:00:26,967
+STEP 5
+Tap SAVE.
+
+8
+00:00:26,967 --> 00:00:28,700
+SAVED! and a tune.
+
+9
+00:00:28,700 --> 00:00:33,333
+SAVED! shows for a moment; the tune means a new drawing is kept.
+
+10
+00:00:33,333 --> 00:00:35,233
+STEP 6
+Tap SAVE again.
+
+11
+00:00:35,233 --> 00:00:36,967
+SAVED! again, no tune.
+
+12
+00:00:36,967 --> 00:00:40,567
+Nothing new to keep: the same picture is kept once.
+
+13
+00:00:40,567 --> 00:00:42,800
+STEP 7
+Tap CLEAR.
+
+14
+00:00:42,800 --> 00:00:44,667
+STEP 8
+Tap SAVE.
+
+15
+00:00:44,667 --> 00:00:48,067
+Blank page: the frame lights, and nothing is kept.
+
+16
+00:00:48,067 --> 00:00:50,233
+STEP 9
+Tap blue.
+
+17
+00:00:50,233 --> 00:00:54,233
+STEP 10
+Draw a wave.
+
+18
+00:00:54,233 --> 00:00:56,067
+STEP 11
+Tap SAVE.
+
+19
+00:00:56,067 --> 00:00:57,800
+SAVED! and the tune.
+
+20
+00:00:57,800 --> 00:00:59,800
+A second drawing kept.
+
+21
+00:00:59,800 --> 00:01:02,000
+STEP 12
+Tap GALLERY.
+
+22
+00:01:02,000 --> 00:01:04,267
+Both kept drawings, the newest first.
+
+23
+00:01:04,267 --> 00:01:06,467
+STEP 13
+Tap the sun.
+
+24
+00:01:06,467 --> 00:01:09,600
+The sun replaces the page, ready to add to.
+
+25
+00:01:09,600 --> 00:01:11,500
+STEP 14
+Tap SAVE.
+
+26
+00:01:11,500 --> 00:01:13,233
+SAVED!, but no tune.
+
+27
+00:01:13,233 --> 00:01:16,233
+No new copy: the sun is kept already.
+
+28
+00:01:16,233 --> 00:01:18,533
+STEP 15
+Tap UNDO.
+
+29
+00:01:18,533 --> 00:01:22,267
+UNDO puts back the page that was there: the wave.
+
+30
+00:01:22,267 --> 00:01:24,467
+STEP 16
+Tap GALLERY.
+
+31
+00:01:24,467 --> 00:01:27,167
+Still two drawings: nothing new was kept.
+
+32
+00:01:27,167 --> 00:01:29,467
+STEP 17
+Tap EASY.
+
+33
+00:01:29,467 --> 00:01:32,500
+A mode button closes the gallery and changes mode.
+
+34
+00:01:32,500 --> 00:01:37,167
+Colouring pages have PICTURES where SAVE was: no SAVE, no GALLERY.
+
+35
+00:01:37,167 --> 00:01:40,900
+Kept drawings stay on the kiosk, even after a power cut.
+
+36
+00:01:40,900 --> 00:01:45,233
+Recap: SAVE keeps it; GALLERY, then a tap, opens it.
+
+37
+00:01:45,233 --> 00:01:48,133
+Next: video 7b, scrolling and deleting.

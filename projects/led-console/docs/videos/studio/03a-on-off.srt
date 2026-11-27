@@ -1,0 +1,102 @@
+1
+00:00:02,800 --> 00:00:07,633
+ON / OFF darkens the strip and brings it back at the same level.
+
+2
+00:00:07,633 --> 00:00:10,067
+STEP 1
+Tap ON.
+
+3
+00:00:10,067 --> 00:00:12,967
+Strip dark at once. The button reads OFF.
+
+4
+00:00:12,967 --> 00:00:16,167
+The bar keeps the level ON will bring back.
+
+5
+00:00:16,167 --> 00:00:21,333
+The show runs on unseen: the clock and the playhead keep moving.
+
+6
+00:00:21,333 --> 00:00:23,767
+STEP 2
+Tap OFF.
+
+7
+00:00:23,767 --> 00:00:28,200
+Back at 200, the level from before, and the show plays on.
+
+8
+00:00:28,200 --> 00:00:30,467
+Brightness 0 is off too.
+
+9
+00:00:30,467 --> 00:00:32,933
+STEP 3
+Tap the bar's left end.
+
+10
+00:00:32,933 --> 00:00:34,933
+Strip dark, button OFF.
+
+11
+00:00:34,933 --> 00:00:37,367
+STEP 4
+Tap OFF.
+
+12
+00:00:37,367 --> 00:00:40,533
+Back at 200, the level before the tap.
+
+13
+00:00:40,533 --> 00:00:42,900
+STEP 5
+Tap the middle of the bar.
+
+14
+00:00:42,900 --> 00:00:45,600
+Level 128: the strip is dimmer.
+
+15
+00:00:45,600 --> 00:00:51,033
+STEP 6
+Slide the bar slowly to its left end.
+
+16
+00:00:51,033 --> 00:00:54,033
+Off again: the slide ended at 0.
+
+17
+00:00:54,033 --> 00:00:56,467
+STEP 7
+Tap OFF.
+
+18
+00:00:56,467 --> 00:01:00,567
+Back at 128: the level the slide began at.
+
+19
+00:01:00,567 --> 00:01:02,600
+Use OFF for the night.
+
+20
+00:01:02,600 --> 00:01:06,933
+OFF only sends black: the power supply and the strip stay live.
+
+21
+00:01:06,933 --> 00:01:10,567
+Unplug the supply before you touch or work on the strip.
+
+22
+00:01:10,567 --> 00:01:15,633
+ON or OFF and the level are kept through a restart: video 15b.
+
+23
+00:01:15,633 --> 00:01:21,800
+Recap: OFF darkens, ON brings back your level; 0 on the bar is OFF too.
+
+24
+00:01:21,800 --> 00:01:24,833
+Next: video 3b, the BRIGHTNESS bar.

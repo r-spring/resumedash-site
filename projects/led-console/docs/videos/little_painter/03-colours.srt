@@ -1,0 +1,146 @@
+1
+00:00:02,800 --> 00:00:07,567
+The wheel picks the colour; the bar under it makes it darker or lighter.
+
+2
+00:00:07,567 --> 00:00:09,900
+STEP 1
+Tap green at the rim.
+
+3
+00:00:09,900 --> 00:00:12,667
+Three brushes and the size knob turn green.
+
+4
+00:00:12,667 --> 00:00:16,033
+STEP 2
+Draw.
+
+5
+00:00:16,033 --> 00:00:18,367
+STEP 3
+Tap green near the middle.
+
+6
+00:00:18,367 --> 00:00:21,867
+STEP 4
+Draw.
+
+7
+00:00:21,867 --> 00:00:23,867
+Nearer the middle: paler.
+
+8
+00:00:23,867 --> 00:00:29,167
+STEP 5
+Drag round the wheel.
+
+9
+00:00:29,167 --> 00:00:33,333
+The colour follows the finger round: the brushes change as it goes.
+
+10
+00:00:33,333 --> 00:00:35,667
+STEP 6
+Tap green at the rim again.
+
+11
+00:00:35,667 --> 00:00:39,367
+STEP 7
+Drag the bar left.
+
+12
+00:00:39,367 --> 00:00:42,800
+STEP 8
+Draw.
+
+13
+00:00:42,800 --> 00:00:46,800
+Left on the bar: darker, down to black at the end.
+
+14
+00:00:46,800 --> 00:00:51,000
+STEP 9
+Drag the bar right.
+
+15
+00:00:51,000 --> 00:00:54,433
+STEP 10
+Draw.
+
+16
+00:00:54,433 --> 00:00:58,433
+Right: lighter, up to white. The middle is the colour itself.
+
+17
+00:00:58,433 --> 00:01:00,800
+STEP 11
+Tap red on the wheel.
+
+18
+00:01:00,800 --> 00:01:04,433
+A new colour starts back in the middle of the bar.
+
+19
+00:01:04,433 --> 00:01:06,833
+STEP 12
+For brown: tap orange.
+
+20
+00:01:06,833 --> 00:01:09,467
+STEP 13
+Tap the bar, left of the knob.
+
+21
+00:01:09,467 --> 00:01:12,800
+STEP 14
+Draw.
+
+22
+00:01:12,800 --> 00:01:17,133
+Brown, for tree trunks and teddies. A tap on the bar works too.
+
+23
+00:01:17,133 --> 00:01:21,167
+STEP 15
+For black: drag the bar to the far left.
+
+24
+00:01:21,167 --> 00:01:24,400
+STEP 16
+Draw.
+
+25
+00:01:24,400 --> 00:01:26,400
+Black, from any colour.
+
+26
+00:01:26,400 --> 00:01:28,733
+STEP 17
+For greys: tap the white middle.
+
+27
+00:01:28,733 --> 00:01:33,467
+White: the knob turns white too. That is the brush, not the ERASER.
+
+28
+00:01:33,467 --> 00:01:37,333
+STEP 18
+Drag the bar partway left.
+
+29
+00:01:37,333 --> 00:01:40,533
+STEP 19
+Draw.
+
+30
+00:01:40,533 --> 00:01:43,333
+Grey: white, made darker on the bar.
+
+31
+00:01:43,333 --> 00:01:47,033
+Recap: wheel for the colour, bar for darker or lighter.
+
+32
+00:01:47,033 --> 00:01:50,133
+Next: video 4, UNDO and CLEAR.

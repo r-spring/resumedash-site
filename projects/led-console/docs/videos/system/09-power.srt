@@ -1,0 +1,114 @@
+1
+00:00:02,800 --> 00:00:06,800
+POWER restarts the consoles, reboots the Pi, or switches it off.
+
+2
+00:00:06,800 --> 00:00:09,033
+STEP 1
+Tap POWER.
+
+3
+00:00:09,033 --> 00:00:13,767
+A stand-in Pi answers here; the label shows any command sent: none yet.
+
+4
+00:00:13,767 --> 00:00:15,900
+STEP 2
+Tap REBOOT.
+
+5
+00:00:15,900 --> 00:00:18,300
+Nothing happens yet: it asks first.
+
+6
+00:00:18,300 --> 00:00:21,300
+CONFIRM would do it; CANCEL backs out.
+
+7
+00:00:21,300 --> 00:00:23,633
+STEP 3
+Tap CANCEL.
+
+8
+00:00:23,633 --> 00:00:26,333
+The question is gone; still no command.
+
+9
+00:00:26,333 --> 00:00:28,467
+STEP 4
+Tap POWER OFF.
+
+10
+00:00:28,467 --> 00:00:31,800
+Off stays off until the power is cut and restored.
+
+11
+00:00:31,800 --> 00:00:33,667
+STEP 5
+Tap RESTART CONSOLE instead.
+
+12
+00:00:33,667 --> 00:00:35,667
+Another action replaces the question.
+
+13
+00:00:35,667 --> 00:00:37,733
+STEP 6
+Tap BACK.
+
+14
+00:00:37,733 --> 00:00:40,167
+STEP 7
+Tap POWER again.
+
+15
+00:00:40,167 --> 00:00:42,867
+Leaving cleared the question: nothing is armed.
+
+16
+00:00:42,867 --> 00:00:45,000
+STEP 8
+Tap RESTART CONSOLE.
+
+17
+00:00:45,000 --> 00:00:47,000
+STEP 9
+Tap CONFIRM RESTART CONSOLE.
+
+18
+00:00:47,000 --> 00:00:49,167
+The request goes to the Pi.
+
+19
+00:00:49,167 --> 00:00:53,500
+On the kiosk the consoles restart, on the one the kiosk starts with.
+
+20
+00:00:53,500 --> 00:00:56,267
+Here the stand-in Pi only records the request.
+
+21
+00:00:56,267 --> 00:00:58,400
+STEP 10
+Tap REBOOT.
+
+22
+00:00:58,400 --> 00:01:00,400
+STEP 11
+Tap CONFIRM REBOOT.
+
+23
+00:01:00,400 --> 00:01:04,033
+REBOOTING: the Pi restarts, then the consoles start again.
+
+24
+00:01:04,033 --> 00:01:08,433
+Use RESTART CONSOLE when the screen misbehaves; REBOOT if that fails.
+
+25
+00:01:08,433 --> 00:01:13,133
+Recap: pick an action, then CONFIRM; CANCEL or BACK backs out.
+
+26
+00:01:13,133 --> 00:01:17,433
+Next: the picker videos, or start again at System video 1.

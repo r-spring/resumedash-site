@@ -1,0 +1,108 @@
+1
+00:00:02,800 --> 00:00:05,933
+Set how fast the light travels, and which way.
+
+2
+00:00:05,933 --> 00:00:09,400
+Two bands travel toward the far end.
+
+3
+00:00:09,400 --> 00:00:12,800
+The centre stick: forward speeds up, back slows down.
+
+4
+00:00:12,800 --> 00:00:16,767
+STEP 1
+Hold the stick forward.
+
+5
+00:00:16,767 --> 00:00:19,900
+Full forward: the bands race.
+
+6
+00:00:19,900 --> 00:00:25,167
+STEP 2
+Hold the stick back.
+
+7
+00:00:25,167 --> 00:00:28,500
+Full back: the bands creep.
+
+8
+00:00:28,500 --> 00:00:32,500
+Even the slowest still moves; to stop, use the motion switch.
+
+9
+00:00:32,500 --> 00:00:36,200
+STEP 3
+Flick the stick forward three times.
+
+10
+00:00:36,200 --> 00:00:39,133
+Each flick: a notch faster.
+
+11
+00:00:39,133 --> 00:00:41,100
+STEP 4
+Tap the motion switch.
+
+12
+00:00:41,100 --> 00:00:43,633
+Motion off: the bands stop.
+
+13
+00:00:43,633 --> 00:00:46,933
+STEP 5
+Hold the stick right.
+
+14
+00:00:46,933 --> 00:00:50,367
+Right slides the stopped bands toward the far end.
+
+15
+00:00:50,367 --> 00:00:53,633
+STEP 6
+Hold the stick left.
+
+16
+00:00:53,633 --> 00:00:56,033
+Left slides them back.
+
+17
+00:00:56,033 --> 00:00:58,000
+STEP 7
+Tap motion again.
+
+18
+00:00:58,000 --> 00:01:00,400
+They travel again.
+
+19
+00:01:00,400 --> 00:01:03,400
+This rubber button (a cable gland) reverses travel.
+
+20
+00:01:03,400 --> 00:01:05,500
+STEP 8
+Tap the gland.
+
+21
+00:01:05,500 --> 00:01:10,767
+It stays down; the bands run back toward the start of the strip.
+
+22
+00:01:10,767 --> 00:01:12,700
+STEP 9
+Tap the gland again.
+
+23
+00:01:12,700 --> 00:01:15,433
+It pops up: forward again.
+
+24
+00:01:15,433 --> 00:01:19,333
+Stick for speed and position, gland for direction, motion to stop.
+
+25
+00:01:19,333 --> 00:01:22,933
+Next: video 5, bands, width, softness and mirror.

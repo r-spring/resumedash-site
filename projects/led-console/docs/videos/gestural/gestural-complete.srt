@@ -1,0 +1,1844 @@
+1
+00:00:02,800 --> 00:00:07,067
+Gestural plays four light loops; four tabs show them in different ways.
+
+2
+00:00:07,067 --> 00:00:11,533
+Each loop has its own colour: on its row and on the strip.
+
+3
+00:00:11,533 --> 00:00:16,167
+When this label turns amber, the console is dimming the strip to protect it.
+
+4
+00:00:16,167 --> 00:00:20,900
+1 LOOPER: one row per loop, a white playhead crossing each ribbon.
+
+5
+00:00:20,900 --> 00:00:23,367
+STEP 1
+Tap 2 SCULPTOR.
+
+6
+00:00:23,367 --> 00:00:27,900
+Sculptor edits Track 1 as a curve. The strip still plays all four.
+
+7
+00:00:27,900 --> 00:00:30,067
+STEP 2
+Tap 3 MIXER.
+
+8
+00:00:30,067 --> 00:00:33,833
+Mixer: a channel per loop, a crossfader and effect pads.
+
+9
+00:00:33,833 --> 00:00:38,067
+Its faders and effects reach the strip only while this tab is open.
+
+10
+00:00:38,067 --> 00:00:40,233
+STEP 3
+Tap 4 COCKPIT.
+
+11
+00:00:40,233 --> 00:00:43,933
+Cockpit: one big ribbon, knobs and faders on one screen.
+
+12
+00:00:43,933 --> 00:00:48,267
+Its MASTER fader dims the strip on every tab (video 11a).
+
+13
+00:00:48,267 --> 00:00:50,467
+STEP 4
+Tap 1 LOOPER.
+
+14
+00:00:50,467 --> 00:00:55,400
+MASTER, SAVE, LOAD, PRESET, SETUP and CONSOLES are on every tab.
+
+15
+00:00:55,400 --> 00:00:59,633
+The phone remote can switch the LEDs off. LEDS ON then appears.
+
+16
+00:00:59,633 --> 00:01:02,100
+STEP 5
+Tap LEDS ON.
+
+17
+00:01:02,100 --> 00:01:04,100
+The strip lights again.
+
+18
+00:01:04,100 --> 00:01:07,600
+Recap: four tabs, one set of loops, one strip.
+
+19
+00:01:07,600 --> 00:01:11,300
+Next: video 2, drawing a loop with your finger.
+
+20
+00:01:14,100 --> 00:01:18,633
+Draw on a ribbon and your stroke repeats on the strip as a loop.
+
+21
+00:01:18,633 --> 00:01:22,367
+All four rows are EMPTY here; the strip is dark.
+
+22
+00:01:22,367 --> 00:01:24,700
+STEP 1
+Tap Track 1 once.
+
+23
+00:01:24,700 --> 00:01:28,733
+A tap only selects the row: Track 1 stays EMPTY.
+
+24
+00:01:28,733 --> 00:01:33,300
+While you draw, left to right is along the strip; higher draws wider.
+
+25
+00:01:33,300 --> 00:01:37,833
+STEP 2
+Drag left to right, high on Track 1.
+
+26
+00:01:37,833 --> 00:01:43,267
+Lift, and Track 1 reads PLAYING: a wide violet light, every 4 seconds.
+
+27
+00:01:43,267 --> 00:01:50,833
+After the lift the ribbon is a graph: time across, strip position up.
+
+28
+00:01:50,833 --> 00:01:53,300
+The light runs right with your stroke...
+
+29
+00:01:53,300 --> 00:01:56,167
+...then returns to where it began, and repeats.
+
+30
+00:01:56,167 --> 00:02:00,400
+Each row is its own loop. Track 2 adds a second light.
+
+31
+00:02:00,400 --> 00:02:04,633
+STEP 3
+Drag right to left, low on Track 2.
+
+32
+00:02:04,633 --> 00:02:10,367
+A thin cyan light runs the other way. Track 1 plays on.
+
+33
+00:02:10,367 --> 00:02:15,300
+Recap: drag to record, lift to loop; high draws wide, low draws thin.
+
+34
+00:02:15,300 --> 00:02:19,667
+Next: video 3, adding with DUB and replacing with REC.
+
+35
+00:02:22,467 --> 00:02:26,934
+DUB adds a new stroke to a loop; REC replaces the loop.
+
+36
+00:02:26,934 --> 00:02:31,400
+Only Track 1 plays here: a violet sweep over the left half.
+
+37
+00:02:31,400 --> 00:02:35,934
+Its ribbon graphs that: time across, strip position up; low means left.
+
+38
+00:02:35,934 --> 00:02:38,234
+STEP 1
+Tap DUB on Track 1.
+
+39
+00:02:38,234 --> 00:02:42,300
+The row reads OVERDUB. Your next stroke is added to the loop.
+
+40
+00:02:42,300 --> 00:02:46,467
+STEP 2
+Paint a wide flare on the right.
+
+41
+00:02:46,467 --> 00:02:52,067
+Still one light per track: each lap it visits the flare, then the sweep.
+
+42
+00:02:52,067 --> 00:02:54,234
+Here it is on the flare...
+
+43
+00:02:54,234 --> 00:02:56,400
+...and here back on the sweep.
+
+44
+00:02:56,400 --> 00:03:01,367
+REC starts a new take at the tap. The old loop plays until you lift.
+
+45
+00:03:01,367 --> 00:03:03,800
+STEP 3
+Tap REC on Track 1.
+
+46
+00:03:03,800 --> 00:03:05,800
+The row reads RECORDING.
+
+47
+00:03:05,800 --> 00:03:09,600
+STEP 4
+Draw a short stroke on the right.
+
+48
+00:03:09,600 --> 00:03:15,067
+The sweep and the flare are gone; only the new short stroke plays.
+
+49
+00:03:15,067 --> 00:03:17,267
+STEP 5
+Tap REC twice.
+
+50
+00:03:17,267 --> 00:03:20,967
+Nothing drawn, so nothing replaced: the short stroke still plays.
+
+51
+00:03:20,967 --> 00:03:25,100
+Recap: DUB builds a loop up; REC starts it over.
+
+52
+00:03:25,100 --> 00:03:29,767
+Next: video 4, hiding and isolating loops with MUTE and SOLO.
+
+53
+00:03:32,567 --> 00:03:36,500
+MUTE and SOLO take loops off the strip without erasing them.
+
+54
+00:03:36,500 --> 00:03:42,867
+Track 1 sweeps violet on the left; Track 2 sweeps cyan on the right.
+
+55
+00:03:42,867 --> 00:03:46,034
+MUTE silences one track; its loop is kept.
+
+56
+00:03:46,034 --> 00:03:48,300
+STEP 1
+Tap MUTE on Track 2.
+
+57
+00:03:48,300 --> 00:03:53,834
+Cyan leaves the strip. Track 2 reads MUTED; its curve stays, greyed.
+
+58
+00:03:53,834 --> 00:03:56,167
+STEP 2
+Tap MUTE on Track 2 again.
+
+59
+00:03:56,167 --> 00:04:00,200
+Track 2 is back, still in time with Track 1.
+
+60
+00:04:00,200 --> 00:04:04,367
+SOLO plays one track alone, so you can see it by itself.
+
+61
+00:04:04,367 --> 00:04:06,434
+STEP 3
+Tap SOLO on Track 1.
+
+62
+00:04:06,434 --> 00:04:11,867
+Only Track 1 lights the strip, though Track 2 is not muted.
+
+63
+00:04:11,867 --> 00:04:14,200
+STEP 4
+Tap SOLO on Track 2 too.
+
+64
+00:04:14,200 --> 00:04:16,600
+Two solos: both soloed tracks play.
+
+65
+00:04:16,600 --> 00:04:18,934
+STEP 5
+Tap SOLO on Track 1 again.
+
+66
+00:04:18,934 --> 00:04:23,134
+Only Track 2 is soloed now: Track 1 drops out.
+
+67
+00:04:23,134 --> 00:04:25,467
+STEP 6
+Tap SOLO on Track 2 again.
+
+68
+00:04:25,467 --> 00:04:28,167
+No solo left: every unmuted track plays.
+
+69
+00:04:28,167 --> 00:04:32,900
+Recap: MUTE drops a loop out; SOLO plays only the soloed ones.
+
+70
+00:04:32,900 --> 00:04:36,400
+Next: video 5, tempo, TAP and QUANTIZE.
+
+71
+00:04:39,200 --> 00:04:44,133
+The tempo sets how fast loops lap; QUANTIZE plays them on a beat grid.
+
+72
+00:04:44,133 --> 00:04:48,033
+Only Track 1 plays here: one sweep across the strip.
+
+73
+00:04:48,033 --> 00:04:52,733
+At 120 BPM this 2-bar loop takes 4 seconds a lap.
+
+74
+00:04:52,733 --> 00:04:55,033
+STEP 1
+Tap + three times.
+
+75
+00:04:55,033 --> 00:04:59,967
++ and - change the tempo 1 BPM a tap: now 123.
+
+76
+00:04:59,967 --> 00:05:04,300
+TAP takes the tempo from your taps: tap along with the music.
+
+77
+00:05:04,300 --> 00:05:07,533
+STEP 2
+Tap TAP four times, a third of a second apart.
+
+78
+00:05:07,533 --> 00:05:11,267
+Taps a third of a second apart: 180 BPM.
+
+79
+00:05:11,267 --> 00:05:16,167
+Every loop laps faster: this one now takes 2.7 seconds.
+
+80
+00:05:16,167 --> 00:05:18,433
+STEP 3
+Tap TAP as fast as you can.
+
+81
+00:05:18,433 --> 00:05:21,600
+TAP stops at 240 BPM, its fastest.
+
+82
+00:05:21,600 --> 00:05:25,800
+A pause of over 2 seconds, and TAP starts counting afresh.
+
+83
+00:05:25,800 --> 00:05:29,667
+STEP 4
+Tap TAP four times, slowly.
+
+84
+00:05:29,667 --> 00:05:34,700
+Taps two-thirds of a second apart: 90 BPM, 5.3 seconds a lap.
+
+85
+00:05:34,700 --> 00:05:38,700
+QUANTIZE makes the light hold still, then jump, on the beat.
+
+86
+00:05:38,700 --> 00:05:44,167
+It starts on 1/16: 16 short holds per bar, too short to notice.
+
+87
+00:05:44,167 --> 00:05:47,267
+STEP 5
+Tap QUANTIZE three times.
+
+88
+00:05:47,267 --> 00:05:56,333
+1/8, 1/4, then 1 BAR: one hold per bar, two per lap here.
+
+89
+00:05:56,333 --> 00:05:59,000
+One bar: the light holds here...
+
+90
+00:05:59,000 --> 00:06:01,467
+...then jumps here for the next bar.
+
+91
+00:06:01,467 --> 00:06:05,367
+The ribbon still shows your stroke as drawn: only playback holds.
+
+92
+00:06:05,367 --> 00:06:07,533
+STEP 6
+Tap QUANTIZE once.
+
+93
+00:06:07,533 --> 00:06:12,367
+FREE: no grid, the light glides the whole way again.
+
+94
+00:06:12,367 --> 00:06:17,967
+One grid for all four tracks. Cockpit's QUANT button sets the same one (video 11c).
+
+95
+00:06:17,967 --> 00:06:23,000
+Recap: TAP or - + for tempo; QUANTIZE to move on the beat.
+
+96
+00:06:23,000 --> 00:06:26,567
+Next: video 6, loop length, transport and clearing.
+
+97
+00:06:29,367 --> 00:06:33,567
+BARS sets how long a loop lasts; CLR empties a track.
+
+98
+00:06:33,567 --> 00:06:39,367
+Tracks 2 to 4 are muted for now, so only Track 1 lights the strip.
+
+99
+00:06:39,367 --> 00:06:45,934
+Track 1 is 1 BAR: its violet sweep laps every 2 seconds at 120 BPM.
+
+100
+00:06:45,934 --> 00:06:48,467
+STEP 1
+Tap 1 BAR on Track 1.
+
+101
+00:06:48,467 --> 00:06:54,267
+2 BARS: the same sweep, stretched to 4 seconds a lap.
+
+102
+00:06:54,267 --> 00:06:56,467
+STEP 2
+Tap it twice more.
+
+103
+00:06:56,467 --> 00:07:02,500
+8 BARS: 16 seconds a lap, an eighth of the old speed.
+
+104
+00:07:02,500 --> 00:07:04,534
+STEP 3
+Tap it once more.
+
+105
+00:07:04,534 --> 00:07:08,034
+After 8 it starts again at 1 BAR.
+
+106
+00:07:08,034 --> 00:07:10,200
+STEP 4
+Tap PAUSE.
+
+107
+00:07:10,200 --> 00:07:14,267
+The clock stops and every light holds still. The button reads RUN.
+
+108
+00:07:14,267 --> 00:07:16,300
+STEP 5
+Tap RESET.
+
+109
+00:07:16,300 --> 00:07:20,900
+The clock reads BAR 1.1 00:00.0: back to the start.
+
+110
+00:07:20,900 --> 00:07:24,700
+Each loop restarts from its own offset, so the playheads differ.
+
+111
+00:07:24,700 --> 00:07:26,734
+STEP 6
+Tap RUN.
+
+112
+00:07:26,734 --> 00:07:29,934
+The clock runs again and the button reads PAUSE.
+
+113
+00:07:29,934 --> 00:07:33,900
+STEP 7
+Tap MUTE on Tracks 2, 3 and 4.
+
+114
+00:07:33,900 --> 00:07:37,700
+Tracks 2 to 4 play again.
+
+115
+00:07:37,700 --> 00:07:42,334
+When this label turns amber, the console is dimming the strip to protect it.
+
+116
+00:07:42,334 --> 00:07:44,634
+STEP 8
+Tap CLR on Track 1.
+
+117
+00:07:44,634 --> 00:07:49,967
+Track 1 is EMPTY; Tracks 2, 3 and 4 keep playing.
+
+118
+00:07:49,967 --> 00:07:52,134
+STEP 9
+Tap CLEAR ALL.
+
+119
+00:07:52,134 --> 00:07:56,767
+All four rows are EMPTY and the strip is dark: 0.0 A.
+
+120
+00:07:56,767 --> 00:08:02,967
+Recap: BARS stretches a loop; PAUSE, RESET and RUN work the clock; CLR empties.
+
+121
+00:08:02,967 --> 00:08:07,034
+Next: video 7, reshaping Track 1 in Spline Sculptor.
+
+122
+00:08:09,834 --> 00:08:12,967
+Reshape a loop you drew, without drawing it again.
+
+123
+00:08:12,967 --> 00:08:18,467
+This loop is slowed to 16 seconds a lap, so each change is easy to follow.
+
+124
+00:08:18,467 --> 00:08:24,001
+Tracks 2 to 4 are muted here, so only Track 1 lights the strip.
+
+125
+00:08:24,001 --> 00:08:28,467
+Across is time in the loop; up is the place on the strip.
+
+126
+00:08:28,467 --> 00:08:32,701
+Each node is a point the violet light visits. The strip follows live.
+
+127
+00:08:32,701 --> 00:08:36,134
+With Select lit, drag a node to move that point.
+
+128
+00:08:36,134 --> 00:08:40,034
+STEP 1
+Drag the top node down.
+
+129
+00:08:40,034 --> 00:08:45,867
+Instead of reaching the right side, the light now stays on the left.
+
+130
+00:08:45,867 --> 00:08:49,501
+STEP 2
+Tap empty canvas and drag up.
+
+131
+00:08:49,501 --> 00:08:56,201
+A new node: once a lap the light now runs out to the right.
+
+132
+00:08:56,201 --> 00:08:58,201
+There it goes.
+
+133
+00:08:58,201 --> 00:09:01,634
+Scale stretches or squeezes the whole curve about the middle.
+
+134
+00:09:01,634 --> 00:09:03,734
+STEP 3
+Tap Scale.
+
+135
+00:09:03,734 --> 00:09:07,201
+STEP 4
+Drag a node down a little.
+
+136
+00:09:07,201 --> 00:09:10,434
+Every node, and every width, squeezes toward the middle.
+
+137
+00:09:10,434 --> 00:09:15,267
+So the light keeps to the middle of the strip.
+
+138
+00:09:15,267 --> 00:09:19,667
+Distort moves a node and its neighbours in time, less the further away.
+
+139
+00:09:19,667 --> 00:09:21,767
+STEP 5
+Tap Distort.
+
+140
+00:09:21,767 --> 00:09:25,601
+STEP 6
+Drag a node up.
+
+141
+00:09:25,601 --> 00:09:33,701
+Its neighbours rise with it; nodes a quarter loop away stay put.
+
+142
+00:09:33,701 --> 00:09:36,101
+There: the light reaches right again.
+
+143
+00:09:36,101 --> 00:09:39,334
+Smooth pulls every node toward its neighbours, ends included.
+
+144
+00:09:39,334 --> 00:09:41,601
+STEP 7
+Tap Smooth.
+
+145
+00:09:41,601 --> 00:09:44,801
+STEP 8
+Tap the canvas twice.
+
+146
+00:09:44,801 --> 00:09:51,767
+Each tap flattens the whole curve: the light no longer reaches the right.
+
+147
+00:09:51,767 --> 00:09:56,101
+Recap: Select moves and adds; Scale, Distort, Smooth reshape many nodes.
+
+148
+00:09:56,101 --> 00:10:00,301
+Next: video 8, speed, reverse, phase and trails in Sculptor.
+
+149
+00:10:03,101 --> 00:10:07,568
+Change how Track 1 travels: speed, direction, timing and its wake.
+
+150
+00:10:07,568 --> 00:10:13,101
+Tracks 2 to 4 are muted here, so only Track 1 lights the strip.
+
+151
+00:10:13,101 --> 00:10:15,434
+STEP 1
+Tap 2x.
+
+152
+00:10:15,434 --> 00:10:21,101
+Twice as fast: two sweeps in each 4-second lap. The curve is unchanged.
+
+153
+00:10:21,101 --> 00:10:25,301
+Only the 2x button is lit; the others keep their labels.
+
+154
+00:10:25,301 --> 00:10:27,601
+STEP 2
+Tap Reverse.
+
+155
+00:10:27,601 --> 00:10:32,068
+The light runs the same path backwards: right to left.
+
+156
+00:10:32,068 --> 00:10:34,101
+STEP 3
+Tap Reverse again.
+
+157
+00:10:34,101 --> 00:10:36,168
+STEP 4
+Tap 1x.
+
+158
+00:10:36,168 --> 00:10:40,301
+Forward again at 1x: the button reads 1x (Act).
+
+159
+00:10:40,301 --> 00:10:45,368
+PHASE SHIFT starts the loop later or earlier: 90° is a quarter loop.
+
+160
+00:10:45,368 --> 00:10:49,901
+At 0° the bead on the curve keeps level with the timeline below.
+
+161
+00:10:49,901 --> 00:10:52,868
+STEP 5
+Tap > 45 twice.
+
+162
+00:10:52,868 --> 00:10:57,868
++90°: the bead jumps a quarter loop ahead of the timeline.
+
+163
+00:10:57,868 --> 00:11:02,268
+Use it to start one loop later than the others, without redrawing it.
+
+164
+00:11:02,268 --> 00:11:05,001
+STEP 6
+Tap 4x.
+
+165
+00:11:05,001 --> 00:11:10,268
+Fast now. The light leaves a fading wake behind it: TRAIL ECHO.
+
+166
+00:11:10,268 --> 00:11:13,068
+STEP 7
+Tap ON to switch the wake off.
+
+167
+00:11:13,068 --> 00:11:17,868
+Wake off: only the light itself, much shorter on the strip.
+
+168
+00:11:17,868 --> 00:11:20,201
+STEP 8
+Tap OFF to switch it back on.
+
+169
+00:11:20,201 --> 00:11:24,301
+STEP 9
+Drag Decay Tail all the way right.
+
+170
+00:11:24,301 --> 00:11:28,768
+A slower fade: the wake now stretches much further behind.
+
+171
+00:11:28,768 --> 00:11:33,734
+Recap: speed and Reverse change travel, PHASE SHIFT timing, Decay Tail the wake.
+
+172
+00:11:33,734 --> 00:11:37,901
+Next: video 9, channel faders, gain and the A/B crossfader.
+
+173
+00:11:40,701 --> 00:11:44,934
+The Mixer balances the four loops and fades between two groups of them.
+
+174
+00:11:44,934 --> 00:11:50,168
+Each channel wears its loop's colour and name: CH 1 is violet Nebula Swell.
+
+175
+00:11:50,168 --> 00:11:54,068
+STEP 1
+Drag the CH 1 fader to the bottom.
+
+176
+00:11:54,068 --> 00:11:58,568
+Violet leaves the strip; cyan, magenta and gold play on.
+
+177
+00:11:58,568 --> 00:12:03,401
+MOTOR SNAP 0dB glides all four faders to the 0 dB mark.
+
+178
+00:12:03,401 --> 00:12:06,534
+STEP 2
+Tap MOTOR SNAP 0dB.
+
+179
+00:12:06,534 --> 00:12:11,668
+Violet is back, and all four loops now play at the same level.
+
+180
+00:12:11,668 --> 00:12:16,434
+GAIN lifts one channel above what its fader gives, up to twice as bright.
+
+181
+00:12:16,434 --> 00:12:20,268
+STEP 3
+Drag CH 1 GAIN up.
+
+182
+00:12:20,268 --> 00:12:25,734
+GAIN at full: the violet light is brighter; the others are unchanged.
+
+183
+00:12:25,734 --> 00:12:32,001
+CH 1 and 2 feed bus A; CH 3 and 4 feed bus B.
+
+184
+00:12:32,001 --> 00:12:35,934
+STEP 4
+Slide the crossfader fully to A.
+
+185
+00:12:35,934 --> 00:12:40,634
+Bus A only: violet and cyan. Magenta and gold are gone.
+
+186
+00:12:40,634 --> 00:12:44,168
+THRU takes a channel past the crossfader: always heard.
+
+187
+00:12:44,168 --> 00:12:46,701
+STEP 5
+Tap THRU on CH 3.
+
+188
+00:12:46,701 --> 00:12:51,034
+Magenta is back, though the crossfader is still at A.
+
+189
+00:12:51,034 --> 00:12:53,168
+STEP 6
+Tap B on CH 3.
+
+190
+00:12:53,168 --> 00:12:56,801
+The curve buttons set how the two buses share the middle.
+
+191
+00:12:56,801 --> 00:13:00,734
+STEP 7
+Slide the crossfader to the middle.
+
+192
+00:13:00,734 --> 00:13:05,601
+CONST PWR: each bus at 70% in the middle, a smooth blend.
+
+193
+00:13:05,601 --> 00:13:07,868
+STEP 8
+Tap FAST CUT.
+
+194
+00:13:07,868 --> 00:13:14,968
+FAST CUT: both at 100% until the fader nears an end: sharp cuts.
+
+195
+00:13:14,968 --> 00:13:19,601
+When this label turns amber, the console is dimming the strip to protect it.
+
+196
+00:13:19,601 --> 00:13:23,868
+Faders, GAIN and the crossfader reach the strip only on this tab.
+
+197
+00:13:23,868 --> 00:13:28,834
+Recap: faders and GAIN set levels; the crossfader picks bus A or B.
+
+198
+00:13:28,834 --> 00:13:32,768
+Next: video 10, blend modes, punch pads and BLACKOUT.
+
+199
+00:13:35,568 --> 00:13:40,035
+Blend buttons set how a channel mixes in; pads fire effects while held.
+
+200
+00:13:40,035 --> 00:13:47,935
+Here CH 1 is a still warm wash; CH 2 a cyan light. CH 3 and 4 are muted.
+
+201
+00:13:47,935 --> 00:13:52,068
+On ADD, cyan adds onto the wash: brighter where they cross.
+
+202
+00:13:52,068 --> 00:13:54,535
+STEP 1
+Tap MPY on CH 2.
+
+203
+00:13:54,535 --> 00:13:59,635
+MPY multiplies: the wash shows only where the cyan light is.
+
+204
+00:13:59,635 --> 00:14:02,668
+Use it as a moving window onto another loop.
+
+205
+00:14:02,668 --> 00:14:04,901
+STEP 2
+Tap ADD on CH 2.
+
+206
+00:14:04,901 --> 00:14:07,768
+Back on ADD: the whole wash returns.
+
+207
+00:14:07,768 --> 00:14:09,935
+Pads act while you hold them.
+
+208
+00:14:09,935 --> 00:14:11,768
+STEP 3
+Press and hold STROBE.
+
+209
+00:14:11,768 --> 00:14:14,968
+Full white, flashing about 14 times a second.
+
+210
+00:14:14,968 --> 00:14:20,768
+On each white flash the label turns amber: the console dims the strip to protect it.
+
+211
+00:14:20,768 --> 00:14:23,801
+Let go and the mix is back at once.
+
+212
+00:14:23,801 --> 00:14:27,835
+FREEZE stops trails fading; the light keeps moving and paints streaks.
+
+213
+00:14:27,835 --> 00:14:29,668
+STEP 4
+Press and hold FREEZE.
+
+214
+00:14:29,668 --> 00:14:32,768
+Streaks build up along the cyan light's path.
+
+215
+00:14:32,768 --> 00:14:34,935
+Let go and the streaks fade.
+
+216
+00:14:34,935 --> 00:14:36,768
+STEP 5
+Press and hold GLITCH.
+
+217
+00:14:36,768 --> 00:14:40,535
+GLITCH: the lights jump in quarter-beat steps while held.
+
+218
+00:14:40,535 --> 00:14:43,968
+A quick double tap latches a pad on, hands free.
+
+219
+00:14:43,968 --> 00:14:46,135
+STEP 6
+Double-tap REVERSE.
+
+220
+00:14:46,135 --> 00:14:50,701
+Latched: the pad stays lit, and every loop runs backwards.
+
+221
+00:14:50,701 --> 00:14:52,868
+STEP 7
+Double-tap REVERSE again.
+
+222
+00:14:52,868 --> 00:14:54,868
+Unlatched: forward again.
+
+223
+00:14:54,868 --> 00:14:59,035
+BLACKOUT cuts the Mixer's output to black, while this tab is open.
+
+224
+00:14:59,035 --> 00:15:01,335
+STEP 8
+Tap BLACKOUT.
+
+225
+00:15:01,335 --> 00:15:03,335
+Black strip, 0.0 A.
+
+226
+00:15:03,335 --> 00:15:05,568
+STEP 9
+Tap BLACKOUT again.
+
+227
+00:15:05,568 --> 00:15:07,568
+The mix is back.
+
+228
+00:15:07,568 --> 00:15:11,968
+Recap: MPY masks, pads act while held or latched, BLACKOUT cuts.
+
+229
+00:15:11,968 --> 00:15:16,435
+Next: video 11a, MASTER, recording and FREEZE in the Cockpit.
+
+230
+00:15:19,235 --> 00:15:22,835
+The Cockpit puts brightness, recording and effects on one screen.
+
+231
+00:15:22,835 --> 00:15:28,102
+MASTER sets the brightness of the whole strip, on every tab.
+
+232
+00:15:28,102 --> 00:15:33,235
+When this label turns amber, the console is dimming the strip to protect it.
+
+233
+00:15:33,235 --> 00:15:37,702
+STEP 1
+Drag MASTER down to 30%.
+
+234
+00:15:37,702 --> 00:15:42,402
+Every colour dims, and the top bar reads MASTER 30%.
+
+235
+00:15:42,402 --> 00:15:45,035
+STEP 2
+Tap 1 LOOPER.
+
+236
+00:15:45,035 --> 00:15:49,168
+The strip stays at 30% on the Looper too.
+
+237
+00:15:49,168 --> 00:15:54,202
+The Looper's preview shows the mix before MASTER; its amps, what the strip draws.
+
+238
+00:15:54,202 --> 00:15:56,502
+STEP 3
+Tap 4 COCKPIT.
+
+239
+00:15:56,502 --> 00:16:00,202
+STEP 4
+Drag MASTER back up to 90%.
+
+240
+00:16:00,202 --> 00:16:03,702
+RECORD replaces the chosen track's loop with your next stroke.
+
+241
+00:16:03,702 --> 00:16:06,135
+STEP 5
+Tap RECORD.
+
+242
+00:16:06,135 --> 00:16:10,568
+STEP 6
+Draw across the big ribbon.
+
+243
+00:16:10,568 --> 00:16:16,735
+Lifting ends the take: Track 1 now plays your stroke, not its old loop.
+
+244
+00:16:16,735 --> 00:16:20,535
+OVERDUB adds strokes to the loop until you tap it again.
+
+245
+00:16:20,535 --> 00:16:22,835
+STEP 7
+Tap OVERDUB.
+
+246
+00:16:22,835 --> 00:16:26,635
+STEP 8
+Draw a short stroke on the right.
+
+247
+00:16:26,635 --> 00:16:29,102
+STEP 9
+Tap OVERDUB again.
+
+248
+00:16:29,102 --> 00:16:33,435
+Track 1 now plays both strokes in one loop.
+
+249
+00:16:33,435 --> 00:16:36,868
+FREEZE stops the Cockpit clock: the light holds still.
+
+250
+00:16:36,868 --> 00:16:39,068
+STEP 10
+Tap FREEZE.
+
+251
+00:16:39,068 --> 00:16:43,568
+Frozen: the strip and the clock stand still.
+
+252
+00:16:43,568 --> 00:16:45,802
+STEP 11
+Tap FREEZE again.
+
+253
+00:16:45,802 --> 00:16:48,268
+It plays on from the same point.
+
+254
+00:16:48,268 --> 00:16:53,368
+Recap: MASTER dims every tab; RECORD replaces, OVERDUB adds; FREEZE holds.
+
+255
+00:16:53,368 --> 00:16:57,468
+Next: video 11b, tracks, faders and knobs in the Cockpit.
+
+256
+00:17:00,268 --> 00:17:05,268
+Choose a track with TRK, then shape the loops with faders and knobs.
+
+257
+00:17:05,268 --> 00:17:09,901
+When this label turns amber, the console is dimming the strip to protect it.
+
+258
+00:17:09,901 --> 00:17:14,835
+TRK 1-4 choose the track for RECORD, the ribbon and two knobs.
+
+259
+00:17:14,835 --> 00:17:17,201
+STEP 1
+Tap TRK 2.
+
+260
+00:17:17,201 --> 00:17:20,901
+The display names it: Track 2, Astral Cyan Stream.
+
+261
+00:17:20,901 --> 00:17:24,435
+Each fader sets one track's level, whichever track is chosen.
+
+262
+00:17:24,435 --> 00:17:28,168
+STEP 2
+Drag the TRK 3 fader to the bottom.
+
+263
+00:17:28,168 --> 00:17:32,268
+Magenta leaves the strip; its lane keeps the drawing.
+
+264
+00:17:32,268 --> 00:17:36,001
+TRACK LEVEL is the chosen track's level, on a knob.
+
+265
+00:17:36,001 --> 00:17:40,001
+STEP 3
+Turn TRACK LEVEL down.
+
+266
+00:17:40,001 --> 00:17:44,535
+Track 2's cyan fades, and its fader follows the knob.
+
+267
+00:17:44,535 --> 00:17:51,401
+LOOP LENGTH sets the chosen track's length: 1, 2, 4, 8 or 16 bars.
+
+268
+00:17:51,401 --> 00:17:55,001
+STEP 4
+Turn LOOP LENGTH all the way up.
+
+269
+00:17:55,001 --> 00:17:59,501
+16 bars: Track 2 now takes 32 seconds a lap.
+
+270
+00:17:59,501 --> 00:18:03,335
+DECAY TAIL acts on all four tracks at once.
+
+271
+00:18:03,335 --> 00:18:07,668
+STEP 5
+Turn DECAY TAIL all the way up.
+
+272
+00:18:07,668 --> 00:18:11,335
+Every light now leaves a long, slow-fading wake.
+
+273
+00:18:11,335 --> 00:18:14,668
+INPUT GAIN sets how wide your next strokes draw.
+
+274
+00:18:14,668 --> 00:18:18,168
+STEP 6
+Turn INPUT GAIN up.
+
+275
+00:18:18,168 --> 00:18:20,601
+STEP 7
+Tap TRK 4.
+
+276
+00:18:20,601 --> 00:18:23,035
+STEP 8
+Tap RECORD.
+
+277
+00:18:23,035 --> 00:18:27,235
+STEP 9
+Draw low across the ribbon.
+
+278
+00:18:27,235 --> 00:18:33,201
+Drawn low, yet wide: INPUT GAIN made the gold light over twice as wide.
+
+279
+00:18:33,201 --> 00:18:37,401
+MASTER BPM sets the tempo, 60 to 180 BPM.
+
+280
+00:18:37,401 --> 00:18:41,401
+STEP 10
+Turn MASTER BPM all the way up.
+
+281
+00:18:41,401 --> 00:18:44,268
+180 BPM: every loop laps faster.
+
+282
+00:18:44,268 --> 00:18:49,701
+Recap: TRK chooses; faders and TRACK LEVEL set levels; knobs shape every loop.
+
+283
+00:18:49,701 --> 00:18:54,701
+Next: video 11c, transport, TAP, REVERSE and QUANTIZE in the Cockpit.
+
+284
+00:18:57,501 --> 00:19:02,501
+The Cockpit's buttons: mute and solo, the transport, and tempo tools.
+
+285
+00:19:02,501 --> 00:19:07,134
+When this label turns amber, the console is dimming the strip to protect it.
+
+286
+00:19:07,134 --> 00:19:11,568
+TRK 1 is chosen: Track 1, the violet Nebula Swell.
+
+287
+00:19:11,568 --> 00:19:14,034
+STEP 1
+Tap MUTE TRACK.
+
+288
+00:19:14,034 --> 00:19:17,934
+Track 1 is muted: violet leaves the strip.
+
+289
+00:19:17,934 --> 00:19:19,968
+STEP 2
+Tap MUTE TRACK again.
+
+290
+00:19:19,968 --> 00:19:22,201
+STEP 3
+Tap SOLO TRACK.
+
+291
+00:19:22,201 --> 00:19:25,801
+Soloed: Track 1 alone lights the strip.
+
+292
+00:19:25,801 --> 00:19:27,834
+STEP 4
+Tap SOLO TRACK again.
+
+293
+00:19:27,834 --> 00:19:30,368
+STEP 5
+Tap PLAY.
+
+294
+00:19:30,368 --> 00:19:34,701
+PLAY goes dark: the clock and the lights stand still.
+
+295
+00:19:34,701 --> 00:19:37,134
+STEP 6
+Tap PLAY again.
+
+296
+00:19:37,134 --> 00:19:39,301
+STEP 7
+Tap STOP.
+
+297
+00:19:39,301 --> 00:19:42,501
+STOP stops and rewinds the clock to the start.
+
+298
+00:19:42,501 --> 00:19:44,668
+STEP 8
+Tap PLAY.
+
+299
+00:19:44,668 --> 00:19:46,968
+STEP 9
+Tap CLEAR.
+
+300
+00:19:46,968 --> 00:19:52,201
+CLEAR empties only the chosen track: Track 1. The others play on.
+
+301
+00:19:52,201 --> 00:19:56,134
+TAP BPM takes the tempo from the time between two taps.
+
+302
+00:19:56,134 --> 00:19:59,034
+STEP 10
+Tap TAP BPM twice, 0.4 seconds apart.
+
+303
+00:19:59,034 --> 00:20:01,901
+150 BPM: every loop laps faster.
+
+304
+00:20:01,901 --> 00:20:04,134
+STEP 11
+Tap REVERSE.
+
+305
+00:20:04,134 --> 00:20:08,168
+Every loop runs backwards, each at its own speed.
+
+306
+00:20:08,168 --> 00:20:10,301
+STEP 12
+Tap REVERSE again.
+
+307
+00:20:10,301 --> 00:20:14,934
+QUANT names the grid every track plays on: 1/16 at start.
+
+308
+00:20:14,934 --> 00:20:18,934
+STEP 13
+Tap QUANT three times.
+
+309
+00:20:18,934 --> 00:20:25,301
+QUANT 1 BAR: each loop holds still for a bar, then jumps.
+
+310
+00:20:25,301 --> 00:20:28,801
+The Looper's QUANTIZE button shows and sets the same grid.
+
+311
+00:20:28,801 --> 00:20:31,868
+STEP 14
+Tap QUANT twice.
+
+312
+00:20:31,868 --> 00:20:34,601
+FREE, then back to 1/16.
+
+313
+00:20:34,601 --> 00:20:39,701
+The display's GOV is the power limit: under 100%, the strip is dimmed.
+
+314
+00:20:39,701 --> 00:20:46,334
+Recap: MUTE and SOLO TRACK, PLAY, STOP, CLEAR; TAP BPM, REVERSE and QUANT.
+
+315
+00:20:46,334 --> 00:20:50,134
+Next: video 12, factory presets, SAVE and LOAD.
+
+316
+00:20:52,934 --> 00:20:57,401
+PRESET loads a factory show; LOAD then brings your own loops back.
+
+317
+00:20:57,401 --> 00:21:02,767
+These are your own loops: an orange-red Track 1 and a blue Track 2.
+
+318
+00:21:02,767 --> 00:21:06,801
+Gestural saves them as Last Session, half a second after you stop.
+
+319
+00:21:06,801 --> 00:21:10,001
+PRESET replaces all four loops with a factory show.
+
+320
+00:21:10,001 --> 00:21:12,534
+STEP 1
+Tap PRESET.
+
+321
+00:21:12,534 --> 00:21:17,301
+The toast named it: COSMIC NEBULA, in violet, cyan, magenta and gold.
+
+322
+00:21:17,301 --> 00:21:23,434
+Each show sets its own tempo and MASTER: here 120 BPM, 90%.
+
+323
+00:21:23,434 --> 00:21:28,067
+When this label turns amber, the console is dimming the strip to protect it.
+
+324
+00:21:28,067 --> 00:21:30,301
+STEP 2
+Tap PRESET again.
+
+325
+00:21:30,301 --> 00:21:36,301
+AURORA BOREALIS: emerald, teal, violet and white, 96 BPM, MASTER 88%.
+
+326
+00:21:36,301 --> 00:21:38,534
+STEP 3
+Tap PRESET again.
+
+327
+00:21:38,534 --> 00:21:44,601
+STACCATO FIREFLIES: amber, lime, orange and red, 136 BPM, MASTER 85%.
+
+328
+00:21:44,601 --> 00:21:46,834
+STEP 4
+Tap PRESET again.
+
+329
+00:21:46,834 --> 00:21:52,901
+CYBERPUNK PULSE: magenta, cyan, yellow and purple, 128 BPM, MASTER 95%.
+
+330
+00:21:52,901 --> 00:21:55,134
+STEP 5
+Tap PRESET again.
+
+331
+00:21:55,134 --> 00:21:58,767
+After the fourth show it starts again at COSMIC NEBULA.
+
+332
+00:21:58,767 --> 00:22:01,534
+The show's name appears only in the toast.
+
+333
+00:22:01,534 --> 00:22:05,334
+Your own loops were kept when the first PRESET replaced them.
+
+334
+00:22:05,334 --> 00:22:07,567
+STEP 6
+Tap LOAD.
+
+335
+00:22:07,567 --> 00:22:12,334
+The toast said YOUR LOOPS BEFORE PRESET: orange-red and blue are back.
+
+336
+00:22:12,334 --> 00:22:15,534
+SAVE writes Last Session at once and says so.
+
+337
+00:22:15,534 --> 00:22:17,767
+STEP 7
+Tap SAVE.
+
+338
+00:22:17,767 --> 00:22:22,701
+The toast said SESSION SAVED. It saves on its own too; SAVE confirms.
+
+339
+00:22:22,701 --> 00:22:27,134
+Recap: PRESET tries a show; LOAD straight after brings yours back.
+
+340
+00:22:27,134 --> 00:22:30,834
+Next: video 13a, first start and LED COUNT.
+
+341
+00:22:33,634 --> 00:22:36,934
+SETUP tells Gestural your strip's length, supply and wiring.
+
+342
+00:22:36,934 --> 00:22:41,701
+At first start SETUP is open, and the strip stays dark until you save.
+
+343
+00:22:41,701 --> 00:22:45,501
+LED STRIP COUNT is how many LEDs your strip has.
+
+344
+00:22:45,501 --> 00:22:47,801
+STEP 1
+Tap KEYPAD.
+
+345
+00:22:47,801 --> 00:22:50,967
+The keypad opens on the current count, 300.
+
+346
+00:22:50,967 --> 00:22:54,401
+Digits are added to the end, so clear it first.
+
+347
+00:22:54,401 --> 00:22:56,501
+STEP 2
+Tap CLR.
+
+348
+00:22:56,501 --> 00:22:59,967
+STEP 3
+Type 1, 8, 0.
+
+349
+00:22:59,967 --> 00:23:01,967
+The display reads 180.
+
+350
+00:23:01,967 --> 00:23:04,001
+STEP 4
+Tap MAX.
+
+351
+00:23:04,001 --> 00:23:07,734
+MAX is the largest count the console takes: 2709.
+
+352
+00:23:07,734 --> 00:23:09,834
+STEP 5
+Tap BKSP.
+
+353
+00:23:09,834 --> 00:23:13,001
+BKSP takes off the last digit: 270.
+
+354
+00:23:13,001 --> 00:23:15,034
+STEP 6
+Tap MIN.
+
+355
+00:23:15,034 --> 00:23:17,601
+MIN is the smallest: 1.
+
+356
+00:23:17,601 --> 00:23:19,734
+STEP 7
+Tap CANCEL.
+
+357
+00:23:19,734 --> 00:23:22,634
+CANCEL closes the keypad and keeps 300.
+
+358
+00:23:22,634 --> 00:23:24,734
+STEP 8
+Tap KEYPAD.
+
+359
+00:23:24,734 --> 00:23:26,734
+STEP 9
+Tap CLR.
+
+360
+00:23:26,734 --> 00:23:30,201
+STEP 10
+Type 1, 8, 0.
+
+361
+00:23:30,201 --> 00:23:32,434
+STEP 11
+Tap OK.
+
+362
+00:23:32,434 --> 00:23:34,767
+The panel reads 180 PIXELS.
+
+363
+00:23:34,767 --> 00:23:36,834
+STEP 12
+Tap +50.
+
+364
+00:23:36,834 --> 00:23:42,601
++50: 230. The -50, -10 and +10 buttons step the same way.
+
+365
+00:23:42,601 --> 00:23:44,667
+STEP 13
+Tap -50.
+
+366
+00:23:44,667 --> 00:23:47,267
+STEP 14
+Tap SAVE & APPLY.
+
+367
+00:23:47,267 --> 00:23:52,834
+The strip lights: the first 180 LEDs. The last 120 stay dark.
+
+368
+00:23:52,834 --> 00:23:58,267
+The toast said HARDWARE SETTINGS APPLIED. The clock ran on: it did not restart.
+
+369
+00:23:58,267 --> 00:24:02,901
+When this label turns amber, the console is dimming the strip to protect it.
+
+370
+00:24:02,901 --> 00:24:05,234
+STEP 15
+Tap SETUP.
+
+371
+00:24:05,234 --> 00:24:07,334
+STEP 16
+Tap 600.
+
+372
+00:24:07,334 --> 00:24:09,867
+STEP 17
+Tap SAVE & APPLY.
+
+373
+00:24:09,867 --> 00:24:13,201
+The screen's preview spreads the show over 600 LEDs.
+
+374
+00:24:13,201 --> 00:24:18,501
+Its left half is LEDs 1-300: what the real strip shows.
+
+375
+00:24:18,501 --> 00:24:24,567
+Its right half, LEDs 301-600, is past the end: no strip shows it.
+
+376
+00:24:24,567 --> 00:24:29,467
+Set the real count, or part of each loop plays where there are no LEDs.
+
+377
+00:24:29,467 --> 00:24:31,801
+STEP 18
+Tap SETUP.
+
+378
+00:24:31,801 --> 00:24:33,934
+STEP 19
+Tap 300.
+
+379
+00:24:33,934 --> 00:24:39,267
+Presets 60, 144, 300 and 600 set common lengths in one tap.
+
+380
+00:24:39,267 --> 00:24:41,801
+STEP 20
+Tap SAVE & APPLY.
+
+381
+00:24:41,801 --> 00:24:45,534
+All 300 LEDs are in use again, end to end.
+
+382
+00:24:45,534 --> 00:24:51,167
+Recap: set LED STRIP COUNT to your strip's real length, then SAVE & APPLY.
+
+383
+00:24:51,167 --> 00:24:55,567
+Next: video 13b, SUPPLY, COLOR ORDER and closing SETUP.
+
+384
+00:24:58,367 --> 00:25:03,300
+SUPPLY keeps the strip within your power supply; COLOR ORDER gets colours right.
+
+385
+00:25:03,300 --> 00:25:08,434
+Four red loops fill the strip here, at MASTER 100%: bright, plain red.
+
+386
+00:25:08,434 --> 00:25:10,900
+STEP 1
+Tap SETUP.
+
+387
+00:25:10,900 --> 00:25:16,434
+POWER SUPPLY CAPACITY: 7500 mA. The console uses at most 94% of it.
+
+388
+00:25:16,434 --> 00:25:18,700
+STEP 2
+Tap 3.0A.
+
+389
+00:25:18,700 --> 00:25:21,267
+STEP 3
+Tap SAVE & APPLY.
+
+390
+00:25:21,267 --> 00:25:27,134
+A 3 A supply: the whole strip dims to stay under 2.8 A.
+
+391
+00:25:27,134 --> 00:25:31,400
+The amber label says how much: the console is protecting the supply.
+
+392
+00:25:31,400 --> 00:25:33,734
+STEP 4
+Tap SETUP.
+
+393
+00:25:33,734 --> 00:25:36,334
+STEP 5
+Tap KEYPAD under POWER SUPPLY CAPACITY.
+
+394
+00:25:36,334 --> 00:25:40,100
+It takes milliamps: 500 up to the console's ceiling.
+
+395
+00:25:40,100 --> 00:25:42,100
+STEP 6
+Tap CLR.
+
+396
+00:25:42,100 --> 00:25:46,300
+STEP 7
+Type 7, 5, 0, 0.
+
+397
+00:25:46,300 --> 00:25:48,434
+STEP 8
+Tap OK.
+
+398
+00:25:48,434 --> 00:25:50,900
+STEP 9
+Tap SAVE & APPLY.
+
+399
+00:25:50,900 --> 00:25:55,867
+Back to 7.5 A: full brightness, and the label is grey.
+
+400
+00:25:55,867 --> 00:25:59,167
+Set SUPPLY to your supply's label rating, never higher.
+
+401
+00:25:59,167 --> 00:26:03,700
+SUBPIXEL COLOR ORDER must match your strip's wiring. This one is GRB.
+
+402
+00:26:03,700 --> 00:26:06,034
+STEP 10
+Tap SETUP.
+
+403
+00:26:06,034 --> 00:26:08,434
+STEP 11
+Tap RGB.
+
+404
+00:26:08,434 --> 00:26:11,067
+STEP 12
+Tap SAVE & APPLY.
+
+405
+00:26:11,067 --> 00:26:16,134
+Red comes out green: the strip reads the colours in the wrong order.
+
+406
+00:26:16,134 --> 00:26:20,034
+The screen still shows red: only the real strip is wrong.
+
+407
+00:26:20,034 --> 00:26:22,367
+STEP 13
+Tap SETUP.
+
+408
+00:26:22,367 --> 00:26:24,800
+STEP 14
+Tap GRB.
+
+409
+00:26:24,800 --> 00:26:27,500
+STEP 15
+Tap SAVE & APPLY.
+
+410
+00:26:27,500 --> 00:26:30,267
+Red again. Try orders until red looks red.
+
+411
+00:26:30,267 --> 00:26:32,600
+STEP 16
+Tap SETUP.
+
+412
+00:26:32,600 --> 00:26:34,867
+STEP 17
+Tap 3.0A.
+
+413
+00:26:34,867 --> 00:26:37,200
+STEP 18
+Tap CANCEL.
+
+414
+00:26:37,200 --> 00:26:41,800
+CANCEL closes SETUP and saves nothing: still 7.5 A, still bright.
+
+415
+00:26:41,800 --> 00:26:44,300
+STEP 19
+Tap SETUP.
+
+416
+00:26:44,300 --> 00:26:48,734
+STEP 20
+Tap 144, 3.0A and RGB.
+
+417
+00:26:48,734 --> 00:26:50,900
+STEP 21
+Tap DEFAULTS.
+
+418
+00:26:50,900 --> 00:26:55,934
+DEFAULTS puts back 300 LEDs, 7500 mA and GRB, not yet saved.
+
+419
+00:26:55,934 --> 00:26:58,300
+STEP 22
+Tap 60.
+
+420
+00:26:58,300 --> 00:27:00,567
+STEP 23
+Tap X.
+
+421
+00:27:00,567 --> 00:27:05,434
+X closes SETUP without saving, like CANCEL: all 300 LEDs still lit.
+
+422
+00:27:05,434 --> 00:27:11,167
+Recap: SUPPLY caps the current, COLOR ORDER fixes colours; CANCEL and X keep all.
+
+423
+00:27:11,167 --> 00:27:13,167
+That completes the Gestural guide.

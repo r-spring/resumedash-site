@@ -1,0 +1,166 @@
+1
+00:00:02,800 --> 00:00:07,367
+Blocks put light on the strip: one effect, for a stretch of time.
+
+2
+00:00:07,367 --> 00:00:10,967
+Each row is a lane: one stretch of the strip.
+
+3
+00:00:10,967 --> 00:00:15,900
+ALL covers the whole strip. ALL LANE switches it on (video 12b).
+
+4
+00:00:15,900 --> 00:00:20,100
+The playhead is the moment the strip shows. Stopped at 0:00.
+
+5
+00:00:20,100 --> 00:00:22,733
+STEP 1
+Tap the Left lane at 3 s.
+
+6
+00:00:22,733 --> 00:00:24,733
+A 10-second block.
+
+7
+00:00:24,733 --> 00:00:28,433
+It plays Solid: the last effect picked, Solid at first.
+
+8
+00:00:28,433 --> 00:00:30,433
+Selected: the editor opens.
+
+9
+00:00:30,433 --> 00:00:32,767
+STEP 2
+Tap DONE.
+
+10
+00:00:32,767 --> 00:00:35,500
+STEP 3
+Tap the ruler at 8 s.
+
+11
+00:00:35,500 --> 00:00:38,500
+Playhead in the block: the Left half lights.
+
+12
+00:00:38,500 --> 00:00:41,500
+Right has no block: its half stays dark.
+
+13
+00:00:41,500 --> 00:00:46,367
+The colour drifts: a new Solid starts at middle SPEED (video 6a).
+
+14
+00:00:46,367 --> 00:00:48,733
+STEP 4
+Tap the ruler at 2 s.
+
+15
+00:00:48,733 --> 00:00:50,733
+Before the block: dark.
+
+16
+00:00:50,733 --> 00:00:53,267
+STEP 5
+Tap the Left lane at 20 s.
+
+17
+00:00:53,267 --> 00:00:55,533
+STEP 6
+Tap DONE.
+
+18
+00:00:55,533 --> 00:00:58,267
+STEP 7
+Tap the Left lane at 16 s.
+
+19
+00:00:58,267 --> 00:01:02,167
+Only 4 seconds: it stops where the next block starts.
+
+20
+00:01:02,167 --> 00:01:06,200
+New blocks run 10 s, or up to the next block.
+
+21
+00:01:06,200 --> 00:01:08,533
+STEP 8
+Tap DONE.
+
+22
+00:01:08,533 --> 00:01:10,867
+STEP 9
+Tap the ruler at the start.
+
+23
+00:01:10,867 --> 00:01:12,600
+STEP 10
+Tap PLAY.
+
+24
+00:01:12,600 --> 00:01:15,067
+Dark before the first block.
+
+25
+00:01:15,067 --> 00:01:25,067
+Lit for exactly the block's span.
+
+26
+00:01:25,067 --> 00:01:28,067
+Dark in the gap.
+
+27
+00:01:28,067 --> 00:01:34,367
+Two blocks back to back: lit straight through.
+
+28
+00:01:34,367 --> 00:01:37,600
+STEP 11
+Tap the ruler at 29 s.
+
+29
+00:01:37,600 --> 00:01:39,767
+Dark again until the show loops.
+
+30
+00:01:39,767 --> 00:01:42,000
+STEP 12
+Tap STOP.
+
+31
+00:01:42,000 --> 00:01:44,833
+STEP 13
+Tap the Left lane at 39.5 s.
+
+32
+00:01:44,833 --> 00:01:46,933
+STEP 14
+Tap DONE.
+
+33
+00:01:46,933 --> 00:01:49,400
+STEP 15
+Tap the ruler at 39.2 s.
+
+34
+00:01:49,400 --> 00:01:54,267
+Lit at 39.2 s: the block starts at 39, before the tap.
+
+35
+00:01:54,267 --> 00:01:59,633
+Pulled back so that it lasts at least 1 s: 39 to 40.
+
+36
+00:01:59,633 --> 00:02:02,933
+Tap where light should start; then pick its effect.
+
+37
+00:02:02,933 --> 00:02:07,700
+Recap: tap empty track to add a block. Its lane lights for its span.
+
+38
+00:02:07,700 --> 00:02:10,900
+Next: video 5b, selecting and moving blocks.

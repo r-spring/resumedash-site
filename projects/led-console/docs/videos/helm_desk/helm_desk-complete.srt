@@ -1,0 +1,2172 @@
+1
+00:00:02,800 --> 00:00:06,967
+A starship bridge whose levers, dials and jacks drive your LED strip.
+
+2
+00:00:06,967 --> 00:00:10,867
+This band is your real LED strip, as it looks now.
+
+3
+00:00:10,867 --> 00:00:15,767
+Amber label: the strip is dimmed a little to protect the LEDs and supply.
+
+4
+00:00:15,767 --> 00:00:19,100
+The glass conduits and the capsule show the same light.
+
+5
+00:00:19,100 --> 00:00:22,567
+The thrust lever sets brightness; the helm wheel, colour.
+
+6
+00:00:22,567 --> 00:00:26,567
+The centre stick sets speed; the right stick, how many bands.
+
+7
+00:00:26,567 --> 00:00:29,333
+Ten toggle levers turn effects on and off.
+
+8
+00:00:29,333 --> 00:00:32,100
+Patch jacks and glass domes pick the colours.
+
+9
+00:00:32,100 --> 00:00:34,267
+Dials and gauges shape the light.
+
+10
+00:00:34,267 --> 00:00:37,967
+STEP 1
+Drag the thrust lever down.
+
+11
+00:00:37,967 --> 00:00:40,567
+The strip dims.
+
+12
+00:00:40,567 --> 00:00:42,533
+STEP 2
+Tap this lever.
+
+13
+00:00:42,533 --> 00:00:45,800
+The first third of the strip goes dark.
+
+14
+00:00:45,800 --> 00:00:48,333
+Two jellyfish jars breathe with the light.
+
+15
+00:00:48,333 --> 00:00:51,467
+Three quick taps on the left jar reset everything.
+
+16
+00:00:51,467 --> 00:00:55,367
+Stop at three: a fourth tap here opens the system menu.
+
+17
+00:00:55,367 --> 00:00:57,867
+STEP 3
+Tap the left jar three times.
+
+18
+00:00:57,867 --> 00:01:01,100
+Full brightness and all three thirds are back.
+
+19
+00:01:01,100 --> 00:01:05,000
+Tap this glass to look out into space (video 11).
+
+20
+00:01:05,000 --> 00:01:08,900
+SETUP sets up the strip; CONSOLES switches to another console.
+
+21
+00:01:08,900 --> 00:01:12,600
+Changes save by themselves half a second after you let go.
+
+22
+00:01:12,600 --> 00:01:16,433
+Levers set the light, dials shape it, three taps reset it.
+
+23
+00:01:16,433 --> 00:01:20,133
+Next: video 2a, first start and LED COUNT.
+
+24
+00:01:22,933 --> 00:01:26,866
+LED SETUP tells Helm Desk how many LEDs your strip has.
+
+25
+00:01:26,866 --> 00:01:31,033
+On first start it opens by itself; the real strip stays dark.
+
+26
+00:01:31,033 --> 00:01:33,500
+LED COUNT starts at 120.
+
+27
+00:01:33,500 --> 00:01:35,533
+STEP 1
+Tap CANCEL.
+
+28
+00:01:35,533 --> 00:01:39,433
+The desk works and its conduits glow; the real strip waits.
+
+29
+00:01:39,433 --> 00:01:41,766
+STEP 2
+Tap SETUP.
+
+30
+00:01:41,766 --> 00:01:44,100
+STEP 3
+Tap SAVE.
+
+31
+00:01:44,100 --> 00:01:46,900
+Saved: the real strip lights up.
+
+32
+00:01:46,900 --> 00:01:49,033
+STEP 4
+Tap SETUP.
+
+33
+00:01:49,033 --> 00:01:51,933
+STEP 5
+Tap -10 four times.
+
+34
+00:01:51,933 --> 00:01:55,966
+80 chosen; the strip still runs 120 until SAVE.
+
+35
+00:01:55,966 --> 00:01:58,266
+STEP 6
+Tap SAVE.
+
+36
+00:01:58,266 --> 00:02:02,866
+Only 80 LEDs are driven; the last 40 stay dark.
+
+37
+00:02:02,866 --> 00:02:07,466
+The pattern now fits 80 LEDs: the band moves and narrows.
+
+38
+00:02:07,466 --> 00:02:09,600
+STEP 7
+Tap SETUP.
+
+39
+00:02:09,600 --> 00:02:13,500
+STEP 8
+Tap +10 six times.
+
+40
+00:02:13,500 --> 00:02:15,733
+STEP 9
+Tap SAVE.
+
+41
+00:02:15,733 --> 00:02:20,900
+140 is more than the strip has: the band runs off the end.
+
+42
+00:02:20,900 --> 00:02:23,033
+STEP 10
+Tap SETUP.
+
+43
+00:02:23,033 --> 00:02:26,400
+These keys step by 1 or by 100.
+
+44
+00:02:26,400 --> 00:02:28,300
+STEP 11
+Tap -10 twice.
+
+45
+00:02:28,300 --> 00:02:30,600
+STEP 12
+Tap SAVE.
+
+46
+00:02:30,600 --> 00:02:34,600
+Back to 120: the band fits the strip again.
+
+47
+00:02:34,600 --> 00:02:38,533
+Set LED COUNT to the number of LEDs on your strip.
+
+48
+00:02:38,533 --> 00:02:42,433
+Too few leaves the end dark; too many runs off it.
+
+49
+00:02:42,433 --> 00:02:44,800
+Next: video 2b, SUPPLY.
+
+50
+00:02:47,600 --> 00:02:51,400
+SUPPLY keeps the strip within what your power supply can give.
+
+51
+00:02:51,400 --> 00:02:55,867
+Amber label: this bright strip wants more than the 5.6 A supply.
+
+52
+00:02:55,867 --> 00:02:58,133
+STEP 1
+Tap SETUP.
+
+53
+00:02:58,133 --> 00:03:02,267
+SUPPLY is in milliamps: 5600 mA is 5.6 A.
+
+54
+00:03:02,267 --> 00:03:05,667
+STEP 2
+Tap -1000 five times.
+
+55
+00:03:05,667 --> 00:03:07,567
+STEP 3
+Tap -500 twice.
+
+56
+00:03:07,567 --> 00:03:10,433
+It stops at 500 mA, the lowest.
+
+57
+00:03:10,433 --> 00:03:12,700
+STEP 4
+Tap SAVE.
+
+58
+00:03:12,700 --> 00:03:17,200
+A tiny supply: the strip is dimmed to 8 %.
+
+59
+00:03:17,200 --> 00:03:21,100
+The conduits stay bright: only the real strip is held back.
+
+60
+00:03:21,100 --> 00:03:23,233
+STEP 5
+Tap SETUP.
+
+61
+00:03:23,233 --> 00:03:26,867
+These keys step by 100 or by 500 mA.
+
+62
+00:03:26,867 --> 00:03:31,767
+STEP 6
+Tap +1000 eight times.
+
+63
+00:03:31,767 --> 00:03:34,633
+It stops at 8000 mA, the highest.
+
+64
+00:03:34,633 --> 00:03:36,833
+STEP 7
+Tap SAVE.
+
+65
+00:03:36,833 --> 00:03:41,900
+At 8 A nothing is held back: the amber label is gone.
+
+66
+00:03:41,900 --> 00:03:44,033
+STEP 8
+Tap SETUP.
+
+67
+00:03:44,033 --> 00:03:46,167
+STEP 9
+Tap -1000.
+
+68
+00:03:46,167 --> 00:03:49,033
+7000 mA on screen, not yet saved.
+
+69
+00:03:49,033 --> 00:03:51,167
+STEP 10
+Tap CANCEL.
+
+70
+00:03:51,167 --> 00:03:54,267
+Cancelled: the supply stays at 8.0 A.
+
+71
+00:03:54,267 --> 00:03:58,433
+Set SUPPLY to the rating on your power supply, never above it.
+
+72
+00:03:58,433 --> 00:04:02,467
+SUPPLY: the strip never draws more than your supply can give.
+
+73
+00:04:02,467 --> 00:04:05,300
+Next: video 2c, COLOR ORDER.
+
+74
+00:04:08,100 --> 00:04:12,133
+COLOR ORDER matches how your strip reads red, green and blue.
+
+75
+00:04:12,133 --> 00:04:15,133
+On the usual GRB order, red stays red.
+
+76
+00:04:15,133 --> 00:04:17,400
+STEP 1
+Tap SETUP.
+
+77
+00:04:17,400 --> 00:04:20,733
+Six orders cover every way a strip can be wired.
+
+78
+00:04:20,733 --> 00:04:22,833
+STEP 2
+Tap RGB.
+
+79
+00:04:22,833 --> 00:04:25,100
+STEP 3
+Tap SAVE.
+
+80
+00:04:25,100 --> 00:04:29,433
+Wrong order: the strip turns green; the desk stays red.
+
+81
+00:04:29,433 --> 00:04:31,567
+STEP 4
+Tap SETUP.
+
+82
+00:04:31,567 --> 00:04:33,633
+STEP 5
+Tap BGR.
+
+83
+00:04:33,633 --> 00:04:35,833
+STEP 6
+Tap SAVE.
+
+84
+00:04:35,833 --> 00:04:38,733
+On BGR, red comes out blue.
+
+85
+00:04:38,733 --> 00:04:40,867
+STEP 7
+Tap SETUP.
+
+86
+00:04:40,867 --> 00:04:43,000
+STEP 8
+Tap GRB.
+
+87
+00:04:43,000 --> 00:04:45,300
+STEP 9
+Tap SAVE.
+
+88
+00:04:45,300 --> 00:04:47,967
+Back on GRB: red again.
+
+89
+00:04:47,967 --> 00:04:51,300
+Colours wrong after wiring? Try orders until red shows red.
+
+90
+00:04:51,300 --> 00:04:55,200
+COLOR ORDER fixes swapped colours; the desk itself never changes.
+
+91
+00:04:55,200 --> 00:04:58,500
+Next: video 3, brightness, mains and limiter.
+
+92
+00:05:01,300 --> 00:05:04,333
+Five controls set how bright the whole strip is.
+
+93
+00:05:04,333 --> 00:05:09,300
+Amber label: the strip is dimmed a little to protect the LEDs and supply.
+
+94
+00:05:09,300 --> 00:05:11,833
+The thrust lever is the master brightness.
+
+95
+00:05:11,833 --> 00:05:15,533
+STEP 1
+Drag the thrust lever to the bottom.
+
+96
+00:05:15,533 --> 00:05:17,933
+The strip goes dark.
+
+97
+00:05:17,933 --> 00:05:20,533
+STEP 2
+Tap above the handle three times.
+
+98
+00:05:20,533 --> 00:05:23,767
+Each tap above the handle brightens a notch.
+
+99
+00:05:23,767 --> 00:05:25,600
+STEP 3
+Tap below the handle once.
+
+100
+00:05:25,600 --> 00:05:28,167
+Each tap below dims a notch.
+
+101
+00:05:28,167 --> 00:05:31,667
+STEP 4
+Drag thrust back to the top.
+
+102
+00:05:31,667 --> 00:05:34,167
+Mains: instant blackout, every setting kept.
+
+103
+00:05:34,167 --> 00:05:36,233
+STEP 5
+Tap mains.
+
+104
+00:05:36,233 --> 00:05:39,833
+The strip goes dark; the thrust lever has not moved.
+
+105
+00:05:39,833 --> 00:05:41,767
+STEP 6
+Tap mains again.
+
+106
+00:05:41,767 --> 00:05:44,233
+The light comes back as it was.
+
+107
+00:05:44,233 --> 00:05:46,800
+The white gauge sets opacity, another dimmer.
+
+108
+00:05:46,800 --> 00:05:50,167
+STEP 7
+Turn the white gauge down to zero.
+
+109
+00:05:50,167 --> 00:05:52,333
+At zero the strip goes dark.
+
+110
+00:05:52,333 --> 00:05:55,633
+STEP 8
+Turn it back up to full.
+
+111
+00:05:55,633 --> 00:05:57,667
+STEP 9
+Tap the white gauge once.
+
+112
+00:05:57,667 --> 00:06:02,300
+A tap past the top drops it to a third, never to dark.
+
+113
+00:06:02,300 --> 00:06:05,600
+STEP 10
+Turn it back up to full.
+
+114
+00:06:05,600 --> 00:06:08,167
+This knob sets bloom, one more dimmer.
+
+115
+00:06:08,167 --> 00:06:10,267
+STEP 11
+Tap the bloom knob twice.
+
+116
+00:06:10,267 --> 00:06:15,433
+Each tap turns a knob up a tenth; past the top, back to zero.
+
+117
+00:06:15,433 --> 00:06:17,267
+STEP 12
+Tap it once more.
+
+118
+00:06:17,267 --> 00:06:19,700
+A tenth: a faint glow.
+
+119
+00:06:19,700 --> 00:06:23,000
+STEP 13
+Turn bloom back up.
+
+120
+00:06:23,000 --> 00:06:26,700
+Opacity and bloom: set a ceiling there, ride thrust live.
+
+121
+00:06:26,700 --> 00:06:30,033
+The glare limiter holds the strip to about a third.
+
+122
+00:06:30,033 --> 00:06:32,133
+STEP 14
+Tap the limiter.
+
+123
+00:06:32,133 --> 00:06:36,133
+About a third of the light; the amber label clears.
+
+124
+00:06:36,133 --> 00:06:38,167
+STEP 15
+Tap the limiter again.
+
+125
+00:06:38,167 --> 00:06:40,167
+Full light again.
+
+126
+00:06:40,167 --> 00:06:44,300
+Thrust for live dimming, mains to black out, limiter for late nights.
+
+127
+00:06:44,300 --> 00:06:47,900
+Next: video 4, speed, steer, reverse and motion.
+
+128
+00:06:50,700 --> 00:06:53,833
+Set how fast the light travels, and which way.
+
+129
+00:06:53,833 --> 00:06:57,300
+Two bands travel toward the far end.
+
+130
+00:06:57,300 --> 00:07:00,700
+The centre stick: forward speeds up, back slows down.
+
+131
+00:07:00,700 --> 00:07:04,667
+STEP 1
+Hold the stick forward.
+
+132
+00:07:04,667 --> 00:07:07,800
+Full forward: the bands race.
+
+133
+00:07:07,800 --> 00:07:13,067
+STEP 2
+Hold the stick back.
+
+134
+00:07:13,067 --> 00:07:16,400
+Full back: the bands creep.
+
+135
+00:07:16,400 --> 00:07:20,400
+Even the slowest still moves; to stop, use the motion switch.
+
+136
+00:07:20,400 --> 00:07:24,100
+STEP 3
+Flick the stick forward three times.
+
+137
+00:07:24,100 --> 00:07:27,033
+Each flick: a notch faster.
+
+138
+00:07:27,033 --> 00:07:29,000
+STEP 4
+Tap the motion switch.
+
+139
+00:07:29,000 --> 00:07:31,533
+Motion off: the bands stop.
+
+140
+00:07:31,533 --> 00:07:34,833
+STEP 5
+Hold the stick right.
+
+141
+00:07:34,833 --> 00:07:38,267
+Right slides the stopped bands toward the far end.
+
+142
+00:07:38,267 --> 00:07:41,533
+STEP 6
+Hold the stick left.
+
+143
+00:07:41,533 --> 00:07:43,933
+Left slides them back.
+
+144
+00:07:43,933 --> 00:07:45,900
+STEP 7
+Tap motion again.
+
+145
+00:07:45,900 --> 00:07:48,300
+They travel again.
+
+146
+00:07:48,300 --> 00:07:51,300
+This rubber button (a cable gland) reverses travel.
+
+147
+00:07:51,300 --> 00:07:53,400
+STEP 8
+Tap the gland.
+
+148
+00:07:53,400 --> 00:07:58,667
+It stays down; the bands run back toward the start of the strip.
+
+149
+00:07:58,667 --> 00:08:00,600
+STEP 9
+Tap the gland again.
+
+150
+00:08:00,600 --> 00:08:03,333
+It pops up: forward again.
+
+151
+00:08:03,333 --> 00:08:07,233
+Stick for speed and position, gland for direction, motion to stop.
+
+152
+00:08:07,233 --> 00:08:10,833
+Next: video 5, bands, width, softness and mirror.
+
+153
+00:08:13,633 --> 00:08:17,833
+Shape the light: how many bands, how wide, how soft, mirrored.
+
+154
+00:08:17,833 --> 00:08:22,300
+A band is one lit stretch of the strip; here there is one.
+
+155
+00:08:22,300 --> 00:08:26,333
+Travel is paused with this switch, so changes are easy to see.
+
+156
+00:08:26,333 --> 00:08:30,033
+The right stick: up adds a band, down removes one.
+
+157
+00:08:30,033 --> 00:08:33,166
+STEP 1
+Flick the right stick up twice.
+
+158
+00:08:33,166 --> 00:08:35,566
+Three bands now.
+
+159
+00:08:35,566 --> 00:08:39,733
+The far-left stick only copies the right one; it takes no touch.
+
+160
+00:08:39,733 --> 00:08:43,433
+STEP 2
+Flick it up three more times.
+
+161
+00:08:43,433 --> 00:08:46,533
+Six bands: the most there can be.
+
+162
+00:08:46,533 --> 00:08:48,500
+STEP 3
+Flick it up once more.
+
+163
+00:08:48,500 --> 00:08:50,500
+Still six.
+
+164
+00:08:50,500 --> 00:08:54,200
+STEP 4
+Flick it down three times.
+
+165
+00:08:54,200 --> 00:08:56,200
+Back to three.
+
+166
+00:08:56,200 --> 00:09:00,466
+STEP 5
+Hold the right stick right.
+
+167
+00:09:00,466 --> 00:09:03,633
+Right slides the bands toward the far end.
+
+168
+00:09:03,633 --> 00:09:07,900
+STEP 6
+Hold it left.
+
+169
+00:09:07,900 --> 00:09:10,300
+Left slides them back.
+
+170
+00:09:10,300 --> 00:09:20,800
+STEP 7
+Hold it right for eight seconds.
+
+171
+00:09:20,800 --> 00:09:24,733
+After 24 steps the bands are back where they started.
+
+172
+00:09:24,733 --> 00:09:27,766
+Width sets how much of each band is lit.
+
+173
+00:09:27,766 --> 00:09:31,166
+STEP 8
+Turn width down.
+
+174
+00:09:31,166 --> 00:09:33,566
+Thin bands, wide dark gaps.
+
+175
+00:09:33,566 --> 00:09:36,866
+STEP 9
+Turn width fully up.
+
+176
+00:09:36,866 --> 00:09:39,266
+Wide bands nearly meet.
+
+177
+00:09:39,266 --> 00:09:42,166
+STEP 10
+Turn width back to the middle.
+
+178
+00:09:42,166 --> 00:09:45,600
+Softness sets the edges, from sharp to a soft fade.
+
+179
+00:09:45,600 --> 00:09:49,200
+STEP 11
+Turn softness down.
+
+180
+00:09:49,200 --> 00:09:52,200
+Zero: hard, sharp edges, like blocks.
+
+181
+00:09:52,200 --> 00:09:55,500
+STEP 12
+Turn softness up.
+
+182
+00:09:55,500 --> 00:09:58,300
+Full: each band fades out gently.
+
+183
+00:09:58,300 --> 00:10:00,566
+STEP 13
+Tap the spectrum switch.
+
+184
+00:10:00,566 --> 00:10:04,200
+STEP 14
+Turn softness down.
+
+185
+00:10:04,200 --> 00:10:06,466
+In the rainbow, softness changes nothing.
+
+186
+00:10:06,466 --> 00:10:08,733
+STEP 15
+Tap spectrum again.
+
+187
+00:10:08,733 --> 00:10:12,066
+Mirror folds the pattern at the middle of the strip.
+
+188
+00:10:12,066 --> 00:10:14,000
+STEP 16
+Tap mirror.
+
+189
+00:10:14,000 --> 00:10:18,433
+Each half now holds three bands, one the mirror of the other.
+
+190
+00:10:18,433 --> 00:10:20,366
+STEP 17
+Tap the motion switch.
+
+191
+00:10:20,366 --> 00:10:24,700
+Waves now run in from both ends to the middle.
+
+192
+00:10:24,700 --> 00:10:26,800
+STEP 18
+Tap the gland, which reverses travel.
+
+193
+00:10:26,800 --> 00:10:31,400
+Reversed: they run out from the middle to both ends.
+
+194
+00:10:31,400 --> 00:10:35,933
+Use mirror when the strip runs both ways from the middle of a shelf.
+
+195
+00:10:35,933 --> 00:10:40,100
+Few wide soft bands feel calm; many thin sharp ones feel busy.
+
+196
+00:10:40,100 --> 00:10:43,766
+Next: video 6, palettes, jacks, saturation and wash.
+
+197
+00:10:46,566 --> 00:10:49,333
+Pick the two colours the strip blends between.
+
+198
+00:10:49,333 --> 00:10:52,466
+Travel is paused here, so the blend holds still.
+
+199
+00:10:52,466 --> 00:10:55,566
+Three glass domes: one tap, one colour pair.
+
+200
+00:10:55,566 --> 00:10:57,766
+STEP 1
+Tap the blue dome.
+
+201
+00:10:57,766 --> 00:11:00,633
+The strip blends from blue to teal.
+
+202
+00:11:00,633 --> 00:11:03,399
+The jacks of those two colours light up.
+
+203
+00:11:03,399 --> 00:11:05,333
+STEP 2
+Tap the teal dome.
+
+204
+00:11:05,333 --> 00:11:07,733
+Teal to gold.
+
+205
+00:11:07,733 --> 00:11:09,666
+STEP 3
+Tap the violet dome.
+
+206
+00:11:09,666 --> 00:11:12,066
+Violet to rose.
+
+207
+00:11:12,066 --> 00:11:16,233
+Your own pair: the top row of jacks picks the start colour.
+
+208
+00:11:16,233 --> 00:11:18,299
+STEP 4
+Tap the orange jack.
+
+209
+00:11:18,299 --> 00:11:22,866
+The start turns orange; only that jack in the row stays lit.
+
+210
+00:11:22,866 --> 00:11:25,333
+The bottom row picks the end colour.
+
+211
+00:11:25,333 --> 00:11:27,266
+STEP 5
+Tap the teal jack.
+
+212
+00:11:27,266 --> 00:11:30,966
+The end turns teal: orange now blends into teal.
+
+213
+00:11:30,966 --> 00:11:34,733
+Saturation: how strong the colours are, from grey to full.
+
+214
+00:11:34,733 --> 00:11:38,066
+STEP 6
+Turn saturation down.
+
+215
+00:11:38,066 --> 00:11:40,466
+The colours fade toward grey.
+
+216
+00:11:40,466 --> 00:11:43,766
+STEP 7
+Turn it fully up.
+
+217
+00:11:43,766 --> 00:11:46,166
+Full colour returns.
+
+218
+00:11:46,166 --> 00:11:48,399
+Wash warms every colour toward candlelight.
+
+219
+00:11:48,399 --> 00:11:50,499
+STEP 8
+Tap the blue dome.
+
+220
+00:11:50,499 --> 00:11:52,466
+STEP 9
+Tap the wash switch.
+
+221
+00:11:52,466 --> 00:11:56,366
+Wash on: the cool blues turn warmer and paler.
+
+222
+00:11:56,366 --> 00:11:58,299
+STEP 10
+Tap wash again.
+
+223
+00:11:58,299 --> 00:12:01,099
+Wash off: the pure colours return.
+
+224
+00:12:01,099 --> 00:12:03,066
+STEP 11
+Tap the spectrum switch.
+
+225
+00:12:03,066 --> 00:12:05,133
+STEP 12
+Tap the teal dome.
+
+226
+00:12:05,133 --> 00:12:08,866
+In the rainbow, domes and jacks change nothing on the strip.
+
+227
+00:12:08,866 --> 00:12:12,333
+STEP 13
+Turn saturation down.
+
+228
+00:12:12,333 --> 00:12:15,766
+There, low saturation fades toward white, not grey.
+
+229
+00:12:15,766 --> 00:12:19,933
+Amber label: near-white light is dimmed a little to protect the LEDs.
+
+230
+00:12:19,933 --> 00:12:24,366
+STEP 14
+Turn it up; tap spectrum again.
+
+231
+00:12:24,366 --> 00:12:28,799
+Domes for quick pairs, jacks for your own, wash for a cosy room.
+
+232
+00:12:28,799 --> 00:12:32,999
+Next: video 7, the helm wheel, spread, drift and rainbow.
+
+233
+00:12:35,799 --> 00:12:38,566
+Four controls change which colours the strip shows.
+
+234
+00:12:38,566 --> 00:12:41,899
+The helm wheel turns every colour around the colour circle.
+
+235
+00:12:41,899 --> 00:12:45,699
+STEP 1
+Drag the wheel clockwise.
+
+236
+00:12:45,699 --> 00:12:48,866
+The whole strip turns from blue to pink.
+
+237
+00:12:48,866 --> 00:12:53,166
+STEP 2
+Tap the wheel rim three times.
+
+238
+00:12:53,166 --> 00:12:56,766
+Each tap turns it a small step: now orange.
+
+239
+00:12:56,766 --> 00:12:59,199
+STEP 3
+Fling the wheel, then touch it.
+
+240
+00:12:59,199 --> 00:13:01,666
+The touch stops the spin at once.
+
+241
+00:13:01,666 --> 00:13:04,432
+Spread fans the colour out along the strip.
+
+242
+00:13:04,432 --> 00:13:07,932
+STEP 4
+Turn spread up a little.
+
+243
+00:13:07,932 --> 00:13:12,366
+Colour shifts from end to end, like a sunset along a shelf.
+
+244
+00:13:12,366 --> 00:13:15,266
+STEP 5
+Turn spread back to zero.
+
+245
+00:13:15,266 --> 00:13:18,932
+The pink gauge sets drift: the colours cycle by themselves.
+
+246
+00:13:18,932 --> 00:13:22,532
+STEP 6
+Turn the pink gauge up.
+
+247
+00:13:22,532 --> 00:13:27,366
+The strip changes colour with no hand on the wheel.
+
+248
+00:13:27,366 --> 00:13:30,632
+The galaxy porthole spins faster with it.
+
+249
+00:13:30,632 --> 00:13:32,599
+STEP 7
+Tap the motion switch.
+
+250
+00:13:32,599 --> 00:13:34,999
+Motion off: the drift stops too.
+
+251
+00:13:34,999 --> 00:13:36,932
+STEP 8
+Tap motion again.
+
+252
+00:13:36,932 --> 00:13:39,932
+STEP 9
+Tap the gauge twice.
+
+253
+00:13:39,932 --> 00:13:45,232
+A tap steps it up; past the top it drops to zero: the colour holds.
+
+254
+00:13:45,232 --> 00:13:48,266
+Spectrum swaps the two colours for a full rainbow.
+
+255
+00:13:48,266 --> 00:13:50,232
+STEP 10
+Tap spectrum.
+
+256
+00:13:50,232 --> 00:13:54,366
+A rainbow runs along the strip, toward its start.
+
+257
+00:13:54,366 --> 00:13:56,366
+STEP 11
+Tap the brass key.
+
+258
+00:13:56,366 --> 00:14:00,266
+Still a rainbow: the key does nothing while spectrum is on.
+
+259
+00:14:00,266 --> 00:14:02,199
+STEP 12
+Tap the key again.
+
+260
+00:14:02,199 --> 00:14:06,732
+Wheel to choose, spread to fan, drift to cycle, spectrum for a rainbow.
+
+261
+00:14:06,732 --> 00:14:10,432
+Next: video 8, the key switch and comet chase.
+
+262
+00:14:13,232 --> 00:14:17,465
+The key switch turns the bands into comets that chase along the strip.
+
+263
+00:14:17,465 --> 00:14:19,665
+STEP 1
+Tap the brass key.
+
+264
+00:14:19,665 --> 00:14:24,065
+The key turns: two comets race forward, tails behind.
+
+265
+00:14:24,065 --> 00:14:25,965
+STEP 2
+Flick the right stick up.
+
+266
+00:14:25,965 --> 00:14:29,665
+Still two: chase ignores band count, width and softness.
+
+267
+00:14:29,665 --> 00:14:32,465
+Heads: how many comets, one to four.
+
+268
+00:14:32,465 --> 00:14:35,765
+STEP 3
+Turn heads fully down.
+
+269
+00:14:35,765 --> 00:14:38,565
+One comet sweeps the strip.
+
+270
+00:14:38,565 --> 00:14:41,865
+STEP 4
+Turn heads fully up.
+
+271
+00:14:41,865 --> 00:14:44,665
+Four comets, evenly spaced.
+
+272
+00:14:44,665 --> 00:14:47,065
+Tail: how far each comet trails.
+
+273
+00:14:47,065 --> 00:14:50,365
+STEP 5
+Turn tail fully down.
+
+274
+00:14:50,365 --> 00:14:52,965
+Short tails: tight darts.
+
+275
+00:14:52,965 --> 00:14:56,265
+STEP 6
+Turn tail fully up.
+
+276
+00:14:56,265 --> 00:14:59,632
+Long tails fill the gaps behind every head.
+
+277
+00:14:59,632 --> 00:15:02,532
+STEP 7
+Turn tail back to the middle.
+
+278
+00:15:02,532 --> 00:15:04,532
+The rubber gland reverses travel.
+
+279
+00:15:04,532 --> 00:15:06,832
+STEP 8
+Tap the gland.
+
+280
+00:15:06,832 --> 00:15:10,632
+Reversed: the comets run backward, tail first.
+
+281
+00:15:10,632 --> 00:15:12,565
+STEP 9
+Tap the gland again.
+
+282
+00:15:12,565 --> 00:15:14,832
+STEP 10
+Tap the mirror switch.
+
+283
+00:15:14,832 --> 00:15:19,332
+Mirror on: comets run in from both ends to the middle.
+
+284
+00:15:19,332 --> 00:15:21,265
+STEP 11
+Tap mirror again.
+
+285
+00:15:21,265 --> 00:15:23,199
+STEP 12
+Tap the spectrum switch.
+
+286
+00:15:23,199 --> 00:15:27,565
+Spectrum wins: a rainbow, no comets, though the key is still on.
+
+287
+00:15:27,565 --> 00:15:29,499
+STEP 13
+Tap spectrum again.
+
+288
+00:15:29,499 --> 00:15:31,599
+STEP 14
+Tap the key again.
+
+289
+00:15:31,599 --> 00:15:34,132
+Key back: the bands return.
+
+290
+00:15:34,132 --> 00:15:37,732
+Chase for energy; fewer heads and long tails feel calmer.
+
+291
+00:15:37,732 --> 00:15:41,232
+Next: video 9, sparkles, the gem and floor.
+
+292
+00:15:44,032 --> 00:15:48,065
+Add glints of light over the bands, and a glow between them.
+
+293
+00:15:48,065 --> 00:15:50,532
+This dial sets how often sparkles appear.
+
+294
+00:15:50,532 --> 00:15:53,965
+STEP 1
+Turn sparkle up a little.
+
+295
+00:15:53,965 --> 00:15:57,599
+Short white glints pop up all along the strip.
+
+296
+00:15:57,599 --> 00:16:02,032
+Amber label: bright sparks are dimmed a little to protect the LEDs.
+
+297
+00:16:02,032 --> 00:16:04,432
+Decay: how long each spark lingers.
+
+298
+00:16:04,432 --> 00:16:07,732
+STEP 2
+Turn decay up.
+
+299
+00:16:07,732 --> 00:16:11,465
+Each spark fades slowly, so more glow at once.
+
+300
+00:16:11,465 --> 00:16:13,932
+This row of jacks colours the sparks.
+
+301
+00:16:13,932 --> 00:16:16,265
+STEP 3
+Tap the red jack.
+
+302
+00:16:16,265 --> 00:16:19,065
+The sparks turn red.
+
+303
+00:16:19,065 --> 00:16:21,065
+STEP 4
+Tap this lever.
+
+304
+00:16:21,065 --> 00:16:23,632
+A dark third gets no sparks.
+
+305
+00:16:23,632 --> 00:16:25,565
+STEP 5
+Tap it again.
+
+306
+00:16:25,565 --> 00:16:27,599
+STEP 6
+Tap the black jack.
+
+307
+00:16:27,599 --> 00:16:30,132
+Black: no sparks at all.
+
+308
+00:16:30,132 --> 00:16:32,099
+STEP 7
+Tap the red jack again.
+
+309
+00:16:32,099 --> 00:16:35,765
+STEP 8
+Turn sparkle down to zero.
+
+310
+00:16:35,765 --> 00:16:39,465
+The gem fires every spark at once and stirs the jellyfish.
+
+311
+00:16:39,465 --> 00:16:41,999
+STEP 9
+Tap the gem: watch the strip.
+
+312
+00:16:41,999 --> 00:16:45,765
+It flashed red and faded; both jellyfish jars stir.
+
+313
+00:16:45,765 --> 00:16:47,899
+STEP 10
+Tap the motion switch.
+
+314
+00:16:47,899 --> 00:16:50,032
+STEP 11
+Tap the gem again.
+
+315
+00:16:50,032 --> 00:16:54,865
+Motion off: the sparks hold; they fade only once motion is back.
+
+316
+00:16:54,865 --> 00:16:57,199
+STEP 12
+Tap motion again.
+
+317
+00:16:57,199 --> 00:16:59,199
+Motion on: they fade.
+
+318
+00:16:59,199 --> 00:17:01,965
+Floor lights the dark gaps between the bands.
+
+319
+00:17:01,965 --> 00:17:05,599
+STEP 13
+Turn floor up.
+
+320
+00:17:05,599 --> 00:17:08,465
+The gaps glow with the band colours.
+
+321
+00:17:08,465 --> 00:17:10,932
+This row of jacks tints the floor.
+
+322
+00:17:10,932 --> 00:17:12,899
+STEP 14
+Tap the amber jack.
+
+323
+00:17:12,899 --> 00:17:15,299
+The gaps glow amber.
+
+324
+00:17:15,299 --> 00:17:17,232
+STEP 15
+Tap the black jack.
+
+325
+00:17:17,232 --> 00:17:20,632
+Black: the gaps echo the band colours again.
+
+326
+00:17:20,632 --> 00:17:25,065
+Sparkle for shimmer, the gem for accents, floor so the walls stay lit.
+
+327
+00:17:25,065 --> 00:17:28,732
+Next: video 10, pulse, jellyfish, thirds and reset.
+
+328
+00:17:31,532 --> 00:17:35,732
+Make the strip breathe, follow the jellyfish, or blank parts of it.
+
+329
+00:17:35,732 --> 00:17:37,899
+Pulse makes the whole strip breathe.
+
+330
+00:17:37,899 --> 00:17:40,065
+STEP 1
+Tap pulse.
+
+331
+00:17:40,065 --> 00:17:44,432
+The strip swells and dims, over and over.
+
+332
+00:17:44,432 --> 00:17:47,432
+This dial sets depth: how far it dims.
+
+333
+00:17:47,432 --> 00:17:50,999
+STEP 2
+Turn depth fully up.
+
+334
+00:17:50,999 --> 00:17:55,799
+Full depth: each breath dims right down to dark.
+
+335
+00:17:55,799 --> 00:17:58,799
+This dial sets rate: how fast it breathes.
+
+336
+00:17:58,799 --> 00:18:02,099
+STEP 3
+Turn rate up.
+
+337
+00:18:02,099 --> 00:18:05,599
+Faster breaths.
+
+338
+00:18:05,599 --> 00:18:07,765
+STEP 4
+Tap the motion switch.
+
+339
+00:18:07,765 --> 00:18:12,532
+Motion off: the band stops, but the breathing goes on.
+
+340
+00:18:12,532 --> 00:18:14,465
+STEP 5
+Tap motion again.
+
+341
+00:18:14,465 --> 00:18:16,432
+STEP 6
+Tap pulse again.
+
+342
+00:18:16,432 --> 00:18:19,132
+Pulse off: the breathing stops.
+
+343
+00:18:19,132 --> 00:18:22,265
+This dial ties the strip to the living jellyfish.
+
+344
+00:18:22,265 --> 00:18:25,232
+At zero, as now, the strip ignores them.
+
+345
+00:18:25,232 --> 00:18:28,599
+STEP 7
+Turn it fully up.
+
+346
+00:18:28,599 --> 00:18:30,565
+STEP 8
+Tap the right jellyfish jar.
+
+347
+00:18:30,565 --> 00:18:35,532
+The jar pulses hard, and the strip dims with it.
+
+348
+00:18:35,532 --> 00:18:39,465
+These three switches turn each third of the strip on or off.
+
+349
+00:18:39,465 --> 00:18:41,699
+STEP 9
+Tap the left one.
+
+350
+00:18:41,699 --> 00:18:43,632
+STEP 10
+Tap the right one.
+
+351
+00:18:43,632 --> 00:18:47,332
+Both outer thirds go dark; the middle stays lit.
+
+352
+00:18:47,332 --> 00:18:50,765
+Strip in a muddle? Three quick taps here reset everything.
+
+353
+00:18:50,765 --> 00:18:54,365
+Tap quickly: at most a second and a half apart.
+
+354
+00:18:54,365 --> 00:18:57,965
+Stop at three: a fourth tap opens the system menu.
+
+355
+00:18:57,965 --> 00:19:00,465
+STEP 11
+Tap the left jar three times.
+
+356
+00:19:00,465 --> 00:19:04,732
+Every setting is back to its default: violet to white, all lit.
+
+357
+00:19:04,732 --> 00:19:09,499
+Amber label: the strip is dimmed a little to protect the LEDs and supply.
+
+358
+00:19:09,499 --> 00:19:14,099
+Pulse to breathe, jellyfish to live, thirds to mask, three taps to reset.
+
+359
+00:19:14,099 --> 00:19:17,865
+Next: video 11, the viewport and the lightspeed jump.
+
+360
+00:19:20,665 --> 00:19:24,765
+Look out the window for a calm glow, or jump to lightspeed.
+
+361
+00:19:24,765 --> 00:19:27,232
+The strip shows your desk pattern now.
+
+362
+00:19:27,232 --> 00:19:30,932
+STEP 1
+Tap this glass.
+
+363
+00:19:30,932 --> 00:19:35,498
+You look out into space; the strip turns a calm blue glow.
+
+364
+00:19:35,498 --> 00:19:38,132
+STEP 2
+Tap the glass to jump.
+
+365
+00:19:38,132 --> 00:19:41,265
+The engine spins up, and the strip glows amber.
+
+366
+00:19:41,265 --> 00:19:45,732
+Amber label: bright white light is dimmed a little to protect the LEDs.
+
+367
+00:19:45,732 --> 00:19:48,532
+Lightspeed: white streaks race along the strip.
+
+368
+00:19:48,532 --> 00:19:50,598
+STEP 3
+Tap the glass during lightspeed.
+
+369
+00:19:50,598 --> 00:19:52,598
+A new spin starts.
+
+370
+00:19:52,598 --> 00:19:54,432
+STEP 4
+Tap again during the spin.
+
+371
+00:19:54,432 --> 00:19:58,532
+A tap during the spin is ignored: it carries on.
+
+372
+00:19:58,532 --> 00:20:05,932
+The jump lasts about eleven seconds, then ends by itself.
+
+373
+00:20:05,932 --> 00:20:08,498
+Back to the calm view, by itself.
+
+374
+00:20:08,498 --> 00:20:11,932
+While you look out, SETUP and CONSOLES are hidden.
+
+375
+00:20:11,932 --> 00:20:14,698
+Tap the bottom edge to look back down.
+
+376
+00:20:14,698 --> 00:20:17,732
+STEP 5
+Tap the bottom edge.
+
+377
+00:20:17,732 --> 00:20:21,165
+Back at the desk, every setting as you left it.
+
+378
+00:20:21,165 --> 00:20:23,232
+STEP 6
+Tap mains.
+
+379
+00:20:23,232 --> 00:20:25,632
+Mains off: the strip is dark.
+
+380
+00:20:25,632 --> 00:20:28,998
+STEP 7
+Tap the glass at the top.
+
+381
+00:20:28,998 --> 00:20:32,532
+Looking out, the strip glows even with mains off.
+
+382
+00:20:32,532 --> 00:20:35,665
+STEP 8
+Tap the bottom edge.
+
+383
+00:20:35,665 --> 00:20:37,732
+STEP 9
+Tap mains.
+
+384
+00:20:37,732 --> 00:20:42,598
+Look out for a calm glow, jump for a show; the desk stays set.
+
+385
+00:20:42,598 --> 00:20:46,565
+Next: video 12a, a USB flight stick: PILOT.
+
+386
+00:20:49,365 --> 00:20:52,632
+A USB flight stick flies the desk alongside touch.
+
+387
+00:20:52,632 --> 00:20:56,265
+This picture shows which part of the stick is in use.
+
+388
+00:20:56,265 --> 00:21:00,398
+Three profiles map the stick; this video covers PILOT, the first.
+
+389
+00:21:00,398 --> 00:21:02,698
+STEP 1
+Push the stick forward.
+
+390
+00:21:02,698 --> 00:21:07,098
+Forward: the bands race on, and the desk stick tilts too.
+
+391
+00:21:07,098 --> 00:21:09,398
+STEP 2
+Pull it back.
+
+392
+00:21:09,398 --> 00:21:13,498
+Back: they race backward, and the reverse gland goes down.
+
+393
+00:21:13,498 --> 00:21:15,598
+STEP 3
+Let the stick go.
+
+394
+00:21:15,598 --> 00:21:19,398
+Centred: the slowest speed, not the speed from before.
+
+395
+00:21:19,398 --> 00:21:21,498
+STEP 4
+Push the stick right.
+
+396
+00:21:21,498 --> 00:21:24,265
+Right slides the bands along the strip.
+
+397
+00:21:24,265 --> 00:21:26,165
+STEP 5
+Let it go.
+
+398
+00:21:26,165 --> 00:21:28,598
+Centred: the bands slide back.
+
+399
+00:21:28,598 --> 00:21:30,798
+STEP 6
+Twist the stick.
+
+400
+00:21:30,798 --> 00:21:34,798
+Twist turns the colours; the helm wheel turns with it.
+
+401
+00:21:34,798 --> 00:21:36,798
+STEP 7
+Let the twist go.
+
+402
+00:21:36,798 --> 00:21:40,398
+Centred twist: the wheel goes back to its zero.
+
+403
+00:21:40,398 --> 00:21:42,798
+STEP 8
+Pull the lever back.
+
+404
+00:21:42,798 --> 00:21:46,465
+The lever is brightness: the thrust lever follows it.
+
+405
+00:21:46,465 --> 00:21:48,765
+STEP 9
+Push the lever fully forward.
+
+406
+00:21:48,765 --> 00:21:50,565
+STEP 10
+Hold the trigger.
+
+407
+00:21:50,565 --> 00:21:53,098
+Trigger held: the strip strobes white.
+
+408
+00:21:53,098 --> 00:21:56,765
+Amber label: full white is dimmed to protect the LEDs.
+
+409
+00:21:56,765 --> 00:21:58,465
+STEP 11
+Hold the thumb button.
+
+410
+00:21:58,465 --> 00:22:02,765
+Held: comets chase, and the key turns as if tapped.
+
+411
+00:22:02,765 --> 00:22:05,165
+Let go: the bands come back.
+
+412
+00:22:05,165 --> 00:22:07,432
+STEP 12
+Press the hat up twice.
+
+413
+00:22:07,432 --> 00:22:11,332
+Hat up and down: more or fewer bands. Four now.
+
+414
+00:22:11,332 --> 00:22:13,598
+STEP 13
+Press the hat right twice.
+
+415
+00:22:13,598 --> 00:22:16,898
+Hat right and left: wider or narrower bands.
+
+416
+00:22:16,898 --> 00:22:21,498
+PILOT: stick for speed and slide, twist for colour, lever for brightness.
+
+417
+00:22:21,498 --> 00:22:24,465
+Next: video 12b, the IMPACT profile.
+
+418
+00:22:27,265 --> 00:22:30,865
+IMPACT turns the stick into colour aims, surges and hits.
+
+419
+00:22:30,865 --> 00:22:34,798
+Buttons 11 and 12 together move to the next profile.
+
+420
+00:22:34,798 --> 00:22:37,198
+STEP 1
+Press 11 and 12 together.
+
+421
+00:22:37,198 --> 00:22:39,298
+STEP 2
+Push the stick right and hold it.
+
+422
+00:22:39,298 --> 00:22:43,332
+The stick aims the colour, and sparks surge while you hold it.
+
+423
+00:22:43,332 --> 00:22:47,498
+Amber label: bright sparks are dimmed a little to protect the LEDs.
+
+424
+00:22:47,498 --> 00:22:49,498
+STEP 3
+Let the stick go.
+
+425
+00:22:49,498 --> 00:22:52,498
+The sparks die away; the new colour stays.
+
+426
+00:22:52,498 --> 00:22:54,798
+STEP 4
+Flick the stick forward, again and again.
+
+427
+00:22:54,798 --> 00:22:58,698
+Each flick: a burst of speed and sparks that eases off.
+
+428
+00:22:58,698 --> 00:23:00,698
+STEP 5
+Twist the stick clockwise.
+
+429
+00:23:00,698 --> 00:23:03,098
+Twist sets band width: wide now.
+
+430
+00:23:03,098 --> 00:23:04,898
+STEP 6
+Let the twist go.
+
+431
+00:23:04,898 --> 00:23:06,898
+Centred twist: middle width.
+
+432
+00:23:06,898 --> 00:23:08,898
+STEP 7
+Pull the trigger, a few times.
+
+433
+00:23:08,898 --> 00:23:14,165
+Each pull fires: a white flash, a burst of sparks, both jars stir.
+
+434
+00:23:14,165 --> 00:23:16,465
+STEP 8
+Press the thumb button, a few times.
+
+435
+00:23:16,465 --> 00:23:21,232
+Each press: a shockwave, mirrored and fast, for half a second.
+
+436
+00:23:21,232 --> 00:23:23,532
+STEP 9
+Pull the lever right back.
+
+437
+00:23:23,532 --> 00:23:25,732
+STEP 10
+Push it halfway forward.
+
+438
+00:23:25,732 --> 00:23:30,532
+Forward of the back stop, pulse is on; further, faster.
+
+439
+00:23:30,532 --> 00:23:32,632
+STEP 11
+Pull the lever right back.
+
+440
+00:23:32,632 --> 00:23:35,198
+At the back stop, pulse is off.
+
+441
+00:23:35,198 --> 00:23:37,032
+STEP 12
+Press the hat right.
+
+442
+00:23:37,032 --> 00:23:40,065
+Hat left and right step through four colour pairs.
+
+443
+00:23:40,065 --> 00:23:43,998
+IMPACT: aim for colour, flick for speed, trigger to fire.
+
+444
+00:23:43,998 --> 00:23:48,232
+Next: video 12c, SPOTLIGHT and the buttons every profile shares.
+
+445
+00:23:51,032 --> 00:23:54,299
+SPOTLIGHT puts movable spots of light on the strip.
+
+446
+00:23:54,299 --> 00:23:56,999
+STEP 1
+Press 11 and 12 together.
+
+447
+00:23:56,999 --> 00:24:00,299
+One cyan spot; the bands behind it are dimmed.
+
+448
+00:24:00,299 --> 00:24:02,299
+STEP 2
+Push the stick right.
+
+449
+00:24:02,299 --> 00:24:05,332
+Left and right move the spot along the strip.
+
+450
+00:24:05,332 --> 00:24:07,165
+STEP 3
+Press the thumb button.
+
+451
+00:24:07,165 --> 00:24:09,932
+Thumb adds a mirrored twin of the spot.
+
+452
+00:24:09,932 --> 00:24:11,765
+STEP 4
+Press it again.
+
+453
+00:24:11,765 --> 00:24:13,765
+The twin goes.
+
+454
+00:24:13,765 --> 00:24:15,765
+STEP 5
+Pull the stick back as well.
+
+455
+00:24:15,765 --> 00:24:17,765
+Back widens the spot.
+
+456
+00:24:17,765 --> 00:24:19,965
+STEP 6
+Push it forward.
+
+457
+00:24:19,965 --> 00:24:22,132
+Forward shrinks it to a pinpoint.
+
+458
+00:24:22,132 --> 00:24:24,132
+STEP 7
+Let the stick go.
+
+459
+00:24:24,132 --> 00:24:27,132
+Centred: the spot is back in the middle.
+
+460
+00:24:27,132 --> 00:24:29,132
+STEP 8
+Twist the stick.
+
+461
+00:24:29,132 --> 00:24:31,132
+Twist changes the spot colour.
+
+462
+00:24:31,132 --> 00:24:33,399
+STEP 9
+Press the hat up twice.
+
+463
+00:24:33,399 --> 00:24:36,999
+Hat up and down: one to four spots. Three now.
+
+464
+00:24:36,999 --> 00:24:39,199
+STEP 10
+Pull the lever right back.
+
+465
+00:24:39,199 --> 00:24:42,799
+The lever sets how much pattern shows behind: none now.
+
+466
+00:24:42,799 --> 00:24:44,499
+STEP 11
+Hold the trigger.
+
+467
+00:24:44,499 --> 00:24:46,899
+Held: the spots throw white sparks.
+
+468
+00:24:46,899 --> 00:24:51,065
+Amber label: bright sparks are dimmed a little to protect the LEDs.
+
+469
+00:24:51,065 --> 00:24:54,499
+STEP 12
+Press 11 and 12 again: one blink, PILOT.
+
+470
+00:24:54,499 --> 00:24:56,699
+STEP 13
+Push the lever fully forward.
+
+471
+00:24:56,699 --> 00:25:01,032
+In every profile, buttons 3 to 12 do the same jobs.
+
+472
+00:25:01,032 --> 00:25:02,865
+STEP 14
+Press button 5.
+
+473
+00:25:02,865 --> 00:25:07,932
+Buttons 3 to 6: four colour pairs. 5 is violet to rose.
+
+474
+00:25:07,932 --> 00:25:09,765
+STEP 15
+Press button 8.
+
+475
+00:25:09,765 --> 00:25:15,032
+Buttons 7 to 10: motion, spectrum, mirror and pulse. 8 is spectrum.
+
+476
+00:25:15,032 --> 00:25:16,865
+STEP 16
+Press 8 again.
+
+477
+00:25:16,865 --> 00:25:18,799
+STEP 17
+Press button 12.
+
+478
+00:25:18,799 --> 00:25:21,865
+Button 12 steps through which thirds are lit.
+
+479
+00:25:21,865 --> 00:25:25,299
+STEP 18
+Press 12 four more times.
+
+480
+00:25:25,299 --> 00:25:27,299
+All three lit again.
+
+481
+00:25:27,299 --> 00:25:29,332
+STEP 19
+Press button 11.
+
+482
+00:25:29,332 --> 00:25:32,632
+Button 11 alone is wash: the colours warm.
+
+483
+00:25:32,632 --> 00:25:34,665
+STEP 20
+Press 11 again.
+
+484
+00:25:34,665 --> 00:25:38,932
+Mains and the limiter are never on the stick: no bumped blackouts.
+
+485
+00:25:38,932 --> 00:25:41,932
+STEP 21
+Hold the wheel; twist the stick.
+
+486
+00:25:41,932 --> 00:25:45,765
+A finger always wins: the wheel does not move.
+
+487
+00:25:45,765 --> 00:25:49,265
+STEP 22
+Tap the glass at the top.
+
+488
+00:25:49,265 --> 00:25:55,865
+STEP 23
+Tap the glass to jump.
+
+489
+00:25:55,865 --> 00:25:57,965
+STEP 24
+Push the stick right during lightspeed.
+
+490
+00:25:57,965 --> 00:26:00,932
+The stick steers the view of the jump.
+
+491
+00:26:00,932 --> 00:26:03,865
+STEP 25
+Tap the bottom edge.
+
+492
+00:26:03,865 --> 00:26:08,865
+SPOTLIGHT for movable spots; buttons 3 to 12 work in every profile.
+
+493
+00:26:08,865 --> 00:26:13,465
+That completes the Helm Desk guide. Back to video 1 for the tour.

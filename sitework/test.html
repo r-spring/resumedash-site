@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site iterations test</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Colour tokens copied from demos/harness.html */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --ink: #1b1d22;
+  --ink-2: #4a4f59;
+  --ink-3: #7a808b;
+  --line: #e1ddd2;
+  --accent: #c2542d;
+  --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 8px 24px rgba(20, 20, 30, .06);
+  --c-hw: #b8691b;
+  --c-cloud: #2f6fb3;
+  --c-data: #2c8a6e;
+  --c-tools: #6a4fb5;
+  --c-3d: #b0436b;
+  --c-sec: #4d6b2f;
+  --c-creative: #a5552c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121317;
+    --surface: #1a1c21;
+    --surface-2: #23262c;
+    --ink: #ecebe6;
+    --ink-2: #b4b6bc;
+    --ink-3: #868a93;
+    --line: #2d3037;
+    --accent: #ef8a5f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --c-hw: #e3a35a;
+    --c-cloud: #6ea8e8;
+    --c-data: #5cc3a2;
+    --c-tools: #a68df0;
+    --c-3d: #e27ca3;
+    --c-sec: #9cc46e;
+    --c-creative: #e39468;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121317;
+  --surface: #1a1c21;
+  --surface-2: #23262c;
+  --ink: #ecebe6;
+  --ink-2: #b4b6bc;
+  --ink-3: #868a93;
+  --line: #2d3037;
+  --accent: #ef8a5f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  --c-hw: #e3a35a;
+  --c-cloud: #6ea8e8;
+  --c-data: #5cc3a2;
+  --c-tools: #a68df0;
+  --c-3d: #e27ca3;
+  --c-sec: #9cc46e;
+  --c-creative: #e39468;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -.01em; margin: 0; }
+.t-wrap { max-width: 1132px; margin: 24px auto; padding: 0 16px; }
+.t-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+.t-head a { color: var(--ink-2); font-size: 14px; }
+.t-head a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="t-wrap">
+  <div class="t-head"><h2>Salt &amp; Sauna: site iterations</h2>
+    <span><a href="?theme=light">Light</a> · <a href="?theme=dark">Dark</a> · <a href="?dev=1">With working history (data-dev.js)</a></span></div>
+  <div id="sitework"></div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('theme')) document.documentElement.setAttribute('data-theme', q.get('theme'));
+  if (q.get('dev')) document.write('<script src="data-dev.js"><\/script>');
+})();
+</script>
+<script src="data.js"></script>
+<script src="section.js"></script>
+<script>window.ResumeDash.renderSitework(document.getElementById('sitework'), { base: '../' });</script>
+</body>
+</html>

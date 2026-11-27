@@ -1,0 +1,116 @@
+1
+00:00:02,800 --> 00:00:06,867
+A palette recolours Gradient, Plasma and Twinkle; the others ignore it.
+
+2
+00:00:06,867 --> 00:00:12,700
+Staged: brightness 145 on an 8 A supply, so no power limit dims a palette.
+
+3
+00:00:12,700 --> 00:00:16,300
+One Plasma block (video 6e) lights the whole strip.
+
+4
+00:00:16,300 --> 00:00:18,500
+STEP 1
+Tap the block.
+
+5
+00:00:18,500 --> 00:00:20,500
+The block editor opens.
+
+6
+00:00:20,500 --> 00:00:25,267
+On Slots, Plasma has a warm scheme of its own: purple, orange, cream.
+
+7
+00:00:25,267 --> 00:00:27,500
+STEP 2
+Tap Forest.
+
+8
+00:00:27,500 --> 00:00:30,400
+Forest: the patches take its greens.
+
+9
+00:00:30,400 --> 00:00:32,467
+STEP 3
+Tap Ice.
+
+10
+00:00:32,467 --> 00:00:36,067
+Ice: steel blue, pale ice blue and white.
+
+11
+00:00:36,067 --> 00:00:39,500
+Use Plasma with Ice or Ocean for calm, watery light.
+
+12
+00:00:39,500 --> 00:00:41,600
+STEP 4
+Tap Twinkle.
+
+13
+00:00:41,600 --> 00:00:46,200
+Twinkle on Ice: each twinkle takes one of its colours.
+
+14
+00:00:46,200 --> 00:00:48,267
+STEP 5
+Tap Slots.
+
+15
+00:00:48,267 --> 00:00:53,267
+On Slots, every twinkle is the FX colour, the block's first.
+
+16
+00:00:53,267 --> 00:00:55,400
+STEP 6
+Tap Forest.
+
+17
+00:00:55,400 --> 00:00:59,100
+Forest: every twinkle one of its greens.
+
+18
+00:00:59,100 --> 00:01:03,433
+Use a palette on Twinkle for mixed fairy lights, Slots for one colour.
+
+19
+00:01:03,433 --> 00:01:05,500
+STEP 7
+Tap Fire.
+
+20
+00:01:05,500 --> 00:01:08,933
+Forest is still lit, but Fire keeps its flame colours.
+
+21
+00:01:08,933 --> 00:01:11,067
+STEP 8
+Tap Ice.
+
+22
+00:01:11,067 --> 00:01:13,467
+No change: Fire ignores the palette.
+
+23
+00:01:13,467 --> 00:01:17,200
+Solid, Rainbow, Wave, Pulse, Chase and Comet ignore it too.
+
+24
+00:01:17,200 --> 00:01:19,267
+STEP 9
+Tap Plasma.
+
+25
+00:01:19,267 --> 00:01:23,167
+Plasma is back in Ice: the palette stays with the block.
+
+26
+00:01:23,167 --> 00:01:27,067
+Gradient and Plasma blend a palette; Twinkle picks colours from it.
+
+27
+00:01:27,067 --> 00:01:30,867
+Next: video 8a, the colour slots, ring and square.

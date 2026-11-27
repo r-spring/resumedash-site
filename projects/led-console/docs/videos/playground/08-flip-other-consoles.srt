@@ -1,0 +1,72 @@
+1
+00:00:02,800 --> 00:00:05,867
+Two GROWN-UPS buttons look after the kiosk itself.
+
+2
+00:00:05,867 --> 00:00:08,300
+STEP 1
+Tap GROWN-UPS.
+
+3
+00:00:08,300 --> 00:00:11,100
+STEP 2
+Tap FLIP SCREEN.
+
+4
+00:00:11,100 --> 00:00:13,267
+The whole picture turns upside down.
+
+5
+00:00:13,267 --> 00:00:16,033
+For a screen mounted the other way up.
+
+6
+00:00:16,033 --> 00:00:19,933
+Touch turns with it: FLIP SCREEN is up here now.
+
+7
+00:00:19,933 --> 00:00:22,600
+STEP 3
+Tap FLIP SCREEN again.
+
+8
+00:00:22,600 --> 00:00:24,600
+Upright again.
+
+9
+00:00:24,600 --> 00:00:28,033
+OTHER CONSOLES leaves Playground for the list of consoles.
+
+10
+00:00:28,033 --> 00:00:31,333
+Children cannot leave by accident: it is only here.
+
+11
+00:00:31,333 --> 00:00:33,800
+STEP 4
+Tap OTHER CONSOLES.
+
+12
+00:00:33,800 --> 00:00:36,867
+Playground saves and closes; the strip goes dark.
+
+13
+00:00:36,867 --> 00:00:39,033
+The kiosk opens the console list.
+
+14
+00:00:39,033 --> 00:00:40,933
+STEP 5
+Tap PLAYGROUND.
+
+15
+00:00:40,933 --> 00:00:43,667
+Playground opens again, with the drawing.
+
+16
+00:00:43,667 --> 00:00:48,700
+Recap: FLIP SCREEN turns the picture; OTHER CONSOLES opens the console list.
+
+17
+00:00:48,700 --> 00:00:53,300
+That is all of Light Playground. Back to video 1 for the tour.

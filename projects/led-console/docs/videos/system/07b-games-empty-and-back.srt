@@ -1,0 +1,78 @@
+1
+00:00:02,800 --> 00:00:06,600
+GAMES lists what is in each system's folder on the Pi.
+
+2
+00:00:06,600 --> 00:00:08,867
+STEP 1
+Tap GAMES.
+
+3
+00:00:08,867 --> 00:00:11,633
+The games here are samples with invented names.
+
+4
+00:00:11,633 --> 00:00:14,233
+GAME BOY ADVANCE has none yet.
+
+5
+00:00:14,233 --> 00:00:16,300
+STEP 2
+Tap GAME BOY ADVANCE.
+
+6
+00:00:16,300 --> 00:00:19,067
+It names the folder to copy games into.
+
+7
+00:00:19,067 --> 00:00:23,500
+The system's own game files, or .zip, appear the next time it opens.
+
+8
+00:00:23,500 --> 00:00:25,533
+STEP 3
+Tap BACK TO SYSTEMS.
+
+9
+00:00:25,533 --> 00:00:27,667
+STEP 4
+Tap SUPER NINTENDO.
+
+10
+00:00:27,667 --> 00:00:31,733
+A short list: no scrolling, so the hint just says tap.
+
+11
+00:00:31,733 --> 00:00:35,233
+STEP 5
+Drag MEGA KART down, then let go.
+
+12
+00:00:35,233 --> 00:00:38,833
+A drag never starts a game; the list springs back.
+
+13
+00:00:38,833 --> 00:00:40,867
+STEP 6
+Tap BACK TO SYSTEMS.
+
+14
+00:00:40,867 --> 00:00:42,867
+The systems again.
+
+15
+00:00:42,867 --> 00:00:44,900
+STEP 7
+Tap BACK TO MENU.
+
+16
+00:00:44,900 --> 00:00:46,900
+Back at the tiles.
+
+17
+00:00:46,900 --> 00:00:51,633
+Recap: an empty system names its folder; a drag never plays a game.
+
+18
+00:00:51,633 --> 00:00:55,200
+Next: video 8, VERSION and OLD APP.

@@ -1,0 +1,95 @@
+1
+00:00:02,800 --> 00:00:06,300
+GRID sets how many squares the canvas is cut into.
+
+2
+00:00:06,300 --> 00:00:08,600
+STEP 1
+Tap MIX.
+
+3
+00:00:08,600 --> 00:00:11,933
+Four sizes. The picture is a ring of amber squares.
+
+4
+00:00:11,933 --> 00:00:14,200
+STEP 2
+Tap 32 x 16.
+
+5
+00:00:14,200 --> 00:00:18,233
+Fewer, bigger squares. The ring is kept, in coarser steps.
+
+6
+00:00:18,233 --> 00:00:22,533
+Each square: 45 px, about 6 LEDs of the strip.
+
+7
+00:00:22,533 --> 00:00:24,700
+STEP 3
+Tap the strip once.
+
+8
+00:00:24,700 --> 00:00:28,233
+One big square lights a long stretch of LEDs.
+
+9
+00:00:28,233 --> 00:00:30,567
+STEP 4
+Tap 60 x 30.
+
+10
+00:00:30,567 --> 00:00:35,167
+More, smaller squares: 24 px, about 3 LEDs each.
+
+11
+00:00:35,167 --> 00:00:37,500
+STEP 5
+Tap the strip again.
+
+12
+00:00:37,500 --> 00:00:42,400
+A small square lights fewer LEDs: finer detail on the strip.
+
+13
+00:00:42,400 --> 00:00:47,033
+Use a fine grid for detail, a coarse one for bold blocks of light.
+
+14
+00:00:47,033 --> 00:00:49,333
+STEP 6
+Tap 40 x 20.
+
+15
+00:00:49,333 --> 00:00:53,733
+BRIGHTNESS sets how bright the real strip is: 60% to start.
+
+16
+00:00:53,733 --> 00:00:57,600
+STEP 7
+Drag BRIGHTNESS to 5%.
+
+17
+00:00:57,600 --> 00:01:02,600
+5%: the strip is very dim. The screen does not change.
+
+18
+00:01:02,600 --> 00:01:06,600
+STEP 8
+Drag BRIGHTNESS to 100%.
+
+19
+00:01:06,600 --> 00:01:10,200
+Full brightness: the strip draws more current.
+
+20
+00:01:10,200 --> 00:01:14,367
+Turn BRIGHTNESS down for a dark room. Only the real strip changes.
+
+21
+00:01:14,367 --> 00:01:20,067
+Recap: GRID sets the size of a square; BRIGHTNESS sets how bright the strip is.
+
+22
+00:01:20,067 --> 00:01:23,567
+Next: video 13, Pause all, Clear and saving.

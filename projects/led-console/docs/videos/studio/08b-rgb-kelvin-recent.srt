@@ -1,0 +1,162 @@
+1
+00:00:02,800 --> 00:00:06,433
+For exact colours, whites by temperature, and colours used before.
+
+2
+00:00:06,433 --> 00:00:12,267
+Staged: brightness 145 on an 8 A supply, so no power limit dims the strip.
+
+3
+00:00:12,267 --> 00:00:15,900
+One Gradient block blends its three colour slots along the strip.
+
+4
+00:00:15,900 --> 00:00:18,100
+STEP 1
+Tap the block.
+
+5
+00:00:18,100 --> 00:00:20,300
+STEP 2
+Tap COLOR.
+
+6
+00:00:20,300 --> 00:00:22,333
+STEP 3
+Tap BG, the middle slot.
+
+7
+00:00:22,333 --> 00:00:27,400
+R, G and B: its red, green and blue, 0 to 255.
+
+8
+00:00:27,400 --> 00:00:31,600
+STEP 4
+Drag G to 255.
+
+9
+00:00:31,600 --> 00:00:35,500
+BG turns green, and the middle of the strip with it.
+
+10
+00:00:35,500 --> 00:00:38,533
+Use R G B to match a colour exactly.
+
+11
+00:00:38,533 --> 00:00:40,567
+STEP 5
+Tap CS, the right slot.
+
+12
+00:00:40,567 --> 00:00:43,933
+KELVIN gives a white by temperature, warm to cool.
+
+13
+00:00:43,933 --> 00:00:48,200
+STEP 6
+Drag KELVIN to 2000.
+
+14
+00:00:48,200 --> 00:00:50,333
+Candle white: a deep orange.
+
+15
+00:00:50,333 --> 00:00:55,033
+STEP 7
+Drag KELVIN to 6500.
+
+16
+00:00:55,033 --> 00:00:57,033
+Cool white, almost pure.
+
+17
+00:00:57,033 --> 00:00:59,800
+An ordinary warm bulb is about 2700.
+
+18
+00:00:59,800 --> 00:01:03,700
+Recent colours: each one you set goes in at the left.
+
+19
+00:01:03,700 --> 00:01:05,800
+STEP 8
+Tap FX, the left slot.
+
+20
+00:01:05,800 --> 00:01:07,900
+STEP 9
+Tap the blue chip.
+
+21
+00:01:07,900 --> 00:01:11,800
+FX turns blue, and the start of the blend with it.
+
+22
+00:01:11,800 --> 00:01:15,700
+The chip moves to the front: no colour is kept twice.
+
+23
+00:01:15,700 --> 00:01:19,967
+STEP 10
+Drag R to 255.
+
+24
+00:01:19,967 --> 00:01:22,533
+R adds red: FX turns pink.
+
+25
+00:01:22,533 --> 00:01:25,233
+An eighth chip: the row is full.
+
+26
+00:01:25,233 --> 00:01:29,433
+STEP 11
+Drag B to 0.
+
+27
+00:01:29,433 --> 00:01:32,733
+B to 0 takes the blue out: orange.
+
+28
+00:01:32,733 --> 00:01:36,633
+A ninth colour: the oldest chip has dropped off the right.
+
+29
+00:01:36,633 --> 00:01:40,467
+Its hex code, to note down. A readout, not a button.
+
+30
+00:01:40,467 --> 00:01:42,567
+STEP 12
+Tap EFFECT.
+
+31
+00:01:42,567 --> 00:01:44,700
+STEP 13
+Tap Rainbow.
+
+32
+00:01:44,700 --> 00:01:46,733
+STEP 14
+Tap COLOR.
+
+33
+00:01:46,733 --> 00:01:48,833
+STEP 15
+Tap the green chip.
+
+34
+00:01:48,833 --> 00:01:52,133
+FX turns green, but the strip does not change.
+
+35
+00:01:52,133 --> 00:01:55,767
+Rainbow, Wave, Pulse, Fire and Plasma use no slot colour.
+
+36
+00:01:55,767 --> 00:02:00,033
+R G B for exact colours, KELVIN for whites, chips to reuse.
+
+37
+00:02:00,033 --> 00:02:02,400
+Next: video 9a, FADE.

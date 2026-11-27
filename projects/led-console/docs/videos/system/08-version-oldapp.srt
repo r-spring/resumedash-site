@@ -1,0 +1,106 @@
+1
+00:00:02,800 --> 00:00:05,400
+VERSION says which software the kiosk runs.
+
+2
+00:00:05,400 --> 00:00:08,133
+STEP 1
+Tap VERSION.
+
+3
+00:00:08,133 --> 00:00:12,033
+Sample values from a stand-in Pi; name and address are invented.
+
+4
+00:00:12,033 --> 00:00:15,933
+COMMIT and DEPLOYED: the last software update sent to it.
+
+5
+00:00:15,933 --> 00:00:19,833
+IMAGE: the SD card image it was first built from.
+
+6
+00:00:19,833 --> 00:00:24,167
+HOSTNAME and IP ADDRESS: how to reach it on the network.
+
+7
+00:00:24,167 --> 00:00:27,333
+UPTIME: how long since the Pi last started.
+
+8
+00:00:27,333 --> 00:00:29,933
+Quote COMMIT when you report a problem.
+
+9
+00:00:29,933 --> 00:00:32,333
+STEP 2
+Tap BACK.
+
+10
+00:00:32,333 --> 00:00:34,700
+STEP 3
+Tap OLD APP.
+
+11
+00:00:34,700 --> 00:00:39,067
+OLD APP runs the LED program the kiosk had before the consoles.
+
+12
+00:00:39,067 --> 00:00:42,433
+Not installed on this Pi: the button is grey.
+
+13
+00:00:42,433 --> 00:00:44,767
+STEP 4
+Tap NOT INSTALLED.
+
+14
+00:00:44,767 --> 00:00:47,767
+Nothing happens: the screen stays as it is.
+
+15
+00:00:47,767 --> 00:00:51,867
+Now the same, on a kiosk where the old app is installed.
+
+16
+00:00:51,867 --> 00:00:54,267
+STEP 5
+Tap BACK.
+
+17
+00:00:54,267 --> 00:00:56,633
+STEP 6
+Tap OLD APP.
+
+18
+00:00:56,633 --> 00:01:00,633
+Read this first: the way back is four taps, top left.
+
+19
+00:01:00,633 --> 00:01:02,967
+STEP 7
+Tap START OLD APP.
+
+20
+00:01:02,967 --> 00:01:06,900
+The menu closes and asks the launcher to run the old app.
+
+21
+00:01:06,900 --> 00:01:10,233
+Beside it runs a watcher for the four corner taps.
+
+22
+00:01:10,233 --> 00:01:15,167
+This panel is the video's: the old app is not run on this PC.
+
+23
+00:01:15,167 --> 00:01:19,200
+After the corner taps the menu comes back, on OLD APP.
+
+24
+00:01:19,200 --> 00:01:24,067
+Recap: VERSION to identify the software; OLD APP for the earlier program.
+
+25
+00:01:24,067 --> 00:01:26,433
+Next: video 9, POWER.

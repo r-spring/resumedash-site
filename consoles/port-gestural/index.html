@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestural Console</title>
+<style>
+  html, body { margin: 0; background: #06080b; color: #b9c4d2; font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; }
+  #bar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center;
+         padding: 5px 10px; background: rgba(6, 8, 11, 0.94); border-bottom: 1px solid #1c2330; }
+  #bar a { color: #8fdcff; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  #bar a:hover { text-decoration: underline; }
+  #bar b { color: #e6edf6; font-weight: 600; }
+  #bar span { color: #8b97a8; }
+  #wrap { position: relative; overflow: hidden; margin: 0 auto; }
+  #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #screen { display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #strip { display: block; }
+  #hint { max-width: 980px; margin: 8px auto 16px; padding: 0 12px; color: #8b97a8; }
+  #rot { display: none; text-align: center; color: #8fdcff; margin: 6px 12px 0; }
+  @media (max-width: 700px) and (orientation: portrait) { #rot { display: block; } }
+  #hint kbd { background: #1a2130; border: 1px solid #2c3546; border-radius: 3px; padding: 0 4px; color: #d8e0ea; }
+</style>
+</head>
+<body>
+<div id="bar"><a href="../../index.html">&larr; Back to projects</a><b>Gestural Console</b><span>Browser port of the Pygame console; the LED strip is simulated.</span></div>
+<div id="spacer"></div>
+<div id="wrap"><div id="stage"><canvas id="screen"></canvas><canvas id="strip"></canvas></div></div>
+<p id="rot">Turn your phone sideways for a bigger console.</p>
+<div id="hint">Four views of the same four looping light tracks. <b>Looper</b>: drag on an empty ribbon to record (left/right is position on the strip, up/down is width); REC, DUB, MUTE, SOLO, CLR and N BARS per track, several fingers at once on touch screens. <b>Sculptor</b>: edit track 1's curve (Select adds and drags nodes; Smooth, Distort, Scale). <b>Mixer</b>: faders, blend modes, A/THRU/B buses, crossfader curves and the four punch-in FX pads (double tap latches). <b>Cockpit</b>: brass knobs, channel faders, RECORD then draw on the ribbon canvas. SAVE / LOAD / PRESET use this browser's storage; SETUP sets the simulated strip's LED count and supply. Keys: <kbd>1</kbd>-<kbd>4</kbd> views, <kbd>Space</kbd> play/pause, <kbd>R</kbd> record. Add <code>?view=2</code> to the address to open on a view.</div>
+<script>document.getElementById("spacer").style.height = (document.getElementById("bar").offsetHeight + 4) + "px";</script>
+<script src="fonts.js"></script>
+<script src="pg.js"></script>
+<script src="multi.js"></script>
+<script src="presets.js"></script>
+<script src="engine.js"></script>
+<script src="theme.js"></script>
+<script src="looper.js"></script>
+<script src="sculptor.js"></script>
+<script src="mixer.js"></script>
+<script src="cockpit.js"></script>
+<script src="setup.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

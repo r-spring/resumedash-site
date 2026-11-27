@@ -1,0 +1,80 @@
+1
+00:00:02,800 --> 00:00:06,700
+FORGET removes a saved network, so the kiosk stops joining it.
+
+2
+00:00:06,700 --> 00:00:11,133
+STEP 1
+Tap WI-FI.
+
+3
+00:00:11,133 --> 00:00:13,767
+Networks, names and addresses here are invented.
+
+4
+00:00:13,767 --> 00:00:16,033
+Joined to HomeNet, which is saved.
+
+5
+00:00:16,033 --> 00:00:18,133
+STEP 2
+Tap HomeNet under SAVED.
+
+6
+00:00:18,133 --> 00:00:20,133
+It asks first.
+
+7
+00:00:20,133 --> 00:00:22,267
+STEP 3
+Tap KEEP.
+
+8
+00:00:22,267 --> 00:00:24,267
+KEEP: nothing changes.
+
+9
+00:00:24,267 --> 00:00:26,367
+STEP 4
+Tap HomeNet again.
+
+10
+00:00:26,367 --> 00:00:28,300
+STEP 5
+Tap FORGET.
+
+11
+00:00:28,300 --> 00:00:30,700
+The Pi deletes it.
+
+12
+00:00:30,700 --> 00:00:32,700
+Gone from SAVED.
+
+13
+00:00:32,700 --> 00:00:36,733
+It was the joined network, so the kiosk is now off it.
+
+14
+00:00:36,733 --> 00:00:40,333
+Do this at the kiosk: the phone remote drops too.
+
+15
+00:00:40,333 --> 00:00:42,333
+HomeNet is still nearby.
+
+16
+00:00:42,333 --> 00:00:45,133
+To rejoin: tap it, type its password.
+
+17
+00:00:45,133 --> 00:00:48,767
+Use it for a network the kiosk should never join again.
+
+18
+00:00:48,767 --> 00:00:53,167
+Recap: tap a SAVED row, then FORGET; KEEP backs out.
+
+19
+00:00:53,167 --> 00:00:55,467
+Next: video 3a, Bluetooth.

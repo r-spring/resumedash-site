@@ -1,0 +1,91 @@
+1
+00:00:02,800 --> 00:00:06,900
+The System menu sets up the kiosk itself: network, sound, power.
+
+2
+00:00:06,900 --> 00:00:10,600
+From Studio and most consoles: four quick taps, top left.
+
+3
+00:00:10,600 --> 00:00:13,700
+STEP 1
+Tap the corner four times, quickly.
+
+4
+00:00:13,700 --> 00:00:16,467
+The System menu opens in Studio's place.
+
+5
+00:00:16,467 --> 00:00:19,467
+It drives no LEDs: the strip stays dark.
+
+6
+00:00:19,467 --> 00:00:22,200
+WI-FI and BLUETOOTH: the connections.
+
+7
+00:00:22,200 --> 00:00:24,467
+PASSWORD: the Pi's login password.
+
+8
+00:00:24,467 --> 00:00:27,633
+LEDS: strip length and supply for two consoles.
+
+9
+00:00:27,633 --> 00:00:30,733
+SCREEN + VOLUME: screen brightness and sound.
+
+10
+00:00:30,733 --> 00:00:33,000
+GAMES: start a retro game.
+
+11
+00:00:33,000 --> 00:00:35,567
+VERSION: which software the kiosk runs.
+
+12
+00:00:35,567 --> 00:00:38,433
+OLD APP: the earlier LED program.
+
+13
+00:00:38,433 --> 00:00:41,100
+POWER: restart, reboot or switch off.
+
+14
+00:00:41,100 --> 00:00:43,267
+STEP 2
+Tap SCREEN + VOLUME.
+
+15
+00:00:43,267 --> 00:00:45,433
+Each tile opens its own screen.
+
+16
+00:00:45,433 --> 00:00:47,833
+STEP 3
+Tap BACK.
+
+17
+00:00:47,833 --> 00:00:49,867
+BACK returns to the tiles.
+
+18
+00:00:49,867 --> 00:00:53,367
+EXIT leaves the menu for the console you came from.
+
+19
+00:00:53,367 --> 00:00:55,100
+STEP 4
+Tap EXIT TO STUDIO.
+
+20
+00:00:55,100 --> 00:00:58,167
+Studio comes back, with its saved work.
+
+21
+00:00:58,167 --> 00:01:03,133
+Recap: corner taps open it, tiles lead in, BACK and EXIT lead out.
+
+22
+00:01:03,133 --> 00:01:05,367
+Next: video 2a, Wi-Fi.

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sedlec — ossuary console</title>
+<style>
+  @font-face { font-family: "Cormorant"; src: url("fonts/CormorantGaramond-Variable.woff") format("woff"); font-weight: 400 700; }
+  @font-face { font-family: "Mono"; src: url("fonts/DMMono-Regular.ttf") format("truetype"); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  button, input { font: inherit; color: inherit; cursor: pointer; }
+  #frame { width: calc(1920px * var(--s, 1)); height: calc(720px * var(--s, 1)); position: relative; }
+  .stage {
+    width: 1920px; height: 720px; position: absolute; left: 0; top: 0;
+    transform: scale(var(--s, 1)); transform-origin: top left;
+    font-family: "Cormorant", Georgia, serif; color: #f6efe4;
+    background: #14110e; user-select: none; touch-action: none;
+  }
+  .plate {
+    position: absolute; inset: 0;
+    background: url("plates/sedlec.jpg") center 46% / cover no-repeat;
+    filter: brightness(.72) saturate(.92);
+  }
+  .is-off .plate { filter: grayscale(.4) brightness(.32); }
+  .shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,.28) 0%, rgba(0,0,0,.05) 24%, rgba(0,0,0,.12) 58%, rgba(0,0,0,.55) 100%);
+  }
+  .glow {
+    position: absolute; left: 34%; top: 0; width: 32%; height: 46%;
+    background: radial-gradient(circle, var(--glow, #ffb25a) 0%, transparent 68%);
+    mix-blend-mode: screen; pointer-events: none;
+    opacity: calc(var(--b, 70) / 150);
+  }
+  .is-off .glow { opacity: 0; }
+  header { position: absolute; left: 22px; top: 12px; z-index: 5; text-shadow: 0 2px 10px #000; }
+  h1 { margin: 0; font-family: "Fell", Georgia, serif; font-size: 34px; font-weight: 400; line-height: 1; }
+  header p { margin: 2px 0 0; font-size: 18px; max-width: 36ch; line-height: 1.15; }
+  a.rooms {
+    position: absolute; right: 16px; top: 14px; z-index: 6;
+    color: #f3e6cf; text-decoration: none; font-size: 18px;
+    background: rgba(12,8,6,.55); border: 1px solid rgba(243,230,207,.35);
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .stops {
+    position: absolute; left: 18px; top: 108px; z-index: 5;
+    display: flex; flex-direction: column; gap: 2px; width: 158px;
+  }
+  .stop {
+    display: grid; grid-template-columns: 34px 1fr; align-items: center;
+    gap: 8px; background: transparent; border: 0; padding: 2px 0; text-align: left;
+  }
+  .stop .draw {
+    width: 14px; height: 40px; justify-self: center; position: relative;
+    background: linear-gradient(#5a4634, #24180f); border-radius: 3px;
+  }
+  .stop i {
+    position: absolute; left: 50%; top: 0; width: 26px; height: 26px;
+    transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #5c4c3e, #241c16 72%);
+    box-shadow: inset 0 -3px 3px rgba(0,0,0,.45);
+  }
+  .stop[aria-pressed="true"] i {
+    top: 14px;
+    background: radial-gradient(circle at 35% 30%, #fffaf2, #f0d7a8 46%, #b88848 80%);
+    box-shadow: 0 0 12px #f0d7a4;
+  }
+  .stop b { font-weight: 600; font-size: 22px; text-shadow: 0 2px 8px #000; }
+  .organ {
+    position: absolute; left: 50%; bottom: 134px; width: 980px; z-index: 2;
+    transform: translateX(-46%);
+  }
+  .pipes {
+    height: 348px; display: flex; align-items: flex-end; justify-content: center;
+    gap: 6px; padding: 0 28px 0;
+  }
+  .pipe {
+    width: 26px; position: relative; border-radius: 11px 11px 2px 2px;
+    background:
+      linear-gradient(90deg, transparent 44%, rgba(90, 55, 30, .22) 50%, transparent 56%),
+      linear-gradient(90deg, #4e3b2c 0%, #a78462 12%, #f3e6d0 34%, #fff9f0 48%, #e4d0b2 70%, #7d6248 100%);
+    box-shadow: inset 0 10px 0 rgba(255, 248, 236, .28), inset -4px 0 5px rgba(50, 30, 16, .35), 0 10px 12px rgba(0,0,0,.28);
+  }
+  .pipe::after {
+    content: ""; position: absolute; left: -3px; right: -3px; top: -5px; height: 16px;
+    border-radius: 9px 9px 5px 5px;
+    background:
+      radial-gradient(ellipse at 50% 70%, transparent 0 28%, rgba(60, 40, 24, .55) 30% 42%, transparent 44%),
+      linear-gradient(90deg, #5a4332, #f6ecdc 42%, #fffaf4 56%, #c9b092 88%, #3d2e22);
+  }
+  .pipe.tower { width: 34px; }
+  .pipe.tower::after { height: 20px; border-radius: 12px 12px 6px 6px; }
+  .pipe i {
+    position: absolute; left: 3px; right: 3px; bottom: 16%; height: 7px;
+    background: #1a120c; border-radius: 2px;
+    box-shadow: 0 -6px 0 #f4eadc, 0 7px 0 #b89a78;
+  }
+  .organ.speaking .pipe { filter: brightness(1.18); box-shadow: 0 0 14px rgba(255, 186, 96, .45), inset -3px 0 4px rgba(80,50,20,.18); }
+  .chest {
+    height: 18px; margin-top: -2px; border-radius: 3px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 18px, rgba(243, 230, 207, .55) 18px 26px, transparent 26px 34px),
+      linear-gradient(#d7c4a4, #6a5340 42%, #2c221c);
+    box-shadow: 0 8px 14px rgba(0,0,0,.4);
+  }
+  .manual {
+    position: relative; height: 124px; margin-top: 0;
+    background: linear-gradient(#3a2e26, #120e0b);
+    border-radius: 0 0 10px 10px;
+    box-shadow: inset 0 10px 16px rgba(0,0,0,.45);
+  }
+  .key {
+    position: absolute; bottom: 8px; border: 0; padding: 0; height: 104px;
+    background: linear-gradient(#fffdf8, #f0e2cc 55%, #d9c3a4);
+    border-radius: 0 0 6px 6px;
+    box-shadow: inset -2px 0 0 rgba(90,60,30,.25), inset 0 -10px 8px rgba(90,60,30,.12);
+  }
+  .key.acc {
+    height: 64px; bottom: 48px; z-index: 2;
+    background: linear-gradient(#4a4038, #16120f 72%);
+    border-radius: 0 0 4px 4px;
+    box-shadow: 2px 3px 4px rgba(0,0,0,.45);
+  }
+  .key[aria-pressed="true"] {
+    filter: brightness(1.35);
+    box-shadow: 0 0 16px 2px var(--glow, #ffd9a0);
+  }
+  .key small {
+    position: absolute; left: 0; right: 0; bottom: 8px;
+    text-align: center; font-size: 13px; line-height: 1; pointer-events: none;
+    color: #3a2c22;
+  }
+  .key.acc small { color: #f3e6cf; text-shadow: 0 1px 2px #000; bottom: 6px; }
+  .heard {
+    position: absolute; left: 18px; bottom: 146px; margin: 0; z-index: 5; width: 168px;
+    font-size: 16px; line-height: 1.15; text-shadow: 0 2px 8px #000;
+  }
+  footer {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 128px;
+    padding: 8px 16px 10px;
+    background: linear-gradient(180deg, rgba(10,8,6,.15), rgba(10,8,6,.78) 22%, rgba(10,8,6,.94));
+    display: grid; grid-template-rows: auto 26px auto; gap: 4px; align-content: end;
+  }
+  .line { margin: 0; font-size: 18px; text-align: center; }
+  canvas { width: 100%; height: 26px; display: block; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .scenes, .motions, .colors { display: flex; gap: 5px; flex-wrap: nowrap; }
+  .scenes { flex: 0 0 auto; }
+  .motions { flex: 1; min-width: 0; }
+  .bright { flex: 0 0 210px; }
+  .scenes button, .motions button, .colors button, .hold, .power {
+    background: rgba(20,14,10,.55); border: 1px solid rgba(243,230,207,.35);
+    border-radius: 999px; padding: 4px 9px; font-size: 16px; font-weight: 600;
+  }
+  .scenes button[aria-pressed="true"], .motions button[aria-pressed="true"] {
+    background: #f3e6cf; color: #1a120c; border-color: #f3e6cf;
+  }
+  .colors button[aria-pressed="true"] { box-shadow: 0 0 0 2px #1a120c, 0 0 0 4px #f3e6cf; }
+  .colors button { display: flex; align-items: center; padding: 4px 7px; }
+  .colors i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .bright { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; font-size: 16px; }
+  output { font-family: "Mono", monospace; font-size: 14px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; background: transparent; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: rgba(243,230,207,.45); border-radius: 4px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #f3e6cf; }
+  input[type=range]::-moz-range-track { height: 4px; background: rgba(243,230,207,.45); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #f3e6cf; border: 0; }
+  .hold[aria-pressed="true"] { background: #8e1c18; border-color: #ffb0a4; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #f3e6cf; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div id="frame">
+<div class="stage" id="stage">
+  <div class="plate"></div>
+  <div class="shade"></div>
+  <div class="glow"></div>
+  <header>
+    <h1>Sedlec</h1>
+    <p id="teach">Bone pipes. The manual plays. The chandelier is the strip.</p>
+  </header>
+  <a class="rooms" href="index.html" target="_top">Rooms</a>
+  <div class="stops" id="stops"></div>
+  <p class="heard" id="heard">Silent</p>
+  <div class="organ" id="organ">
+    <div class="pipes" id="pipes"></div>
+    <div class="chest"></div>
+    <div class="manual" id="rank"></div>
+  </div>
+  <footer>
+    <p class="line" id="line"></p>
+    <canvas id="spine"></canvas>
+    <div class="row">
+      <div class="scenes" id="scenes">
+        <button type="button" data-scene="wake">Wake</button>
+        <button type="button" data-scene="dirge">Dirge</button>
+        <button type="button" data-scene="rites">Rites</button>
+        <button type="button" data-scene="wisp">Wisp</button>
+        <button type="button" data-scene="vault">Vault</button>
+      </div>
+      <div class="motions" id="motions">
+        <button type="button" data-effect="still">Still</button>
+        <button type="button" data-effect="drift">Drift</button>
+        <button type="button" data-effect="prism">Prism</button>
+        <button type="button" data-effect="sweep">Sweep</button>
+        <button type="button" data-effect="spark">Spark</button>
+        <button type="button" data-effect="comet">Comet</button>
+        <button type="button" data-effect="pyre">Pyre</button>
+        <button type="button" data-effect="veil">Veil</button>
+      </div>
+      <label class="bright">Light<input id="bright" type="range" min="0" max="100" value="74" aria-label="Brightness"><output id="brightOut">74</output></label>
+      <div class="colors" id="colors">
+        <button type="button" data-palette="marrow" aria-label="Marrow"><i style="background:#f3e6cf"></i></button>
+        <button type="button" data-palette="bruise" aria-label="Bruise"><i style="background:#5c2d6e"></i></button>
+        <button type="button" data-palette="embergut" aria-label="Embergut"><i style="background:#e4572e"></i></button>
+        <button type="button" data-palette="moss" aria-label="Moss"><i style="background:#7dcea0"></i></button>
+        <button type="button" data-palette="moonmilk" aria-label="Moonmilk"><i style="background:#d5e4f5"></i></button>
+        <button type="button" data-palette="ichor" aria-label="Ichor"><i style="background:#e0b15a"></i></button>
+      </div>
+      <button class="hold" id="hold" type="button">Hold</button>
+      <button class="power" id="power" type="button">Awake</button>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="lights.js"></script>
+<script>
+const L = window.BoneLights;
+const state = { power: true, held: false, effect: "drift", palette: "marrow", brightness: 74, bpm: 72, t: 2.2, shift: 0 };
+const stage = document.getElementById("stage");
+const canvas = document.getElementById("spine");
+const rank = document.getElementById("rank");
+const heard = document.getElementById("heard");
+const organ = document.getElementById("organ");
+
+const START = 48, COUNT = 25;
+const NOTE = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const WHITE_LETTERS = ["a","s","d","f","g","h","j","k","l",";","'","z","x","c","v"];
+const BLACK_LETTERS = ["w","e","t","y","u","o","p","2","3","5"];
+// ratio is against the 8-foot unison. Bourdon sounds an octave down.
+const STOPS = [
+  { id: "bourdon", name: "Bourdon 16", on: true },
+  { id: "principal", name: "Principal 8", on: true },
+  { id: "octave", name: "Octave 4", on: true },
+  { id: "mixture", name: "Mixture", on: false }
+];
+const RANKS = [
+  { stop: "bourdon", ratio: 0.5, level: 0.5, partials: [[1, 1], [2, 0.32], [3, 0.08]], chorus: -6 },
+  { stop: "principal", ratio: 1, level: 0.36, partials: [[1, 1], [2, 0.6], [3, 0.36], [4, 0.22], [5, 0.13], [6, 0.07], [8, 0.035]], chorus: 7 },
+  { stop: "octave", ratio: 2, level: 0.22, partials: [[1, 1], [2, 0.46], [3, 0.2], [4, 0.09]], chorus: 5 },
+  { stop: "mixture", ratio: 4, level: 0.11, partials: [[1, 1]], chorus: 0 },
+  { stop: "mixture", ratio: 6, level: 0.07, partials: [[1, 0.85]], chorus: 0 }
+];
+const PIPE_H = [168, 214, 268, 214, 168, 132, 176, 220, 268, 312, 352, 312, 268, 220, 176, 132, 168, 214, 268, 214, 168];
+document.getElementById("pipes").innerHTML = PIPE_H.map((h, i) => {
+  const tower = i < 5 || i >= PIPE_H.length - 5;
+  return `<span class="pipe${tower ? " tower" : ""}" style="height:${h}px"><i></i></span>`;
+}).join("");
+function isBlack(midi) { return [1, 3, 6, 8, 10].includes(midi % 12); }
+function nameOf(midi) { return NOTE[midi % 12] + (Math.floor(midi / 12) - 1); }
+function freq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+
+const whites = [], blacks = [];
+for (let i = 0; i < COUNT; i++) (isBlack(START + i) ? blacks : whites).push(START + i);
+const boneEls = new Map();
+const slot = 100 / whites.length;
+function addKey(midi, kind, left, width, letter) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "key " + kind;
+  b.style.left = left;
+  b.style.width = width;
+  b.dataset.midi = String(midi);
+  b.setAttribute("aria-label", nameOf(midi));
+  b.innerHTML = `<small>${letter}</small>`;
+  rank.appendChild(b);
+  boneEls.set(midi, b);
+}
+whites.forEach((midi, i) => {
+  addKey(midi, "nat", (i * slot) + "%", slot + "%", WHITE_LETTERS[i] || "");
+});
+blacks.forEach((midi, i) => {
+  const wi = whites.findIndex(w => w > midi);
+  const bw = slot * 0.58;
+  addKey(midi, "acc", (wi * slot - bw / 2) + "%", bw + "%", BLACK_LETTERS[i] || "");
+});
+const letterToMidi = new Map();
+whites.forEach((midi, i) => { if (WHITE_LETTERS[i]) letterToMidi.set(WHITE_LETTERS[i], midi); });
+blacks.forEach((midi, i) => { if (BLACK_LETTERS[i]) letterToMidi.set(BLACK_LETTERS[i], midi); });
+document.getElementById("stops").innerHTML = STOPS.map(s =>
+  `<button type="button" class="stop" data-stop="${s.id}" aria-pressed="${s.on}"><span class="draw"><i></i></span><b>${s.name}</b></button>`
+).join("");
+
+let audio, master;
+const voices = new Map();
+let noiseBuf;
+function stopOn(id) {
+  const stop = STOPS.find(s => s.id === id);
+  return !!(stop && stop.on);
+}
+function ensure() {
+  if (audio) return;
+  audio = new AudioContext();
+  master = audio.createGain();
+  master.gain.value = 0.22;
+  const comp = audio.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 3.2;
+  comp.attack.value = 0.012; comp.release.value = 0.28;
+  const wet = audio.createGain();
+  wet.gain.value = 0.38;
+  function tap(time, feedbackGain, cut) {
+    const delay = audio.createDelay();
+    delay.delayTime.value = time;
+    const feedback = audio.createGain();
+    feedback.gain.value = feedbackGain;
+    const damp = audio.createBiquadFilter();
+    damp.type = "lowpass";
+    damp.frequency.value = cut;
+    master.connect(delay);
+    delay.connect(damp);
+    damp.connect(feedback);
+    feedback.connect(delay);
+    damp.connect(wet);
+  }
+  tap(0.037, 0.34, 3400);
+  tap(0.053, 0.3, 2600);
+  tap(0.097, 0.22, 1800);
+  master.connect(comp);
+  wet.connect(comp);
+  comp.connect(audio.destination);
+  const n = Math.floor(audio.sampleRate * 0.07);
+  noiseBuf = audio.createBuffer(1, n, audio.sampleRate);
+  const data = noiseBuf.getChannelData(0);
+  for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+}
+function applyStops() {
+  if (!audio) return;
+  const now = audio.currentTime;
+  const whisper = STOPS.every(s => !s.on);
+  voices.forEach(v => v.partials.forEach(({ amp, base, stop }) => {
+    const open = whisper ? (stop === "principal" ? 0.35 : 0) : (stopOn(stop) ? 1 : 0);
+    amp.gain.setTargetAtTime(base * open, now, 0.04);
+  }));
+}
+function followOrgan() {
+  if (!voices.size) {
+    state.shift = 0;
+    stage.style.setProperty("--glow", L.PALETTES[state.palette][2]);
+    heard.textContent = "Silent";
+    return;
+  }
+  const midi = Math.min(...voices.keys());
+  state.shift = (midi - START) / (COUNT - 1);
+  const hue = 18 + ((midi - START) / COUNT) * 36;
+  stage.style.setProperty("--glow", `hsl(${hue} 80% 62%)`);
+  const notes = [...voices.keys()].sort((a, b) => a - b).map(nameOf);
+  const stops = STOPS.filter(s => s.on).map(s => s.name).join(", ") || "a whisper";
+  heard.textContent = notes.join(" ") + " — " + stops;
+}
+function startNote(midi) {
+  if (voices.has(midi)) return;
+  ensure();
+  const now = audio.currentTime;
+  const group = audio.createGain();
+  const speak = midi < 56 ? 0.09 : 0.04;
+  group.gain.setValueAtTime(0, now);
+  group.gain.linearRampToValueAtTime(1, now + speak);
+  group.connect(master);
+  const oscs = [];
+  const partials = [];
+  const whisper = STOPS.every(s => !s.on);
+  const fundamental = freq(midi);
+  RANKS.forEach(rank => {
+    const open = whisper ? (rank.stop === "principal" ? 0.35 : 0) : (stopOn(rank.stop) ? 1 : 0);
+    rank.partials.forEach(([harmonic, weight], index) => {
+      const osc = audio.createOscillator();
+      const amp = audio.createGain();
+      osc.type = "sine";
+      osc.frequency.value = fundamental * rank.ratio * harmonic;
+      if (index === 0 && rank.chorus) osc.detune.value = rank.chorus;
+      const base = rank.level * weight;
+      amp.gain.value = base * open;
+      osc.connect(amp); amp.connect(group); osc.start();
+      oscs.push(osc);
+      partials.push({ amp, base, stop: rank.stop });
+      if (index === 0 && rank.chorus) {
+        const twin = audio.createOscillator();
+        const tamp = audio.createGain();
+        twin.type = "sine";
+        twin.frequency.value = fundamental * rank.ratio;
+        twin.detune.value = -rank.chorus * 0.6;
+        const twinBase = base * 0.72;
+        tamp.gain.value = twinBase * open;
+        twin.connect(tamp); tamp.connect(group); twin.start();
+        oscs.push(twin);
+        partials.push({ amp: tamp, base: twinBase, stop: rank.stop });
+      }
+    });
+  });
+  const chiff = audio.createOscillator();
+  const chiffGain = audio.createGain();
+  chiff.type = "triangle";
+  chiff.frequency.value = fundamental * 2.02;
+  chiffGain.gain.setValueAtTime(0.16, now);
+  chiffGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+  chiff.connect(chiffGain); chiffGain.connect(group);
+  chiff.start();
+  chiff.stop(now + 0.09);
+  const wind = audio.createBufferSource();
+  wind.buffer = noiseBuf;
+  const band = audio.createBiquadFilter();
+  band.type = "bandpass";
+  band.frequency.value = Math.min(2800, fundamental * 3);
+  band.Q.value = 1.4;
+  const windGain = audio.createGain();
+  windGain.gain.value = 0.14;
+  wind.connect(band); band.connect(windGain); windGain.connect(group);
+  wind.start();
+  voices.set(midi, { group, oscs, partials });
+  const el = boneEls.get(midi);
+  el.setAttribute("aria-pressed", "true");
+  el.style.setProperty("--glow", `hsl(${24 + ((midi - START) / COUNT) * 28} 80% 62%)`);
+  organ.classList.add("speaking");
+  followOrgan();
+}
+function stopNote(midi) {
+  const v = voices.get(midi);
+  if (!v || !audio) return;
+  const now = audio.currentTime;
+  v.group.gain.cancelScheduledValues(now);
+  v.group.gain.setValueAtTime(Math.max(0.0001, v.group.gain.value), now);
+  v.group.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+  v.oscs.forEach(o => o.stop(now + 0.95));
+  voices.delete(midi);
+  boneEls.get(midi).setAttribute("aria-pressed", "false");
+  if (!voices.size) organ.classList.remove("speaking");
+  followOrgan();
+}
+
+function paint() {
+  document.querySelectorAll("[data-effect]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.effect === state.effect)));
+  document.querySelectorAll("[data-palette]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.palette === state.palette)));
+  document.querySelectorAll("[data-scene]").forEach(b => {
+    const s = L.SCENES[b.dataset.scene];
+    b.setAttribute("aria-pressed", String(s.effect === state.effect && s.palette === state.palette && s.bpm === state.bpm));
+  });
+  document.getElementById("power").textContent = state.power ? "Awake" : "Dark";
+  document.getElementById("power").setAttribute("aria-pressed", String(state.power));
+  document.getElementById("hold").textContent = state.held ? "Held" : "Hold";
+  document.getElementById("hold").setAttribute("aria-pressed", String(state.held));
+  document.getElementById("bright").value = state.brightness;
+  document.getElementById("brightOut").textContent = state.brightness;
+  stage.classList.toggle("is-off", !state.power);
+  stage.classList.toggle("is-held", state.held);
+  stage.style.setProperty("--b", state.brightness);
+  const teach = document.getElementById("teach");
+  if (!state.power) teach.textContent = "Dark. Tap Awake. The organ still plays.";
+  else if (state.held) teach.textContent = "Held. The chandelier stays on this picture.";
+  else teach.textContent = "Bone pipes. The manual plays. The chandelier is the strip.";
+  document.getElementById("line").textContent = state.power
+    ? L.LINES[state.effect] + "  " + L.NAMES[state.palette] + " · " + state.bpm + " bpm"
+    : "The strip is dark.";
+  followOrgan();
+}
+stage.addEventListener("click", e => {
+  const scene = e.target.closest("[data-scene]");
+  const effect = e.target.closest("[data-effect]");
+  const palette = e.target.closest("[data-palette]");
+  if (scene) Object.assign(state, L.SCENES[scene.dataset.scene]);
+  else if (effect) state.effect = effect.dataset.effect;
+  else if (palette) state.palette = palette.dataset.palette;
+  else return;
+  paint();
+});
+document.getElementById("bright").addEventListener("input", e => { state.brightness = Number(e.target.value); paint(); });
+document.getElementById("hold").addEventListener("click", () => { state.held = !state.held; paint(); });
+document.getElementById("power").addEventListener("click", () => { state.power = !state.power; paint(); });
+
+rank.addEventListener("pointerdown", (e) => {
+  const bone = e.target.closest(".key");
+  if (!bone) return;
+  e.preventDefault();
+  rank.setPointerCapture(e.pointerId);
+  rank.dataset.drag = "1";
+  const midi = Number(bone.dataset.midi);
+  startNote(midi);
+  rank.dataset.last = String(midi);
+});
+rank.addEventListener("pointermove", (e) => {
+  if (rank.dataset.drag !== "1") return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const bone = el && el.closest ? el.closest(".key") : null;
+  if (!bone) return;
+  const midi = Number(bone.dataset.midi);
+  const last = Number(rank.dataset.last);
+  if (midi === last) return;
+  stopNote(last);
+  startNote(midi);
+  rank.dataset.last = String(midi);
+});
+function endDrag() {
+  if (rank.dataset.drag !== "1") return;
+  rank.dataset.drag = "0";
+  stopNote(Number(rank.dataset.last));
+}
+rank.addEventListener("pointerup", endDrag);
+rank.addEventListener("pointercancel", endDrag);
+document.getElementById("stops").addEventListener("click", (e) => {
+  const btn = e.target.closest(".stop");
+  if (!btn) return;
+  const stop = STOPS.find(s => s.id === btn.dataset.stop);
+  stop.on = !stop.on;
+  btn.setAttribute("aria-pressed", String(stop.on));
+  applyStops();
+  followOrgan();
+});
+const heldKeys = new Set();
+addEventListener("keydown", (e) => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest && e.target.closest("a, input")) return;
+  const midi = letterToMidi.get(e.key.toLowerCase());
+  if (midi == null) return;
+  e.preventDefault();
+  if (heldKeys.has(e.key)) return;
+  heldKeys.add(e.key);
+  startNote(midi);
+});
+addEventListener("keyup", (e) => {
+  const midi = letterToMidi.get(e.key.toLowerCase());
+  if (midi == null) return;
+  heldKeys.delete(e.key);
+  stopNote(midi);
+});
+
+let dpr = 1, cw = 600, ch = 26;
+function measure() {
+  cw = canvas.clientWidth; ch = canvas.clientHeight;
+  if (cw < 2) return false;
+  dpr = Math.min(2, devicePixelRatio || 1);
+  canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+  return true;
+}
+function draw() {
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  const n = 48;
+  for (let i = 0; i < n; i++) {
+    const rgb = L.colorAt(state, i, n);
+    const x = 4 + i * ((cw - 8) / n);
+    const w = (cw - 8) / n - 3;
+    ctx.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    ctx.beginPath(); ctx.roundRect(x, 4, Math.max(2, w), ch - 8, 3); ctx.fill();
+  }
+}
+let last = 0;
+function loop(now) {
+  if (!measure.ok) measure.ok = measure();
+  if (!state.held) state.t += Math.min(0.05, ((now - last) || 16) / 1000);
+  last = now;
+  if (measure.ok) draw();
+  requestAnimationFrame(loop);
+}
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 720);
+  if (!(s > 0)) return;
+  document.documentElement.style.setProperty("--s", String(s));
+}
+addEventListener("resize", () => { measure.ok = false; fit(); });
+if (location.search.includes("debug")) document.body.classList.add("debug");
+paint(); fit(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

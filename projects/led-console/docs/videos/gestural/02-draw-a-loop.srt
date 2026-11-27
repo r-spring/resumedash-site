@@ -1,0 +1,62 @@
+1
+00:00:02,800 --> 00:00:07,333
+Draw on a ribbon and your stroke repeats on the strip as a loop.
+
+2
+00:00:07,333 --> 00:00:11,067
+All four rows are EMPTY here; the strip is dark.
+
+3
+00:00:11,067 --> 00:00:13,400
+STEP 1
+Tap Track 1 once.
+
+4
+00:00:13,400 --> 00:00:17,433
+A tap only selects the row: Track 1 stays EMPTY.
+
+5
+00:00:17,433 --> 00:00:22,000
+While you draw, left to right is along the strip; higher draws wider.
+
+6
+00:00:22,000 --> 00:00:26,533
+STEP 2
+Drag left to right, high on Track 1.
+
+7
+00:00:26,533 --> 00:00:31,967
+Lift, and Track 1 reads PLAYING: a wide violet light, every 4 seconds.
+
+8
+00:00:31,967 --> 00:00:39,533
+After the lift the ribbon is a graph: time across, strip position up.
+
+9
+00:00:39,533 --> 00:00:42,000
+The light runs right with your stroke...
+
+10
+00:00:42,000 --> 00:00:44,867
+...then returns to where it began, and repeats.
+
+11
+00:00:44,867 --> 00:00:49,100
+Each row is its own loop. Track 2 adds a second light.
+
+12
+00:00:49,100 --> 00:00:53,333
+STEP 3
+Drag right to left, low on Track 2.
+
+13
+00:00:53,333 --> 00:00:59,067
+A thin cyan light runs the other way. Track 1 plays on.
+
+14
+00:00:59,067 --> 00:01:04,000
+Recap: drag to record, lift to loop; high draws wide, low draws thin.
+
+15
+00:01:04,000 --> 00:01:08,367
+Next: video 3, adding with DUB and replacing with REC.

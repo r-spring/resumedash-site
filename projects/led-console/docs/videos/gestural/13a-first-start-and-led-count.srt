@@ -1,0 +1,191 @@
+1
+00:00:02,800 --> 00:00:06,100
+SETUP tells Gestural your strip's length, supply and wiring.
+
+2
+00:00:06,100 --> 00:00:10,867
+At first start SETUP is open, and the strip stays dark until you save.
+
+3
+00:00:10,867 --> 00:00:14,667
+LED STRIP COUNT is how many LEDs your strip has.
+
+4
+00:00:14,667 --> 00:00:16,967
+STEP 1
+Tap KEYPAD.
+
+5
+00:00:16,967 --> 00:00:20,133
+The keypad opens on the current count, 300.
+
+6
+00:00:20,133 --> 00:00:23,567
+Digits are added to the end, so clear it first.
+
+7
+00:00:23,567 --> 00:00:25,667
+STEP 2
+Tap CLR.
+
+8
+00:00:25,667 --> 00:00:29,133
+STEP 3
+Type 1, 8, 0.
+
+9
+00:00:29,133 --> 00:00:31,133
+The display reads 180.
+
+10
+00:00:31,133 --> 00:00:33,167
+STEP 4
+Tap MAX.
+
+11
+00:00:33,167 --> 00:00:36,900
+MAX is the largest count the console takes: 2709.
+
+12
+00:00:36,900 --> 00:00:39,000
+STEP 5
+Tap BKSP.
+
+13
+00:00:39,000 --> 00:00:42,167
+BKSP takes off the last digit: 270.
+
+14
+00:00:42,167 --> 00:00:44,200
+STEP 6
+Tap MIN.
+
+15
+00:00:44,200 --> 00:00:46,767
+MIN is the smallest: 1.
+
+16
+00:00:46,767 --> 00:00:48,900
+STEP 7
+Tap CANCEL.
+
+17
+00:00:48,900 --> 00:00:51,800
+CANCEL closes the keypad and keeps 300.
+
+18
+00:00:51,800 --> 00:00:53,900
+STEP 8
+Tap KEYPAD.
+
+19
+00:00:53,900 --> 00:00:55,900
+STEP 9
+Tap CLR.
+
+20
+00:00:55,900 --> 00:00:59,367
+STEP 10
+Type 1, 8, 0.
+
+21
+00:00:59,367 --> 00:01:01,600
+STEP 11
+Tap OK.
+
+22
+00:01:01,600 --> 00:01:03,933
+The panel reads 180 PIXELS.
+
+23
+00:01:03,933 --> 00:01:06,000
+STEP 12
+Tap +50.
+
+24
+00:01:06,000 --> 00:01:11,767
++50: 230. The -50, -10 and +10 buttons step the same way.
+
+25
+00:01:11,767 --> 00:01:13,833
+STEP 13
+Tap -50.
+
+26
+00:01:13,833 --> 00:01:16,433
+STEP 14
+Tap SAVE & APPLY.
+
+27
+00:01:16,433 --> 00:01:22,000
+The strip lights: the first 180 LEDs. The last 120 stay dark.
+
+28
+00:01:22,000 --> 00:01:27,433
+The toast said HARDWARE SETTINGS APPLIED. The clock ran on: it did not restart.
+
+29
+00:01:27,433 --> 00:01:32,067
+When this label turns amber, the console is dimming the strip to protect it.
+
+30
+00:01:32,067 --> 00:01:34,400
+STEP 15
+Tap SETUP.
+
+31
+00:01:34,400 --> 00:01:36,500
+STEP 16
+Tap 600.
+
+32
+00:01:36,500 --> 00:01:39,033
+STEP 17
+Tap SAVE & APPLY.
+
+33
+00:01:39,033 --> 00:01:42,367
+The screen's preview spreads the show over 600 LEDs.
+
+34
+00:01:42,367 --> 00:01:47,667
+Its left half is LEDs 1-300: what the real strip shows.
+
+35
+00:01:47,667 --> 00:01:53,733
+Its right half, LEDs 301-600, is past the end: no strip shows it.
+
+36
+00:01:53,733 --> 00:01:58,633
+Set the real count, or part of each loop plays where there are no LEDs.
+
+37
+00:01:58,633 --> 00:02:00,967
+STEP 18
+Tap SETUP.
+
+38
+00:02:00,967 --> 00:02:03,100
+STEP 19
+Tap 300.
+
+39
+00:02:03,100 --> 00:02:08,433
+Presets 60, 144, 300 and 600 set common lengths in one tap.
+
+40
+00:02:08,433 --> 00:02:10,967
+STEP 20
+Tap SAVE & APPLY.
+
+41
+00:02:10,967 --> 00:02:14,700
+All 300 LEDs are in use again, end to end.
+
+42
+00:02:14,700 --> 00:02:20,333
+Recap: set LED STRIP COUNT to your strip's real length, then SAVE & APPLY.
+
+43
+00:02:20,333 --> 00:02:24,733
+Next: video 13b, SUPPLY, COLOR ORDER and closing SETUP.

@@ -1,0 +1,16 @@
+0:00 1  Four views of one set of loops
+1:11 2  Drawing a loop on a ribbon
+2:19 3  Overdubbing with DUB and replacing with REC
+3:29 4  Hiding and isolating loops with MUTE and SOLO
+4:36 5  Tempo, TAP and QUANTIZE
+6:26 6  Loop length BARS, transport and clearing
+8:07 7  Reshaping Track 1 in Spline Sculptor
+10:00 8  Speed, reverse, phase and trails in Sculptor
+11:37 9  Channel faders, gain and the A/B crossfader
+13:32 10  Blend modes, punch pads and BLACKOUT
+15:16 11a  Cockpit MASTER, RECORD and FREEZE
+16:57 11b  Cockpit tracks, faders and knobs
+18:54 11c  Cockpit transport, TAP, REVERSE and QUANT
+20:50 12  Factory presets, SAVE and LOAD
+22:30 13a  First start and LED COUNT
+24:55 13b  SUPPLY, COLOR ORDER and closing SETUP

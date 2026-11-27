@@ -1,0 +1,127 @@
+1
+00:00:02,800 --> 00:00:06,133
+A block's length is how long its light stays on.
+
+2
+00:00:06,133 --> 00:00:10,033
+Four blocks on the Left lane: red, green, blue, yellow.
+
+3
+00:00:10,033 --> 00:00:13,467
+The grey line marks the handle, the block's right end.
+
+4
+00:00:13,467 --> 00:00:18,100
+STEP 1
+Drag red's handle left to 8 s.
+
+5
+00:00:18,100 --> 00:00:22,000
+Red now ends at 8 s; its start stays put.
+
+6
+00:00:22,000 --> 00:00:24,033
+STEP 2
+Tap PLAY.
+
+7
+00:00:24,033 --> 00:00:26,567
+Red goes out at 8 s...
+
+8
+00:00:26,567 --> 00:00:34,367
+...and the lane stays dark until green.
+
+9
+00:00:34,367 --> 00:00:36,600
+STEP 3
+Tap STOP.
+
+10
+00:00:36,600 --> 00:00:40,900
+STEP 4
+Drag the handle far left.
+
+11
+00:00:40,900 --> 00:00:44,933
+It stops at 1 second, the shortest a block can be.
+
+12
+00:00:44,933 --> 00:00:50,033
+STEP 5
+Drag the handle far right, over green.
+
+13
+00:00:50,033 --> 00:00:53,033
+It stops where green starts: blocks never overlap.
+
+14
+00:00:53,033 --> 00:00:55,433
+STEP 6
+Tap the ruler at 14 s.
+
+15
+00:00:55,433 --> 00:00:57,467
+STEP 7
+Tap PLAY.
+
+16
+00:00:57,467 --> 00:01:01,400
+Red now lasts to 16 s and hands straight to green.
+
+17
+00:01:01,400 --> 00:01:03,633
+STEP 8
+Tap STOP.
+
+18
+00:01:03,633 --> 00:01:06,400
+A short block's handle is its right half.
+
+19
+00:01:06,400 --> 00:01:08,767
+STEP 9
+Tap the yellow block.
+
+20
+00:01:08,767 --> 00:01:12,667
+The editor squeezes the timeline: now too narrow for a handle.
+
+21
+00:01:12,667 --> 00:01:17,067
+STEP 10
+Drag the yellow block left.
+
+22
+00:01:17,067 --> 00:01:20,233
+Pressed anywhere, it moves. Still 1 second long.
+
+23
+00:01:20,233 --> 00:01:22,567
+STEP 11
+Tap DONE.
+
+24
+00:01:22,567 --> 00:01:24,967
+Wider again: the handle is back.
+
+25
+00:01:24,967 --> 00:01:29,467
+STEP 12
+Drag yellow's handle far right.
+
+26
+00:01:29,467 --> 00:01:33,933
+It stops at 40 s: no block runs past the show's end.
+
+27
+00:01:33,933 --> 00:01:37,867
+Use the handle to make a look last longer or end sooner.
+
+28
+00:01:37,867 --> 00:01:42,600
+Recap: drag the right end; 1 s up to the next block.
+
+29
+00:01:42,600 --> 00:01:46,733
+Next: video 5d, the ALL lane and the block limit.

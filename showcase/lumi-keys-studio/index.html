@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumi Keys Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --ink: #07080b;
+    --ground: #0c0e13;
+    --panel: #14171e;
+    --rail: #1b1f27;
+    --line: #2a2f3a;
+    --text: #ece9e2;
+    --dim: #98a0ae;
+    --amber: #ffb020;
+    --green: #57e39b;
+    --pink: #ff5d8f;
+    --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    --body: Archivo, "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  }
+  html { background: var(--ink); }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #171c26 0%, rgba(23,28,38,0) 70%),
+      var(--ink);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-inline: 16px;
+    padding-block: 26px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  h1 em { font-style: normal; color: var(--amber); }
+  .tagline {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--dim);
+    font-size: 16px;
+  }
+  .eyebrow {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .mono { font-family: var(--mono); font-size: 16px; color: var(--dim); }
+
+  .chip {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: #3d4451; }
+  .chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .chip.on {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #14100a;
+  }
+  #speaker-btn.on { background: #ff7a3d; border-color: #ff7a3d; }
+
+  /* the instrument */
+  .bezel {
+    width: clamp(320px, calc((100svh - 360px) * 1.5), 1000px);
+    margin: 0 auto;
+    background: linear-gradient(180deg, #23262d 0%, #15171c 60%, #101216 100%);
+    border: 1px solid #333843;
+    border-radius: 14px;
+    padding: 14px 14px 10px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  #screen-wrap {
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 176, 32, 0.05);
+  }
+  #screen {
+    display: block;
+    width: 100%;
+    touch-action: none;
+    user-select: none;
+    cursor: pointer;
+  }
+  .bezel-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    color: #6b7482;
+  }
+
+  /* the light strip */
+  .strip-rail {
+    background: var(--rail);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px 10px;
+  }
+  .rail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  #strip {
+    display: block;
+    width: 100%;
+    height: 66px;
+    border-radius: 6px;
+    background: #07080b;
+  }
+  .ruler {
+    display: grid;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--dim);
+  }
+  .ruler span { text-align: center; }
+
+  /* the mapping legend */
+  .legend {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .legend-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .legend-head h2 {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 2px 0 0;
+    color: var(--amber);
+  }
+  .fmt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .blurb { margin: 12px 0 16px; color: var(--text); max-width: 72ch; }
+  .dims {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px 20px;
+  }
+  .dim {
+    display: grid;
+    grid-template-columns: minmax(0, 11ch) 18px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #10131a;
+    border-left: 2px solid var(--amber);
+    border-radius: 4px;
+  }
+  .dim-sound {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .dim-arrow { color: #5c6473; }
+  .dim-arrow::after { content: "\2192"; }
+  .dim-light { color: var(--text); }
+
+  /* help */
+  .help {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .help section { min-width: 0; }
+  .help h3 {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .help p { margin: 0; color: var(--dim); }
+  kbd {
+    font-family: var(--mono);
+    font-size: 15px;
+    background: #191d25;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    color: #6b7482;
+    font-size: 16px;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 30px; }
+    .bezel { width: 100%; padding: 8px 8px 6px; }
+  }
+</style>
+<style>
+  .rd-back{position:fixed;left:12px;bottom:12px;z-index:50;font:600 13px/1 var(--body);letter-spacing:.02em;color:var(--text);background:#14171ee6;border:1px solid var(--line);padding:9px 13px;border-radius:999px;text-decoration:none}
+  body{padding-bottom:52px}
+  .rd-back:hover{border-color:#3d4451}.rd-back:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  @media (max-width: 640px) { .bezel { box-sizing: border-box; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div>
+      <h1>Lumi <em>Keys</em> Studio</h1>
+      <p class="tagline">Lumi Keys turned sideways: eight instrument panels, a looper that stores notes rather than
+        audio, and a strip of light divided into four octaves. A prototype to play with before any of it goes on
+        the device.</p>
+    </div>
+    <button type="button" id="speaker-btn" class="chip">40 mm speaker preview: off</button>
+  </header>
+
+  <div class="bezel">
+    <div id="screen-wrap"><canvas id="screen" width="960" height="640"></canvas></div>
+    <div class="bezel-foot">
+      <span class="brand">LUMI KEYS</span>
+      <span class="mono">480 x 320 landscape</span>
+    </div>
+  </div>
+
+  <div class="strip-rail">
+    <div class="rail-head">
+      <span class="eyebrow">Light strip</span>
+      <span id="draw-readout" class="mono">400 pixels, 4 sections</span>
+    </div>
+    <canvas id="strip"></canvas>
+    <div id="ruler" class="ruler"></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-head">
+      <div>
+        <span class="eyebrow">Light format</span>
+        <h2 id="fmt-name">SCORE</h2>
+      </div>
+      <div id="fmt-row" class="fmt-row"></div>
+    </div>
+    <p id="fmt-blurb" class="blurb"></p>
+    <div id="dims" class="dims"></div>
+  </div>
+
+  <div class="help">
+    <section>
+      <h3>Playing</h3>
+      <p>Swipe the screen or use the arrows in the header to change panel. On a computer: <kbd>A</kbd> to <kbd>;</kbd>
+        play the keyboard, <kbd>Z</kbd> and <kbd>X</kbd> shift octave, <kbd>1</kbd> to <kbd>8</kbd> hit drums,
+        <kbd>space</kbd> starts and stops, <kbd>R</kbd> arms recording. Hold shift for an accent.</p>
+    </section>
+    <section>
+      <h3>Looping</h3>
+      <p>Press REC and play: the take lands in the loop of whichever instrument panel you are on, quantized to
+        sixteenths. The MIXER panel has a fader, mute, solo, delay and reverb per track, plus CLEAR and UNDO.
+        The RHYTHM panel records finger drumming straight into the step grid.</p>
+    </section>
+    <section>
+      <h3>On the device</h3>
+      <p>Every panel is drawn at the instrument's real screen size. The looper stores note events, which is what its
+        microcontroller can afford. The speaker preview filters the mix the way the 40 mm driver does, so you can
+        hear what the bass would lose.</p>
+    </section>
+  </div>
+
+  <p class="foot">Panels are modelled after classic hardware: a rhythm composer, an acid bass line, a poly synth with
+    chorus, a mono lead with wheels, an FM keyboard, and a pad sampler that can resample the mix.</p>
+</div>
+
+<script src="js/ui.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/leds.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/dom.js"></script>
+<script src="js/app.js"></script>
+<a class="rd-back" href="../../index.html">&larr; Back to projects</a>
+</body>
+</html>

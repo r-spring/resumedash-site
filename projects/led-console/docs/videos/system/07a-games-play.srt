@@ -1,0 +1,94 @@
+1
+00:00:02,800 --> 00:00:07,133
+GAMES starts a retro game; the kiosk hands the screen to it.
+
+2
+00:00:07,133 --> 00:00:09,400
+STEP 1
+Tap GAMES.
+
+3
+00:00:09,400 --> 00:00:12,833
+One row per system, with how many games it has.
+
+4
+00:00:12,833 --> 00:00:15,600
+The games here are samples with invented names.
+
+5
+00:00:15,600 --> 00:00:17,833
+STEP 2
+Tap NINTENDO.
+
+6
+00:00:17,833 --> 00:00:20,500
+Its games, ten to a column, numbered.
+
+7
+00:00:20,500 --> 00:00:24,200
+A file called order.txt can put favourites in a band first.
+
+8
+00:00:24,200 --> 00:00:28,400
+In it, a line ## BEST FOR TWO names the band.
+
+9
+00:00:28,400 --> 00:00:30,967
+Every other game follows, A to Z.
+
+10
+00:00:30,967 --> 00:00:35,000
+STEP 3
+Drag the list up.
+
+11
+00:00:35,000 --> 00:00:39,167
+More games below; the bar at the right shows where you are.
+
+12
+00:00:39,167 --> 00:00:41,333
+STEP 4
+Tap YETI SKI.
+
+13
+00:00:41,333 --> 00:00:44,667
+The menu closes and hands the game to the launcher.
+
+14
+00:00:44,667 --> 00:00:49,300
+This panel is the video's: the game is not run on this PC.
+
+15
+00:00:49,300 --> 00:00:53,800
+On the kiosk, RetroArch plays it. Quit it, and the menu comes back.
+
+16
+00:00:53,800 --> 00:00:56,933
+The same list, scrolled to where you left it.
+
+17
+00:00:56,933 --> 00:00:58,967
+STEP 5
+Tap BACK TO SYSTEMS.
+
+18
+00:00:58,967 --> 00:01:01,000
+STEP 6
+Tap BACK TO MENU.
+
+19
+00:01:01,000 --> 00:01:03,267
+STEP 7
+Tap GAMES.
+
+20
+00:01:03,267 --> 00:01:07,167
+It opens on the systems: the list was kept only once.
+
+21
+00:01:07,167 --> 00:01:10,867
+Recap: system, then game. Quitting the game comes back here.
+
+22
+00:01:10,867 --> 00:01:14,267
+Next: video 7b, empty folders and getting out.

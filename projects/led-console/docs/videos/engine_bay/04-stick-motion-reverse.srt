@@ -1,0 +1,125 @@
+1
+00:00:02,800 --> 00:00:07,033
+Push the stick up or down to set how fast the light runs.
+
+2
+00:00:07,033 --> 00:00:12,267
+The bright patch runs this way, once every 4 seconds.
+
+3
+00:00:12,267 --> 00:00:16,733
+Amber label: the console is dimming the strip to protect the power supply.
+
+4
+00:00:16,733 --> 00:00:19,867
+STEP 1
+Push the stick up and hold.
+
+5
+00:00:19,867 --> 00:00:24,667
+Faster the longer you hold. Top speed: 4.
+
+6
+00:00:24,667 --> 00:00:28,833
+STEP 2
+Pull it down and hold.
+
+7
+00:00:28,833 --> 00:00:33,900
+Slowest: 0.10. The patch creeps; it never stops.
+
+8
+00:00:33,900 --> 00:00:35,900
+STEP 3
+Flick the stick up.
+
+9
+00:00:35,900 --> 00:00:39,300
+One flick: one small step faster.
+
+10
+00:00:39,300 --> 00:00:42,633
+Let go and the stick springs back. The speed stays.
+
+11
+00:00:42,633 --> 00:00:45,933
+STEP 4
+Push the stick up and hold.
+
+12
+00:00:45,933 --> 00:00:48,800
+Hold for big changes, flick for small ones.
+
+13
+00:00:48,800 --> 00:00:52,833
+STEP 5
+Tap the MOTION switch.
+
+14
+00:00:52,833 --> 00:00:56,500
+The strip freezes where it was, glints too.
+
+15
+00:00:56,500 --> 00:01:00,733
+STEP 6
+Push the stick right and hold.
+
+16
+00:01:00,733 --> 00:01:04,267
+The patch slides along the strip. Sideways is position.
+
+17
+00:01:04,267 --> 00:01:06,267
+Position stops at +1.
+
+18
+00:01:06,267 --> 00:01:08,267
+STEP 7
+Flick it left.
+
+19
+00:01:08,267 --> 00:01:10,967
+A flick left: a small step back.
+
+20
+00:01:10,967 --> 00:01:15,200
+Use position to line the patch up with a spot on the shelf.
+
+21
+00:01:15,200 --> 00:01:17,633
+STEP 8
+Slide the MOTION switch up.
+
+22
+00:01:17,633 --> 00:01:20,633
+Running again.
+
+23
+00:01:20,633 --> 00:01:22,833
+STEP 9
+Tap the round REVERSE button.
+
+24
+00:01:22,833 --> 00:01:26,500
+The light runs the other way.
+
+25
+00:01:26,500 --> 00:01:28,767
+STEP 10
+Tap Direction.
+
+26
+00:01:28,767 --> 00:01:31,567
+Forward again.
+
+27
+00:01:31,567 --> 00:01:34,700
+Stick up and down for speed, sideways for position.
+
+28
+00:01:34,700 --> 00:01:39,767
+Hold MOTION for a still picture; REVERSE to match how the strip is mounted.
+
+29
+00:01:39,767 --> 00:01:42,567
+Next: video 5a, the colour sockets.

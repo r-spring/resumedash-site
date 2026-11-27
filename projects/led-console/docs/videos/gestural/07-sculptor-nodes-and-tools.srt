@@ -1,0 +1,115 @@
+1
+00:00:02,800 --> 00:00:05,933
+Reshape a loop you drew, without drawing it again.
+
+2
+00:00:05,933 --> 00:00:11,433
+This loop is slowed to 16 seconds a lap, so each change is easy to follow.
+
+3
+00:00:11,433 --> 00:00:16,967
+Tracks 2 to 4 are muted here, so only Track 1 lights the strip.
+
+4
+00:00:16,967 --> 00:00:21,433
+Across is time in the loop; up is the place on the strip.
+
+5
+00:00:21,433 --> 00:00:25,667
+Each node is a point the violet light visits. The strip follows live.
+
+6
+00:00:25,667 --> 00:00:29,100
+With Select lit, drag a node to move that point.
+
+7
+00:00:29,100 --> 00:00:33,000
+STEP 1
+Drag the top node down.
+
+8
+00:00:33,000 --> 00:00:38,833
+Instead of reaching the right side, the light now stays on the left.
+
+9
+00:00:38,833 --> 00:00:42,467
+STEP 2
+Tap empty canvas and drag up.
+
+10
+00:00:42,467 --> 00:00:49,167
+A new node: once a lap the light now runs out to the right.
+
+11
+00:00:49,167 --> 00:00:51,167
+There it goes.
+
+12
+00:00:51,167 --> 00:00:54,600
+Scale stretches or squeezes the whole curve about the middle.
+
+13
+00:00:54,600 --> 00:00:56,700
+STEP 3
+Tap Scale.
+
+14
+00:00:56,700 --> 00:01:00,167
+STEP 4
+Drag a node down a little.
+
+15
+00:01:00,167 --> 00:01:03,400
+Every node, and every width, squeezes toward the middle.
+
+16
+00:01:03,400 --> 00:01:08,233
+So the light keeps to the middle of the strip.
+
+17
+00:01:08,233 --> 00:01:12,633
+Distort moves a node and its neighbours in time, less the further away.
+
+18
+00:01:12,633 --> 00:01:14,733
+STEP 5
+Tap Distort.
+
+19
+00:01:14,733 --> 00:01:18,567
+STEP 6
+Drag a node up.
+
+20
+00:01:18,567 --> 00:01:26,667
+Its neighbours rise with it; nodes a quarter loop away stay put.
+
+21
+00:01:26,667 --> 00:01:29,067
+There: the light reaches right again.
+
+22
+00:01:29,067 --> 00:01:32,300
+Smooth pulls every node toward its neighbours, ends included.
+
+23
+00:01:32,300 --> 00:01:34,567
+STEP 7
+Tap Smooth.
+
+24
+00:01:34,567 --> 00:01:37,767
+STEP 8
+Tap the canvas twice.
+
+25
+00:01:37,767 --> 00:01:44,733
+Each tap flattens the whole curve: the light no longer reaches the right.
+
+26
+00:01:44,733 --> 00:01:49,067
+Recap: Select moves and adds; Scale, Distort, Smooth reshape many nodes.
+
+27
+00:01:49,067 --> 00:01:53,267
+Next: video 8, speed, reverse, phase and trails in Sculptor.

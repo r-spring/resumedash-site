@@ -1,0 +1,128 @@
+1
+00:00:02,800 --> 00:00:07,533
+RIPPLES: tap to drop a source, and rings of light spread from it.
+
+2
+00:00:07,533 --> 00:00:09,700
+STEP 1
+Tap near the strip.
+
+3
+00:00:09,700 --> 00:00:15,633
+Where rings cross the strip, pulses run outward along it.
+
+4
+00:00:15,633 --> 00:00:18,100
+STEP 2
+Tap LONG.
+
+5
+00:00:18,100 --> 00:00:23,700
+FADE LONG: the rings now reach the whole strip.
+
+6
+00:00:23,700 --> 00:00:26,100
+STEP 3
+Tap SHORT.
+
+7
+00:00:26,100 --> 00:00:30,967
+SHORT: only LEDs near the source pulse.
+
+8
+00:00:30,967 --> 00:00:33,200
+STEP 4
+Tap MED.
+
+9
+00:00:33,200 --> 00:00:35,133
+STEP 5
+Tap ICE.
+
+10
+00:00:35,133 --> 00:00:37,567
+STEP 6
+Tap a second spot.
+
+11
+00:00:37,567 --> 00:00:42,500
+A second source, in ice. Each source keeps its colour.
+
+12
+00:00:42,500 --> 00:00:47,067
+STEP 7
+Drag the ice source to the middle.
+
+13
+00:00:47,067 --> 00:00:51,867
+Moved to the crossing: its rings reach both loops.
+
+14
+00:00:51,867 --> 00:00:54,033
+STEP 8
+Tap the amber source.
+
+15
+00:00:54,033 --> 00:00:56,300
+Tapped again, a source is removed.
+
+16
+00:00:56,300 --> 00:00:59,767
+STEP 9
+Drag across an empty spot.
+
+17
+00:00:59,767 --> 00:01:02,767
+Nothing happens: only a tap adds a source.
+
+18
+00:01:02,767 --> 00:01:05,233
+STEP 10
+Tap L.
+
+19
+00:01:05,233 --> 00:01:07,900
+BRUSH changes nothing in RIPPLES.
+
+20
+00:01:07,900 --> 00:01:10,367
+One source now. A segment keeps six.
+
+21
+00:01:10,367 --> 00:01:17,000
+STEP 11
+Tap six more spots.
+
+22
+00:01:17,000 --> 00:01:21,667
+The seventh replaced the oldest: the source in the middle is gone.
+
+23
+00:01:21,667 --> 00:01:23,800
+STEP 12
+Tap CLEAR SEGMENT 1.
+
+24
+00:01:23,800 --> 00:01:25,800
+The first tap only asks.
+
+25
+00:01:25,800 --> 00:01:27,800
+STEP 13
+Tap it again.
+
+26
+00:01:27,800 --> 00:01:31,300
+Every source is gone: the strip is dark.
+
+27
+00:01:31,300 --> 00:01:34,667
+Use RIPPLES for calm, breathing light around a point.
+
+28
+00:01:34,667 --> 00:01:40,233
+Recap: tap to add a source, tap it to remove it, drag it to move it.
+
+29
+00:01:40,233 --> 00:01:42,467
+Next: video 6a, Frames.

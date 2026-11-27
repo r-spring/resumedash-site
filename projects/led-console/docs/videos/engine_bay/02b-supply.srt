@@ -1,0 +1,102 @@
+1
+00:00:02,800 --> 00:00:06,600
+SUPPLY keeps the strip within what your power supply can give.
+
+2
+00:00:06,600 --> 00:00:12,667
+Amber label: the strip wants more than 94 % of 5.6 A, so it is dimmed.
+
+3
+00:00:12,667 --> 00:00:14,900
+STEP 1
+Tap SETUP.
+
+4
+00:00:14,900 --> 00:00:19,033
+SUPPLY is in milliamps: 5600 mA is 5.6 A.
+
+5
+00:00:19,033 --> 00:00:21,333
+STEP 2
+Tap -1000 three times.
+
+6
+00:00:21,333 --> 00:00:24,133
+STEP 3
+Tap SAVE.
+
+7
+00:00:24,133 --> 00:00:29,233
+A 2.6 A supply: the whole strip dims, end to end.
+
+8
+00:00:29,233 --> 00:00:33,400
+The tubes on screen stay bright: only the real strip is limited.
+
+9
+00:00:33,400 --> 00:00:35,767
+STEP 4
+Tap SETUP.
+
+10
+00:00:35,767 --> 00:00:37,633
+STEP 5
+Tap -1000 twice.
+
+11
+00:00:37,633 --> 00:00:39,500
+STEP 6
+Tap -100 twice.
+
+12
+00:00:39,500 --> 00:00:42,367
+It stops at 500 mA, the minimum.
+
+13
+00:00:42,367 --> 00:00:44,933
+STEP 7
+Tap CANCEL.
+
+14
+00:00:44,933 --> 00:00:48,967
+CANCEL throws the change away: still a 2.6 A supply.
+
+15
+00:00:48,967 --> 00:00:51,067
+STEP 8
+Tap SETUP.
+
+16
+00:00:51,067 --> 00:00:54,667
+STEP 9
+Tap +1000 six times.
+
+17
+00:00:54,667 --> 00:00:56,733
+STEP 10
+Tap +100.
+
+18
+00:00:56,733 --> 00:00:59,167
+Still 8000 mA: the maximum.
+
+19
+00:00:59,167 --> 00:01:01,867
+STEP 11
+Tap SAVE.
+
+20
+00:01:01,867 --> 00:01:06,833
+No limit now: the label turns grey and the strip is brighter.
+
+21
+00:01:06,833 --> 00:01:10,867
+SUPPLY caps the current; the amber label shows when it acts.
+
+22
+00:01:10,867 --> 00:01:14,167
+Set SUPPLY to your supply's label rating, never higher.
+
+23
+00:01:14,167 --> 00:01:17,000
+Next: video 2c, COLOR ORDER.

@@ -1,0 +1,108 @@
+1
+00:00:02,800 --> 00:00:06,833
+Find a drawing among many, and see what loading it brings back.
+
+2
+00:00:06,833 --> 00:00:09,067
+STEP 1
+Tap GROWN-UPS.
+
+3
+00:00:09,067 --> 00:00:11,333
+STEP 2
+Tap BRIGHTNESS.
+
+4
+00:00:11,333 --> 00:00:14,133
+Brightness before the load: 59 %.
+
+5
+00:00:14,133 --> 00:00:16,467
+STEP 3
+Tap BACK.
+
+6
+00:00:16,467 --> 00:00:18,900
+STEP 4
+Tap SAVE / LOAD.
+
+7
+00:00:18,900 --> 00:00:22,333
+Six cards to a page, in A to Z order.
+
+8
+00:00:22,333 --> 00:00:24,600
+STEP 5
+Tap NEXT.
+
+9
+00:00:24,600 --> 00:00:27,267
+Page two: the seventh drawing, OWL.
+
+10
+00:00:27,267 --> 00:00:29,633
+STEP 6
+Tap PREVIOUS.
+
+11
+00:00:29,633 --> 00:00:31,633
+Back to page one.
+
+12
+00:00:31,633 --> 00:00:33,800
+STEP 7
+Tap NEXT.
+
+13
+00:00:33,800 --> 00:00:35,933
+STEP 8
+Tap the OWL card.
+
+14
+00:00:35,933 --> 00:00:38,767
+STEP 9
+Tap LOAD SELECTED.
+
+15
+00:00:38,767 --> 00:00:42,600
+Loaded: OWL. The strip shows its blue and yellow.
+
+16
+00:00:42,600 --> 00:00:44,933
+STEP 10
+Tap BACK.
+
+17
+00:00:44,933 --> 00:00:47,300
+STEP 11
+Tap BRIGHTNESS.
+
+18
+00:00:47,300 --> 00:00:51,433
+100 % after the load: OWL brought back its brightness.
+
+19
+00:00:51,433 --> 00:00:53,767
+STEP 12
+Tap BACK.
+
+20
+00:00:53,767 --> 00:00:55,900
+STEP 13
+Tap DONE.
+
+21
+00:00:55,900 --> 00:00:59,200
+And its shape: the light tube is a circle.
+
+22
+00:00:59,200 --> 00:01:02,733
+A load replaces the drawing, the shape and the brightness.
+
+23
+00:01:02,733 --> 00:01:07,767
+Recap: PREVIOUS and NEXT for more cards; a load brings it all back.
+
+24
+00:01:07,767 --> 00:01:11,767
+Next: video 8, FLIP SCREEN and OTHER CONSOLES.

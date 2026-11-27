@@ -1,0 +1,111 @@
+1
+00:00:02,800 --> 00:00:07,033
+The Mixer balances the four loops and fades between two groups of them.
+
+2
+00:00:07,033 --> 00:00:12,267
+Each channel wears its loop's colour and name: CH 1 is violet Nebula Swell.
+
+3
+00:00:12,267 --> 00:00:16,167
+STEP 1
+Drag the CH 1 fader to the bottom.
+
+4
+00:00:16,167 --> 00:00:20,667
+Violet leaves the strip; cyan, magenta and gold play on.
+
+5
+00:00:20,667 --> 00:00:25,500
+MOTOR SNAP 0dB glides all four faders to the 0 dB mark.
+
+6
+00:00:25,500 --> 00:00:28,633
+STEP 2
+Tap MOTOR SNAP 0dB.
+
+7
+00:00:28,633 --> 00:00:33,767
+Violet is back, and all four loops now play at the same level.
+
+8
+00:00:33,767 --> 00:00:38,533
+GAIN lifts one channel above what its fader gives, up to twice as bright.
+
+9
+00:00:38,533 --> 00:00:42,367
+STEP 3
+Drag CH 1 GAIN up.
+
+10
+00:00:42,367 --> 00:00:47,833
+GAIN at full: the violet light is brighter; the others are unchanged.
+
+11
+00:00:47,833 --> 00:00:54,100
+CH 1 and 2 feed bus A; CH 3 and 4 feed bus B.
+
+12
+00:00:54,100 --> 00:00:58,033
+STEP 4
+Slide the crossfader fully to A.
+
+13
+00:00:58,033 --> 00:01:02,733
+Bus A only: violet and cyan. Magenta and gold are gone.
+
+14
+00:01:02,733 --> 00:01:06,267
+THRU takes a channel past the crossfader: always heard.
+
+15
+00:01:06,267 --> 00:01:08,800
+STEP 5
+Tap THRU on CH 3.
+
+16
+00:01:08,800 --> 00:01:13,133
+Magenta is back, though the crossfader is still at A.
+
+17
+00:01:13,133 --> 00:01:15,267
+STEP 6
+Tap B on CH 3.
+
+18
+00:01:15,267 --> 00:01:18,900
+The curve buttons set how the two buses share the middle.
+
+19
+00:01:18,900 --> 00:01:22,833
+STEP 7
+Slide the crossfader to the middle.
+
+20
+00:01:22,833 --> 00:01:27,700
+CONST PWR: each bus at 70% in the middle, a smooth blend.
+
+21
+00:01:27,700 --> 00:01:29,967
+STEP 8
+Tap FAST CUT.
+
+22
+00:01:29,967 --> 00:01:37,067
+FAST CUT: both at 100% until the fader nears an end: sharp cuts.
+
+23
+00:01:37,067 --> 00:01:41,700
+When this label turns amber, the console is dimming the strip to protect it.
+
+24
+00:01:41,700 --> 00:01:45,967
+Faders, GAIN and the crossfader reach the strip only on this tab.
+
+25
+00:01:45,967 --> 00:01:50,933
+Recap: faders and GAIN set levels; the crossfader picks bus A or B.
+
+26
+00:01:50,933 --> 00:01:54,867
+Next: video 10, blend modes, punch pads and BLACKOUT.

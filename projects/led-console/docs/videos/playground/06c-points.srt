@@ -1,0 +1,144 @@
+1
+00:00:02,800 --> 00:00:06,967
+POINTS bends a path by moving dots, for a strip with corners.
+
+2
+00:00:06,967 --> 00:00:09,200
+STEP 1
+Tap GROWN-UPS.
+
+3
+00:00:09,200 --> 00:00:11,633
+STEP 2
+Tap SHAPE SETUP.
+
+4
+00:00:11,633 --> 00:00:13,900
+STEP 3
+Tap POINTS.
+
+5
+00:00:13,900 --> 00:00:16,067
+White dots appear along the path.
+
+6
+00:00:16,067 --> 00:00:20,200
+STEP 4
+Drag the middle dot up.
+
+7
+00:00:20,200 --> 00:00:22,367
+The path bends through the dot.
+
+8
+00:00:22,367 --> 00:00:24,967
+STEP 5
+Tap empty space, low on the right.
+
+9
+00:00:24,967 --> 00:00:29,100
+A new dot, joined on after END: the path gets longer.
+
+10
+00:00:29,100 --> 00:00:31,633
+STEP 6
+Tap UNDO SHAPE.
+
+11
+00:00:31,633 --> 00:00:33,633
+The new dot is gone.
+
+12
+00:00:33,633 --> 00:00:36,000
+STEP 7
+Tap UNDO SHAPE again.
+
+13
+00:00:36,000 --> 00:00:39,300
+Nothing more: UNDO SHAPE goes back one step.
+
+14
+00:00:39,300 --> 00:00:41,767
+STEP 8
+Tap USE SHAPE.
+
+15
+00:00:41,767 --> 00:00:44,067
+STEP 9
+Tap DONE.
+
+16
+00:00:44,067 --> 00:00:46,833
+The tube has a peak in the middle.
+
+17
+00:00:46,833 --> 00:00:51,167
+STEP 10
+Draw over the peak.
+
+18
+00:00:51,167 --> 00:00:53,733
+The middle of the strip lights.
+
+19
+00:00:53,733 --> 00:00:55,967
+STEP 11
+Tap GROWN-UPS.
+
+20
+00:00:55,967 --> 00:00:58,400
+STEP 12
+Tap SHAPE SETUP.
+
+21
+00:00:58,400 --> 00:01:00,567
+STEP 13
+Tap POINTS.
+
+22
+00:01:00,567 --> 00:01:05,067
+The video skips ahead: 64 dots placed along the path.
+
+23
+00:01:05,067 --> 00:01:07,433
+STEP 14
+Tap empty space, top left.
+
+24
+00:01:07,433 --> 00:01:09,567
+Refused: 64 points maximum.
+
+25
+00:01:09,567 --> 00:01:12,600
+But the nearest dot still jumped to the tap.
+
+26
+00:01:12,600 --> 00:01:14,867
+STEP 15
+Tap UNDO SHAPE.
+
+27
+00:01:14,867 --> 00:01:17,033
+UNDO SHAPE puts it back.
+
+28
+00:01:17,033 --> 00:01:19,467
+STEP 16
+Tap DRAW.
+
+29
+00:01:19,467 --> 00:01:23,500
+DRAW hides the dots: a drag draws a new path again.
+
+30
+00:01:23,500 --> 00:01:26,033
+STEP 17
+Tap CANCEL.
+
+31
+00:01:26,033 --> 00:01:32,333
+Recap: POINTS to move dots, UNDO SHAPE for one step back, USE SHAPE to keep it.
+
+32
+00:01:32,333 --> 00:01:35,133
+Next: video 7a, saving a drawing.

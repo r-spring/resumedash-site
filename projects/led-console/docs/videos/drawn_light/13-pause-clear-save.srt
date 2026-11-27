@@ -1,0 +1,136 @@
+1
+00:00:02,800 --> 00:00:07,400
+PAUSE ALL freezes the whole strip. CLEAR SEGMENT erases one segment's drawing.
+
+2
+00:00:07,400 --> 00:00:09,633
+STEP 1
+Tap PAUSE ALL.
+
+3
+00:00:09,633 --> 00:00:14,867
+Every segment and the colour effect under them freeze. The strip holds still.
+
+4
+00:00:14,867 --> 00:00:18,967
+The readout turns amber with PAUSED. The button reads PLAY ALL.
+
+5
+00:00:18,967 --> 00:00:22,867
+STEP 2
+Draw along the strip.
+
+6
+00:00:22,867 --> 00:00:27,200
+Drawing still works. The stroke waits, lit, until you play.
+
+7
+00:00:27,200 --> 00:00:31,667
+Amber label: the console is dimming the strip to protect the power supply.
+
+8
+00:00:31,667 --> 00:00:33,900
+STEP 3
+Tap PLAY ALL.
+
+9
+00:00:33,900 --> 00:00:38,833
+Everything carries on, and the new stroke replays.
+
+10
+00:00:38,833 --> 00:00:42,767
+Pause to hold a picture still while you draw the next part.
+
+11
+00:00:42,767 --> 00:00:47,800
+CLEAR SEGMENT erases only what the current mode drew (in FRAMES, one frame).
+
+12
+00:00:47,800 --> 00:00:50,167
+STEP 4
+Tap PATH.
+
+13
+00:00:50,167 --> 00:00:54,900
+Segment 1 also holds two roads, drawn in Path before.
+
+14
+00:00:54,900 --> 00:00:57,033
+STEP 5
+Tap CLEAR SEGMENT 1.
+
+15
+00:00:57,033 --> 00:00:59,033
+The first tap only asks.
+
+16
+00:00:59,033 --> 00:01:01,033
+STEP 6
+Tap it again.
+
+17
+00:01:01,033 --> 00:01:04,167
+The roads are gone, and their comets with them.
+
+18
+00:01:04,167 --> 00:01:06,533
+STEP 7
+Tap LOOP.
+
+19
+00:01:06,533 --> 00:01:10,000
+The Loop strokes are all still here.
+
+20
+00:01:10,000 --> 00:01:12,300
+STEP 8
+Tap CLEAR SEGMENT 1 once.
+
+21
+00:01:12,300 --> 00:01:14,300
+It asks first.
+
+22
+00:01:14,300 --> 00:01:18,400
+Wait 3 seconds: the request is called off.
+
+23
+00:01:18,400 --> 00:01:22,733
+Nothing was erased, and the button reads CLEAR SEGMENT 1 again.
+
+24
+00:01:22,733 --> 00:01:27,500
+No save button: the drawing is saved half a second after your finger lifts.
+
+25
+00:01:27,500 --> 00:01:30,333
+STEP 9
+Tap PAUSE ALL.
+
+26
+00:01:30,333 --> 00:01:33,933
+Now a power cut: the console stops with no warning.
+
+27
+00:01:33,933 --> 00:01:36,333
+No power.
+
+28
+00:01:36,333 --> 00:01:39,833
+Power back: Drawn Light starts again by itself.
+
+29
+00:01:39,833 --> 00:01:44,333
+The drawing is back: segment 1's strokes, and no roads.
+
+30
+00:01:44,333 --> 00:01:47,633
+It is playing: PAUSE ALL is not kept.
+
+31
+00:01:47,633 --> 00:01:53,267
+Recap: PAUSE ALL freezes, CLEAR SEGMENT asks then erases one mode, saving is automatic.
+
+32
+00:01:53,267 --> 00:01:56,367
+Next: back to video 1, the tour.

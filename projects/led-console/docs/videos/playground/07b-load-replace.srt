@@ -1,0 +1,130 @@
+1
+00:00:02,800 --> 00:00:06,533
+Bring a saved drawing back, or save over an old one.
+
+2
+00:00:06,533 --> 00:00:08,767
+STEP 1
+Tap GROWN-UPS.
+
+3
+00:00:08,767 --> 00:00:11,200
+STEP 2
+Tap SAVE / LOAD.
+
+4
+00:00:11,200 --> 00:00:13,767
+Two saved drawings, each with a picture.
+
+5
+00:00:13,767 --> 00:00:16,133
+STEP 3
+Tap LOAD SELECTED.
+
+6
+00:00:16,133 --> 00:00:18,833
+Nothing chosen: Choose a saved drawing first.
+
+7
+00:00:18,833 --> 00:00:21,100
+STEP 4
+Tap the SUN card.
+
+8
+00:00:21,100 --> 00:00:23,367
+White frame: SUN is selected.
+
+9
+00:00:23,367 --> 00:00:26,033
+STEP 5
+Tap LOAD SELECTED.
+
+10
+00:00:26,033 --> 00:00:29,900
+The strip swaps to SUN: yellow, then pink.
+
+11
+00:00:29,900 --> 00:00:33,833
+The green stroke is gone. Save first to keep what is there.
+
+12
+00:00:33,833 --> 00:00:36,000
+Save SUN's colours over SEA.
+
+13
+00:00:36,000 --> 00:00:38,133
+STEP 6
+Tap SAVE NEW.
+
+14
+00:00:38,133 --> 00:00:40,733
+STEP 7
+Type S, E, A.
+
+15
+00:00:40,733 --> 00:00:43,200
+STEP 8
+Tap SAVE.
+
+16
+00:00:43,200 --> 00:00:46,600
+That name is taken: replace it, or pick another.
+
+17
+00:00:46,600 --> 00:00:48,867
+STEP 9
+Tap CHANGE NAME.
+
+18
+00:00:48,867 --> 00:00:52,567
+Back to the keyboard, with SEA kept, to change it.
+
+19
+00:00:52,567 --> 00:00:55,033
+STEP 10
+Tap SAVE again.
+
+20
+00:00:55,033 --> 00:00:57,433
+STEP 11
+Tap BACK.
+
+21
+00:00:57,433 --> 00:01:01,033
+BACK saves nothing: SEA is still blue and green.
+
+22
+00:01:01,033 --> 00:01:03,167
+STEP 12
+Tap SAVE NEW.
+
+23
+00:01:03,167 --> 00:01:05,767
+STEP 13
+Type S, E, A.
+
+24
+00:01:05,767 --> 00:01:08,233
+STEP 14
+Tap SAVE.
+
+25
+00:01:08,233 --> 00:01:11,200
+STEP 15
+Tap REPLACE SAVED SCENE.
+
+26
+00:01:11,200 --> 00:01:15,833
+SEA's picture is now yellow and pink. The old SEA is gone.
+
+27
+00:01:15,833 --> 00:01:18,833
+There is no delete button: saved drawings stay.
+
+28
+00:01:18,833 --> 00:01:23,967
+Recap: pick a card, LOAD SELECTED; save under its name to replace it.
+
+29
+00:01:23,967 --> 00:01:28,367
+Next: video 7c, many drawings, and what a load brings back.

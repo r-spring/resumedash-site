@@ -1,0 +1,13 @@
+0:00 1  A tour of the panel
+1:30 2a  First start and LED COUNT
+3:33 2b  SUPPLY
+4:50 2c  COLOR ORDER
+5:52 3a  The THRUST lever
+7:15 3b  MAINS and LIMITER
+9:07 4  The stick, MOTION and REVERSE
+10:50 5a  The colour sockets
+12:02 5b  The hue wheel and SPECTRUM
+14:03 6a  SATURATION and WIDTH
+15:14 6b  BLOOM and SPARKLE
+16:24 7  The two dials
+17:49 8  The strip zones

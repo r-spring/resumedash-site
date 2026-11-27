@@ -1,0 +1,130 @@
+1
+00:00:02,800 --> 00:00:06,233
+Rainbow and Wave fill the strip with moving, many-coloured light.
+
+2
+00:00:06,233 --> 00:00:09,467
+One block, dimmed for now, lights the whole strip.
+
+3
+00:00:09,467 --> 00:00:11,667
+STEP 1
+Tap the block.
+
+4
+00:00:11,667 --> 00:00:13,667
+The block editor opens.
+
+5
+00:00:13,667 --> 00:00:15,900
+STEP 2
+Tap Rainbow.
+
+6
+00:00:15,900 --> 00:00:19,800
+Amber label: the console dims the strip to protect the supply.
+
+7
+00:00:19,800 --> 00:00:24,500
+Rainbow: the colour wheel, two and a half times over.
+
+8
+00:00:24,500 --> 00:00:28,667
+STEP 3
+Drag INTENSITY to 255.
+
+9
+00:00:28,667 --> 00:00:33,867
+INTENSITY stretches it: a third of the wheel fills the lane.
+
+10
+00:00:33,867 --> 00:00:38,067
+STEP 4
+Drag SPEED to 128.
+
+11
+00:00:38,067 --> 00:00:41,067
+Still at 128.
+
+12
+00:00:41,067 --> 00:00:45,067
+STEP 5
+Drag SPEED to 255.
+
+13
+00:00:45,067 --> 00:00:49,833
+Above 128 it scrolls toward the start.
+
+14
+00:00:49,833 --> 00:00:53,833
+STEP 6
+Drag SPEED to 0.
+
+15
+00:00:53,833 --> 00:00:58,100
+Below 128, toward the end.
+
+16
+00:00:58,100 --> 00:01:01,667
+Use Rainbow for a party: stretched wide, scrolling slowly.
+
+17
+00:01:01,667 --> 00:01:03,733
+STEP 7
+Tap Wave.
+
+18
+00:01:03,733 --> 00:01:07,533
+Wave: ten bright bands, dark gaps between.
+
+19
+00:01:07,533 --> 00:01:11,700
+STEP 8
+Drag INTENSITY to 0.
+
+20
+00:01:11,700 --> 00:01:16,233
+INTENSITY is the wave length: now one long wave.
+
+21
+00:01:16,233 --> 00:01:20,233
+STEP 9
+Drag INTENSITY to 128.
+
+22
+00:01:20,233 --> 00:01:24,000
+Two waves, running toward the start.
+
+23
+00:01:24,000 --> 00:01:28,067
+STEP 10
+Drag SPEED to 255.
+
+24
+00:01:28,067 --> 00:01:34,267
+Above 128 they run toward the end: the opposite of Rainbow.
+
+25
+00:01:34,267 --> 00:01:38,267
+STEP 11
+Drag SPEED to 128.
+
+26
+00:01:38,267 --> 00:01:41,267
+Still again.
+
+27
+00:01:41,267 --> 00:01:45,433
+Each band shades purple to yellow; the colour slots play no part.
+
+28
+00:01:45,433 --> 00:01:49,233
+Use Wave for lively light, like behind a television during music.
+
+29
+00:01:49,233 --> 00:01:53,300
+Rainbow and Wave: INTENSITY sizes the pattern, SPEED moves it.
+
+30
+00:01:53,300 --> 00:01:56,100
+Next: video 6c, Pulse and Chase.

@@ -1,0 +1,192 @@
+1
+00:00:02,800 --> 00:00:06,433
+Lanes let each part of the strip play its own light.
+
+2
+00:00:06,433 --> 00:00:10,400
+A lane plays blocks: stretches of light on its timeline row.
+
+3
+00:00:10,400 --> 00:00:13,500
+Two lanes: Left is red, Right is blue.
+
+4
+00:00:13,500 --> 00:00:16,500
+LEDs between them belong to no lane: dark.
+
+5
+00:00:16,500 --> 00:00:18,833
+STEP 1
+Tap SEGMENTS.
+
+6
+00:00:18,833 --> 00:00:21,533
+The lane list: one button per lane.
+
+7
+00:00:21,533 --> 00:00:23,967
+STEP 2
+Tap 2 Right.
+
+8
+00:00:23,967 --> 00:00:27,567
+Selected: its button turns blue. The sliders now show Right.
+
+9
+00:00:27,567 --> 00:00:30,200
+STEP 3
+Tap the green square.
+
+10
+00:00:30,200 --> 00:00:33,200
+Red: Right is off. Its LEDs go dark.
+
+11
+00:00:33,200 --> 00:00:35,633
+STEP 4
+Tap SHOW.
+
+12
+00:00:35,633 --> 00:00:39,433
+Its row is dimmed and marked OFF. Its blocks are kept.
+
+13
+00:00:39,433 --> 00:00:41,600
+Use it to rest one area.
+
+14
+00:00:41,600 --> 00:00:43,933
+STEP 5
+Tap SEGMENTS.
+
+15
+00:00:43,933 --> 00:00:47,433
+ADD makes a lane on LEDs that no lane owns.
+
+16
+00:00:47,433 --> 00:00:49,833
+STEP 6
+Tap ADD.
+
+17
+00:00:49,833 --> 00:00:53,967
+Lane 3, LEDs 100 to 200, joins the bottom.
+
+18
+00:00:53,967 --> 00:00:57,267
+Not Right's LEDs: an off lane still owns them.
+
+19
+00:00:57,267 --> 00:01:00,433
+No blocks yet, so Lane 3 stays dark.
+
+20
+00:01:00,433 --> 00:01:02,867
+STEP 7
+Tap Right's red square.
+
+21
+00:01:02,867 --> 00:01:07,600
+Back on: it fades in over its block's FADE, 3 s here.
+
+22
+00:01:07,600 --> 00:01:09,600
+Switching off was instant.
+
+23
+00:01:09,600 --> 00:01:12,033
+STEP 8
+Tap SHOW.
+
+24
+00:01:12,033 --> 00:01:14,500
+Lane 3 has its own row.
+
+25
+00:01:14,500 --> 00:01:16,700
+STEP 9
+Tap the Lane 3 row.
+
+26
+00:01:16,700 --> 00:01:19,167
+A block appears and its editor opens.
+
+27
+00:01:19,167 --> 00:01:21,700
+STEP 10
+Tap Rainbow.
+
+28
+00:01:21,700 --> 00:01:23,833
+STEP 11
+Tap DONE.
+
+29
+00:01:23,833 --> 00:01:26,500
+Lane 3 lights the middle.
+
+30
+00:01:26,500 --> 00:01:30,400
+Amber label: the console dims the strip to protect the supply.
+
+31
+00:01:30,400 --> 00:01:32,733
+STEP 12
+Tap SEGMENTS.
+
+32
+00:01:32,733 --> 00:01:34,767
+STEP 13
+Tap 2 Right.
+
+33
+00:01:34,767 --> 00:01:36,900
+STEP 14
+Tap ADD.
+
+34
+00:01:36,900 --> 00:01:41,033
+No free LEDs: ADD halves the selected lane, and says so.
+
+35
+00:01:41,033 --> 00:01:44,633
+Lane 4 has no blocks: its half goes dark.
+
+36
+00:01:44,633 --> 00:01:49,167
+STEP 15
+Tap ADD three times.
+
+37
+00:01:49,167 --> 00:01:52,767
+Six lanes is the limit: the third tap is refused.
+
+38
+00:01:52,767 --> 00:01:55,200
+STEP 16
+Tap SHOW.
+
+39
+00:01:55,200 --> 00:01:57,200
+Six rows, in list order.
+
+40
+00:01:57,200 --> 00:01:59,367
+STEP 17
+Tap the name Right.
+
+41
+00:01:59,367 --> 00:02:01,400
+SEGMENTS opens with Right selected.
+
+42
+00:02:01,400 --> 00:02:05,767
+Add a lane for each area: a shelf, a door, a window.
+
+43
+00:02:05,767 --> 00:02:11,467
+Recap: tap a lane to select it; the square turns it off; ADD adds one.
+
+44
+00:02:11,467 --> 00:02:14,000
+Next: video 10b, deleting lanes.

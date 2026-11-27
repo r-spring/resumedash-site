@@ -1,0 +1,98 @@
+1
+00:00:02,800 --> 00:00:06,133
+FLIP SCREEN is for a panel mounted upside down.
+
+2
+00:00:06,133 --> 00:00:08,167
+STEP 1
+Tap FLIP SCREEN.
+
+3
+00:00:08,167 --> 00:00:10,667
+The whole picture turns over.
+
+4
+00:00:10,667 --> 00:00:14,867
+FLIP SCREEN turned with it: taps land on what you see.
+
+5
+00:00:14,867 --> 00:00:16,733
+STEP 2
+Tap BACK.
+
+6
+00:00:16,733 --> 00:00:21,400
+Studio starts upside down too: the setting is saved for every console.
+
+7
+00:00:21,400 --> 00:00:25,433
+On a panel mounted upside down, it looks the right way up.
+
+8
+00:00:25,433 --> 00:00:30,067
+From here, the video shows that panel, as its viewer sees it.
+
+9
+00:00:30,067 --> 00:00:33,400
+Four quick taps in this corner open the System menu.
+
+10
+00:00:33,400 --> 00:00:42,233
+STEP 3
+Tap the corner four times, slowly.
+
+11
+00:00:42,233 --> 00:00:46,133
+Nothing: taps more than 1.5 s apart do not count.
+
+12
+00:00:46,133 --> 00:00:49,233
+STEP 4
+Tap the top-left corner four times, quickly.
+
+13
+00:00:49,233 --> 00:00:53,967
+The System menu opens. The code stays in the top left you see.
+
+14
+00:00:53,967 --> 00:00:55,700
+STEP 5
+Tap EXIT TO STUDIO.
+
+15
+00:00:55,700 --> 00:00:57,767
+STEP 6
+Tap CONSOLES.
+
+16
+00:00:57,767 --> 00:01:00,067
+STEP 7
+Tap FLIP SCREEN again.
+
+17
+00:01:00,067 --> 00:01:05,300
+Turned back, for a panel the right way up, as shown from here on.
+
+18
+00:01:05,300 --> 00:01:08,433
+Left alone, the picker does not wait for ever.
+
+19
+00:01:08,433 --> 00:01:11,800
+The video now skips 55 seconds with no touch.
+
+20
+00:01:11,800 --> 00:01:15,633
+After a minute it goes back to Studio by itself.
+
+21
+00:01:15,633 --> 00:01:18,967
+So a picker opened by mistake never strands the kiosk.
+
+22
+00:01:18,967 --> 00:01:23,400
+Recap: FLIP SCREEN for every console; four corner taps for System.
+
+23
+00:01:23,400 --> 00:01:25,533
+Next: the System menu videos.

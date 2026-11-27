@@ -1,0 +1,121 @@
+1
+00:00:02,800 --> 00:00:07,367
+Pulse and Chase lead the eye: to the middle, or along the strip.
+
+2
+00:00:07,367 --> 00:00:10,367
+Warm lamp: one block lights the whole strip.
+
+3
+00:00:10,367 --> 00:00:12,567
+STEP 1
+Tap the block.
+
+4
+00:00:12,567 --> 00:00:14,567
+The block editor opens.
+
+5
+00:00:14,567 --> 00:00:16,700
+STEP 2
+Tap Pulse.
+
+6
+00:00:16,700 --> 00:00:21,300
+Pulse: rings mirrored round the middle, moving in.
+
+7
+00:00:21,300 --> 00:00:25,333
+STEP 3
+Drag INTENSITY to 0.
+
+8
+00:00:25,333 --> 00:00:30,833
+Label flashing amber: the console dims the strip to protect the supply.
+
+9
+00:00:30,833 --> 00:00:35,667
+INTENSITY is how many: now half a ring each side.
+
+10
+00:00:35,667 --> 00:00:39,667
+STEP 4
+Drag INTENSITY to 255.
+
+11
+00:00:39,667 --> 00:00:42,667
+Seven rings each side.
+
+12
+00:00:42,667 --> 00:00:46,867
+STEP 5
+Drag SPEED to 128.
+
+13
+00:00:46,867 --> 00:00:49,867
+Still at 128.
+
+14
+00:00:49,867 --> 00:00:53,867
+STEP 6
+Drag SPEED to 255.
+
+15
+00:00:53,867 --> 00:00:59,200
+Above 128 the rings spread out from the middle.
+
+16
+00:00:59,200 --> 00:01:03,833
+Use Pulse to draw the eye to the middle, over a bed or mirror.
+
+17
+00:01:03,833 --> 00:01:05,900
+STEP 7
+Tap Chase.
+
+18
+00:01:05,900 --> 00:01:12,233
+Chase: a stretch of the FX colour, the block's first colour, runs round.
+
+19
+00:01:12,233 --> 00:01:15,833
+It is half the lane wide; the rest is unlit.
+
+20
+00:01:15,833 --> 00:01:19,867
+STEP 8
+Drag INTENSITY to 0.
+
+21
+00:01:19,867 --> 00:01:23,233
+Narrow: INTENSITY sets the width.
+
+22
+00:01:23,233 --> 00:01:27,433
+STEP 9
+Drag SPEED to 128.
+
+23
+00:01:27,433 --> 00:01:32,633
+At 128 it stands still: park it where you want it.
+
+24
+00:01:32,633 --> 00:01:36,633
+STEP 10
+Drag SPEED to 0.
+
+25
+00:01:36,633 --> 00:01:41,400
+Below 128 it runs toward the start.
+
+26
+00:01:41,400 --> 00:01:45,733
+Use Chase to lead the eye along a path, say to a door.
+
+27
+00:01:45,733 --> 00:01:49,567
+Pulse: rings round the middle. Chase: one stretch running round.
+
+28
+00:01:49,567 --> 00:01:52,367
+Next: video 6d, Comet and Twinkle.

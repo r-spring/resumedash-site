@@ -1,0 +1,126 @@
+1
+00:00:02,800 --> 00:00:07,267
+Engine Bay is a photographed engine panel. Its controls drive your LED strip.
+
+2
+00:00:07,267 --> 00:00:10,400
+This band is your strip, as it really looks.
+
+3
+00:00:10,400 --> 00:00:14,867
+Amber label: the console is dimming the strip to protect the power supply.
+
+4
+00:00:14,867 --> 00:00:17,900
+The tubes glow with the light the console makes.
+
+5
+00:00:17,900 --> 00:00:20,433
+COMPUTED STRIP: the same, small.
+
+6
+00:00:20,433 --> 00:00:22,433
+The lever sets brightness.
+
+7
+00:00:22,433 --> 00:00:24,433
+The wheel sets colour.
+
+8
+00:00:24,433 --> 00:00:26,433
+The stick moves the light.
+
+9
+00:00:26,433 --> 00:00:28,900
+Four switches turn things on and off.
+
+10
+00:00:28,900 --> 00:00:31,067
+The sockets pick the two colours.
+
+11
+00:00:31,067 --> 00:00:34,467
+Two dials: one dims, one makes the colours wander.
+
+12
+00:00:34,467 --> 00:00:37,500
+Four knobs shape the bright patch and its glints.
+
+13
+00:00:37,500 --> 00:00:40,933
+Sixteen zone switches each light one sixteenth of the strip.
+
+14
+00:00:40,933 --> 00:00:44,900
+STEP 1
+Drag the lever down.
+
+15
+00:00:44,900 --> 00:00:47,500
+The whole strip dims.
+
+16
+00:00:47,500 --> 00:00:50,933
+The left column names what you touched, and its value.
+
+17
+00:00:50,933 --> 00:00:54,733
+STEP 2
+Drag it back up.
+
+18
+00:00:54,733 --> 00:00:58,767
+Every switch, socket and zone also has a button on the right.
+
+19
+00:00:58,767 --> 00:01:00,933
+STEP 3
+Tap zone 1.
+
+20
+00:01:00,933 --> 00:01:03,433
+The first sixteenth goes dark.
+
+21
+00:01:03,433 --> 00:01:05,467
+STEP 4
+Tap it again.
+
+22
+00:01:05,467 --> 00:01:07,900
+STEP 5
+Tap PATCH.
+
+23
+00:01:07,900 --> 00:01:10,367
+A closer look at the colour sockets.
+
+24
+00:01:10,367 --> 00:01:12,433
+STEP 6
+Tap ZONES.
+
+25
+00:01:12,433 --> 00:01:14,900
+A closer look at the zone switches.
+
+26
+00:01:14,900 --> 00:01:16,933
+STEP 7
+Tap PANEL.
+
+27
+00:01:16,933 --> 00:01:20,000
+SETUP: strip length, power supply, colour order.
+
+28
+00:01:20,000 --> 00:01:22,867
+CONSOLES: back to the list of consoles.
+
+29
+00:01:22,867 --> 00:01:26,933
+Lever for brightness, wheel for colour; the rest shapes the light.
+
+30
+00:01:26,933 --> 00:01:30,633
+Next: video 2a, first start and LED COUNT.

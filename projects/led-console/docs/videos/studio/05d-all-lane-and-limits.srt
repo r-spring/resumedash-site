@@ -1,0 +1,142 @@
+1
+00:00:02,800 --> 00:00:07,267
+ALL is a lane over the whole strip, on top of the others.
+
+2
+00:00:07,267 --> 00:00:11,900
+A new show has none: ALL LANE on SEGMENTS switches it on.
+
+3
+00:00:11,900 --> 00:00:14,367
+Left and Right each have one block.
+
+4
+00:00:14,367 --> 00:00:17,000
+STEP 1
+Tap the ALL lane at 24 s.
+
+5
+00:00:17,000 --> 00:00:20,600
+A block on ALL, 24 to 34 s.
+
+6
+00:00:20,600 --> 00:00:22,767
+STEP 2
+Tap Rainbow.
+
+7
+00:00:22,767 --> 00:00:26,367
+Labelled Rainbow; you will see it at 24 s.
+
+8
+00:00:26,367 --> 00:00:28,500
+STEP 3
+Tap DONE.
+
+9
+00:00:28,500 --> 00:00:31,000
+STEP 4
+Tap the Right lane at 34 s.
+
+10
+00:00:31,000 --> 00:00:34,600
+Also Rainbow: a new block gets the last effect picked.
+
+11
+00:00:34,600 --> 00:00:38,800
+Only 6 s long: the show ends at 40 s.
+
+12
+00:00:38,800 --> 00:00:40,900
+STEP 5
+Tap DONE.
+
+13
+00:00:40,900 --> 00:00:43,367
+STEP 6
+Tap the ruler at 21 s.
+
+14
+00:00:43,367 --> 00:00:45,400
+STEP 7
+Tap PLAY.
+
+15
+00:00:45,400 --> 00:00:48,067
+Right's block lights the right half.
+
+16
+00:00:48,067 --> 00:00:51,867
+At 24 s the ALL block covers the whole strip.
+
+17
+00:00:51,867 --> 00:00:54,500
+The lanes' blocks still play underneath, hidden.
+
+18
+00:00:54,500 --> 00:00:58,067
+Amber label: dimmed to protect the power supply.
+
+19
+00:00:58,067 --> 00:01:01,800
+At 34 s ALL ends: the lanes show through.
+
+20
+00:01:01,800 --> 00:01:04,033
+STEP 8
+Tap STOP.
+
+21
+00:01:04,033 --> 00:01:09,067
+Use ALL for a moment that takes the whole strip: a flash, a finale.
+
+22
+00:01:09,067 --> 00:01:11,133
+STEP 9
+Tap the name Right.
+
+23
+00:01:11,133 --> 00:01:13,167
+SEGMENTS opens with Right chosen.
+
+24
+00:01:13,167 --> 00:01:16,900
+START and STOP LED: the LEDs its blocks light.
+
+25
+00:01:16,900 --> 00:01:22,967
+Lit blue: ALL LANE is on. It shows or hides the ALL row (video 12b).
+
+26
+00:01:22,967 --> 00:01:25,033
+STEP 10
+Tap SHOW.
+
+27
+00:01:25,033 --> 00:01:29,500
+ALL's name is not a button: ALL is always the whole strip.
+
+28
+00:01:29,500 --> 00:01:33,433
+A show holds 64 blocks. This one was filled off camera.
+
+29
+00:01:33,433 --> 00:01:36,033
+STEP 11
+Tap the Left lane at 15 s.
+
+30
+00:01:36,033 --> 00:01:38,167
+Refused: the show is full.
+
+31
+00:01:38,167 --> 00:01:41,467
+Delete a block to make room (video 9b).
+
+32
+00:01:41,467 --> 00:01:45,767
+Recap: ALL covers every lane; new blocks reuse the last effect.
+
+33
+00:01:45,767 --> 00:01:48,567
+Next: video 6a, Solid and Gradient.

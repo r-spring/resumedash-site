@@ -1,0 +1,97 @@
+1
+00:00:02,800 --> 00:00:07,267
+PLAY and STOP run the show; the ruler jumps to any moment.
+
+2
+00:00:07,267 --> 00:00:11,300
+The orange playhead is now. Under it, each lane plays its block.
+
+3
+00:00:11,300 --> 00:00:14,733
+Each row is a lane, one stretch of the strip.
+
+4
+00:00:14,733 --> 00:00:17,067
+STEP 1
+Tap STOP.
+
+5
+00:00:17,067 --> 00:00:19,967
+Button reads PLAY. Playhead and clock stand still.
+
+6
+00:00:19,967 --> 00:00:23,667
+The light keeps moving: Fire still flickers.
+
+7
+00:00:23,667 --> 00:00:27,833
+Amber label: Studio is dimming the strip to protect the power supply.
+
+8
+00:00:27,833 --> 00:00:30,267
+STEP 2
+Tap the ruler at 30 s.
+
+9
+00:00:30,267 --> 00:00:32,833
+The playhead jumps there, even while stopped.
+
+10
+00:00:32,833 --> 00:00:36,467
+Left now plays a blue Gradient, Right a Twinkle.
+
+11
+00:00:36,467 --> 00:00:42,667
+STEP 3
+Drag the ruler slowly back to 5 s.
+
+12
+00:00:42,667 --> 00:00:46,100
+Fire and Chase are back at once, with no fade.
+
+13
+00:00:46,100 --> 00:00:48,200
+STEP 4
+Tap PLAY.
+
+14
+00:00:48,200 --> 00:00:51,167
+The show plays on from the playhead.
+
+15
+00:00:51,167 --> 00:00:53,467
+STEP 5
+Tap the ruler at 17 s.
+
+16
+00:00:53,467 --> 00:00:58,633
+At 20 s Left fades from Fire into the blue Gradient.
+
+17
+00:00:58,633 --> 00:01:04,133
+Playing into a block blends: this one has a 2 s FADE. A jump cuts.
+
+18
+00:01:04,133 --> 00:01:06,300
+STEP 6
+Tap the ruler at 36 s.
+
+19
+00:01:06,300 --> 00:01:10,800
+At the end, the show starts again from 0:00.
+
+20
+00:01:10,800 --> 00:01:13,567
+Fire and Chase again. A show always loops.
+
+21
+00:01:13,567 --> 00:01:17,933
+Use STOP and the ruler to hold a moment while you edit it.
+
+22
+00:01:17,933 --> 00:01:23,300
+Recap: STOP holds the playhead, the ruler jumps, PLAY runs on, the show loops.
+
+23
+00:01:23,300 --> 00:01:26,267
+Next: video 4b, the loop LENGTH.

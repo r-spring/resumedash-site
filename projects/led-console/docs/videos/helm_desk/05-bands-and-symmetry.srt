@@ -1,0 +1,193 @@
+1
+00:00:02,800 --> 00:00:07,000
+Shape the light: how many bands, how wide, how soft, mirrored.
+
+2
+00:00:07,000 --> 00:00:11,467
+A band is one lit stretch of the strip; here there is one.
+
+3
+00:00:11,467 --> 00:00:15,500
+Travel is paused with this switch, so changes are easy to see.
+
+4
+00:00:15,500 --> 00:00:19,200
+The right stick: up adds a band, down removes one.
+
+5
+00:00:19,200 --> 00:00:22,333
+STEP 1
+Flick the right stick up twice.
+
+6
+00:00:22,333 --> 00:00:24,733
+Three bands now.
+
+7
+00:00:24,733 --> 00:00:28,900
+The far-left stick only copies the right one; it takes no touch.
+
+8
+00:00:28,900 --> 00:00:32,600
+STEP 2
+Flick it up three more times.
+
+9
+00:00:32,600 --> 00:00:35,700
+Six bands: the most there can be.
+
+10
+00:00:35,700 --> 00:00:37,667
+STEP 3
+Flick it up once more.
+
+11
+00:00:37,667 --> 00:00:39,667
+Still six.
+
+12
+00:00:39,667 --> 00:00:43,367
+STEP 4
+Flick it down three times.
+
+13
+00:00:43,367 --> 00:00:45,367
+Back to three.
+
+14
+00:00:45,367 --> 00:00:49,633
+STEP 5
+Hold the right stick right.
+
+15
+00:00:49,633 --> 00:00:52,800
+Right slides the bands toward the far end.
+
+16
+00:00:52,800 --> 00:00:57,067
+STEP 6
+Hold it left.
+
+17
+00:00:57,067 --> 00:00:59,467
+Left slides them back.
+
+18
+00:00:59,467 --> 00:01:09,967
+STEP 7
+Hold it right for eight seconds.
+
+19
+00:01:09,967 --> 00:01:13,900
+After 24 steps the bands are back where they started.
+
+20
+00:01:13,900 --> 00:01:16,933
+Width sets how much of each band is lit.
+
+21
+00:01:16,933 --> 00:01:20,333
+STEP 8
+Turn width down.
+
+22
+00:01:20,333 --> 00:01:22,733
+Thin bands, wide dark gaps.
+
+23
+00:01:22,733 --> 00:01:26,033
+STEP 9
+Turn width fully up.
+
+24
+00:01:26,033 --> 00:01:28,433
+Wide bands nearly meet.
+
+25
+00:01:28,433 --> 00:01:31,333
+STEP 10
+Turn width back to the middle.
+
+26
+00:01:31,333 --> 00:01:34,767
+Softness sets the edges, from sharp to a soft fade.
+
+27
+00:01:34,767 --> 00:01:38,367
+STEP 11
+Turn softness down.
+
+28
+00:01:38,367 --> 00:01:41,367
+Zero: hard, sharp edges, like blocks.
+
+29
+00:01:41,367 --> 00:01:44,667
+STEP 12
+Turn softness up.
+
+30
+00:01:44,667 --> 00:01:47,467
+Full: each band fades out gently.
+
+31
+00:01:47,467 --> 00:01:49,733
+STEP 13
+Tap the spectrum switch.
+
+32
+00:01:49,733 --> 00:01:53,367
+STEP 14
+Turn softness down.
+
+33
+00:01:53,367 --> 00:01:55,633
+In the rainbow, softness changes nothing.
+
+34
+00:01:55,633 --> 00:01:57,900
+STEP 15
+Tap spectrum again.
+
+35
+00:01:57,900 --> 00:02:01,233
+Mirror folds the pattern at the middle of the strip.
+
+36
+00:02:01,233 --> 00:02:03,167
+STEP 16
+Tap mirror.
+
+37
+00:02:03,167 --> 00:02:07,600
+Each half now holds three bands, one the mirror of the other.
+
+38
+00:02:07,600 --> 00:02:09,533
+STEP 17
+Tap the motion switch.
+
+39
+00:02:09,533 --> 00:02:13,867
+Waves now run in from both ends to the middle.
+
+40
+00:02:13,867 --> 00:02:15,967
+STEP 18
+Tap the gland, which reverses travel.
+
+41
+00:02:15,967 --> 00:02:20,567
+Reversed: they run out from the middle to both ends.
+
+42
+00:02:20,567 --> 00:02:25,100
+Use mirror when the strip runs both ways from the middle of a shelf.
+
+43
+00:02:25,100 --> 00:02:29,267
+Few wide soft bands feel calm; many thin sharp ones feel busy.
+
+44
+00:02:29,267 --> 00:02:32,933
+Next: video 6, palettes, jacks, saturation and wash.

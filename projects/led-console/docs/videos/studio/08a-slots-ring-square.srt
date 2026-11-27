@@ -1,0 +1,135 @@
+1
+00:00:02,800 --> 00:00:06,533
+Each block has three colours of its own, in three slots.
+
+2
+00:00:06,533 --> 00:00:12,367
+Staged: brightness 145 on an 8 A supply, so no power limit dims the strip.
+
+3
+00:00:12,367 --> 00:00:15,400
+One Gradient block blends all three along the strip.
+
+4
+00:00:15,400 --> 00:00:17,600
+STEP 1
+Tap the block.
+
+5
+00:00:17,600 --> 00:00:19,800
+STEP 2
+Tap COLOR.
+
+6
+00:00:19,800 --> 00:00:24,333
+The slots: FX, BG, CS. The outlined one is being edited.
+
+7
+00:00:24,333 --> 00:00:27,233
+Gradient blends them: orange, dark brown, cream.
+
+8
+00:00:27,233 --> 00:00:31,000
+The ring sets the hue; the square, strength and brightness.
+
+9
+00:00:31,000 --> 00:00:36,500
+STEP 3
+Drag round the ring to blue.
+
+10
+00:00:36,500 --> 00:00:39,200
+The orange turns blue; the rest stays.
+
+11
+00:00:39,200 --> 00:00:43,400
+STEP 4
+Drag to the square's left edge.
+
+12
+00:00:43,400 --> 00:00:46,100
+White: the left edge has no colour.
+
+13
+00:00:46,100 --> 00:00:51,500
+STEP 5
+Drag round the ring to green.
+
+14
+00:00:51,500 --> 00:00:55,400
+No change on the strip: white has no hue to show.
+
+15
+00:00:55,400 --> 00:00:59,633
+STEP 6
+Drag to the square's right edge.
+
+16
+00:00:59,633 --> 00:01:02,333
+Full green: the ring's hue was kept.
+
+17
+00:01:02,333 --> 00:01:06,667
+So set a white slot's hue first, then drag right for the colour.
+
+18
+00:01:06,667 --> 00:01:10,867
+STEP 7
+Drag down the square.
+
+19
+00:01:10,867 --> 00:01:14,267
+Dark: down is less bright, black at the bottom.
+
+20
+00:01:14,267 --> 00:01:18,467
+STEP 8
+Drag back to the top.
+
+21
+00:01:18,467 --> 00:01:20,467
+Full brightness.
+
+22
+00:01:20,467 --> 00:01:22,567
+STEP 9
+Tap BG.
+
+23
+00:01:22,567 --> 00:01:27,367
+STEP 10
+Drag in the square to the top right.
+
+24
+00:01:27,367 --> 00:01:30,667
+Dark brown becomes full orange: the middle lights up.
+
+25
+00:01:30,667 --> 00:01:34,367
+Find a colour by eye: drag, and watch the strip.
+
+26
+00:01:34,367 --> 00:01:36,433
+STEP 11
+Tap EFFECT.
+
+27
+00:01:36,433 --> 00:01:38,567
+STEP 12
+Tap Chase.
+
+28
+00:01:38,567 --> 00:01:42,700
+Chase uses FX only: green on an unlit lane, no orange.
+
+29
+00:01:42,700 --> 00:01:46,733
+Solid and Comet use only FX too; Twinkle does on Slots.
+
+30
+00:01:46,733 --> 00:01:51,400
+Tap a slot; the ring sets its hue, the square strength and brightness.
+
+31
+00:01:51,400 --> 00:01:55,633
+Next: video 8b, R G B, KELVIN and recent colours.

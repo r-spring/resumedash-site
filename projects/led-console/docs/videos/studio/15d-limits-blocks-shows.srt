@@ -1,0 +1,96 @@
+1
+00:00:02,800 --> 00:00:07,733
+A show holds at most 64 blocks, each at least 1 s long.
+
+2
+00:00:07,733 --> 00:00:11,033
+This one is full: three lanes of short blocks.
+
+3
+00:00:11,033 --> 00:00:13,000
+STEP 1
+Tap empty track.
+
+4
+00:00:13,000 --> 00:00:15,700
+Refused: the show has 64 blocks.
+
+5
+00:00:15,700 --> 00:00:17,933
+STEP 2
+Tap the first short block.
+
+6
+00:00:17,933 --> 00:00:20,067
+STEP 3
+Tap DUP.
+
+7
+00:00:20,067 --> 00:00:22,200
+Refused too: the same limit.
+
+8
+00:00:22,200 --> 00:00:25,700
+STEP 4
+Tap DELETE twice.
+
+9
+00:00:25,700 --> 00:00:28,400
+63 blocks: room for one more.
+
+10
+00:00:28,400 --> 00:00:30,300
+STEP 5
+Tap the half-second gap.
+
+11
+00:00:30,300 --> 00:00:32,733
+Refused: gap under 1 s.
+
+12
+00:00:32,733 --> 00:00:35,000
+STEP 6
+Tap the long empty stretch.
+
+13
+00:00:35,000 --> 00:00:39,300
+A new block, up to 10 s long: 64 again.
+
+14
+00:00:39,300 --> 00:00:41,633
+STEP 7
+Tap DONE.
+
+15
+00:00:41,633 --> 00:00:45,233
+Cut: empty shows added until the library holds 24.
+
+16
+00:00:45,233 --> 00:00:47,667
+STEP 8
+Tap SHOWS.
+
+17
+00:00:47,667 --> 00:00:49,600
+STEP 9
+Tap NEW.
+
+18
+00:00:49,600 --> 00:00:52,300
+Refused: 24 shows is the limit.
+
+19
+00:00:52,300 --> 00:00:56,800
+This card shows the 64 blocks. More on shows: video 13e.
+
+20
+00:00:56,800 --> 00:01:01,367
+Names of shows and lanes stop at 24 characters: video 13c.
+
+21
+00:01:01,367 --> 00:01:07,400
+Recap: 64 blocks a show, each 1 s or more; 24 shows at most.
+
+22
+00:01:07,400 --> 00:01:10,167
+That is the end of the Studio series.

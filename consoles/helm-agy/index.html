@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starship Helm Console</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #07090e; color: #e2e8f0; }
+body { overflow: hidden; font-family: system-ui, -apple-system, sans-serif; user-select: none; touch-action: none; }
+#hud {
+  position: fixed; z-index: 10; left: 20px; top: 16px;
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+}
+#title {
+  margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.05em;
+  color: #38bdf8; text-transform: uppercase; text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+#readout {
+  margin: 0; font-family: ui-monospace, monospace; font-size: 13px;
+  color: #94a3b8; background: rgba(15, 23, 42, 0.75); padding: 6px 10px;
+  border-radius: 8px; border: 1px solid rgba(51, 65, 85, 0.6);
+  backdrop-filter: blur(4px);
+}
+#fit { position: absolute; inset: 0; display: grid; place-items: center; }
+#stage {
+  position: relative; aspect-ratio: 2048 / 768;
+  width: min(100vw, calc(100vh * 2048 / 768));
+  height: min(100vh, calc(100vw * 768 / 2048));
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+}
+#stage .plate {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: fill; pointer-events: none;
+}
+#lamps {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2; mix-blend-mode: screen;
+}
+/* Invisible hit targets covering the exact physical geometry */
+button.hit {
+  position: absolute; z-index: 5; padding: 0; margin: 0; border: 0;
+  background: transparent; cursor: pointer; touch-action: none;
+  -webkit-tap-highlight-color: transparent; outline: none;
+}
+button.hit.round { border-radius: 50%; }
+button.hit:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.8), 0 0 10px rgba(56, 189, 248, 0.5);
+}
+#ledBarContainer {
+  position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+  width: min(94vw, 1400px); height: 14px;
+  background: rgba(10, 15, 26, 0.85); border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: 6px; padding: 2px; display: flex; gap: 2px;
+  z-index: 10; pointer-events: none;
+}
+.ledPixel {
+  flex: 1; height: 100%; border-radius: 2px;
+  background: #020617; transition: background-color 0.05s ease-out;
+}
+#rdBack { position: fixed; z-index: 30; left: 20px; bottom: 52px; font: 13px/1.3 system-ui, sans-serif; color: #fff; text-decoration: none;
+  background: rgba(7, 9, 14, 0.8); border: 1px solid rgba(148, 163, 184, 0.5); border-radius: 8px; padding: 5px 11px; }
+#rdNote { font-size: 12px; color: #94a3b8; max-width: min(520px, calc(100vw - 40px)); }
+</style>
+</head>
+<body>
+<a id="rdBack" href="../../index.html">&larr; Back to projects</a>
+<div id="hud">
+  <h1 id="title">Starship Helm Console</h1>
+  <div id="readout">Ready. Touch controls to navigate.</div>
+  <div id="rdNote">An alternate helm layout, original web build. Drag the throttle and wheel, flick toggles, press buttons; the bar along the bottom simulates the LED strip.</div>
+</div>
+
+<div id="fit">
+  <div id="stage">
+    <img id="plateA" class="plate" src="desk.webp" alt="Starship Helm Console Plate" draggable="false">
+    <canvas id="lamps"></canvas>
+  </div>
+</div>
+
+<div id="ledBarContainer"></div>
+
+<script src="assets-0.js"></script>
+<script src="manifests.js"></script>
+<script>window.RDA["helm-agy/desk.png"] = "desk.webp";</script>
+<script src="engine-layers.js"></script>
+<script>
+"use strict";
+// Constants and Dimensions
+var PW = 2048, PH = 768, N_LEDS = 120;
+var stage = document.getElementById("stage");
+var canvas = document.getElementById("lamps");
+var readout = document.getElementById("readout");
+var ledBar = document.getElementById("ledBarContainer");
+var ctx = canvas.getContext("2d");
+
+// Create LED bar pixels
+var ledPixels = [];
+for (var i = 0; i < N_LEDS; i++) {
+  var p = document.createElement("div");
+  p.className = "ledPixel";
+  ledBar.appendChild(p);
+  ledPixels.push(p);
+}
+
+// Live state object
+var S = {
+  thrust: 0.5,
+  wheelAngle: 0.0,
+  wheelVel: 0.0,
+  wheelDragging: false,
+  gauges: {
+    white: { val: 0.45, target: 0.45, vel: 0.0 },
+    galaxy: { val: 0.60, target: 0.60, vel: 0.0 },
+    pink: { val: 0.30, target: 0.30, vel: 0.0 },
+    star: { val: 0.75, target: 0.75, vel: 0.0 },
+    teal: { val: 0.50, target: 0.50, vel: 0.0 }
+  },
+  toggles: {
+    tog_u0: 0, tog_u1: 0, tog_u2: 0, tog_u3: 0, tog_u4: 0, tog_u5: 0,
+    tog_l0: 0, tog_l1: 0, tog_l2: 0, tog_side: 0
+  },
+  buttons: {
+    btn_mid: 0, btn_g1: 0, btn_g2: 0, btn_b0: 0, btn_b1: 0, btn_b2: 0, key_master: 0
+  },
+  respirationPhase: 0.0
+};
+
+// Physics tweens for bat toggles and buttons
+var tweens = {};
+
+function startTween(id, to, duration, bounce) {
+  var from = (id in S.toggles) ? S.toggles[id] : ((id in S.buttons) ? S.buttons[id] : 0.0);
+  tweens[id] = {
+    from: from,
+    to: to,
+    duration: duration,
+    bounce: bounce || 0.0,
+    elapsed: 0.0
+  };
+}
+
+// Spring step harmonic oscillator
+function springStep(curr, target, vel, dt, omega, zeta) {
+  var diff = curr - target;
+  var accel = -omega * omega * diff - 2.0 * zeta * omega * vel;
+  vel += accel * dt;
+  curr += vel * dt;
+  return [curr, vel];
+}
+
+// Hit target creation
+function makeHitTarget(id, ctrl) {
+  var b = document.createElement("button");
+  b.className = "hit" + (ctrl.round ? " round" : "");
+  b.dataset.control = id;
+  b.setAttribute("aria-label", ctrl.role || id);
+
+  var r = ctrl.hit;
+  if (ctrl.round) {
+    var cx = r[0], cy = r[1], rad = r[2];
+    b.style.left = ((cx - rad) / PW * 100) + "%";
+    b.style.top = ((cy - rad) / PH * 100) + "%";
+    b.style.width = (rad * 2 / PW * 100) + "%";
+    b.style.height = (rad * 2 / PH * 100) + "%";
+  } else {
+    b.style.left = (r[0] / PW * 100) + "%";
+    b.style.top = (r[1] / PH * 100) + "%";
+    b.style.width = (r[2] / PW * 100) + "%";
+    b.style.height = (r[3] / PH * 100) + "%";
+  }
+  stage.appendChild(b);
+  attachEvents(b, id, ctrl);
+}
+
+// Gesture interactions
+function attachEvents(el, id, ctrl) {
+  var startY = 0, startVal = 0;
+
+  el.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+
+    if (id === "wheel") {
+      S.wheelDragging = true;
+      S.wheelVel = 0.0;
+    } else if (id === "thrust") {
+      startY = e.clientY;
+      startVal = S.thrust;
+    } else if (id in S.toggles) {
+      var next = S.toggles[id] > 0.5 ? 0.0 : 1.0;
+      startTween(id, next, 0.18, 0.05);
+      readout.textContent = id + ": " + (next > 0.5 ? "ENGAGED" : "OFF");
+    } else if (id in S.buttons) {
+      startTween(id, 1.0, 0.07, 0.0);
+      readout.textContent = id + ": PRESSED";
+    } else if (id.indexOf("gauge_") === 0) {
+      var gName = id.replace("gauge_", "");
+      if (S.gauges[gName]) {
+        S.gauges[gName].target = Math.random();
+        readout.textContent = id + " set target: " + S.gauges[gName].target.toFixed(2);
+      }
+    }
+  });
+
+  el.addEventListener("pointermove", function (e) {
+    if (id === "thrust" && el.hasPointerCapture(e.pointerId)) {
+      var dy = e.clientY - startY;
+      var stageH = stage.clientHeight;
+      var delta = -dy / (stageH * 0.3);
+      S.thrust = Math.max(0.0, Math.min(1.0, startVal + delta));
+      readout.textContent = "THRUST: " + Math.round(S.thrust * 100) + "%";
+    } else if (id === "wheel" && S.wheelDragging) {
+      var rect = el.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var ang = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
+      S.wheelAngle = ang;
+      readout.textContent = "HELM ANGLE: " + Math.round(ang) + " DEG";
+    }
+  });
+
+  function onRelease() {
+    if (id === "wheel") {
+      S.wheelDragging = false;
+      S.wheelVel = 15.0; // slight release coasting
+    } else if (id in S.buttons) {
+      startTween(id, 0.0, 0.14, 0.05); // spring bounce return
+    }
+  }
+
+  el.addEventListener("pointerup", onRelease);
+  el.addEventListener("pointercancel", onRelease);
+}
+
+// Initialize layers and boot engine
+window.bayLayers.fetchManifest("helm-agy/layers/manifest.json").then(function (manifest) {
+  window.bayLayers.boot(manifest, stage, canvas);
+
+  // Create hit targets
+  if (manifest.controls) {
+    Object.keys(manifest.controls).forEach(function (id) {
+      makeHitTarget(id, manifest.controls[id]);
+    });
+  }
+
+  readout.textContent = "Helm Console Online. 52 photographic layers active.";
+  requestAnimationFrame(frameLoop);
+}).catch(function (err) {
+  readout.textContent = "Failed to load manifest: " + err.message;
+  console.error(err);
+});
+
+// Hot animation frame loop (Zero heap allocation)
+var lastTime = performance.now();
+
+function frameLoop(now) {
+  var dt = Math.min((now - lastTime) / 1000.0, 0.05);
+  lastTime = now;
+
+  // 1. Specimen jar biological respiration loops (smooth ping-pong)
+  S.respirationPhase = (S.respirationPhase + dt * 0.45) % 1.0;
+  window.bayLayers.setT("specimen_left", S.respirationPhase);
+  window.bayLayers.setT("specimen_right", S.respirationPhase);
+
+  // 2. Thrust position
+  window.bayLayers.setT("thrust", S.thrust);
+
+  // 3. Wheel rotation and coasting
+  if (!S.wheelDragging && Math.abs(S.wheelVel) > 0.01) {
+    S.wheelAngle += S.wheelVel * dt;
+    S.wheelVel *= Math.pow(0.85, dt * 60.0);
+  }
+  window.bayLayers.setAngle("wheel", S.wheelAngle);
+
+  // 4. Gauge needle harmonic spring physics
+  var gKeys = Object.keys(S.gauges);
+  for (var k = 0; k < gKeys.length; k++) {
+    var g = S.gauges[gKeys[k]];
+    var res = springStep(g.val, g.target, g.vel, dt, 19.0, 0.68);
+    g.val = res[0];
+    g.vel = res[1];
+    var deg = (g.val - 0.5) * 200.0;
+    window.bayLayers.setAngle("gauge_" + gKeys[k], deg);
+  }
+
+  // 5. Update tweens for toggles and buttons
+  var twKeys = Object.keys(tweens);
+  for (var tIdx = 0; tIdx < twKeys.length; tIdx++) {
+    var twId = twKeys[tIdx];
+    var tw = tweens[twId];
+    tw.elapsed += dt;
+    var progress = Math.min(tw.elapsed / tw.duration, 1.0);
+    // Smooth quintic ease with settle bounce
+    var eased = 1.0 - Math.pow(1.0 - progress, 3);
+    if (progress < 1.0 && tw.bounce > 0.0) {
+      eased += Math.sin(progress * Math.PI) * tw.bounce;
+    }
+    var curVal = tw.from + (tw.to - tw.from) * eased;
+
+    if (twId in S.toggles) {
+      S.toggles[twId] = curVal;
+      window.bayLayers.setT(twId, curVal);
+    } else if (twId in S.buttons) {
+      S.buttons[twId] = curVal;
+      window.bayLayers.setT(twId, curVal);
+    }
+
+    if (progress >= 1.0) {
+      delete tweens[twId];
+    }
+  }
+
+  // 6. Update simulated LED strip (Gradient mapped to thrust and wheel angle)
+  var baseHue = (S.wheelAngle % 360 + 360) % 360;
+  var brightness = 0.2 + S.thrust * 0.8;
+  for (var i = 0; i < N_LEDS; i++) {
+    var pixelHue = (baseHue + (i / N_LEDS) * 120.0) % 360;
+    var col = "hsl(" + Math.round(pixelHue) + ", 90%, " + Math.round(45 * brightness) + "%)";
+    ledPixels[i].style.backgroundColor = col;
+  }
+
+  requestAnimationFrame(frameLoop);
+}
+</script>
+</body>
+</html>

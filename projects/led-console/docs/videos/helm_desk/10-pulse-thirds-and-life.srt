@@ -1,0 +1,138 @@
+1
+00:00:02,800 --> 00:00:07,000
+Make the strip breathe, follow the jellyfish, or blank parts of it.
+
+2
+00:00:07,000 --> 00:00:09,167
+Pulse makes the whole strip breathe.
+
+3
+00:00:09,167 --> 00:00:11,333
+STEP 1
+Tap pulse.
+
+4
+00:00:11,333 --> 00:00:15,700
+The strip swells and dims, over and over.
+
+5
+00:00:15,700 --> 00:00:18,700
+This dial sets depth: how far it dims.
+
+6
+00:00:18,700 --> 00:00:22,267
+STEP 2
+Turn depth fully up.
+
+7
+00:00:22,267 --> 00:00:27,067
+Full depth: each breath dims right down to dark.
+
+8
+00:00:27,067 --> 00:00:30,067
+This dial sets rate: how fast it breathes.
+
+9
+00:00:30,067 --> 00:00:33,367
+STEP 3
+Turn rate up.
+
+10
+00:00:33,367 --> 00:00:36,867
+Faster breaths.
+
+11
+00:00:36,867 --> 00:00:39,033
+STEP 4
+Tap the motion switch.
+
+12
+00:00:39,033 --> 00:00:43,800
+Motion off: the band stops, but the breathing goes on.
+
+13
+00:00:43,800 --> 00:00:45,733
+STEP 5
+Tap motion again.
+
+14
+00:00:45,733 --> 00:00:47,700
+STEP 6
+Tap pulse again.
+
+15
+00:00:47,700 --> 00:00:50,400
+Pulse off: the breathing stops.
+
+16
+00:00:50,400 --> 00:00:53,533
+This dial ties the strip to the living jellyfish.
+
+17
+00:00:53,533 --> 00:00:56,500
+At zero, as now, the strip ignores them.
+
+18
+00:00:56,500 --> 00:00:59,867
+STEP 7
+Turn it fully up.
+
+19
+00:00:59,867 --> 00:01:01,833
+STEP 8
+Tap the right jellyfish jar.
+
+20
+00:01:01,833 --> 00:01:06,800
+The jar pulses hard, and the strip dims with it.
+
+21
+00:01:06,800 --> 00:01:10,733
+These three switches turn each third of the strip on or off.
+
+22
+00:01:10,733 --> 00:01:12,967
+STEP 9
+Tap the left one.
+
+23
+00:01:12,967 --> 00:01:14,900
+STEP 10
+Tap the right one.
+
+24
+00:01:14,900 --> 00:01:18,600
+Both outer thirds go dark; the middle stays lit.
+
+25
+00:01:18,600 --> 00:01:22,033
+Strip in a muddle? Three quick taps here reset everything.
+
+26
+00:01:22,033 --> 00:01:25,633
+Tap quickly: at most a second and a half apart.
+
+27
+00:01:25,633 --> 00:01:29,233
+Stop at three: a fourth tap opens the system menu.
+
+28
+00:01:29,233 --> 00:01:31,733
+STEP 11
+Tap the left jar three times.
+
+29
+00:01:31,733 --> 00:01:36,000
+Every setting is back to its default: violet to white, all lit.
+
+30
+00:01:36,000 --> 00:01:40,767
+Amber label: the strip is dimmed a little to protect the LEDs and supply.
+
+31
+00:01:40,767 --> 00:01:45,367
+Pulse to breathe, jellyfish to live, thirds to mask, three taps to reset.
+
+32
+00:01:45,367 --> 00:01:49,133
+Next: video 11, the viewport and the lightspeed jump.

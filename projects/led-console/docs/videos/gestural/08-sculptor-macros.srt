@@ -1,0 +1,104 @@
+1
+00:00:02,800 --> 00:00:07,267
+Change how Track 1 travels: speed, direction, timing and its wake.
+
+2
+00:00:07,267 --> 00:00:12,800
+Tracks 2 to 4 are muted here, so only Track 1 lights the strip.
+
+3
+00:00:12,800 --> 00:00:15,133
+STEP 1
+Tap 2x.
+
+4
+00:00:15,133 --> 00:00:20,800
+Twice as fast: two sweeps in each 4-second lap. The curve is unchanged.
+
+5
+00:00:20,800 --> 00:00:25,000
+Only the 2x button is lit; the others keep their labels.
+
+6
+00:00:25,000 --> 00:00:27,300
+STEP 2
+Tap Reverse.
+
+7
+00:00:27,300 --> 00:00:31,767
+The light runs the same path backwards: right to left.
+
+8
+00:00:31,767 --> 00:00:33,800
+STEP 3
+Tap Reverse again.
+
+9
+00:00:33,800 --> 00:00:35,867
+STEP 4
+Tap 1x.
+
+10
+00:00:35,867 --> 00:00:40,000
+Forward again at 1x: the button reads 1x (Act).
+
+11
+00:00:40,000 --> 00:00:45,067
+PHASE SHIFT starts the loop later or earlier: 90° is a quarter loop.
+
+12
+00:00:45,067 --> 00:00:49,600
+At 0° the bead on the curve keeps level with the timeline below.
+
+13
+00:00:49,600 --> 00:00:52,567
+STEP 5
+Tap > 45 twice.
+
+14
+00:00:52,567 --> 00:00:57,567
++90°: the bead jumps a quarter loop ahead of the timeline.
+
+15
+00:00:57,567 --> 00:01:01,967
+Use it to start one loop later than the others, without redrawing it.
+
+16
+00:01:01,967 --> 00:01:04,700
+STEP 6
+Tap 4x.
+
+17
+00:01:04,700 --> 00:01:09,967
+Fast now. The light leaves a fading wake behind it: TRAIL ECHO.
+
+18
+00:01:09,967 --> 00:01:12,767
+STEP 7
+Tap ON to switch the wake off.
+
+19
+00:01:12,767 --> 00:01:17,567
+Wake off: only the light itself, much shorter on the strip.
+
+20
+00:01:17,567 --> 00:01:19,900
+STEP 8
+Tap OFF to switch it back on.
+
+21
+00:01:19,900 --> 00:01:24,000
+STEP 9
+Drag Decay Tail all the way right.
+
+22
+00:01:24,000 --> 00:01:28,467
+A slower fade: the wake now stretches much further behind.
+
+23
+00:01:28,467 --> 00:01:33,433
+Recap: speed and Reverse change travel, PHASE SHIFT timing, Decay Tail the wake.
+
+24
+00:01:33,433 --> 00:01:37,600
+Next: video 9, channel faders, gain and the A/B crossfader.

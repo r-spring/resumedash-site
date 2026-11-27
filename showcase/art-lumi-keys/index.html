@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Lumi Keys</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;500&display=swap">
+</head>
+<body>
+
+<style>
+:root{
+  --bg:#0b0906; --scr:#12100a; --panel:#1f1a10; --line:#4a3b18; --ink:#f4ead2; --muted:#a4967a; --gold:#d4a017;
+  --fp:"Press Start 2P","IBM Plex Sans",monospace; --fb:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:14px/1.4 var(--fb);padding-inline:16px;padding-block:20px 40px}
+.page{max-width:720px;margin:0 auto;display:grid;gap:16px;justify-items:center}
+.note{color:var(--muted);font-size:13px;max-width:min(56ch,100%);text-align:center;margin:0}
+.note b{color:var(--ink);font-weight:500}
+.device{box-sizing:content-box;width:320px;height:480px;background:var(--scr);border:10px solid #050403;border-radius:14px;box-shadow:0 0 0 1px #2a2212,0 30px 60px #000;position:relative;overflow:hidden;transform-origin:top center;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:none}
+
+.bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;border-bottom:1px solid var(--line);flex:none}
+.bar h1{font:10px var(--fp);letter-spacing:.04em;margin:0;color:var(--gold)}
+.arrow{width:40px;height:36px;border:2px solid var(--line);background:var(--panel);color:var(--gold);border-radius:4px;font:12px var(--fp);display:grid;place-items:center;cursor:pointer;padding:0;image-rendering:pixelated}
+.arrow:active{background:var(--gold);color:#12100a}
+.dots{position:absolute;top:47px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;background:var(--line)} .dots i.on{background:var(--gold)}
+.panel{flex:1;overflow:hidden;padding:12px 10px 4px;display:none;gap:8px;grid-auto-rows:min-content;align-content:start}
+.panel.on{display:grid}
+.strip{height:30px;flex:none;border-top:1px solid var(--line);background:#000;padding:3px 8px}
+canvas{display:block;image-rendering:pixelated}
+.lbl{font:8px var(--fp);color:var(--muted);display:flex;justify-content:space-between;align-items:center;min-height:14px}
+.lbl b{color:var(--ink);font-weight:400}
+/* keys */
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.key{height:74px;border:3px solid #000;border-radius:6px;display:grid;place-items:center;font:10px var(--fp);color:#12100a;cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.28);position:relative}
+.key.lit{box-shadow:inset 0 0 0 3px #fff,0 0 18px currentColor;transform:translateY(2px)}
+.voices{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.voice{height:52px;border:2px solid var(--line);background:var(--panel);border-radius:4px;display:grid;place-items:center;cursor:pointer;padding:2px;gap:2px}
+.voice.on{border-color:var(--gold);background:#2a2211}
+.voice span{font:6px var(--fp);color:var(--muted)} .voice.on span{color:var(--gold)}
+/* beat */
+.grid{display:grid;grid-template-columns:repeat(8,34px);grid-auto-rows:34px;gap:4px}
+.cell{background:#1a160c;border:2px solid #2a2212;border-radius:3px;cursor:pointer}
+.cell.on{border-color:#000;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
+.cell.head{outline:2px solid #fff;outline-offset:-2px}
+.row{display:flex;gap:6px} .row>*{flex:1}
+.btn{font:8px var(--fp);background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:4px;min-height:36px;cursor:pointer;padding:0 6px}
+.btn.gold{background:var(--gold);color:#12100a;border-color:var(--gold)}
+.btn:active{background:var(--gold);color:#12100a}
+.big{font:12px var(--fp);display:grid;place-items:center;background:#000;border:2px solid var(--line);border-radius:4px;min-height:36px}
+/* paint */
+.pal{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.pal button{aspect-ratio:1;border:2px solid #000;border-radius:3px;cursor:pointer;padding:0} .pal button.on{outline:3px solid #fff;outline-offset:-3px}
+.leds{display:grid;grid-template-columns:repeat(10,26px);grid-auto-rows:26px;gap:4px;touch-action:none}
+.led{background:#141210;border-radius:3px;border:2px solid #1e1a10}
+input[type=range]{width:100%;height:32px;accent-color:var(--gold);margin:0}
+.sw{display:flex;gap:6px;align-items:center}
+</style>
+
+<div class="page">
+<p class="note"><b>Lumi Keys: a kid synth for the light instrument.</b> Same 320×480 screen, same corner arrows. Sound is Web Audio standing in for the ESP32's 8-bit DAC, so expect the real thing to sound a little rougher. Tap a key: light and sound together.</p>
+
+<div class="device" id="dev">
+  <div class="bar"><button class="arrow" id="prev">&lt;</button><h1 id="title">KEYS</h1><button class="arrow" id="next">&gt;</button></div>
+  <div class="dots" id="dots"></div>
+
+  <!-- KEYS -->
+  <div class="panel on" data-t="KEYS">
+    <div class="lbl">TAP A KEY <b id="lastNote">C</b></div>
+    <div class="keys" id="keys"></div>
+    <div class="lbl">VOICE <b id="voiceName">BELL</b></div>
+    <div class="voices" id="voices"></div>
+    <div class="lbl">HOLD A KEY TO SUSTAIN. NO WRONG NOTES.</div>
+  </div>
+
+  <!-- BEAT -->
+  <div class="panel" data-t="BEAT">
+    <div class="grid" id="grid"></div>
+    <div class="row">
+      <button class="btn" id="tempoDn">-</button>
+      <div class="big" id="tempo">120</div>
+      <button class="btn" id="tempoUp">+</button>
+      <button class="btn gold" id="play">PLAY</button>
+      <button class="btn" id="clearBeat">CLEAR</button>
+    </div>
+    <div class="lbl">8 STEPS x 8 NOTES. TAP CELLS.</div>
+  </div>
+
+  <!-- PAINT -->
+  <div class="panel" data-t="PAINT">
+    <div class="pal" id="pal"></div>
+    <div class="leds" id="leds"></div>
+    <div class="row">
+      <button class="btn" id="fill">FILL</button>
+      <button class="btn" id="clearPaint">CLEAR</button>
+      <button class="btn" id="shift">SHIFT</button>
+      <button class="btn" id="drift">DRIFT OFF</button>
+    </div>
+    <div class="lbl">PICK A COLOUR, DRAG ON THE LEDS.</div>
+  </div>
+
+  <!-- SOUNDS -->
+  <div class="panel" data-t="SOUNDS">
+    <div class="lbl">VOLUME <b id="volv">70</b></div>
+    <input type="range" id="vol" min="0" max="100" value="70">
+    <div class="lbl">WAVE</div>
+    <canvas id="wave" width="300" height="60" style="border:2px solid var(--line);border-radius:4px;background:#000"></canvas>
+    <div class="row"><button class="btn" id="clicks">UI CLICKS ON</button><button class="btn" id="demo">PLAY DEMO</button></div>
+    <div class="lbl" id="sysinfo">4 VOICES, 22 KHZ, 8 BIT</div>
+  </div>
+
+  <div class="strip"><canvas id="cv" width="304" height="24"></canvas></div>
+</div>
+</div>
+<script>(function(){var d=document.getElementById("dev");function fit(){var s=Math.min(1.4,(innerWidth-40)/340,(innerHeight-40)/500);s=Math.max(0.5,s);d.style.transform="scale("+s+")";d.style.marginBottom=((s-1)*500)+"px";}addEventListener("resize",fit);fit();})();</script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+// ---------- music ----------
+const NOTES = [
+  {n:"C", f:261.63, c:"#ff3b30"}, {n:"D", f:293.66, c:"#ff9500"}, {n:"E", f:329.63, c:"#ffd60a"}, {n:"G", f:392.00, c:"#34c759"},
+  {n:"A", f:440.00, c:"#af52de"}, {n:"C", f:523.25, c:"#ff7b73"}, {n:"D", f:587.33, c:"#ffbe66"}, {n:"E", f:659.25, c:"#ffe98a"},
+];
+const VOICES = [
+  {n:"BELL", icon:["..1111..","..1..1..","..1111..",".1....1.",".1....1.","11111111","...11...","........"], col:"#ffd60a"},
+  {n:"BLIP", icon:["........","..1.....",".111....","..1.....","......1.",".....111","......1.","........"], col:"#34c759"},
+  {n:"BUZZ", icon:["1.......","11......","1.1.....","1..1....","1...1...","1....1..","1.....1.","1......1"], col:"#ff9500"},
+  {n:"DRUM", icon:["..1111..",".1....1.","1......1","1......1","1......1",".1....1.","..1111..","........"], col:"#ff3b30"},
+  {n:"WHSL", icon:["........","..1.1...",".1.1.1..","1.....1.","........","..1.1...",".1.1.1..","........"], col:"#5ac8fa"},
+  {n:"RAIN", icon:["1..1..1.",".1..1..1","..1..1..","1..1..1.",".1..1..1","..1..1..","1..1..1.",".1..1..1"], col:"#af52de"},
+];
+let AC = null, master = null, voice = 0, clicks = true;
+const level = new Float32Array(8);   // per-note light envelope, 0..1
+function audio() {
+  if (AC) return AC;
+  AC = new (window.AudioContext || window.webkitAudioContext)();
+  master = AC.createGain(); master.gain.value = 0.7; master.connect(AC.destination);
+  return AC;
+}
+function noise() {
+  const b = AC.createBuffer(1, AC.sampleRate * 0.5, AC.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = AC.createBufferSource(); s.buffer = b; s.loop = true; return s;
+}
+// returns a stop() function; hold=true sustains until stop
+function play(i, hold) {
+  const ac = audio(); if (ac.state !== "running") ac.resume();
+  const f = NOTES[i].f, t = ac.currentTime, g = ac.createGain(), lp = ac.createBiquadFilter();
+  g.connect(lp); lp.connect(master); lp.type = "lowpass"; lp.frequency.value = 6000;
+  const srcs = []; let rel = 0.08;
+  const env = (a, peak, dec, sus) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setTargetAtTime(sus, t + a, dec); };
+  const osc = (type, freq, det) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = freq; if (det) o.detune.value = det; o.connect(g); o.start(t); srcs.push(o); return o; };
+  switch (voice) {
+    case 0: { osc("sine", f); const h = osc("sine", f * 2.76); const hg = ac.createGain(); hg.gain.setValueAtTime(0.35, t); hg.gain.setTargetAtTime(0, t, 0.12); h.disconnect(); h.connect(hg); hg.connect(g); env(0.005, 0.5, 0.35, hold ? 0.25 : 0); rel = 0.4; break; }
+    case 1: { osc("square", f); lp.frequency.value = 3000; env(0.003, 0.35, 0.09, hold ? 0.2 : 0); rel = 0.05; break; }
+    case 2: { osc("sawtooth", f); osc("sawtooth", f, 12); lp.frequency.setValueAtTime(2400, t); lp.frequency.setTargetAtTime(500, t, 0.25); env(0.01, 0.4, 0.3, hold ? 0.25 : 0); rel = 0.15; break; }
+    case 3: { const o = osc("sine", f * 0.5); o.frequency.setValueAtTime(f * 1.5, t); o.frequency.exponentialRampToValueAtTime(f * 0.25, t + 0.18); const n = noise(); const ng = ac.createGain(); ng.gain.setValueAtTime(0.5, t); ng.gain.setTargetAtTime(0, t, 0.05); n.connect(ng); ng.connect(g); n.start(t); srcs.push(n); env(0.002, 0.9, 0.16, 0); rel = 0.05; break; }
+    case 4: { const o = osc("triangle", f * 2); const v = ac.createOscillator(); v.frequency.value = 6; const vg = ac.createGain(); vg.gain.value = 8; v.connect(vg); vg.connect(o.detune); v.start(t); srcs.push(v); env(0.06, 0.4, 0.5, hold ? 0.35 : 0.05); rel = 0.25; break; }
+    case 5: { const n = noise(); n.connect(g); n.start(t); srcs.push(n); lp.type = "bandpass"; lp.Q.value = 6; lp.frequency.value = f * 3; env(0.01, 0.8, 0.2, hold ? 0.4 : 0); rel = 0.2; break; }
+  }
+  level[i] = 1;
+  let stopped = false;
+  const stop = () => { if (stopped) return; stopped = true; const now = ac.currentTime; g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); g.gain.setTargetAtTime(0, now, rel); srcs.forEach(s => { try { s.stop(now + rel * 5 + 0.1); } catch (e) {} }); };
+  if (!hold) setTimeout(stop, 350);
+  return stop;
+}
+function click() { if (!clicks || !AC) return; const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.type = "square"; o.frequency.value = 1800; g.gain.setValueAtTime(0.06, t); g.gain.setTargetAtTime(0, t, 0.01); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.05); }
+
+// ---------- strip ----------
+const N = 50, cv = $("cv"), ctx = cv.getContext("2d");
+const out = Array.from({ length: N }, () => [0, 0, 0]);
+const paint = Array.from({ length: N }, () => "#000000");
+let drift = false, driftPhase = 0, playing = false, step = 0, tempo = 120, lastStep = 0, paintOn = false;
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  for (let i = 0; i < 8; i++) level[i] *= Math.exp(-dt * 4);
+  if (playing && now - lastStep >= 60000 / tempo / 2) { lastStep = now; step = (step + 1) % 8; for (let r = 0; r < 8; r++) if (beat[r][step]) play(7 - r, false); renderGrid(); }
+  if (drift) driftPhase += dt * 8;
+  for (let i = 0; i < N; i++) {
+    let c = paintOn ? hex(paint[(i + Math.floor(driftPhase)) % N]) : [0, 0, 0];
+    if (paintOn && !paint.some(p => p !== "#000000")) c = [0, 0, 0];
+    // eight note sections of six LEDs light with their envelope
+    const s = Math.floor(i / 6); if (s < 8 && level[s] > 0.02) { const k = hex(NOTES[s].c); c = [Math.max(c[0], k[0] * level[s]), Math.max(c[1], k[1] * level[s]), Math.max(c[2], k[2] * level[s])]; }
+    if (playing && Math.floor(i / 6) === step && !paintOn) c = [Math.max(c[0], 40), Math.max(c[1], 36), Math.max(c[2], 20)];
+    out[i] = c;
+  }
+  ctx.clearRect(0, 0, 304, 24); const pitch = 304 / N;
+  for (let i = 0; i < N; i++) { const [R, G, B] = out[i]; ctx.fillStyle = `rgb(${Math.max(14,R)},${Math.max(12,G)},${Math.max(10,B)})`; ctx.fillRect(i * pitch + 0.5, 4, pitch - 1, 16); }
+  document.querySelectorAll(".key").forEach((k, i) => k.classList.toggle("lit", level[i] > 0.3));
+  if (paintOn) ledCells.forEach((el, i) => el.style.background = paint[(i + Math.floor(driftPhase)) % N]);
+  requestAnimationFrame(frame);
+}
+
+// ---------- panels ----------
+const panels = [...document.querySelectorAll(".panel")]; let panel = 0;
+panels.forEach(() => $("dots").appendChild(document.createElement("i")));
+function show(i) { panel = (i + panels.length) % panels.length; panels.forEach((p, k) => p.classList.toggle("on", k === panel)); $("title").textContent = panels[panel].dataset.t; [...$("dots").children].forEach((d, k) => d.classList.toggle("on", k === panel)); paintOn = panel === 2; click(); }
+$("prev").onpointerdown = () => show(panel - 1); $("next").onpointerdown = () => show(panel + 1);
+document.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(panel - 1); if (e.key === "ArrowRight") show(panel + 1); });
+
+// keys: act on pointer down, like the firmware will
+NOTES.forEach((nt, i) => {
+  const k = document.createElement("div"); k.className = "key"; k.style.background = nt.c; k.style.color = nt.c; k.textContent = nt.n + (i >= 5 ? "'" : "");
+  let stop = null;
+  k.onpointerdown = e => { e.preventDefault(); k.setPointerCapture(e.pointerId); stop = play(i, true); $("lastNote").textContent = nt.n + (i >= 5 ? "'" : ""); };
+  const up = () => { if (stop) { stop(); stop = null; } };
+  k.onpointerup = up; k.onpointercancel = up; k.onpointerleave = up;
+  $("keys").appendChild(k);
+});
+// voices with 8x8 pixel icons
+function sprite(map, col, px) { const c = document.createElement("canvas"); c.width = 8; c.height = 8; c.style.width = c.style.height = (8 * px) + "px"; const x = c.getContext("2d"); x.fillStyle = col; map.forEach((r, y) => [...r].forEach((ch, xx) => { if (ch === "1") x.fillRect(xx, y, 1, 1); })); return c; }
+VOICES.forEach((v, i) => { const b = document.createElement("div"); b.className = "voice" + (i === 0 ? " on" : ""); b.appendChild(sprite(v.icon, v.col, 3)); const s = document.createElement("span"); s.textContent = v.n; b.appendChild(s); b.onpointerdown = () => { voice = i; document.querySelectorAll(".voice").forEach((x, k) => x.classList.toggle("on", k === i)); $("voiceName").textContent = v.n; play(0, false); drawWave(); }; $("voices").appendChild(b); });
+
+// beat grid: 8 rows (top = highest note) x 8 steps
+const beat = Array.from({ length: 8 }, () => Array(8).fill(false)), cells = [];
+for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const d = document.createElement("div"); d.className = "cell"; d.dataset.r = r; d.dataset.c = c; d.onpointerdown = () => { beat[r][c] = !beat[r][c]; if (beat[r][c]) play(7 - r, false); renderGrid(); }; $("grid").appendChild(d); cells.push(d); }
+function renderGrid() { cells.forEach(d => { const r = +d.dataset.r, c = +d.dataset.c; d.classList.toggle("on", beat[r][c]); d.style.background = beat[r][c] ? NOTES[7 - r].c : "#1a160c"; d.classList.toggle("head", playing && c === step); }); }
+// a starter pattern so the page is alive on first look
+[[7,0],[5,2],[3,4],[5,6],[7,4],[2,1],[2,5],[0,3],[0,7]].forEach(([r,c]) => beat[r][c] = true); renderGrid();
+$("play").onpointerdown = () => { audio(); playing = !playing; $("play").textContent = playing ? "STOP" : "PLAY"; $("play").classList.toggle("gold", !playing); if (playing) { step = -1; lastStep = 0; } renderGrid(); };
+$("tempoDn").onpointerdown = () => { tempo = Math.max(60, tempo - 5); $("tempo").textContent = tempo; click(); };
+$("tempoUp").onpointerdown = () => { tempo = Math.min(200, tempo + 5); $("tempo").textContent = tempo; click(); };
+$("clearBeat").onpointerdown = () => { beat.forEach(r => r.fill(false)); renderGrid(); click(); };
+
+// paint
+const PAL = ["#ff3b30","#ff9500","#ffd60a","#34c759","#5ac8fa","#af52de","#ff7b73","#ffffff","#000000"];
+let brush = PAL[0];
+PAL.forEach((c, i) => { const b = document.createElement("button"); b.style.background = c; b.className = i === 0 ? "on" : ""; b.onpointerdown = () => { brush = c; document.querySelectorAll(".pal button").forEach((x, k) => x.classList.toggle("on", k === i)); click(); }; $("pal").appendChild(b); });
+const ledCells = [];
+for (let i = 0; i < N; i++) { const d = document.createElement("div"); d.className = "led"; d.dataset.i = i; ledCells.push(d); $("leds").appendChild(d); }
+let painting = false;
+const paintAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY); if (el && el.classList.contains("led")) { const i = (+el.dataset.i - Math.floor(driftPhase) % N + N) % N; if (paint[i] !== brush) { paint[i] = brush; if (clicks && AC) click(); } } };
+$("leds").onpointerdown = e => { painting = true; $("leds").setPointerCapture(e.pointerId); paintAt(e); };
+$("leds").onpointermove = e => { if (painting) paintAt(e); };
+$("leds").onpointerup = $("leds").onpointercancel = () => painting = false;
+$("fill").onpointerdown = () => { paint.fill(brush); click(); };
+$("clearPaint").onpointerdown = () => { paint.fill("#000000"); click(); };
+$("shift").onpointerdown = () => { paint.unshift(paint.pop()); click(); };
+$("drift").onpointerdown = () => { drift = !drift; $("drift").textContent = drift ? "DRIFT ON" : "DRIFT OFF"; click(); };
+
+// sounds
+$("vol").oninput = () => { $("volv").textContent = $("vol").value; if (master) master.gain.value = $("vol").value / 100; };
+$("clicks").onpointerdown = () => { clicks = !clicks; $("clicks").textContent = clicks ? "UI CLICKS ON" : "UI CLICKS OFF"; };
+$("demo").onpointerdown = () => { audio(); const seq = [0,2,4,3,4,2,0,5,7,5,3,2,0]; seq.forEach((n, k) => setTimeout(() => play(n, false), k * 170)); };
+function drawWave() {
+  const c = $("wave"), x = c.getContext("2d"); x.clearRect(0, 0, 300, 60); x.strokeStyle = VOICES[voice].col; x.lineWidth = 2; x.beginPath();
+  for (let i = 0; i < 300; i++) { const p = i / 300 * 6.283 * 3; let v = 0;
+    if (voice === 0) v = Math.sin(p) * 0.7 + Math.sin(p * 2.76) * 0.3; else if (voice === 1) v = Math.sin(p) > 0 ? 1 : -1; else if (voice === 2) v = (p / 6.283 * 3 % 1) * 2 - 1;
+    else if (voice === 3) v = Math.sin(p * (1 - i / 400)) * Math.exp(-i / 120); else if (voice === 4) v = (2 / Math.PI) * Math.asin(Math.sin(p)); else v = (Math.random() * 2 - 1) * 0.8;
+    x[i ? "lineTo" : "moveTo"](i, 30 - v * 24); }
+  x.stroke();
+}
+drawWave(); show(parseInt((location.hash.match(/p(\d+)/) || [0, 0])[1]) || 0); requestAnimationFrame(frame);
+})();
+</script>
+
+<a href="../../index.html" class="rd-back-link" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:rgba(17,17,20,.85);padding:9px 13px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.35)">&larr; Back to projects</a>
+</body>
+</html>

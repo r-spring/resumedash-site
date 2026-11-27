@@ -1,0 +1,99 @@
+1
+00:00:02,800 --> 00:00:06,000
+Four effects play in the colour picked before EFFECTS.
+
+2
+00:00:06,000 --> 00:00:08,067
+STEP 1
+Tap EFFECTS.
+
+3
+00:00:08,067 --> 00:00:10,600
+STEP 2
+Tap SOLID.
+
+4
+00:00:10,600 --> 00:00:14,000
+Solid: the whole strip, one steady colour.
+
+5
+00:00:14,000 --> 00:00:16,067
+STEP 3
+Tap EFFECTS.
+
+6
+00:00:16,067 --> 00:00:18,433
+STEP 4
+Tap CHASE.
+
+7
+00:00:18,433 --> 00:00:22,933
+Chase: a block of colour runs along the strip.
+
+8
+00:00:22,933 --> 00:00:26,867
+At the end it starts again at the beginning.
+
+9
+00:00:26,867 --> 00:00:28,933
+STEP 5
+Tap EFFECTS.
+
+10
+00:00:28,933 --> 00:00:31,467
+STEP 6
+Tap METEOR.
+
+11
+00:00:31,467 --> 00:00:36,067
+Meteor: a bright head with a fading tail, faster.
+
+12
+00:00:36,067 --> 00:00:38,133
+STEP 7
+Tap EFFECTS.
+
+13
+00:00:38,133 --> 00:00:40,600
+STEP 8
+Tap SPARKLE.
+
+14
+00:00:40,600 --> 00:00:44,800
+Sparkle: single LEDs flash and fade at random.
+
+15
+00:00:44,800 --> 00:00:47,933
+To change the colour, go back to drawing first.
+
+16
+00:00:47,933 --> 00:00:50,167
+STEP 9
+Tap DRAW AGAIN.
+
+17
+00:00:50,167 --> 00:00:52,200
+STEP 10
+Tap ORANGE.
+
+18
+00:00:52,200 --> 00:00:54,500
+STEP 11
+Tap EFFECTS.
+
+19
+00:00:54,500 --> 00:00:57,033
+STEP 12
+Tap METEOR.
+
+20
+00:00:57,033 --> 00:01:00,033
+The meteor is orange now.
+
+21
+00:01:00,033 --> 00:01:02,833
+Recap: pick the colour, then the effect.
+
+22
+00:01:02,833 --> 00:01:06,833
+Next: video 4c, the six effects with their own colours.

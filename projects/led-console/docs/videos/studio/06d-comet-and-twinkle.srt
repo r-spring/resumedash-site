@@ -1,0 +1,122 @@
+1
+00:00:02,800 --> 00:00:06,800
+Comet and Twinkle: a shooting star, or a sky of stars.
+
+2
+00:00:06,800 --> 00:00:09,800
+Warm lamp: one block lights the whole strip.
+
+3
+00:00:09,800 --> 00:00:12,000
+STEP 1
+Tap the block.
+
+4
+00:00:12,000 --> 00:00:14,000
+The block editor opens.
+
+5
+00:00:14,000 --> 00:00:16,133
+STEP 2
+Tap Comet.
+
+6
+00:00:16,133 --> 00:00:20,200
+STEP 3
+Drag SPEED to 255.
+
+7
+00:00:20,200 --> 00:00:26,833
+Comet: a head in the FX colour, the block's first, and a fading tail.
+
+8
+00:00:26,833 --> 00:00:30,967
+STEP 4
+Drag INTENSITY to 255.
+
+9
+00:00:30,967 --> 00:00:35,500
+INTENSITY is the tail: now it fills the lane.
+
+10
+00:00:35,500 --> 00:00:39,500
+STEP 5
+Drag INTENSITY to 0.
+
+11
+00:00:39,500 --> 00:00:42,900
+A short tail: a quick streak.
+
+12
+00:00:42,900 --> 00:00:47,100
+STEP 6
+Drag SPEED to 128.
+
+13
+00:00:47,100 --> 00:00:50,100
+Still at 128.
+
+14
+00:00:50,100 --> 00:00:54,100
+STEP 7
+Drag SPEED to 0.
+
+15
+00:00:54,100 --> 00:00:58,967
+Below 128 it turns back, tail behind.
+
+16
+00:00:58,967 --> 00:01:03,733
+Use Comet for a shooting star; the side of 128 sets the way.
+
+17
+00:01:03,733 --> 00:01:05,767
+STEP 8
+Tap Twinkle.
+
+18
+00:01:05,767 --> 00:01:10,500
+Twinkle: LEDs flash in the FX colour and fade fast.
+
+19
+00:01:10,500 --> 00:01:14,500
+STEP 9
+Drag SPEED to 255.
+
+20
+00:01:14,500 --> 00:01:18,400
+Amber label: the console dims the strip to protect the supply.
+
+21
+00:01:18,400 --> 00:01:21,567
+SPEED is how many: now nearly every light.
+
+22
+00:01:21,567 --> 00:01:25,567
+STEP 10
+Drag SPEED to 0.
+
+23
+00:01:25,567 --> 00:01:28,567
+Back to a sprinkle.
+
+24
+00:01:28,567 --> 00:01:32,567
+STEP 11
+Drag INTENSITY to 255.
+
+25
+00:01:32,567 --> 00:01:38,400
+INTENSITY is how long: each fades over about three seconds.
+
+26
+00:01:38,400 --> 00:01:42,467
+Use Twinkle for a starry sky: low SPEED, high INTENSITY.
+
+27
+00:01:42,467 --> 00:01:47,600
+Comet: INTENSITY is the tail. Twinkle: SPEED how many, INTENSITY how long.
+
+28
+00:01:47,600 --> 00:01:50,400
+Next: video 6e, Fire and Plasma.

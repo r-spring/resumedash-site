@@ -1,0 +1,157 @@
+1
+00:00:02,800 --> 00:00:05,567
+Pick the two colours the strip blends between.
+
+2
+00:00:05,567 --> 00:00:08,700
+Travel is paused here, so the blend holds still.
+
+3
+00:00:08,700 --> 00:00:11,800
+Three glass domes: one tap, one colour pair.
+
+4
+00:00:11,800 --> 00:00:14,000
+STEP 1
+Tap the blue dome.
+
+5
+00:00:14,000 --> 00:00:16,867
+The strip blends from blue to teal.
+
+6
+00:00:16,867 --> 00:00:19,633
+The jacks of those two colours light up.
+
+7
+00:00:19,633 --> 00:00:21,567
+STEP 2
+Tap the teal dome.
+
+8
+00:00:21,567 --> 00:00:23,967
+Teal to gold.
+
+9
+00:00:23,967 --> 00:00:25,900
+STEP 3
+Tap the violet dome.
+
+10
+00:00:25,900 --> 00:00:28,300
+Violet to rose.
+
+11
+00:00:28,300 --> 00:00:32,467
+Your own pair: the top row of jacks picks the start colour.
+
+12
+00:00:32,467 --> 00:00:34,533
+STEP 4
+Tap the orange jack.
+
+13
+00:00:34,533 --> 00:00:39,100
+The start turns orange; only that jack in the row stays lit.
+
+14
+00:00:39,100 --> 00:00:41,567
+The bottom row picks the end colour.
+
+15
+00:00:41,567 --> 00:00:43,500
+STEP 5
+Tap the teal jack.
+
+16
+00:00:43,500 --> 00:00:47,200
+The end turns teal: orange now blends into teal.
+
+17
+00:00:47,200 --> 00:00:50,967
+Saturation: how strong the colours are, from grey to full.
+
+18
+00:00:50,967 --> 00:00:54,300
+STEP 6
+Turn saturation down.
+
+19
+00:00:54,300 --> 00:00:56,700
+The colours fade toward grey.
+
+20
+00:00:56,700 --> 00:01:00,000
+STEP 7
+Turn it fully up.
+
+21
+00:01:00,000 --> 00:01:02,400
+Full colour returns.
+
+22
+00:01:02,400 --> 00:01:04,633
+Wash warms every colour toward candlelight.
+
+23
+00:01:04,633 --> 00:01:06,733
+STEP 8
+Tap the blue dome.
+
+24
+00:01:06,733 --> 00:01:08,700
+STEP 9
+Tap the wash switch.
+
+25
+00:01:08,700 --> 00:01:12,600
+Wash on: the cool blues turn warmer and paler.
+
+26
+00:01:12,600 --> 00:01:14,533
+STEP 10
+Tap wash again.
+
+27
+00:01:14,533 --> 00:01:17,333
+Wash off: the pure colours return.
+
+28
+00:01:17,333 --> 00:01:19,300
+STEP 11
+Tap the spectrum switch.
+
+29
+00:01:19,300 --> 00:01:21,367
+STEP 12
+Tap the teal dome.
+
+30
+00:01:21,367 --> 00:01:25,100
+In the rainbow, domes and jacks change nothing on the strip.
+
+31
+00:01:25,100 --> 00:01:28,567
+STEP 13
+Turn saturation down.
+
+32
+00:01:28,567 --> 00:01:32,000
+There, low saturation fades toward white, not grey.
+
+33
+00:01:32,000 --> 00:01:36,167
+Amber label: near-white light is dimmed a little to protect the LEDs.
+
+34
+00:01:36,167 --> 00:01:40,600
+STEP 14
+Turn it up; tap spectrum again.
+
+35
+00:01:40,600 --> 00:01:45,033
+Domes for quick pairs, jacks for your own, wash for a cosy room.
+
+36
+00:01:45,033 --> 00:01:49,233
+Next: video 7, the helm wheel, spread, drift and rainbow.

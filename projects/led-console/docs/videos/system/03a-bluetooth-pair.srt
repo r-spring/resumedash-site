@@ -1,0 +1,80 @@
+1
+00:00:02,800 --> 00:00:06,000
+Bluetooth connects game controllers and speakers to the kiosk.
+
+2
+00:00:06,000 --> 00:00:08,333
+STEP 1
+Tap BLUETOOTH.
+
+3
+00:00:08,333 --> 00:00:11,033
+MY DEVICES: paired ones. None yet.
+
+4
+00:00:11,033 --> 00:00:13,600
+First, put the device in pairing mode.
+
+5
+00:00:13,600 --> 00:00:15,800
+STEP 2
+Tap SCAN.
+
+6
+00:00:15,800 --> 00:00:20,233
+It listens for 10 seconds, counting up; FOUND fills in after.
+
+7
+00:00:20,233 --> 00:00:22,433
+STEP 3
+Tap SCAN again meanwhile.
+
+8
+00:00:22,433 --> 00:00:24,833
+Refused: one job at a time.
+
+9
+00:00:24,833 --> 00:00:27,133
+The first scan carries on.
+
+10
+00:00:27,133 --> 00:00:30,733
+Devices here are invented; the label shows the command sent.
+
+11
+00:00:30,733 --> 00:00:34,867
+FOUND: what is nearby, with what kind of device it is.
+
+12
+00:00:34,867 --> 00:00:36,933
+STEP 4
+Tap 8BitDo Pro 2.
+
+13
+00:00:36,933 --> 00:00:40,567
+Pairing: pair, trust, connect, in one go.
+
+14
+00:00:40,567 --> 00:00:44,033
+It moves to MY DEVICES: a connected controller.
+
+15
+00:00:44,033 --> 00:00:47,100
+Trusted too: it may reconnect by itself later.
+
+16
+00:00:47,100 --> 00:00:52,800
+STEP 5
+Tap the speaker, the Flip 6.
+
+17
+00:00:52,800 --> 00:00:55,333
+No limit on how many are connected.
+
+18
+00:00:55,333 --> 00:00:59,133
+Recap: pairing mode, SCAN, tap the device under FOUND.
+
+19
+00:00:59,133 --> 00:01:02,100
+Next: video 3b, disconnecting and forgetting.

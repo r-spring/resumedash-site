@@ -1,0 +1,164 @@
+1
+00:00:02,800 --> 00:00:06,533
+When Studio refuses, a short message near the bottom says why.
+
+2
+00:00:06,533 --> 00:00:11,433
+Show length: 5 s to 10 minutes, in 5 s steps.
+
+3
+00:00:11,433 --> 00:00:13,733
+STEP 1
+Tap +5s.
+
+4
+00:00:13,733 --> 00:00:17,933
+Now 45 s; the blocks still end at 40 s.
+
+5
+00:00:17,933 --> 00:00:20,700
+STEP 2
+Tap the ruler at 40 s.
+
+6
+00:00:20,700 --> 00:00:25,200
+No block from 40 to 45 s: the strip goes dark.
+
+7
+00:00:25,200 --> 00:00:27,467
+STEP 3
+Tap -5s.
+
+8
+00:00:27,467 --> 00:00:29,467
+40 s again.
+
+9
+00:00:29,467 --> 00:00:31,533
+STEP 4
+Tap -5s again.
+
+10
+00:00:31,533 --> 00:00:33,967
+Refused: blocks reach 40 s.
+
+11
+00:00:33,967 --> 00:00:37,733
+Lanes, stretches of the strip: one to six per show.
+
+12
+00:00:37,733 --> 00:00:40,067
+STEP 5
+Tap SEGMENTS.
+
+13
+00:00:40,067 --> 00:00:41,833
+STEP 6
+Tap ADD.
+
+14
+00:00:41,833 --> 00:00:44,300
+Lane 4 got half of Left.
+
+15
+00:00:44,300 --> 00:00:47,900
+No LEDs were free, so ADD split the selected lane.
+
+16
+00:00:47,900 --> 00:00:51,333
+It has no blocks yet, so that half goes dark.
+
+17
+00:00:51,333 --> 00:00:54,867
+STEP 7
+Tap ADD twice more.
+
+18
+00:00:54,867 --> 00:01:00,533
+Six lanes: 4, 5 and 6 each cut from the one before.
+
+19
+00:01:00,533 --> 00:01:02,500
+STEP 8
+Tap ADD once more.
+
+20
+00:01:02,500 --> 00:01:04,900
+Refused: six lanes is the limit.
+
+21
+00:01:04,900 --> 00:01:10,233
+DEL asks first: one tap turns it red, a second within 3 s deletes.
+
+22
+00:01:10,233 --> 00:01:12,867
+STEP 9
+Tap DEL.
+
+23
+00:01:12,867 --> 00:01:14,900
+STEP 10
+Tap DEL again.
+
+24
+00:01:14,900 --> 00:01:17,900
+Lane 6 is gone: five lanes left.
+
+25
+00:01:17,900 --> 00:01:20,200
+STEP 11
+Tap SHOWS.
+
+26
+00:01:20,200 --> 00:01:22,433
+STEP 12
+Tap NEW.
+
+27
+00:01:22,433 --> 00:01:24,700
+STEP 13
+Tap SHOW.
+
+28
+00:01:24,700 --> 00:01:28,500
+A new show: one lane, no blocks, 40 s.
+
+29
+00:01:28,500 --> 00:01:32,533
+STEP 14
+Tap -5s seven times.
+
+30
+00:01:32,533 --> 00:01:34,967
+5 s: the shortest show.
+
+31
+00:01:34,967 --> 00:01:37,333
+STEP 15
+Tap -5s again.
+
+32
+00:01:37,333 --> 00:01:42,800
+Still 5 s, and no message. 600 s works the same: video 4b.
+
+33
+00:01:42,800 --> 00:01:45,133
+STEP 16
+Tap SEGMENTS.
+
+34
+00:01:45,133 --> 00:01:46,967
+STEP 17
+Tap DEL.
+
+35
+00:01:46,967 --> 00:01:49,100
+Refused: one lane at least.
+
+36
+00:01:49,100 --> 00:01:55,700
+Recap: 5 s to 10 minutes, never before the last block; 1 to 6 lanes.
+
+37
+00:01:55,700 --> 00:01:58,767
+Next: 15d, limits: blocks and shows.

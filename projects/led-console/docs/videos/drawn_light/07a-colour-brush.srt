@@ -1,0 +1,106 @@
+1
+00:00:02,800 --> 00:00:06,433
+COLOUR and BRUSH set what your next stroke looks like.
+
+2
+00:00:06,433 --> 00:00:08,700
+STEP 1
+Tap LIME.
+
+3
+00:00:08,700 --> 00:00:10,867
+Its name shows above the swatches.
+
+4
+00:00:10,867 --> 00:00:15,100
+STEP 2
+Draw along the strip.
+
+5
+00:00:15,100 --> 00:00:18,600
+A lime stroke.
+
+6
+00:00:18,600 --> 00:00:21,067
+STEP 3
+Tap VIOLET.
+
+7
+00:00:21,067 --> 00:00:25,500
+Nothing drawn changes: COLOUR is for the next stroke.
+
+8
+00:00:25,500 --> 00:00:29,833
+STEP 4
+Draw a second stroke.
+
+9
+00:00:29,833 --> 00:00:33,800
+Violet. Each stroke keeps its own colour.
+
+10
+00:00:33,800 --> 00:00:36,400
+BRUSH is the width of the stroke.
+
+11
+00:00:36,400 --> 00:00:38,533
+STEP 5
+Tap CLEAR SEGMENT 1.
+
+12
+00:00:38,533 --> 00:00:40,533
+The first tap only asks.
+
+13
+00:00:40,533 --> 00:00:42,533
+STEP 6
+Tap it again.
+
+14
+00:00:42,533 --> 00:00:44,600
+STEP 7
+Tap WHITE.
+
+15
+00:00:44,600 --> 00:00:46,533
+STEP 8
+Tap L.
+
+16
+00:00:46,533 --> 00:00:51,267
+STEP 9
+Draw across the strip three times.
+
+17
+00:00:51,267 --> 00:00:56,067
+L: each crossing lights a wide stretch of LEDs.
+
+18
+00:00:56,067 --> 00:00:58,300
+STEP 10
+Tap S.
+
+19
+00:00:58,300 --> 00:01:03,233
+STEP 11
+Draw across the strip again.
+
+20
+00:01:03,233 --> 00:01:09,400
+S: a fine line. Only a few LEDs light at each crossing.
+
+21
+00:01:09,400 --> 00:01:12,433
+Each stroke keeps the brush it was drawn with.
+
+22
+00:01:12,433 --> 00:01:16,167
+Use L for broad washes of light, S for fine detail.
+
+23
+00:01:16,167 --> 00:01:21,200
+Recap: COLOUR and BRUSH are for the next stroke; drawn strokes keep theirs.
+
+24
+00:01:21,200 --> 00:01:24,300
+Next: video 7b, FADE and SPEED.

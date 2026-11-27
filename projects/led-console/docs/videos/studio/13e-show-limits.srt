@@ -1,0 +1,98 @@
+1
+00:00:02,800 --> 00:00:07,133
+The library holds 24 shows at most, and always at least one.
+
+2
+00:00:07,133 --> 00:00:09,433
+STEP 1
+Tap SHOWS.
+
+3
+00:00:09,433 --> 00:00:11,867
+Four cards; room for 24.
+
+4
+00:00:11,867 --> 00:00:22,700
+STEP 2
+Tap NEW 20 times.
+
+5
+00:00:22,700 --> 00:00:25,400
+24 cards: the library is full.
+
+6
+00:00:25,400 --> 00:00:29,300
+Each NEW loaded its empty show, so the strip is dark.
+
+7
+00:00:29,300 --> 00:00:31,067
+STEP 3
+Tap NEW.
+
+8
+00:00:31,067 --> 00:00:33,200
+Refused: no 25th show.
+
+9
+00:00:33,200 --> 00:00:34,967
+STEP 4
+Tap DUPLICATE.
+
+10
+00:00:34,967 --> 00:00:37,667
+Refused too: a copy is a show.
+
+11
+00:00:37,667 --> 00:00:40,133
+"The desk" in these messages means Studio.
+
+12
+00:00:40,133 --> 00:00:43,833
+To make room, delete a show: here the picked one.
+
+13
+00:00:43,833 --> 00:00:48,700
+STEP 5
+Tap DELETE twice.
+
+14
+00:00:48,700 --> 00:00:52,633
+Gone. It was loaded, so the first card, Warm lamp, loads.
+
+15
+00:00:52,633 --> 00:00:54,700
+STEP 6
+Tap NEW.
+
+16
+00:00:54,700 --> 00:00:56,700
+Room again: NEW works.
+
+17
+00:00:56,700 --> 00:01:00,400
+Cut: every show but Warm lamp deleted, two taps each.
+
+18
+00:01:00,400 --> 00:01:02,567
+Deleted ready-made shows never come back.
+
+19
+00:01:02,567 --> 00:01:04,567
+STEP 7
+Tap DELETE.
+
+20
+00:01:04,567 --> 00:01:06,700
+Refused: the last show stays.
+
+21
+00:01:06,700 --> 00:01:09,733
+So the strip always has a show to play.
+
+22
+00:01:09,733 --> 00:01:15,000
+Recap: NEW and DUPLICATE stop at 24 shows; DELETE stops at one.
+
+23
+00:01:15,000 --> 00:01:18,100
+Next: 14a, building a show from nothing.

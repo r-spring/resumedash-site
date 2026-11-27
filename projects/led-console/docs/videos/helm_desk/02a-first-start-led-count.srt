@@ -1,0 +1,115 @@
+1
+00:00:02,800 --> 00:00:06,733
+LED SETUP tells Helm Desk how many LEDs your strip has.
+
+2
+00:00:06,733 --> 00:00:10,900
+On first start it opens by itself; the real strip stays dark.
+
+3
+00:00:10,900 --> 00:00:13,367
+LED COUNT starts at 120.
+
+4
+00:00:13,367 --> 00:00:15,400
+STEP 1
+Tap CANCEL.
+
+5
+00:00:15,400 --> 00:00:19,300
+The desk works and its conduits glow; the real strip waits.
+
+6
+00:00:19,300 --> 00:00:21,633
+STEP 2
+Tap SETUP.
+
+7
+00:00:21,633 --> 00:00:23,967
+STEP 3
+Tap SAVE.
+
+8
+00:00:23,967 --> 00:00:26,767
+Saved: the real strip lights up.
+
+9
+00:00:26,767 --> 00:00:28,900
+STEP 4
+Tap SETUP.
+
+10
+00:00:28,900 --> 00:00:31,800
+STEP 5
+Tap -10 four times.
+
+11
+00:00:31,800 --> 00:00:35,833
+80 chosen; the strip still runs 120 until SAVE.
+
+12
+00:00:35,833 --> 00:00:38,133
+STEP 6
+Tap SAVE.
+
+13
+00:00:38,133 --> 00:00:42,733
+Only 80 LEDs are driven; the last 40 stay dark.
+
+14
+00:00:42,733 --> 00:00:47,333
+The pattern now fits 80 LEDs: the band moves and narrows.
+
+15
+00:00:47,333 --> 00:00:49,467
+STEP 7
+Tap SETUP.
+
+16
+00:00:49,467 --> 00:00:53,367
+STEP 8
+Tap +10 six times.
+
+17
+00:00:53,367 --> 00:00:55,600
+STEP 9
+Tap SAVE.
+
+18
+00:00:55,600 --> 00:01:00,767
+140 is more than the strip has: the band runs off the end.
+
+19
+00:01:00,767 --> 00:01:02,900
+STEP 10
+Tap SETUP.
+
+20
+00:01:02,900 --> 00:01:06,267
+These keys step by 1 or by 100.
+
+21
+00:01:06,267 --> 00:01:08,167
+STEP 11
+Tap -10 twice.
+
+22
+00:01:08,167 --> 00:01:10,467
+STEP 12
+Tap SAVE.
+
+23
+00:01:10,467 --> 00:01:14,467
+Back to 120: the band fits the strip again.
+
+24
+00:01:14,467 --> 00:01:18,400
+Set LED COUNT to the number of LEDs on your strip.
+
+25
+00:01:18,400 --> 00:01:22,300
+Too few leaves the end dark; too many runs off it.
+
+26
+00:01:22,300 --> 00:01:24,667
+Next: video 2b, SUPPLY.

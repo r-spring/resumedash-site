@@ -1,0 +1,139 @@
+1
+00:00:02,800 --> 00:00:06,600
+SUPPLY keeps the strip within what your power supply can give.
+
+2
+00:00:06,600 --> 00:00:12,333
+Full orange at full brightness would need about 10 A: POWER LIMIT 52 %.
+
+3
+00:00:12,333 --> 00:00:17,100
+Studio dims the whole strip evenly, to stay under 94 % of SUPPLY.
+
+4
+00:00:17,100 --> 00:00:19,400
+STEP 1
+Tap SETUP.
+
+5
+00:00:19,400 --> 00:00:23,533
+SUPPLY is in milliamps: 5600 mA is 5.6 A.
+
+6
+00:00:23,533 --> 00:00:26,700
+STEP 2
+Tap -1000 five times.
+
+7
+00:00:26,700 --> 00:00:28,567
+STEP 3
+Tap -100 twice.
+
+8
+00:00:28,567 --> 00:00:31,133
+Stops at 500 mA, the minimum.
+
+9
+00:00:31,133 --> 00:00:34,067
+STEP 4
+Tap SAVE.
+
+10
+00:00:34,067 --> 00:00:37,500
+Strip almost dark: 5 %.
+
+11
+00:00:37,500 --> 00:00:41,100
+The preview stays bright: only the real strip is limited.
+
+12
+00:00:41,100 --> 00:00:43,300
+STEP 5
+Tap SETUP.
+
+13
+00:00:43,300 --> 00:00:47,333
+STEP 6
+Tap +1000 seven times.
+
+14
+00:00:47,333 --> 00:00:49,333
+7500 mA.
+
+15
+00:00:49,333 --> 00:00:51,467
+STEP 7
+Tap +500.
+
+16
+00:00:51,467 --> 00:00:53,600
+STEP 8
+Tap +100.
+
+17
+00:00:53,600 --> 00:00:56,033
+Still 8000 mA: the maximum.
+
+18
+00:00:56,033 --> 00:00:58,933
+STEP 9
+Tap SAVE.
+
+19
+00:00:58,933 --> 00:01:03,233
+Strip bright again: dimmed only to 74 %.
+
+20
+00:01:03,233 --> 00:01:07,467
+300 orange LEDs at full want more than even 8 A.
+
+21
+00:01:07,467 --> 00:01:09,667
+STEP 10
+Tap SETUP.
+
+22
+00:01:09,667 --> 00:01:12,000
+STEP 11
+Tap -500.
+
+23
+00:01:12,000 --> 00:01:15,300
+7500 mA, but nothing is saved until SAVE.
+
+24
+00:01:15,300 --> 00:01:18,033
+STEP 12
+Tap CANCEL.
+
+25
+00:01:18,033 --> 00:01:21,333
+Change thrown away: still an 8 A supply.
+
+26
+00:01:21,333 --> 00:01:25,233
+Cut: the show is now a few white LEDs on black.
+
+27
+00:01:25,233 --> 00:01:30,300
+Plenty of supply, yet 83 %: full white is always held back.
+
+28
+00:01:30,300 --> 00:01:35,267
+No LED may draw more than 50 mA. The whole strip dims to match.
+
+29
+00:01:35,267 --> 00:01:38,567
+Set SUPPLY to your supply's label rating, never higher.
+
+30
+00:01:38,567 --> 00:01:41,500
+An overloaded supply sags, flickers or shuts down.
+
+31
+00:01:41,500 --> 00:01:47,500
+Recap: SUPPLY, 500 to 8000 mA, and Studio dims the strip to stay under it.
+
+32
+00:01:47,500 --> 00:01:50,333
+Next: video 2c, COLOR ORDER.

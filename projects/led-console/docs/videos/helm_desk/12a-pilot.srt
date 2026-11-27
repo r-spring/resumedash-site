@@ -1,0 +1,140 @@
+1
+00:00:02,800 --> 00:00:06,067
+A USB flight stick flies the desk alongside touch.
+
+2
+00:00:06,067 --> 00:00:09,700
+This picture shows which part of the stick is in use.
+
+3
+00:00:09,700 --> 00:00:13,833
+Three profiles map the stick; this video covers PILOT, the first.
+
+4
+00:00:13,833 --> 00:00:16,133
+STEP 1
+Push the stick forward.
+
+5
+00:00:16,133 --> 00:00:20,533
+Forward: the bands race on, and the desk stick tilts too.
+
+6
+00:00:20,533 --> 00:00:22,833
+STEP 2
+Pull it back.
+
+7
+00:00:22,833 --> 00:00:26,933
+Back: they race backward, and the reverse gland goes down.
+
+8
+00:00:26,933 --> 00:00:29,033
+STEP 3
+Let the stick go.
+
+9
+00:00:29,033 --> 00:00:32,833
+Centred: the slowest speed, not the speed from before.
+
+10
+00:00:32,833 --> 00:00:34,933
+STEP 4
+Push the stick right.
+
+11
+00:00:34,933 --> 00:00:37,700
+Right slides the bands along the strip.
+
+12
+00:00:37,700 --> 00:00:39,600
+STEP 5
+Let it go.
+
+13
+00:00:39,600 --> 00:00:42,033
+Centred: the bands slide back.
+
+14
+00:00:42,033 --> 00:00:44,233
+STEP 6
+Twist the stick.
+
+15
+00:00:44,233 --> 00:00:48,233
+Twist turns the colours; the helm wheel turns with it.
+
+16
+00:00:48,233 --> 00:00:50,233
+STEP 7
+Let the twist go.
+
+17
+00:00:50,233 --> 00:00:53,833
+Centred twist: the wheel goes back to its zero.
+
+18
+00:00:53,833 --> 00:00:56,233
+STEP 8
+Pull the lever back.
+
+19
+00:00:56,233 --> 00:00:59,900
+The lever is brightness: the thrust lever follows it.
+
+20
+00:00:59,900 --> 00:01:02,200
+STEP 9
+Push the lever fully forward.
+
+21
+00:01:02,200 --> 00:01:04,000
+STEP 10
+Hold the trigger.
+
+22
+00:01:04,000 --> 00:01:06,533
+Trigger held: the strip strobes white.
+
+23
+00:01:06,533 --> 00:01:10,200
+Amber label: full white is dimmed to protect the LEDs.
+
+24
+00:01:10,200 --> 00:01:11,900
+STEP 11
+Hold the thumb button.
+
+25
+00:01:11,900 --> 00:01:16,200
+Held: comets chase, and the key turns as if tapped.
+
+26
+00:01:16,200 --> 00:01:18,600
+Let go: the bands come back.
+
+27
+00:01:18,600 --> 00:01:20,867
+STEP 12
+Press the hat up twice.
+
+28
+00:01:20,867 --> 00:01:24,767
+Hat up and down: more or fewer bands. Four now.
+
+29
+00:01:24,767 --> 00:01:27,033
+STEP 13
+Press the hat right twice.
+
+30
+00:01:27,033 --> 00:01:30,333
+Hat right and left: wider or narrower bands.
+
+31
+00:01:30,333 --> 00:01:34,933
+PILOT: stick for speed and slide, twist for colour, lever for brightness.
+
+32
+00:01:34,933 --> 00:01:37,900
+Next: video 12b, the IMPACT profile.

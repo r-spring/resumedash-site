@@ -1,0 +1,91 @@
+1
+00:00:02,800 --> 00:00:06,867
+SCAN holds your drawing and shows it only where a beam passes.
+
+2
+00:00:06,867 --> 00:00:12,800
+STEP 1
+Draw along the whole strip.
+
+3
+00:00:12,800 --> 00:00:17,400
+Without SCAN, the stroke runs along the strip and fades.
+
+4
+00:00:17,400 --> 00:00:19,733
+STEP 2
+Tap SCAN.
+
+5
+00:00:19,733 --> 00:00:25,733
+Now the light lingers much longer, held as a faint picture.
+
+6
+00:00:25,733 --> 00:00:29,667
+A beam sweeps left to right. LEDs light only as it passes.
+
+7
+00:00:29,667 --> 00:00:35,933
+STEP 3
+Tap SHORT.
+
+8
+00:00:35,933 --> 00:00:39,533
+FADE SHORT: the light dies right behind the beam.
+
+9
+00:00:39,533 --> 00:00:46,567
+STEP 4
+Tap LONG.
+
+10
+00:00:46,567 --> 00:00:49,733
+LONG: a wide glow trails behind the beam.
+
+11
+00:00:49,733 --> 00:00:51,967
+STEP 5
+Tap MED.
+
+12
+00:00:51,967 --> 00:00:54,933
+BEAM, under SPEED, sets the beam's shape.
+
+13
+00:00:54,933 --> 00:00:57,000
+STEP 6
+Tap RADAR.
+
+14
+00:00:57,000 --> 00:01:04,933
+RADAR: an arm turns round the centre, like a lighthouse.
+
+15
+00:01:04,933 --> 00:01:07,267
+STEP 7
+Tap PULSE.
+
+16
+00:01:07,267 --> 00:01:15,400
+PULSE: a ring grows from the centre outward, again and again.
+
+17
+00:01:15,400 --> 00:01:17,733
+STEP 8
+Tap SCAN to turn it off.
+
+18
+00:01:17,733 --> 00:01:21,733
+Off: the stroke replays along the strip again.
+
+19
+00:01:21,733 --> 00:01:24,133
+Use SCAN for scanners and lighthouses.
+
+20
+00:01:24,133 --> 00:01:29,167
+Recap: SCAN shows the drawing where the beam passes; BEAM picks its shape.
+
+21
+00:01:29,167 --> 00:01:31,400
+Next: video 10a, segments.

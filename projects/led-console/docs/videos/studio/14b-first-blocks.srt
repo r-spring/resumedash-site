@@ -1,0 +1,155 @@
+1
+00:00:02,800 --> 00:00:07,000
+Part 2 of Sunset porch: the Left lane's first two blocks.
+
+2
+00:00:07,000 --> 00:00:10,300
+One row per lane; time runs left to right.
+
+3
+00:00:10,300 --> 00:00:12,633
+STEP 1
+Tap STOP.
+
+4
+00:00:12,633 --> 00:00:14,867
+STEP 2
+Tap the ruler at 0 s.
+
+5
+00:00:14,867 --> 00:00:19,233
+Stopped: the strip shows the playhead's moment, so edits show at once.
+
+6
+00:00:19,233 --> 00:00:21,667
+STEP 3
+Tap the Left lane at 0 s.
+
+7
+00:00:21,667 --> 00:00:26,833
+A block: one effect, here 0 to 10 s. The left half lights.
+
+8
+00:00:26,833 --> 00:00:32,067
+Its colour drifts: a new Solid starts at middle SPEED.
+
+9
+00:00:32,067 --> 00:00:36,167
+STEP 4
+Drag SPEED to 0.
+
+10
+00:00:36,167 --> 00:00:38,167
+The colour holds still.
+
+11
+00:00:38,167 --> 00:00:41,967
+It is dim, too: on Solid, INTENSITY is brightness.
+
+12
+00:00:41,967 --> 00:00:45,733
+STEP 5
+Drag INTENSITY to 255.
+
+13
+00:00:45,733 --> 00:00:47,733
+Full brightness.
+
+14
+00:00:47,733 --> 00:00:49,867
+STEP 6
+Tap COLOR.
+
+15
+00:00:49,867 --> 00:00:53,467
+The ring sets the FX colour, the one Solid shows.
+
+16
+00:00:53,467 --> 00:00:55,567
+STEP 7
+Tap the red of the ring.
+
+17
+00:00:55,567 --> 00:00:57,567
+The left half glows red.
+
+18
+00:00:57,567 --> 00:01:00,300
+STEP 8
+Tap the Left lane at 10 s.
+
+19
+00:01:00,300 --> 00:01:03,467
+A second block, 10 to 20 s.
+
+20
+00:01:03,467 --> 00:01:05,700
+STEP 9
+Tap the ruler at 15 s.
+
+21
+00:01:05,700 --> 00:01:08,700
+Playhead inside it: it plays the new block.
+
+22
+00:01:08,700 --> 00:01:10,967
+STEP 10
+Tap EFFECT.
+
+23
+00:01:10,967 --> 00:01:13,033
+STEP 11
+Tap Gradient.
+
+24
+00:01:13,033 --> 00:01:16,067
+Gradient blends the block's three colours along the lane.
+
+25
+00:01:16,067 --> 00:01:18,200
+STEP 12
+Tap Sunset.
+
+26
+00:01:18,200 --> 00:01:21,900
+A palette: a ready-made set of colours.
+
+27
+00:01:21,900 --> 00:01:25,533
+STEP 13
+Drag FADE to 2 s.
+
+28
+00:01:25,533 --> 00:01:29,267
+FADE: the time to blend in from what played before.
+
+29
+00:01:29,267 --> 00:01:31,800
+STEP 14
+Tap the ruler at 7 s.
+
+30
+00:01:31,800 --> 00:01:33,567
+STEP 15
+Tap PLAY.
+
+31
+00:01:33,567 --> 00:01:36,233
+Red until 10 s...
+
+32
+00:01:36,233 --> 00:01:39,567
+...then it melts into the sunset over 2 s.
+
+33
+00:01:39,567 --> 00:01:41,800
+STEP 16
+Tap STOP.
+
+34
+00:01:41,800 --> 00:01:46,233
+Recap: tap a lane for a block; the editor sets its look.
+
+35
+00:01:46,233 --> 00:01:49,033
+Next: video 14c, filling both lanes.

@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Drawn Light Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+
+<style>
+/* Layout: one dark "kiosk bar" mockup as the hero, research below in a single reading column with a wide table. Single deliberate dark look (it is a light console). */
+:root {
+  --ground: #0b0d12;
+  --bezel: #05070a;
+  --panel: #131722;
+  --panel-2: #1a1f2d;
+  --line: #262c3b;
+  --fg: #e8eaf0;
+  --muted: #8f98ac;
+  --amber: #ffb24a;
+  --amber-ink: #1d1407;
+  --amber-deep: #3a2f1c;
+  --ice: #5fd3ff;
+  --f-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--ground); color: var(--fg); font: 15px/1.6 var(--f-body); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.1; }
+h2 { font-size: 22px; line-height: 1.2; }
+h3 { font-size: 15px; line-height: 1.3; }
+p { margin: 0; }
+.eyebrow { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+.lede { color: var(--muted); max-width: 68ch; font-size: 16px; }
+header { display: grid; gap: 12px; margin-bottom: 22px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- kiosk ---------- */
+/* The kiosk is laid out at the panel's true 1920 x 720 px and scaled to fit the page. */
+.kiosk-fit { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1920 / 720; background: var(--bezel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -40px #000; }
+.kiosk { position: absolute; left: 0; top: 0; width: 1920px; height: 720px; transform-origin: 0 0; display: grid; grid-template-columns: 120px 1440px 360px; }
+.rail { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px; min-height: 0; }
+.mode, .tog { all: unset; cursor: pointer; display: grid; align-content: center; justify-items: center; gap: 6px; border-radius: 12px; color: var(--muted); font: 500 13px/1.1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; text-align: center; border: 1px solid transparent; }
+.mode { flex: 1; min-height: 0; }
+.mode svg, .tog svg { width: 36px; height: 36px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mode:hover, .tog:hover { color: var(--fg); background: var(--panel); }
+.mode[aria-pressed="true"] { color: var(--amber); background: var(--panel-2); border-color: var(--amber-deep); }
+.mode.more { flex: 0 0 52px; grid-auto-flow: column; gap: 8px; font-size: 12px; }
+.mode.more svg { width: 22px; height: 22px; }
+.rail-div { flex: 0 0 1px; background: var(--line); margin: 4px 10px; }
+.rail-cap { font: 500 10px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: #5d667b; text-align: center; padding-top: 2px; }
+.tog { flex: 0 0 104px; border-color: var(--line); }
+.tog .state { font: 600 10.5px/1 var(--f-mono); letter-spacing: .1em; padding: 4px 8px; border-radius: 99px; background: var(--panel); color: #5d667b; border: 1px solid var(--line); font-style: normal; }
+.tog[aria-pressed="true"] { color: var(--ice); background: #0f1d26; border-color: #1f4a5c; }
+.tog[aria-pressed="true"] .state { background: var(--ice); color: #04121a; border-color: var(--ice); }
+.tog[aria-disabled="true"] { opacity: .32; cursor: not-allowed; }
+.mode:focus-visible, .tog:focus-visible, .seg button:focus-visible, .btn:focus-visible, .sw:focus-visible, .thumb:focus-visible, .try:focus-visible, .stepper button:focus-visible, #segbar:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+.stage { position: relative; width: 1440px; height: 720px; overflow: hidden; background: #06080c; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block; }
+.hint { position: absolute; left: 24px; bottom: 18px; right: 24px; pointer-events: none; font: 500 22px/1.35 var(--f-body); color: #cfd5e2; text-shadow: 0 1px 8px #000; }
+.hint b { color: var(--amber); font-weight: 600; }
+.hint i { font-style: normal; color: var(--ice); }
+.readout { position: absolute; right: 22px; top: 18px; pointer-events: none; font: 15px/1 var(--f-mono); color: #6e7891; letter-spacing: .04em; }
+.toast { position: absolute; left: 22px; top: 16px; pointer-events: none; font: 500 18px/1.2 var(--f-body); color: var(--fg); background: rgba(19,23,34,.92); border: 1px solid var(--line); padding: 10px 14px; border-radius: 10px; opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s; }
+.toast.on { opacity: 1; transform: none; }
+.panel { position: relative; min-height: 0; border-left: 1px solid #10141d; }
+.panel-in { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 16px 20px; }
+.grp { display: grid; gap: 8px; }
+.dock { position: sticky; bottom: -16px; margin-top: auto; padding-block: 10px 16px; margin-bottom: -16px; background: var(--bezel); box-shadow: 0 -12px 16px -4px var(--bezel); }
+.lbl { font: 500 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lblrow { display: flex; justify-content: space-between; align-items: baseline; }
+.swatches { display: flex; justify-content: space-between; }
+.sw { all: unset; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bezel), 0 0 0 6px var(--fg); }
+.seg { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 3px; }
+.seg button { all: unset; cursor: pointer; flex: 1; text-align: center; padding: 11px 4px; border-radius: 9px; font: 500 16px/1 var(--f-body); color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--fg); box-shadow: inset 0 0 0 1px #343b4d; }
+input[type="range"] { width: 100%; height: 28px; accent-color: var(--amber); margin: 0; }
+.row { display: flex; gap: 8px; }
+.btn { all: unset; cursor: pointer; flex: 1; text-align: center; padding: 14px 6px; border-radius: 12px; font: 600 16px/1 var(--f-body); background: var(--panel); border: 1px solid var(--line); color: var(--fg); }
+.btn:hover { background: var(--panel-2); }
+.btn.primary { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
+.btn[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.thumb { all: unset; cursor: pointer; display: block; border-radius: 7px; overflow: hidden; border: 2px solid var(--line); position: relative; }
+.thumb canvas { display: block; width: 100%; aspect-ratio: 2/1; image-rendering: pixelated; }
+.thumb span { position: absolute; left: 5px; top: 4px; font: 13px/1 var(--f-mono); color: #8f98ac; }
+.thumb[aria-pressed="true"] { border-color: var(--amber); }
+.thumb.playing { border-color: var(--ice); }
+.tabs { flex: 0 0 auto; }
+.tabpane { display: flex; flex-direction: column; gap: 14px; }
+/* ===== MIX STYLES (owned by the mix agent) ===== */
+#mix-slot { gap: 10px; }
+.mixg { display: grid; gap: 8px; transition: opacity .2s; }
+.mixg.mix-off { opacity: .35; }
+.mixrow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mixcap { font-size: 13px; line-height: 1.3; color: var(--muted); }
+#mix-note { min-height: calc(3 * 1.3em); }
+@media (prefers-reduced-motion: reduce) { .mixg { transition: none; } }
+/* ===== END MIX STYLES ===== */
+/* ===== GRID STYLES (owned by the grid agent) ===== */
+#grid-slot .seg button { font-size: 15px; font-variant-numeric: tabular-nums; }
+#grid-info { font-size: 13px; line-height: 1.35; color: var(--muted); }
+#grid-slot .grid-note { font-size: 13px; line-height: 1.35; color: var(--muted); }
+/* ===== END GRID STYLES ===== */
+/* ===== CONTENT STYLES (owned by the content agent) ===== */
+.lede.sm { font-size: 14px; }
+.pipe .fx { font: 500 13.5px/1.5 var(--f-mono); color: var(--ice); overflow-wrap: anywhere; }
+.pipe .big .pill { vertical-align: 3px; margin-left: 6px; }
+.gridtab td.num, .gridtab th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.gridtab tr.def td { background: #1a160f; }
+.gridtab thead tr + tr th { border-top: 1px solid var(--line); }
+.rec a, .lede a { color: var(--ice); }
+.lede b { color: var(--fg); font-weight: 600; }
+.rec .side b { color: var(--fg); }
+/* ===== END CONTENT STYLES ===== */
+
+/* segment editor */
+.segbox { display: grid; gap: 8px; padding: 12px; margin: -2px -8px 0; border-radius: 14px; background: #0e121a; border: 1px solid var(--line); }
+#segbar { display: block; width: 100%; height: 64px; touch-action: none; cursor: pointer; border-radius: 6px; }
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.step { display: grid; gap: 6px; }
+.stepper { display: grid; grid-template-columns: 42px 1fr 42px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stepper button { all: unset; cursor: pointer; text-align: center; font: 500 22px/42px var(--f-mono); color: var(--fg); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.stepper button:hover { background: var(--panel-2); }
+.stepper button[aria-disabled="true"] { opacity: .3; cursor: not-allowed; }
+.stepper output { display: grid; place-items: center; font: 600 18px/1 var(--f-mono); font-variant-numeric: tabular-nums; border-inline: 1px solid var(--line); }
+.seginfo { font: 13px/1.35 var(--f-mono); color: var(--muted); }
+.seginfo b { color: var(--amber); font-weight: 600; }
+
+.kcap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; font: 12px/1.4 var(--f-mono); color: var(--muted); }
+.mock { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; }
+.mock .lbl { font-size: 11px; }
+.mock .seg { min-width: 0; }
+.mock .seg button { padding: 8px 12px; font-size: 13.5px; flex: 0 1 auto; }
+.mock .btn { flex: 0 0 auto; padding: 9px 14px; font-size: 13.5px; border-radius: 10px; }
+.mock p { font-size: 12.5px; color: var(--muted); flex: 1 1 220px; min-width: 0; }
+
+/* ---------- research ---------- */
+section { margin-top: 56px; display: grid; gap: 18px; }
+.pipe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pipe > div { padding: 16px 18px; display: grid; gap: 6px; align-content: start; border-right: 1px solid var(--line); min-width: 0; }
+.pipe > div:last-child { border-right: 0; }
+.pipe .big { font: 600 20px/1.1 var(--f-mono); color: var(--fg); }
+.pipe p { color: var(--muted); font-size: 14px; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--amber-deep); border-radius: 12px; overflow: hidden; background: var(--panel); }
+.rules > div { padding: 16px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rules > div:nth-child(3n) { border-right: 0; }
+.rules > div:nth-last-child(-n+3) { border-bottom: 0; }
+.rules .k { font: 600 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.rules p { font-size: 14px; color: #c4cad7; }
+.rules code { font: 12.5px var(--f-mono); color: var(--fg); background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card .tag { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card .gesture { font: 500 13px/1.4 var(--f-mono); color: var(--amber); }
+.card p { font-size: 14px; color: #c4cad7; }
+.card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0; font-size: 13px; }
+.card dt { color: var(--muted); font: 500 10.5px/1.9 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.card dd { margin: 0; color: #c4cad7; }
+.card .try { all: unset; cursor: pointer; margin-top: auto; align-self: flex-start; font: 600 12.5px/1 var(--f-body); color: var(--ice); padding: 6px 0; }
+.card .try:hover { text-decoration: underline; }
+.pill { font: 500 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 4px 7px; border-radius: 99px; border: 1px solid; white-space: nowrap; }
+.pill.core { color: var(--amber); border-color: #5a4220; }
+.pill.mod { color: var(--ice); border-color: #1f4a5c; }
+.pill.adv { color: #b9a3ff; border-color: #3d3366; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13.5px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 10.5px/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.dots { font-family: var(--f-mono); letter-spacing: 2px; color: var(--amber); white-space: nowrap; }
+.dots i { color: #343b4d; font-style: normal; }
+.rec { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; background: var(--panel); border: 1px solid var(--amber-deep); border-radius: 14px; padding: 22px 24px; }
+.rec ol, .rec ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #c9cfdb; }
+.rec li b { color: var(--fg); }
+.rec .done { font: 600 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ice); border: 1px solid #1f4a5c; border-radius: 99px; padding: 3px 6px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.rec .side { display: grid; gap: 10px; align-content: start; font-size: 14px; color: #c4cad7; }
+.also { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; color: #c4cad7; font-size: 14px; }
+.also div b { color: var(--fg); }
+.src { display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.src a { color: var(--ice); }
+
+@media (max-width: 980px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rec { grid-template-columns: 1fr; }
+  .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rules > div { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line) !important; }
+  .rules > div:nth-child(2n) { border-right: 0 !important; }
+  .rules > div:nth-last-child(-n+2) { border-bottom: 0 !important; }
+}
+@media (max-width: 820px) {
+  .pipe { grid-template-columns: 1fr; }
+  .pipe > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .pipe > div:last-child { border-bottom: 0; }
+  .also { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .cards { grid-template-columns: 1fr; }
+  .rules { grid-template-columns: 1fr; }
+  .rules > div { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
+  .rules > div:last-child { border-bottom: 0 !important; }
+  .wrap { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">PiKiosk · Drawn Light console · 1920 × 720 touch bar</span>
+    <h1>Drawn Light: animate the strip by drawing on it</h1>
+    <p class="lede">The screen shows the shape your strip is bent into, laid over an x/y grid. You draw on the grid and every LED lights with whatever is under it. The console below builds the recommendation: Loop, Path and Ripples on the rail, Mirror and Scan as toggles, Frames under More. The strip is also split into segments, up to eight, and each one runs its own drawing. The Mix tab sets how the drawings blend over the effect layer and how fine the grid is, for all segments at once.</p>
+  </header>
+
+  <div class="kiosk-fit" id="kfit">
+  <div class="kiosk" id="kiosk">
+    <nav class="rail" aria-label="Drawing modes">
+      <button class="mode" data-mode="loop" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M4 18c3-9 8-11 11-5s7 6 9-4"/><path d="M21 6l3 3-3.5 2"/></svg>Loop</button>
+      <button class="mode" data-mode="path" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M4 20c4 0 4-12 10-12s5 12 10 12" stroke-dasharray="2.5 3"/><circle cx="14" cy="8" r="2.6" fill="currentColor"/></svg>Path</button>
+      <button class="mode" data-mode="ripples" aria-pressed="false"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="2"/><circle cx="14" cy="14" r="6"/><circle cx="14" cy="14" r="10.5" stroke-dasharray="3 3"/></svg>Ripples</button>
+      <button class="mode" data-mode="frames" aria-pressed="false" hidden><svg viewBox="0 0 28 28"><rect x="3" y="7" width="12" height="14" rx="1.5"/><rect x="13" y="7" width="12" height="14" rx="1.5" stroke-dasharray="2 2.5"/></svg>Frames</button>
+      <button class="mode more" id="morebtn" aria-expanded="false"><svg viewBox="0 0 28 28"><circle cx="7" cy="14" r="1.6" fill="currentColor"/><circle cx="14" cy="14" r="1.6" fill="currentColor"/><circle cx="21" cy="14" r="1.6" fill="currentColor"/></svg><span id="morelbl">More</span></button>
+      <div class="rail-div" role="presentation"></div>
+      <span class="rail-cap">Toggles</span>
+      <button class="tog" data-tog="mirror" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M14 3v22M3 14h22"/><path d="M17 11c3-1 5-3 5-6M11 11c-3-1-5-3-5-6M17 17c3 1 5 3 5 6M11 17c-3 1-5 3-5 6"/></svg>Mirror<i class="state">Off</i></button>
+      <button class="tog" data-tog="scan" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M5 22 C8 10 12 18 15 8"/><path d="M19 4v20"/><path d="M22 4v20" stroke-dasharray="2 3"/></svg>Scan<i class="state">Off</i></button>
+    </nav>
+
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-label="Drawing grid with the LED strip laid over it"></canvas>
+      <div class="readout" id="readout">40 × 20 GRID · 565 LEDS · 3 SEGMENTS</div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-in">
+        <div class="seg tabs" id="tabs"><button data-tab="draw" aria-pressed="true">Draw</button><button data-tab="mix" aria-pressed="false">Mix</button></div>
+        <div class="tabpane" data-tab="draw">
+        <div class="grp segbox">
+          <div class="lblrow"><span class="lbl">Segments</span><span class="lbl mono" id="segcount">3 / 8</span></div>
+          <canvas id="segbar" width="624" height="128" tabindex="0" aria-label="Segments along the strip. Tap a segment to select it. Drag a boundary to resize. Left and right arrows change the selection."></canvas>
+          <div class="row"><button class="btn" id="segadd">+ Add</button><button class="btn" id="segdel">− Remove</button></div>
+          <div class="steps">
+            <div class="step"><span class="lbl">Start</span><div class="stepper"><button id="st-dn" aria-label="Start: one LED earlier">−</button><output id="st-v">0</output><button id="st-up" aria-label="Start: one LED later">+</button></div></div>
+            <div class="step"><span class="lbl">Stop</span><div class="stepper"><button id="sp-dn" aria-label="Stop: one LED earlier">−</button><output id="sp-v">188</output><button id="sp-up" aria-label="Stop: one LED later">+</button></div></div>
+          </div>
+          <div class="seginfo" id="seginfo"></div>
+        </div>
+        <div class="grp">
+          <span class="lbl">Colour</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+        <div class="grp">
+          <span class="lbl">Brush</span>
+          <div class="seg" data-key="brush"><button data-v="0">S</button><button data-v="1" aria-pressed="true">M</button><button data-v="2">L</button></div>
+        </div>
+        <div class="grp" id="g-fade">
+          <span class="lbl">Fade</span>
+          <div class="seg" data-key="fade"><button data-v="0">Short</button><button data-v="1" aria-pressed="true">Med</button><button data-v="2">Long</button></div>
+        </div>
+        <div class="grp">
+          <label class="lbl" for="speed">Speed <span class="mono" id="speedv">1.0×</span></label>
+          <input type="range" id="speed" min="0.25" max="2" step="0.05" value="1">
+        </div>
+
+        <div class="grp" id="g-frames" hidden>
+          <span class="lbl">Frames</span>
+          <div class="thumbs" id="thumbs"></div>
+          <div class="row"><button class="btn" id="fplay">Pause</button></div>
+        </div>
+        <div class="grp" id="g-sym" hidden>
+          <span class="lbl">Mirror · symmetry</span>
+          <div class="seg" data-key="sym"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6" aria-pressed="true">6</button></div>
+        </div>
+        <div class="grp" id="g-beam" hidden>
+          <span class="lbl">Scan · beam</span>
+          <div class="seg" data-key="beam"><button data-v="sweep" aria-pressed="true">Sweep</button><button data-v="radar">Radar</button><button data-v="pulse">Pulse</button></div>
+        </div>
+        </div>
+        <div class="tabpane" data-tab="mix" hidden>
+          <!-- ===== MIX-SLOT (owned by the mix agent) ===== -->
+          <div class="grp" id="mix-slot">
+            <div class="mixg">
+              <span class="lbl">Effect underneath</span>
+              <div class="seg" data-gkey="effect" role="group" aria-label="Effect underneath"><button data-v="off" aria-pressed="false">Off</button><button data-v="wave" aria-pressed="true">Wave</button><button data-v="plasma" aria-pressed="false">Plasma</button></div>
+              <p class="mixcap" id="mix-scope">One effect runs under every segment. Free LEDs stay dark.</p>
+            </div>
+            <div class="mixg mix-dep">
+              <label class="lbl mixrow" for="mixlevel">Effect level <span class="mono" id="mixlevelv">30% · max 60%</span></label>
+              <input type="range" id="mixlevel" min="0" max="60" step="5" value="30">
+            </div>
+            <div class="mixg mix-dep">
+              <span class="lbl">Blend</span>
+              <div class="seg" data-gkey="blend" role="group" aria-label="Blend"><button data-v="over" aria-pressed="true">Over</button><button data-v="add" aria-pressed="false">Add</button><button data-v="screen" aria-pressed="false">Screen</button></div>
+            </div>
+            <p class="mixcap" id="mix-note" aria-live="polite">The effect dims under your strokes, so the drawing always reads. The brightness cap still applies last.</p>
+          </div>
+          <!-- ===== GRID-SLOT (owned by the grid agent) ===== -->
+          <div class="grp" id="grid-slot">
+            <span class="lbl">Grid</span>
+            <div class="seg" data-gkey="grid" role="group" aria-label="Grid size"><button data-v="32">32×16</button><button data-v="40" aria-pressed="true">40×20</button><button data-v="48">48×24</button><button data-v="60">60×30</button></div>
+            <span class="mono" id="grid-info">36 px cells · 4.6 mm · 4.6 LEDs per lit cell</span>
+            <p class="grid-note">Every segment uses this grid.</p>
+          </div>
+        </div>
+
+        <div class="row dock">
+          <button class="btn" id="runbtn">Pause all</button>
+          <button class="btn primary" id="clearbtn">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="kcap"><span>Built at the panel's true 1920 × 720: rail 120 px, canvas 1440 × 720, panel 360 px, shown here scaled to <b class="mono" id="kscale">100%</b>.</span><span>565 LED dots on the tube. The faint fill is the selected segment's paint.</span></div>
+  <div class="mock">
+    <span class="lbl">Mockup only</span>
+    <div class="seg" data-gkey="strip" role="group" aria-label="Strip shape"><button data-v="eight" aria-pressed="true">Loop 8</button><button data-v="wave">Wave</button><button data-v="spiral">Spiral</button></div>
+    <button class="btn" id="gridbtn" aria-pressed="true">Hide paint</button>
+    <p>The strip shape stands in for the physical sculpture, so it lives outside the console. Segments are counted along the strip, so a reshape keeps them.</p>
+  </div>
+
+  <section aria-labelledby="h-seg">
+    <span class="eyebrow">Segments</span>
+    <h2 id="h-seg">Up to eight drawings on one strip</h2>
+    <p class="lede">Each segment owns a run of LEDs and keeps its own mode, toggles, colour, brush, fade, speed and drawings, much like a segment in WLED. There is no offset, grouping, spacing or per-segment brightness. Pick a segment on the bar in the panel and everything you draw goes to it. The effect layer, the blend and the grid size are shared by every segment and live in the Mix tab.</p>
+    <div class="rules">
+      <div><span class="k">Back to back</span><p>Segments run in strip order. Each one starts on the LED where the previous one stops, so no LED is in two segments and there are no gaps between them.</p></div>
+      <div><span class="k">Add</span><p>Takes the free LEDs at the end of the strip if there are any. Otherwise it splits the selected segment in half. A new segment starts with one ripple so you can see where it landed.</p></div>
+      <div><span class="k">Remove</span><p>The removed segment's LEDs join the segment before it. Remove segment 1 and segment 2 takes them. One segment always remains.</p></div>
+      <div><span class="k">Resize</span><p>Drag a boundary on the bar, or press and hold Start or Stop. Moving one segment's stop moves the next segment's start with it. Shorten the last segment to free LEDs at the end; they stay dark until you add a segment.</p></div>
+      <div><span class="k">Numbers</span><p>Start is the first LED and Stop is one past the last, as in WLED. <code>Start 0</code> <code>Stop 188</code> covers LEDs 0 to 187.</p></div>
+      <div><span class="k">On the Pi</span><p>A 565-entry table maps each LED to its segment. Each segment keeps its own grid at the size set in the Mix tab, 40 × 20 by default, and each LED reads its own segment's grid. A scene saves as <code>segments: [{start, stop, mode, …}]</code>.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <span class="eyebrow">How drawing becomes light</span>
+    <h2 id="h-how">One grid per segment, sampled at every LED</h2>
+    <div class="pipe">
+      <div><span class="big">40 × 20</span><p>Every mode paints into its segment's small colour grid, which fills the 1440 × 720 px canvas. 40 × 20 is the default, and the Mix tab switches every segment between 32 × 16, 40 × 20, 48 × 24 and 60 × 30. At the default a cell is 36 px, about 4.6 mm on the 10.3" bar. A fingertip covers roughly two cells, so the smallest brush is two cells wide.</p></div>
+      <div><span class="big">x, y → rgb</span><p>Each of the 565 LEDs reads its own segment's grid at its shape-map position with a bilinear blend. At 40 × 20 the mock shapes put 4.3 to 5.4 LEDs in each lit cell, and the blend keeps gradients smooth instead of stepping cell by cell. The lookup indices are computed once when the shape or the grid size changes.</p></div>
+      <div><span class="big">565 × 3 uint8</span><p>The drawings are blended over the effect layer into the normal strip frame, which goes to the SPI thread. That is 1,695 bytes, well under the 2,709-LED SPI ceiling. Change the strip shape and the same drawings land on different LEDs; nothing has to be redrawn.</p></div>
+    </div>
+    <p class="lede sm">Cost on the Pi: one float grid per segment, a few stamps per touch event, and one vectorised gather of 565 × 4 taps per frame. The gather stays at 565 × 4 whatever the grid size or the segment count. The per-cell work grows with the cell count, and up to eight segments each keep a grid, so the total runs from 800 cells for one default grid to 14,400 for eight segments at 60 × 30. Measured on the kiosk's Pi 4, a full frame takes 9 to 20 ms depending on grid size and segment count; the <a href="#h-grid-pi">table under Grid resolution options</a> has the numbers.</p>
+  </section>
+
+  <section aria-labelledby="h-tech">
+    <span class="eyebrow">Research · six techniques</span>
+    <h2 id="h-tech">Ways to draw an animation</h2>
+    <div class="cards" id="cards">
+      <article class="card">
+        <div class="tag"><h3>Loop</h3><span class="pill core">Rail</span></div>
+        <span class="gesture">Draw once. It replays forever.</span>
+        <p>The stroke is recorded with its timing. When you lift your finger it plays back as a moving brush with a fading trail. Draw fast and it moves fast. Up to four loops overlap per segment, and the oldest drops off.</p>
+        <dl><dt>From</dt><dd>Performance-timing capture in Autodesk Research's Draco and Motion Amplifiers, and the spec's own paint-on-touch effect.</dd><dt>Watch</dt><dd>Loops pile up. Cap them and make Clear easy to reach.</dd></dl>
+        <button class="try" data-mode="loop">Try Loop ↑</button>
+      </article>
+      <article class="card">
+        <div class="tag"><h3>Path</h3><span class="pill core">Rail</span></div>
+        <span class="gesture">Draw a road. A comet drives it.</span>
+        <p>The stroke becomes a track and a light runs along it at a steady speed. Close the shape and the comet circles; leave it open and it bounces between the ends. Speed comes from the slider, not from how fast you drew, so it behaves predictably.</p>
+        <dl><dt>From</dt><dd>Motion paths in Keynote and After Effects, and xLights' single-strand chase effect.</dd><dt>Watch</dt><dd>Show the track faintly so people can see what they made.</dd></dl>
+        <button class="try" data-mode="path">Try Path ↑</button>
+      </article>
+      <article class="card">
+        <div class="tag"><h3>Ripples</h3><span class="pill core">Rail</span></div>
+        <span class="gesture">Tap to drop a ripple.</span>
+        <p>Each tap places an emitter that sends rings outward in its colour. Drag one to move it and tap it to remove it. Rings cross any shape the tube is bent into, so this looks good on every sculpture without any effort.</p>
+        <dl><dt>From</dt><dd>Draco's emitter-based kinetic textures, and the spec's radial-wave effect made placeable.</dd><dt>Watch</dt><dd>Too many emitters turns to mush. Six per segment is plenty.</dd></dl>
+        <button class="try" data-mode="ripples">Try Ripples ↑</button>
+      </article>
+      <article class="card">
+        <div class="tag"><h3>Frames</h3><span class="pill adv">Under More</span></div>
+        <span class="gesture">Paint cells, frame by frame.</span>
+        <p>A classic flipbook. Paint whole cells in each of six frames while an onion skin shows the previous one. It gives the most exact control and is the slowest to make anything with.</p>
+        <dl><dt>From</dt><dd>Aseprite, Arduino's LED Matrix Editor, LED Matrix Studio and TinyFilmFestival.</dd><dt>Watch</dt><dd>Most cells have no LED under them. Showing the strip on the grid is essential.</dd></dl>
+        <button class="try" data-mode="frames">Try Frames ↑</button>
+      </article>
+      <article class="card">
+        <div class="tag"><h3>Scan</h3><span class="pill mod">Toggle</span></div>
+        <span class="gesture">The picture holds. A beam plays it.</span>
+        <p>With Scan on, whatever the mode paints builds up into a held picture instead of fading, and a sweep, radar arm or expanding pulse reveals it with a trail. On Ripples it gates the rings instead.</p>
+        <dl><dt>From</dt><dd>Radar and lighthouse sweeps, and Pixelblaze-style patterns written as functions of x, y and time.</dd><dt>Watch</dt><dd>Fade sets the trail length behind the beam.</dd></dl>
+        <button class="try" data-tog="scan">Turn on Scan ↑</button>
+      </article>
+      <article class="card">
+        <div class="tag"><h3>Mirror</h3><span class="pill mod">Toggle</span></div>
+        <span class="gesture">Every stroke, mirrored and turning.</span>
+        <p>Strokes, comets and ripple sources are copied around the centre with 2 to 6-fold symmetry and slowly rotate. Almost anything you draw comes out looking deliberate.</p>
+        <dl><dt>From</dt><dd>Symmetry guides in Procreate and Amaziograph, and the generative toy Weave Silk.</dd><dt>Watch</dt><dd>The grid is 2:1, so outer copies fall off the sides. Keep drawing near the middle.</dd></dl>
+        <button class="try" data-tog="mirror">Turn on Mirror ↑</button>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cmp">
+    <span class="eyebrow">Side by side</span>
+    <h2 id="h-cmp">How they compare on a touch bar</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Technique</th><th>Gesture</th><th>Time to first animation</th><th>Control</th><th>Range</th><th>Role in the console</th></tr></thead>
+        <tbody>
+          <tr><td>Loop</td><td>One stroke</td><td class="mono">~2 s</td><td class="dots">●●●<i>●●</i></td><td class="dots">●●●●<i>●</i></td><td>Rail, default mode on open</td></tr>
+          <tr><td>Path</td><td>One stroke</td><td class="mono">~2 s</td><td class="dots">●●●●<i>●</i></td><td class="dots">●●●<i>●●</i></td><td>Rail</td></tr>
+          <tr><td>Ripples</td><td>Taps</td><td class="mono">&lt;1 s</td><td class="dots">●●<i>●●●</i></td><td class="dots">●●●<i>●●</i></td><td>Rail</td></tr>
+          <tr><td>Frames</td><td>Taps per cell, per frame</td><td class="mono">~1 min</td><td class="dots">●●●●●</td><td class="dots">●●●●●</td><td>Under "More"</td></tr>
+          <tr><td>Scan</td><td>Toggle + pick a beam</td><td class="mono">~5 s</td><td class="dots">●●<i>●●●</i></td><td class="dots">●●●<i>●●</i></td><td>Toggle on Loop, Path, Ripples</td></tr>
+          <tr><td>Mirror</td><td>Toggle + one stroke</td><td class="mono">~2 s</td><td class="dots">●●<i>●●●</i></td><td class="dots">●●●<i>●●</i></td><td>Toggle on Loop, Path, Ripples</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-blend">
+    <span class="eyebrow">Decided · blend with limits</span>
+    <h2 id="h-blend">Blending with limits</h2>
+    <p class="lede">You chose to blend the drawings over the console's effect layer, with limits. The limits keep strokes the brightest thing on the strip and keep the strip inside its power budget. Open the <b>Mix</b> tab in the mockup to try each mode and the effect level. The Mix settings are global, so one change applies to every segment.</p>
+    <div class="rules">
+      <div><span class="k">One effect layer</span><p>A single effect layer runs under the whole strip, beneath every segment's drawing. The console is budgeted for that load, 30 fps idle and 60 fps under touch on the Pi 4.</p></div>
+      <div><span class="k">Free LEDs stay dark</span><p>LEDs past the last segment belong to no segment, so they show neither a drawing nor the effect. Add a segment to light them.</p></div>
+      <div><span class="k">Level capped at 60 %</span><p>The slider runs from 0 to 60 % and starts at 30 %. Undrawn cells show the effect at that level, and a full-colour stroke reaches 100 %, so the drawing is always the brightest thing.</p></div>
+      <div><span class="k">Three blend modes</span><p>Over is the default, and Add and Screen are the alternatives. Multiply is left out because multiplying an effect by a mostly black drawing turns the strip off.</p></div>
+      <div><span class="k">Drawing on top</span><p>There is no layer order to set, so the effect can never cover a stroke.</p></div>
+      <div><span class="k">Brightness cap</span><p><code>led_setup.safe_brightness(count, psu_ma)</code> sets the cap at which every LED at full white still fits the supply, and the LED worker applies it to every frame after blending. At 565 LEDs and the 7,500 mA supply ceiling the cap is at most 53 of 255, so no blend mode can pull more current than the supply allows.</p></div>
+    </div>
+    <div class="pipe">
+      <div><span class="big">Over<span class="pill core">Default</span></span><code class="fx">out = d + e·L·(1 − min(1, 1.5·max(d)))</code><p>The effect dims under lit strokes and disappears wherever the drawing's brightest channel reaches 0.67. Stroke colours stay true, and the effect shows at its full level only where nothing is drawn.</p></div>
+      <div><span class="big">Add</span><code class="fx">out = min(1, d + e·L)</code><p>The effect adds to everything, strokes included, and clips at full. It is the brightest of the three, and overlaps shift toward white.</p></div>
+      <div><span class="big">Screen</span><code class="fx">out = 1 − (1 − d)(1 − e·L)</code><p>Overlaps lighten like Add but ease off near the top, so the result never clips and keeps more of the stroke's colour.</p></div>
+    </div>
+    <p class="lede sm">Per LED and per channel, on a 0 to 1 scale: d is the drawing the LED reads from its segment's grid, L is the effect layer, e is the effect level (0 to 0.6), and max(d) is the drawing's brightest channel at that LED. In the spec's layer model the effect runs at opacity e, and the drawing goes on top at full opacity in blend mode add or screen. Over is a premultiplied "over" whose alpha comes from the drawing's brightness, a = min(1, 1.5·max(d)).</p>
+  </section>
+
+  <section aria-labelledby="h-grid">
+    <span class="eyebrow">Decided · pick the grid on the device</span>
+    <h2 id="h-grid">Grid resolution options</h2>
+    <p class="lede">The Mix tab offers four grid sizes and starts at 40 × 20. The size is global, so every segment's grid changes with it. The numbers below use the mockup's three strip shapes, each with 565 LEDs, on the 1440 × 720 px canvas at 0.12758 mm per px (a 10.3" diagonal at 1920 × 720). They count the whole strip as one segment. The real strip's shape map will give different LED counts per cell; these show the trend.</p>
+    <div class="tablewrap">
+      <table class="gridtab">
+        <thead>
+          <tr><th rowspan="2">Grid</th><th rowspan="2" class="num">Cells</th><th colspan="2">Cell size</th><th rowspan="2" class="num">9 mm fingertip spans</th><th colspan="3">LEDs per lit cell</th><th rowspan="2" class="num">Grid cost</th><th rowspan="2">Verdict</th></tr>
+          <tr><th class="num">px</th><th class="num">mm</th><th class="num">Loop 8</th><th class="num">Wave</th><th class="num">Spiral</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>32 × 16</td><td class="num">512</td><td class="num">45</td><td class="num">5.74</td><td class="num">1.6 cells</td><td class="num">5.65</td><td class="num">6.89</td><td class="num">5.54</td><td class="num">0.64×</td><td>Fallback if the Pi struggles. Chunkiest edges, and Frames cells are the easiest to hit.</td></tr>
+          <tr class="def"><td>40 × 20 <span class="pill core">Default</span></td><td class="num">800</td><td class="num">36</td><td class="num">4.59</td><td class="num">2.0 cells</td><td class="num">4.56</td><td class="num">5.43</td><td class="num">4.31</td><td class="num">1.00×</td><td>Start here. A fingertip covers two cells.</td></tr>
+          <tr><td>48 × 24</td><td class="num">1,152</td><td class="num">30</td><td class="num">3.83</td><td class="num">2.4 cells</td><td class="num">3.92</td><td class="num">4.41</td><td class="num">3.90</td><td class="num">1.44×</td><td>Try next on the device. Finer edges for 44 % more cell work.</td></tr>
+          <tr><td>60 × 30</td><td class="num">1,800</td><td class="num">24</td><td class="num">3.06</td><td class="num">2.9 cells</td><td class="num">3.01</td><td class="num">3.82</td><td class="num">3.05</td><td class="num">2.25×</td><td>Only if the real strip is dense. A Frames cell is a third of a fingertip.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede sm">A lit cell holds at least one LED. On these shapes only 8 to 20 % of the grid is lit; at the default, Loop 8 lights 124 of 800 cells. Grid cost is the cell count of one grid divided by 800.</p>
+    <p class="lede sm">LEDs per lit cell shows how coarse a cell is next to the strip. Above 1, several LEDs read the same cell and only the bilinear blend tells them apart. Every option here stays coarser than the strip on these shapes, at 3 to 7 LEDs per lit cell, so each finer step adds visible detail along the tube. Each finer step also costs more. Brushes keep their physical size, so a fingertip spans 1.6 cells at 32 × 16 and 2.9 at 60 × 30, and the same touch stamps 3.5 times as many cells. Fading, stamping and the Frames and Scan rasters all scale with the cell count.</p>
+    <p class="lede sm">Segments multiply the cost. Every segment keeps its own grid at the shared size, so eight segments at 40 × 20 hold 6,400 cells, 8 times one default grid, and eight at 60 × 30 hold 14,400, 18 times. A touch still stamps only the selected segment's grid, but every running segment fades and animates its own grid each frame.</p>
+    <h3 id="h-grid-pi">Measured on the kiosk's Pi 4</h3>
+    <p class="lede sm">Frame time in milliseconds on the pikiosk itself, 5 October 2026: Pi 4 Model B, numpy 2.2.4, pygame 2.6.1. Every segment runs Ripples, the most expensive mode. Each total includes the drawing engine, the 1440 × 720 preview, the 565 LED dots and the 3.55 ms display flip. The budget is 16.7 ms for 60 fps under touch and 33.3 ms for 30 fps idle. The benchmark ran at low priority beside the live console, so these are upper bounds. Where a frame-time spike (p95) matters, it is in brackets.</p>
+    <div class="tablewrap">
+      <table class="gridtab">
+        <thead>
+          <tr><th>Grid</th><th class="num">1 segment</th><th class="num">3 segments</th><th class="num">8 segments</th><th>Holds under touch</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>32 × 16</td><td class="num">9.3</td><td class="num">10.2</td><td class="num">13.1 (13.7)</td><td><span class="pill mod">60 fps</span> at every segment count</td></tr>
+          <tr class="def"><td>40 × 20 <span class="pill core">Default</span></td><td class="num">9.2</td><td class="num">10.7</td><td class="num">14.3 (19.5)</td><td><span class="pill mod">60 fps</span> up to 3 segments; drops frames at 8</td></tr>
+          <tr><td>48 × 24</td><td class="num">9.4</td><td class="num">11.3 (15.1)</td><td class="num">15.9 (21.3)</td><td><span class="pill mod">60 fps</span> up to 3 segments; drops frames at 8</td></tr>
+          <tr><td>60 × 30</td><td class="num">9.8</td><td class="num">12.3 (16.7)</td><td class="num">19.7 (24.1)</td><td><span class="pill mod">60 fps</span> with 1 segment; no margin at 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede sm">Every combination holds 30 fps idle, even 8 segments at 60 × 30. Mirror is the most expensive mode. Stamped one copy at a time, as in this mockup, it adds about 2.1 ms per segment. Stamping all the copies in a few batched calls is 3 to 4 times faster and keeps 60 fps for up to 3 segments at every grid size.</p>
+    <p class="lede sm">The rendering choices matter more than the grid. This Pi's pygame scales without NEON, so smoothing the preview straight up to 1440 × 720 takes 7.4 ms. Smoothing to 360 × 180 and then enlarging 4 times takes 3.9 ms. Drawing the preview straight onto the screen saves another 1.8 ms. Writing the 565 LED dots in one pixel-array call takes 0.2 ms; 565 separate circle calls take 1.4 ms. The totals above assume these faster paths. Not measured yet: the LED output thread's share of the CPU.</p>
+    <p class="lede sm"><b>Recommendation.</b> Keep 40 × 20 as the default. It costs about 1 ms more than 32 × 16 for up to 3 segments and gives finer edges. Offer 48 × 24 for detail with few segments. Use 32 × 16 when you want all 8 segments live under touch, and keep 60 × 30 for single-segment pieces. Pick by eye on the real strip.</p>
+  </section>
+
+  <section aria-labelledby="h-rec">
+    <span class="eyebrow">Recommendation · built into the console above</span>
+    <h2 id="h-rec">Three modes, two toggles, one grid per segment</h2>
+    <div class="rec">
+      <ol>
+        <li><b>Open on Loop, already playing.</b> The first touch should make light move with no setup. A seeded loop shows what the screen is for.<span class="done">Built</span></li>
+        <li><b>Three modes on the rail: Loop, Path and Ripples.</b> Each needs only one gesture, and none needs a timeline.<span class="done">Built</span></li>
+        <li><b>Mirror and Scan become toggles</b> that apply to whichever mode is active, so the rail stays short.<span class="done">Built</span></li>
+        <li><b>Frames goes under "More"</b> for people who want exact pixel control.<span class="done">Built</span></li>
+        <li><b>Always draw the strip on the grid.</b> On a bent tube most of the grid is empty space, with only 13 to 16 % of the default grid under an LED on the mock shapes. Seeing where the LEDs are is what makes the tool intuitive.<span class="done">Built</span></li>
+        <li><b>Split the strip into segments.</b> Up to eight, back to back, each with its own drawing.<span class="done">Built</span></li>
+        <li><b>Blend over the effect layer, Over at 30 %, capped at 60 %.</b> One effect layer runs under every segment, and the drawings stay on top in Over, Add or Screen.<span class="done">Built</span></li>
+        <li><b>Four grid sizes in the Mix tab.</b> 32 × 16, 40 × 20, 48 × 24 and 60 × 30, with 40 × 20 as the default and one size for every segment. Pick the final size by eye on the real strip, with the frame time measured at each size.<span class="done">Built</span></li>
+        <li><b>Save a drawing as a scene.</b> The segment list, each segment's loops, paths, emitters and Frames and Scan rasters, the Mix settings and the grid size make a small JSON blob that fits the existing atomic scene files.</li>
+      </ol>
+      <div class="side">
+        <span class="lbl">Decided</span>
+        <p><b>Blend, with limits.</b> One effect layer runs under the whole strip, capped at 60 %, and the drawings sit on top in Over, Add or Screen. Per-segment effects could be added later as an option. See <a href="#h-blend">Blending with limits</a>.</p>
+        <p><b>Web remote: yes, later.</b> Drawing from a phone is planned and is not part of this build. See <a href="#h-remote">Later: web remote</a>.</p>
+        <p><b>Grid: choose on the device.</b> The Mix tab offers four sizes from 32 × 16 to 60 × 30, starting at 40 × 20, and every segment uses the same size. See <a href="#h-grid">Grid resolution options</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-remote">
+    <span class="eyebrow">Planned · not in this build</span>
+    <h2 id="h-remote">Later: web remote</h2>
+    <p class="lede sm">Drawing from a phone through the guest web remote is planned and is not part of this build. It should be easy to add later because a drawing is small. The segment list with each segment's timed stroke points, path points, emitter positions and small Frames and Scan rasters fits in one JSON message, which a phone page can send over the web remote's <span class="mono">/ws</span> websocket. The console can apply it as one more JSON verb beside the ones <span class="mono">ledctl</span> already sends to <span class="mono">src/remote_commands.py</span>.</p>
+  </section>
+
+  <section aria-labelledby="h-also">
+    <span class="eyebrow">Also considered</span>
+    <h2 id="h-also">Ideas that did not make the six</h2>
+    <div class="also">
+      <div><b>Keyframe tween.</b> Draw state A and state B and the grid morphs between them. Powerful, but it needs a timeline and two-step thinking.</div>
+      <div><b>Flow fields.</b> Swipe to set wind direction and particles drift along it. Beautiful, but the result is hard to predict from the gesture.</div>
+      <div><b>Physics drops.</b> Tap to drop light that falls, bounces and pools along the tube. Playful; a good later add-on to Ripples.</div>
+      <div><b>Step grid.</b> A Tenori-on style sequencer where columns are beats. Good with music, but less spatial than the shape map allows.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-src">
+    <span class="eyebrow">Sources</span>
+    <h2 id="h-src">Where the ideas come from</h2>
+    <div class="src">
+      <span><a href="https://www.research.autodesk.com/publications/motion-amplifiers-sketching-dynamic-illustrations-using-the-principles-of-2d-animation" target="_blank" rel="noopener">Motion Amplifiers</a>, Autodesk Research: record motion by sketching, then exaggerate it.</span>
+      <span><a href="https://hal.archives-ouvertes.fr/hal-00926847" target="_blank" rel="noopener">Draco: Bringing Life to Illustrations with Kinetic Textures</a>: emitters and motion paths drawn by hand.</span>
+      <span><a href="https://www.crowdsupply.com/hencke-technologies/pixelblaze-v3" target="_blank" rel="noopener">Pixelblaze V3</a>: pixel maps that let 2D patterns run on any LED layout.</span>
+      <span><a href="https://manual.xlights.org/xlights/chapters/chapter-five-menus/tools/generate-custom-model" target="_blank" rel="noopener">xLights custom models</a>: mapping irregular props onto a grid.</span>
+      <span><a href="https://wiki.elegoo.com/oshw-getting-started-kits/LED-Matrix-Edito" target="_blank" rel="noopener">Arduino LED Matrix Editor</a> and <a href="https://www.arduinolibraries.info/libraries/tiny-film-festival" target="_blank" rel="noopener">TinyFilmFestival</a>: frame-by-frame matrix animation.</span>
+      <span><a href="https://kno.wled.ge/features/segments/" target="_blank" rel="noopener">WLED segments</a>: start/stop ranges that each run their own effect.</span>
+      <span>In this repo: <span class="mono">SPEC.md</span>, Layer System, for the blend modes and opacity the Mix tab maps onto; <span class="mono">src/led_setup.py</span>, <span class="mono">safe_brightness()</span>, for the supply cap on the final frame; <span class="mono">docs/WEB-REMOTE.md</span> and <span class="mono">src/remote_commands.py</span> for the guest web remote and the JSON verbs.</span>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  let GW = 40, GH = 20, NC = GW * GH; // global grid, every segment uses it; rebound by setGrid() (GRID ENGINE)
+  const N = 565, TAU = Math.PI * 2, MAXSEG = 8, NFR = 6;
+  const K = () => GW / 40; // cell-unit lengths and speeds are authored at 40 x 20; multiply by K() to keep them physical
+  const PAL = [
+    { n: 'Amber', c: [1, .64, .2] }, { n: 'Rose', c: [1, .22, .55] }, { n: 'Ice', c: [.2, .8, 1] },
+    { n: 'Lime', c: [.45, 1, .3] }, { n: 'Violet', c: [.6, .38, 1] }, { n: 'White', c: [1, .95, .88] }
+  ];
+  const BRUSH = [1.0, 1.6, 2.6], brushR = s => BRUSH[s.brush] * K();
+  const FADE = [.45, 1, 2.2];
+  const MODE_NAME = { loop: 'Loop', path: 'Path', ripples: 'Ripples', frames: 'Frames' };
+  const G = { sel: 0, strip: 'eight', paint: true, running: true, more: false };
+  const led = new Float32Array(N * 2);
+  const ledSeg = new Int8Array(N);
+  let segs = [], uid = 0;
+
+  const HINTS = {
+    loop: 'Draw a stroke. Lift your finger and it replays on loop, with your timing.',
+    path: 'Draw a road for light to travel. Close the shape to circle it, leave it open to bounce.',
+    ripples: 'Tap to drop a ripple. Drag one to move it. Tap it again to remove it.',
+    frames: 'Tap or drag across cells to paint this frame. The faint outline is the previous frame.'
+  };
+
+  // ---------- segments ----------
+  function newSeg(start, stop) {
+    const frames = [];
+    for (let f = 0; f < NFR; f++) frames.push(new Int8Array(NC).fill(-1));
+    return {
+      id: ++uid, start, stop,
+      mode: 'loop', col: 0, brush: 1, fade: 1, speed: 1, mirror: false, scan: false, sym: 6, beam: 'sweep',
+      T: 0, field: new Float32Array(NC * 3), out: new Float32Array(NC * 3), beamPos: 0,
+      loops: [], cur: null, paths: [], pcur: null, em: [],
+      frames, fsel: 0, fplay: true, fidx: 0, facc: 0, fpaint: 0
+    };
+  }
+  const usesScan = s => s.scan && s.mode !== 'frames';
+  const usesMirror = s => s.mirror && s.mode !== 'frames';
+  const view = s => usesScan(s) ? s.out : s.field;
+  const selSeg = () => segs[G.sel];
+  function mapLeds() {
+    ledSeg.fill(-1);
+    segs.forEach((s, k) => { for (let i = s.start; i < s.stop; i++) ledSeg[i] = k; });
+  }
+  const freeTail = () => N - segs[segs.length - 1].stop;
+  function centroid(s) {
+    let x = 0, y = 0;
+    for (let i = s.start; i < s.stop; i++) { x += led[i * 2]; y += led[i * 2 + 1]; }
+    const n = Math.max(1, s.stop - s.start);
+    return [x / n, y / n];
+  }
+
+  // ===== GRID ENGINE (owned by the grid agent) =====
+  // Grid size is global: every segment uses the same GW x GH, always 2:1 to match the 1440 x 720 canvas.
+  let cellX, cellY, cellAng, cellDist; // cell centres, and angle / distance from the grid centre (Ripples, Scan)
+  function buildCells() {
+    cellX = new Float32Array(NC); cellY = new Float32Array(NC); cellAng = new Float32Array(NC); cellDist = new Float32Array(NC);
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+      const k = j * GW + i, x = i + .5, y = j + .5;
+      cellX[k] = x; cellY[k] = y; cellAng[k] = Math.atan2(y - GH / 2, x - GW / 2); cellDist[k] = Math.hypot(y - GH / 2, x - GW / 2);
+    }
+  }
+  buildCells();
+  // rgb float raster, bilinear at the new cell centres
+  function resampleBi(src, ow, oh, nw, nh) {
+    const out = new Float32Array(nw * nh * 3), sx = ow / nw, sy = oh / nh;
+    for (let j = 0; j < nh; j++) {
+      const gy = Math.max(0, Math.min(oh - 1.001, (j + .5) * sy - .5)), y0 = gy | 0, fy = gy - y0;
+      for (let i = 0; i < nw; i++) {
+        const gx = Math.max(0, Math.min(ow - 1.001, (i + .5) * sx - .5)), x0 = gx | 0, fx = gx - x0;
+        const a = (y0 * ow + x0) * 3, b = a + 3, c = a + ow * 3, d = c + 3, o = (j * nw + i) * 3;
+        for (let q = 0; q < 3; q++) out[o + q] = (src[a + q] * (1 - fx) + src[b + q] * fx) * (1 - fy) + (src[c + q] * (1 - fx) + src[d + q] * fx) * fy;
+      }
+    }
+    return out;
+  }
+  // palette-index raster, nearest cell
+  function resampleNN(src, ow, oh, nw, nh) {
+    const out = new Int8Array(nw * nh);
+    for (let j = 0; j < nh; j++) {
+      const y = Math.min(oh - 1, Math.floor((j + .5) * oh / nh));
+      for (let i = 0; i < nw; i++) out[j * nw + i] = src[y * ow + Math.min(ow - 1, Math.floor((i + .5) * ow / nw))];
+    }
+    return out;
+  }
+  // nw = new GW (32, 40, 48 or 60); GH is always GW / 2. Every segment's rasters are resampled and its
+  // vector state (loops, paths, emitters, beam) is scaled by f, so drawings keep their place on the canvas.
+  function setGrid(nw) {
+    nw = +nw;
+    if (!(nw >= 2) || nw % 2 || nw === GW) return;
+    const ow = GW, oh = GH, nh = nw / 2, f = nw / ow;
+    for (const s of segs) {
+      s.field = resampleBi(s.field, ow, oh, nw, nh);
+      s.out = resampleBi(s.out, ow, oh, nw, nh);
+      s.frames = s.frames.map(fr => resampleNN(fr, ow, oh, nw, nh));
+      for (const L of s.loops) { for (const p of L.pts) { p[0] *= f; p[1] *= f; } L.r *= f; L.last = null; }
+      for (const P of s.paths) { for (const p of P.pts) { p[0] *= f; p[1] *= f; } P.last = null; }
+      for (const e of s.em) { e.x *= f; e.y *= f; }
+      if (s.beam !== 'radar') s.beamPos *= f; // radar's beamPos is an angle
+      s.cur = s.pcur = null;
+    }
+    GW = nw; GH = nh; NC = GW * GH;
+    buildCells();
+    cw = W / GW; ch = H / GH;
+    down = null; // a canvas drag in progress holds old-grid coordinates
+    buildStrip(); // also refreshes the grid info line
+    for (let i = 0; i < NFR; i++) { tcv[i].width = GW; tcv[i].height = GH; drawThumb(i); }
+    segChanged(); // live readout, and rebuilds the under-layer (grid lines, tube, ticks) at the new cw / ch
+  }
+  // cell size on the 10.3" 1920 x 720 panel (0.12758 mm/px) and how many LEDs share each lit cell
+  function updateGridInfo() {
+    const el = document.getElementById('grid-info'); if (!el) return;
+    const lit = new Uint8Array(NC); let n = 0;
+    for (let i = 0; i < N; i++) {
+      const k = Math.min(GH - 1, Math.max(0, Math.floor(led[i * 2 + 1]))) * GW + Math.min(GW - 1, Math.max(0, Math.floor(led[i * 2])));
+      if (!lit[k]) { lit[k] = 1; n++; }
+    }
+    const px = 1440 / GW;
+    el.textContent = `${+px.toFixed(1)} px cells · ${(px * .12758).toFixed(1)} mm · ${(N / n).toFixed(1)} LEDs per lit cell`;
+  }
+  // ===== END GRID ENGINE =====
+
+  // ---------- strip shapes ----------
+  function buildStrip() {
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1); let x, y;
+      if (G.strip === 'eight') { x = (.5 + .43 * Math.sin(TAU * u)) * GW; y = (.5 + .4 * Math.sin(2 * TAU * u)) * GH; }
+      else if (G.strip === 'wave') { x = (.04 + .92 * u) * GW; y = (.5 + .36 * Math.sin(TAU * 2.5 * u)) * GH; }
+      else { const r = (.6 + 9 * u) * K(), a = TAU * 3.2 * u; x = GW / 2 + r * Math.cos(a); y = GH / 2 + r * Math.sin(a); }
+      led[i * 2] = x; led[i * 2 + 1] = y;
+    }
+    updateGridInfo();
+  }
+
+  // ---------- grid primitives ----------
+  function stamp(buf, x, y, col, r) {
+    const R = Math.ceil(r * 1.6), c = PAL[col].c, inv = 1 / (r * r);
+    const x0 = Math.max(0, Math.floor(x - R)), x1 = Math.min(GW - 1, Math.ceil(x + R));
+    const y0 = Math.max(0, Math.floor(y - R)), y1 = Math.min(GH - 1, Math.ceil(y + R));
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+      const dx = i + .5 - x, dy = j + .5 - y, w = Math.exp(-(dx * dx + dy * dy) * inv);
+      if (w < .02) continue;
+      const k = (j * GW + i) * 3;
+      for (let q = 0; q < 3; q++) { const v = c[q] * w; if (v > buf[k + q]) buf[k + q] = v; }
+    }
+  }
+  function symPoints(x, y, n, rot) {
+    const dx = x - GW / 2, dy = y - GH / 2, out = [];
+    for (let k = 0; k < n; k++) {
+      const a = rot + TAU * k / n, ca = Math.cos(a), sa = Math.sin(a);
+      out.push([GW / 2 + dx * ca - dy * sa, GH / 2 + dx * sa + dy * ca]);
+      out.push([GW / 2 + dx * ca + dy * sa, GH / 2 + dx * sa - dy * ca]);
+    }
+    return out;
+  }
+  function stampSym(buf, x, y, col, r, n, rot) { for (const p of symPoints(x, y, n, rot)) stamp(buf, p[0], p[1], col, r); }
+  function putFn(s, col, r) {
+    return usesMirror(s) ? (x, y) => stampSym(s.field, x, y, col, r, s.sym, s.T * .3) : (x, y) => stamp(s.field, x, y, col, r);
+  }
+  function line(ax, ay, bx, by, fn) {
+    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / .35));
+    for (let k = 1; k <= n; k++) { const t = k / n; fn(ax + (bx - ax) * t, ay + (by - ay) * t); }
+  }
+  function decay(buf, dt, tau) { const f = Math.exp(-dt / tau); for (let i = 0; i < buf.length; i++) buf[i] *= f; }
+  const smp = [0, 0, 0];
+  function sample(buf, cx, cy) {
+    const gx = Math.max(0, Math.min(GW - 1.001, cx - .5)), gy = Math.max(0, Math.min(GH - 1.001, cy - .5));
+    const x0 = gx | 0, y0 = gy | 0, fx = gx - x0, fy = gy - y0;
+    const a = (y0 * GW + x0) * 3, b = a + 3, c = a + GW * 3, d = c + 3;
+    for (let q = 0; q < 3; q++) smp[q] = (buf[a + q] * (1 - fx) + buf[b + q] * fx) * (1 - fy) + (buf[c + q] * (1 - fx) + buf[d + q] * fx) * fy;
+    return smp;
+  }
+
+  // ---------- Loop ----------
+  function posAt(pts, t) {
+    if (t <= pts[0][2]) return [pts[0][0], pts[0][1]];
+    for (let i = 1; i < pts.length; i++) if (pts[i][2] >= t) {
+      const a = pts[i - 1], b = pts[i], f = (t - a[2]) / Math.max(1e-6, b[2] - a[2]);
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    }
+    const z = pts[pts.length - 1]; return [z[0], z[1]];
+  }
+  function addLoop(s, pts) {
+    const dur = pts[pts.length - 1][2];
+    if (pts.length < 3 || dur < .15) return;
+    s.loops.push({ pts, dur, col: s.col, r: brushR(s), t0: s.T, last: null, lastT: 0 });
+    if (s.loops.length > 4) s.loops.shift();
+  }
+  function updateLoops(s, dt) {
+    decay(s.field, dt, (usesScan(s) ? 10 : 1.1) * FADE[s.fade]);
+    for (const L of s.loops) {
+      const put = putFn(s, L.col, L.r);
+      const local = (s.T - L.t0) % (L.dur + .5);
+      if (local > L.dur) { L.last = null; continue; }
+      const p = posAt(L.pts, local);
+      if (L.last && local >= L.lastT) line(L.last[0], L.last[1], p[0], p[1], put);
+      else put(p[0], p[1]);
+      L.last = p; L.lastT = local;
+    }
+  }
+  function seedLoops(s) {
+    let pts = [];
+    for (let i = 0; i <= 70; i++) { const u = i / 70; pts.push([4 + 32 * u, 10 + 6.5 * Math.sin(u * TAU * 1.5), u * 2.0]); }
+    s.loops.push({ pts, dur: 2.0, col: 0, r: 1.6, t0: 0, last: null, lastT: 0 });
+    pts = [];
+    for (let i = 0; i <= 40; i++) { const u = i / 40; pts.push([29 + 4.5 * Math.cos(u * TAU), 6 + 3.5 * Math.sin(u * TAU), u * 1.3]); }
+    s.loops.push({ pts, dur: 1.3, col: 2, r: 1.3, t0: -.7, last: null, lastT: 0 });
+  }
+
+  // ---------- Path ----------
+  const PATH_V = 13 / .4; // samples per second; the step is .4 * K() cells, so 13 reference cells/s at any grid
+  function addPath(s, raw, col, phaseT) {
+    if (raw.length < 2) return;
+    const k = K(), st = .4 * k, out = [[raw[0][0], raw[0][1]]]; let total = 0, carry = 0;
+    for (let i = 1; i < raw.length; i++) {
+      const a = raw[i - 1], b = raw[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (d === 0) continue;
+      total += d; let t = st - carry;
+      while (t <= d) { out.push([a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d]); t += st; }
+      carry = d - (t - st);
+    }
+    if (total < 3 * k || out.length < 2) return;
+    const f = raw[0], l = raw[raw.length - 1];
+    const closed = total > 8 * k && Math.hypot(f[0] - l[0], f[1] - l[1]) < 2.5 * k;
+    s.paths.push({ pts: out, closed, col, phase: -(phaseT == null ? s.T : phaseT) * PATH_V, last: null });
+    if (s.paths.length > 4) s.paths.shift();
+  }
+  function pathPos(P, t) {
+    const n = P.pts.length;
+    if (P.closed) t = ((t % n) + n) % n;
+    else { const L = 2 * (n - 1), m = ((t % L) + L) % L; t = m <= n - 1 ? m : L - m; }
+    const i = Math.min(n - 1, Math.floor(t)), j = P.closed ? (i + 1) % n : Math.min(n - 1, i + 1), f = t - Math.floor(t);
+    return [P.pts[i][0] + (P.pts[j][0] - P.pts[i][0]) * f, P.pts[i][1] + (P.pts[j][1] - P.pts[i][1]) * f];
+  }
+  function updatePaths(s, dt) {
+    decay(s.field, dt, (usesScan(s) ? 10 : .32) * FADE[s.fade]);
+    const r = brushR(s) * .9, jump = 3 * K();
+    for (const P of s.paths) {
+      const put = putFn(s, P.col, r);
+      const p = pathPos(P, s.T * PATH_V + P.phase);
+      if (P.last && Math.hypot(p[0] - P.last[0], p[1] - P.last[1]) < jump) line(P.last[0], P.last[1], p[0], p[1], put);
+      else put(p[0], p[1]);
+      P.last = p;
+    }
+  }
+  function seedPaths(s, c1, c2) {
+    let raw = [];
+    for (let i = 0; i <= 60; i++) { const a = i / 60 * TAU; raw.push([11 + 7 * Math.cos(a), 10 + 6.5 * Math.sin(a)]); }
+    addPath(s, raw, c1, 0);
+    raw = [];
+    for (let i = 0; i <= 50; i++) { const u = i / 50; raw.push([23 + 14 * u, 10 + 7 * Math.sin(u * TAU * 1.25)]); }
+    addPath(s, raw, c2, .6);
+  }
+
+  // ---------- Ripples ----------
+  // cellX / cellY live in the GRID ENGINE region (buildCells)
+  function rippleSources(s) {
+    const src = [];
+    for (const e of s.em) {
+      if (!usesMirror(s)) src.push([e.x, e.y, e]);
+      else for (const p of symPoints(e.x, e.y, s.sym, s.T * .3)) src.push([p[0], p[1], e]);
+    }
+    return src;
+  }
+  function updateRipples(s) {
+    const f = s.field; f.fill(0);
+    const fall = 9 * K() * FADE[s.fade], kf = 1.1 / K(), T = s.T;
+    for (const [ex, ey, e] of rippleSources(s)) {
+      const c = PAL[e.col].c;
+      for (let k = 0; k < NC; k++) {
+        const d = Math.hypot(cellX[k] - ex, cellY[k] - ey);
+        let w = .5 + .5 * Math.cos(d * kf - T * 5 + e.ph); w *= w; w *= w; w *= w;
+        const v = w * Math.exp(-d / fall);
+        if (v < .01) continue;
+        const o = k * 3;
+        for (let q = 0; q < 3; q++) { const z = c[q] * v; if (z > f[o + q]) f[o + q] = z; }
+      }
+    }
+  }
+
+  // ---------- Frames ----------
+  function frPaint(s, cx, cy, val) {
+    const r = Math.max(0, Math.round(s.brush * K())), ci = Math.floor(cx), cj = Math.floor(cy), fr = s.frames[s.fsel];
+    for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++) {
+      if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+      if ((i - ci) * (i - ci) + (j - cj) * (j - cj) > r * r + .5) continue;
+      fr[j * GW + i] = val;
+    }
+  }
+  function seedFrames(s) {
+    for (let k = 0; k < NFR; k++) {
+      const x = 5 + 6 * k, u = k / 5 * 2 - 1, y = 16 - 11 * (1 - u * u), fr = s.frames[k];
+      for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) if (Math.hypot(i + .5 - x, j + .5 - y) < 2.4) fr[j * GW + i] = 0;
+      if (k % 2 === 0) for (let d = -2; d <= 2; d++) { fr[4 * GW + 33 + d] = 2; fr[(4 + d) * GW + 33] = 2; }
+      for (let i = 2; i < 38; i++) fr[18 * GW + i] = (i + k) % 3 === 0 ? 1 : -1;
+    }
+  }
+  function updateFrames(s, dt) {
+    if (s.fplay) { s.facc += dt; while (s.facc >= 1 / 6) { s.facc -= 1 / 6; s.fidx = (s.fidx + 1) % NFR; } }
+    const fr = s.frames[s.fplay ? s.fidx : s.fsel], f = s.field;
+    for (let k = 0; k < NC; k++) {
+      const v = fr[k], o = k * 3;
+      if (v < 0) { f[o] = f[o + 1] = f[o + 2] = 0; continue; }
+      const c = PAL[v].c; f[o] = c[0]; f[o + 1] = c[1]; f[o + 2] = c[2];
+    }
+  }
+
+  // ---------- Scan (toggle) ----------
+  // cellAng / cellDist live in the GRID ENGINE region (buildCells)
+  function applyScan(s) {
+    const fs = FADE[s.fade], T = s.T, k1 = K(), edge = -.6 * k1, tw = 5 * k1 * fs, tp = 3.5 * k1 * fs;
+    let b;
+    if (s.beam === 'sweep') b = (T * 11 * k1) % (GW + 16 * k1) - 2 * k1;
+    else if (s.beam === 'radar') b = T * 1.8;
+    else b = (T * 9 * k1) % (30 * k1);
+    s.beamPos = b;
+    const f = s.field, o2 = s.out;
+    for (let k = 0; k < NC; k++) {
+      let m;
+      if (s.beam === 'sweep') { const d = b - cellX[k]; m = d < edge ? 0 : d < 0 ? 1 : Math.exp(-d / tw); }
+      else if (s.beam === 'radar') { const d = (((b - cellAng[k]) % TAU) + TAU) % TAU; m = Math.exp(-d / (1.1 * fs)); }
+      else { const d = b - cellDist[k]; m = d < edge ? 0 : d < 0 ? 1 : Math.exp(-d / tp); }
+      const o = k * 3;
+      o2[o] = f[o] * m; o2[o + 1] = f[o + 1] * m; o2[o + 2] = f[o + 2] * m;
+    }
+  }
+
+  // ---------- update ----------
+  function updSeg(s, dt) {
+    dt *= s.speed; s.T += dt;
+    switch (s.mode) {
+      case 'loop': updateLoops(s, dt); break;
+      case 'path': updatePaths(s, dt); break;
+      case 'ripples': updateRipples(s); break;
+      case 'frames': updateFrames(s, dt); break;
+    }
+    if (usesScan(s)) applyScan(s);
+  }
+
+  // ===== MIX ENGINE (owned by the mix agent) =====
+  // One effect layer runs under the whole strip (global, not per segment); each segment's drawing blends
+  // over it. Free LEDs never reach mixLed, so they stay dark. Level is capped at 60% so the drawing always
+  // stays brighter than the effect; led_setup.safe_brightness still applies after.
+  Object.assign(G, { effect: 'wave', level: .3, blend: 'over' });
+  const MIX_MAX = .6;
+  const MIX_NOTE = {
+    over: 'The effect dims under your strokes, so the drawing always reads.',
+    add: 'Light adds up. Bright overlaps clip to white.',
+    screen: 'Brightens like Add but clips more gently.'
+  };
+  const mixLv = document.getElementById('mixlevel'), mixLvv = document.getElementById('mixlevelv');
+  const mixNote = document.getElementById('mix-note'), mixDep = document.querySelectorAll('#mix-slot .mix-dep');
+  const mixOut = new Float32Array(3); // scratch result: render() copies it out before the next mixLed call
+  let mixT = 0, mixEff = '', mixBl = '', mixLvl = NaN, mixFx = 0, mixBm = 0, mixL = 0;
+  // Runs whenever G.effect / G.blend / G.level change (from any writer): caches the numbers mixLed
+  // needs and syncs the panel. Never runs per LED unless G changed.
+  function syncMix() {
+    mixL = Math.max(0, Math.min(MIX_MAX, +G.level || 0));
+    G.level = mixLvl = mixL; // the engine's hard cap is what G reports
+    mixEff = G.effect; mixBl = G.blend;
+    mixFx = mixEff === 'wave' ? 1 : mixEff === 'plasma' ? 2 : 0;
+    mixBm = mixBl === 'add' ? 1 : mixBl === 'screen' ? 2 : 0;
+    const off = !mixFx, pct = Math.round(mixL * 100);
+    mixDep.forEach(g => { g.inert = off; g.classList.toggle('mix-off', off); g.setAttribute('aria-disabled', String(off)); });
+    mixNote.textContent = off ? 'No effect underneath. The strip shows your drawing only.'
+      : (MIX_NOTE[mixBl] || MIX_NOTE.over) + ' The brightness cap still applies last.';
+    if (+mixLv.value !== pct) mixLv.value = pct;
+    mixLvv.textContent = pct + '% · max 60%';
+    document.querySelectorAll('#mix-slot .seg[data-gkey]').forEach(sg => {
+      const v = String(G[sg.dataset.gkey]);
+      sg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    });
+  }
+  mixLv.addEventListener('input', () => { G.level = Math.min(MIX_MAX, mixLv.value / 100); syncMix(); });
+  // mixLed(c, i): final colour of LED i given its drawing colour c ([r, g, b], 0..1; the shared smp
+  // scratch). Returns c itself when no effect shows, else the mixOut scratch. No allocations.
+  function mixLed(c, i) {
+    if (G.effect !== mixEff || G.blend !== mixBl || G.level !== mixLvl) syncMix();
+    if (!mixFx || mixL <= 0) return c;
+    const L = mixL, t = mixT, nx = led[i * 2] / GW, ny = led[i * 2 + 1] / GH; // GW/GH read now: the grid is switchable
+    let h = mixFx === 1 ? nx * .8 + t * .12
+      : (Math.sin(nx * 7 + t) + Math.sin(ny * 6 - t * 1.3) + Math.sin((nx + ny) * 5 + t * .7)) / 6 + t * .04;
+    h = (h - Math.floor(h)) * 6;
+    // fully saturated hue, hsv->rgb inlined: channel = clamp01(|(h + k) mod 6 - 3| - 1), k = 0 red, 4 green, 2 blue
+    let v = Math.abs(h - 3) - 1; const er = (v < 0 ? 0 : v > 1 ? 1 : v) * L;
+    v = Math.abs((h + 4) % 6 - 3) - 1; const eg = (v < 0 ? 0 : v > 1 ? 1 : v) * L;
+    v = Math.abs((h + 2) % 6 - 3) - 1; const eb = (v < 0 ? 0 : v > 1 ? 1 : v) * L;
+    let r = c[0], g = c[1], b = c[2];
+    if (mixBm === 1) { r = Math.min(1, r + er); g = Math.min(1, g + eg); b = Math.min(1, b + eb); }
+    else if (mixBm === 2) { r = 1 - (1 - r) * (1 - er); g = 1 - (1 - g) * (1 - eg); b = 1 - (1 - b) * (1 - eb); }
+    else { const k = 1 - Math.min(1, 1.5 * Math.max(r, g, b)); r += er * k; g += eg * k; b += eb * k; } // over: effect ducks under strokes
+    mixOut[0] = r; mixOut[1] = g; mixOut[2] = b;
+    return mixOut;
+  }
+  // mixTick(dt): advances the mix engine's own clock; tick() calls it once per frame while running,
+  // so Pause all freezes the effect.
+  function mixTick(dt) { mixT += dt; }
+  syncMix();
+  // ===== END MIX ENGINE =====
+
+  // ---------- canvas ----------
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const under = document.createElement('canvas'), uctx = under.getContext('2d');
+  const W = cv.width = 1440, H = cv.height = 720;
+  let cw = W / GW, ch = H / GH; // px per cell; recomputed by setGrid(). cw * K() is one 40 x 20 cell (36 px) at any grid
+  const kfit = document.getElementById('kfit'), kiosk = document.getElementById('kiosk'), kscale = document.getElementById('kscale');
+  function fit() {
+    const sc = kfit.clientWidth / 1920;
+    kiosk.style.transform = `scale(${sc})`;
+    kscale.textContent = Math.round(sc * 100) + '%';
+  }
+  function tubePath(c, a, b) {
+    c.beginPath();
+    for (let i = a; i < b; i++) { const x = led[i * 2] * cw, y = led[i * 2 + 1] * ch; i > a ? c.lineTo(x, y) : c.moveTo(x, y); }
+  }
+  function normalAt(i) {
+    const a = Math.max(0, i - 3), b = Math.min(N - 1, i + 3);
+    let tx = led[b * 2] - led[a * 2], ty = led[b * 2 + 1] - led[a * 2 + 1];
+    const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+    return [-ty, tx];
+  }
+  function buildUnder() {
+    under.width = W; under.height = H;
+    uctx.fillStyle = '#06080c'; uctx.fillRect(0, 0, W, H);
+    uctx.strokeStyle = 'rgba(120,135,170,.09)'; uctx.lineWidth = 1;
+    uctx.beginPath();
+    for (let i = 1; i < GW; i++) { const x = Math.round(i * cw) + .5; uctx.moveTo(x, 0); uctx.lineTo(x, H); }
+    for (let j = 1; j < GH; j++) { const y = Math.round(j * ch) + .5; uctx.moveTo(0, y); uctx.lineTo(W, y); }
+    uctx.stroke();
+    uctx.strokeStyle = 'rgba(120,135,170,.2)';
+    uctx.beginPath(); uctx.moveTo(W / 2 + .5, 0); uctx.lineTo(W / 2 + .5, H); uctx.moveTo(0, H / 2 + .5); uctx.lineTo(W, H / 2 + .5);
+    uctx.setLineDash([2, 6]); uctx.stroke(); uctx.setLineDash([]);
+    // the silicone tube, with the selected segment warmed and free LEDs dimmed
+    const u = cw * K(); // tube, ticks keep their physical size at any grid
+    uctx.lineCap = 'round'; uctx.lineJoin = 'round';
+    uctx.strokeStyle = '#151b28'; uctx.lineWidth = u * .5;
+    tubePath(uctx, 0, N); uctx.stroke();
+    const s = selSeg();
+    uctx.strokeStyle = '#3a2f1c'; uctx.lineWidth = u * .62;
+    tubePath(uctx, s.start, s.stop); uctx.stroke();
+    const tail = segs[segs.length - 1].stop;
+    if (tail < N) {
+      uctx.strokeStyle = '#0a0d13'; uctx.lineWidth = u * .5; tubePath(uctx, tail, N); uctx.stroke();
+      uctx.strokeStyle = '#2a3142'; uctx.lineWidth = 2; uctx.setLineDash([4, 6]); tubePath(uctx, tail, N); uctx.stroke(); uctx.setLineDash([]);
+    }
+    // boundary ticks across the tube
+    const marks = segs.slice(1).map(x => x.start);
+    if (tail < N) marks.push(tail);
+    uctx.strokeStyle = '#9aa3b8'; uctx.lineWidth = 3; uctx.lineCap = 'butt';
+    for (const b of marks) {
+      const i = Math.max(0, Math.min(N - 1, b));
+      const x = (led[Math.max(0, i - 1) * 2] + led[i * 2]) / 2 * cw, y = (led[Math.max(0, i - 1) * 2 + 1] + led[i * 2 + 1]) / 2 * ch;
+      const [nx, ny] = normalAt(i), L = u * .5;
+      uctx.beginPath(); uctx.moveTo(x - nx * L, y - ny * L); uctx.lineTo(x + nx * L, y + ny * L); uctx.stroke();
+    }
+    uctx.lineCap = 'round';
+  }
+  const rgba = (c, a) => `rgba(${(Math.min(1, c[0]) * 255) | 0},${(Math.min(1, c[1]) * 255) | 0},${(Math.min(1, c[2]) * 255) | 0},${a})`;
+
+  const cols = new Float32Array(N * 4);
+  function render() {
+    const s = selSeg();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(under, 0, 0);
+    if (G.paint) {
+      const v = view(s), sc = usesScan(s);
+      for (let k = 0; k < NC; k++) {
+        const o = k * 3;
+        let r = v[o], gg = v[o + 1], b = v[o + 2];
+        if (sc) { r = Math.max(r, s.field[o] * .16); gg = Math.max(gg, s.field[o + 1] * .16); b = Math.max(b, s.field[o + 2] * .16); }
+        const m = Math.max(r, gg, b);
+        if (m < .02) continue;
+        ctx.fillStyle = `rgba(${(r / m * 255) | 0},${(gg / m * 255) | 0},${(b / m * 255) | 0},${(.06 + .3 * Math.min(1, m)).toFixed(3)})`;
+        ctx.fillRect(cellX[k] * cw - cw / 2 + 1, cellY[k] * ch - ch / 2 + 1, cw - 2, ch - 2);
+      }
+    }
+    overlay(s);
+    // LEDs: each samples its own segment's grid. Glow pass, then dots.
+    ctx.globalCompositeOperation = 'lighter';
+    const u = cw * K(); // one 40 x 20 cell in px: glow and dots keep their physical size at any grid
+    for (let i = 0; i < N; i++) {
+      const k = ledSeg[i], o = i * 4;
+      if (k < 0) { cols[o] = cols[o + 1] = cols[o + 2] = cols[o + 3] = 0; continue; }
+      const c = mixLed(sample(view(segs[k]), led[i * 2], led[i * 2 + 1]), i);
+      const m = Math.max(c[0], c[1], c[2]);
+      cols[o] = c[0]; cols[o + 1] = c[1]; cols[o + 2] = c[2]; cols[o + 3] = m;
+      if (m < .05) continue;
+      ctx.fillStyle = rgba(c, (.16 * Math.min(1, m)).toFixed(3));
+      ctx.beginPath(); ctx.arc(led[i * 2] * cw, led[i * 2 + 1] * ch, u * .5, 0, TAU); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    const rr = Math.max(1.5, u * .11);
+    for (let i = 0; i < N; i++) {
+      const o = i * 4, r = cols[o], g = cols[o + 1], b = cols[o + 2], k = Math.min(1, cols[o + 3]);
+      if (ledSeg[i] < 0) { ctx.fillStyle = '#1c2230'; }
+      else {
+        const R = .16 + (r - .16) * k, Gc = .19 + (g - .19) * k, B = .26 + (b - .26) * k;
+        ctx.fillStyle = rgba([R + .25 * k, Gc + .25 * k, B + .25 * k], 1);
+      }
+      ctx.beginPath(); ctx.arc(led[i * 2] * cw, led[i * 2 + 1] * ch, rr, 0, TAU); ctx.fill();
+    }
+    // path stroke in progress
+    if (s.pcur && s.pcur.pts.length > 1) {
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      ctx.beginPath(); s.pcur.pts.forEach((p, i) => i ? ctx.lineTo(p[0] * cw, p[1] * ch) : ctx.moveTo(p[0] * cw, p[1] * ch)); ctx.stroke();
+    }
+    badges();
+    drawBar();
+  }
+  function badges() {
+    ctx.font = '600 17px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const order = segs.map((_, k) => k).filter(k => k !== G.sel).concat(G.sel), off = 1.15 * K();
+    order.forEach(k => {
+      const s = segs[k], mid = (s.start + s.stop - 1) >> 1, [nx, ny] = normalAt(mid);
+      const x = Math.max(20, Math.min(W - 20, (led[mid * 2] + nx * off) * cw));
+      const y = Math.max(20, Math.min(H - 20, (led[mid * 2 + 1] + ny * off) * ch));
+      const on = k === G.sel;
+      ctx.fillStyle = on ? '#ffb24a' : 'rgba(11,13,18,.88)';
+      ctx.strokeStyle = on ? '#ffb24a' : '#4a5367'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(x, y, 15, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = on ? '#1d1407' : '#c4cad7';
+      ctx.fillText(String(k + 1), x, y + 1);
+    });
+  }
+  function overlay(s) {
+    if (s.mode === 'path') {
+      ctx.setLineDash([3, 5]); ctx.lineWidth = 1.5;
+      for (const P of s.paths) {
+        ctx.strokeStyle = rgba(PAL[P.col].c, .35);
+        ctx.beginPath(); P.pts.forEach((p, i) => i ? ctx.lineTo(p[0] * cw, p[1] * ch) : ctx.moveTo(p[0] * cw, p[1] * ch));
+        if (P.closed) ctx.closePath(); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    } else if (s.mode === 'ripples') {
+      const u = cw * K(); // emitter marks keep their physical size at any grid
+      if (usesMirror(s)) {
+        for (const [x, y, e] of rippleSources(s)) { ctx.fillStyle = rgba(PAL[e.col].c, .5); ctx.beginPath(); ctx.arc(x * cw, y * ch, u * .12, 0, TAU); ctx.fill(); }
+      }
+      for (const e of s.em) {
+        ctx.strokeStyle = rgba(PAL[e.col].c, .9); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(e.x * cw, e.y * ch, u * .7, 0, TAU); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(e.x * cw, e.y * ch, u * .16, 0, TAU); ctx.fill();
+      }
+    } else if (s.mode === 'frames' && !s.fplay) {
+      const prev = s.frames[(s.fsel + NFR - 1) % NFR];
+      ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1;
+      for (let k = 0; k < NC; k++) if (prev[k] >= 0) ctx.strokeRect(cellX[k] * cw - cw / 2 + 2, cellY[k] * ch - ch / 2 + 2, cw - 4, ch - 4);
+    }
+    if (usesScan(s)) {
+      ctx.strokeStyle = 'rgba(95,211,255,.55)'; ctx.lineWidth = 1.5; ctx.beginPath();
+      const b = s.beamPos;
+      if (s.beam === 'sweep') { ctx.moveTo(b * cw, 0); ctx.lineTo(b * cw, H); }
+      else if (s.beam === 'radar') { ctx.moveTo(W / 2, H / 2); ctx.lineTo(W / 2 + Math.cos(b) * W, H / 2 + Math.sin(b) * W); }
+      else ctx.arc(W / 2, H / 2, Math.max(.1, b) * cw, 0, TAU);
+      ctx.stroke();
+    }
+    if (usesMirror(s)) {
+      ctx.strokeStyle = 'rgba(184,163,255,.16)'; ctx.lineWidth = 1; ctx.beginPath();
+      const rot = s.T * .3;
+      for (let k = 0; k < s.sym; k++) { const a = rot + Math.PI * k / s.sym; ctx.moveTo(W / 2 - Math.cos(a) * W, H / 2 - Math.sin(a) * W); ctx.lineTo(W / 2 + Math.cos(a) * W, H / 2 + Math.sin(a) * W); }
+      ctx.stroke();
+    }
+  }
+
+  // ---------- segment bar (panel) ----------
+  const bar = document.getElementById('segbar'), bctx = bar.getContext('2d');
+  const BW = bar.width, BH = bar.height, STRIP_H = 26, BLK_Y = 38, BLK_H = BH - BLK_Y - 2;
+  const live = document.createElement('canvas'); live.width = N; live.height = 1;
+  const lctx = live.getContext('2d'), limg = lctx.createImageData(N, 1);
+  const bx = i => i / N * BW;
+  let hatch = null;
+  function drawBar() {
+    for (let i = 0; i < N; i++) {
+      const o = i * 4, k = Math.min(1, cols[o + 3]);
+      limg.data[o] = Math.min(255, (8 + cols[o] * 247) | 0); limg.data[o + 1] = Math.min(255, (10 + cols[o + 1] * 245) | 0);
+      limg.data[o + 2] = Math.min(255, (16 + cols[o + 2] * 239) | 0); limg.data[o + 3] = 255;
+      if (ledSeg[i] < 0) { limg.data[o] = 10; limg.data[o + 1] = 12; limg.data[o + 2] = 18; }
+    }
+    lctx.putImageData(limg, 0, 0);
+    bctx.clearRect(0, 0, BW, BH);
+    bctx.imageSmoothingEnabled = false;
+    bctx.drawImage(live, 0, 0, N, 1, 0, 0, BW, STRIP_H);
+    // blocks
+    if (!hatch) {
+      const p = document.createElement('canvas'); p.width = p.height = 10; const pc = p.getContext('2d');
+      pc.fillStyle = '#0b0e15'; pc.fillRect(0, 0, 10, 10); pc.strokeStyle = '#262c3b'; pc.lineWidth = 2;
+      pc.beginPath(); pc.moveTo(0, 10); pc.lineTo(10, 0); pc.stroke();
+      hatch = bctx.createPattern(p, 'repeat');
+    }
+    const tail = segs[segs.length - 1].stop;
+    if (tail < N) { bctx.fillStyle = hatch; bctx.fillRect(bx(tail), BLK_Y, BW - bx(tail), BLK_H); }
+    bctx.font = '600 24px "IBM Plex Mono", ui-monospace, monospace'; bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+    segs.forEach((s, k) => {
+      const x0 = bx(s.start), x1 = bx(s.stop), on = k === G.sel;
+      bctx.fillStyle = on ? '#3a2f1c' : '#1a1f2d';
+      bctx.fillRect(x0, BLK_Y, x1 - x0, BLK_H);
+      if (on) { bctx.strokeStyle = '#ffb24a'; bctx.lineWidth = 3; bctx.strokeRect(x0 + 1.5, BLK_Y + 1.5, x1 - x0 - 3, BLK_H - 3); }
+      if (x1 - x0 > 22) { bctx.fillStyle = on ? '#ffb24a' : '#8f98ac'; bctx.fillText(String(k + 1), (x0 + x1) / 2, BLK_Y + BLK_H / 2 + 1); }
+    });
+    // boundary handles (between segments, and the end of the last one)
+    bctx.fillStyle = '#e8eaf0';
+    for (let b = 1; b <= segs.length; b++) {
+      const x = bx(segs[b - 1].stop);
+      bctx.fillRect(Math.min(BW - 4, Math.max(0, x - 2)), BLK_Y - 6, 4, BLK_H + 8);
+    }
+    // marks where segment boundaries fall on the live strip
+    bctx.fillStyle = 'rgba(5,7,10,.9)';
+    for (let b = 1; b < segs.length; b++) bctx.fillRect(bx(segs[b].start) - 1, 0, 2, STRIP_H);
+  }
+  // boundary b sits between segs[b-1] and segs[b]; b === segs.length is the end of the last segment
+  function setBoundary(b, v) {
+    const L = segs.length;
+    if (b <= 0 || b > L) return false;
+    const left = segs[b - 1], hi = b < L ? segs[b].stop - 1 : N;
+    v = Math.max(left.start + 1, Math.min(hi, Math.round(v)));
+    if (v === left.stop) return false;
+    left.stop = v; if (b < L) segs[b].start = v;
+    mapLeds(); segChanged();
+    return true;
+  }
+  let barDrag = null;
+  const barX = ev => { const r = bar.getBoundingClientRect(); return (ev.clientX - r.left) / r.width * BW; };
+  bar.addEventListener('pointerdown', ev => {
+    bar.setPointerCapture(ev.pointerId);
+    const x = barX(ev);
+    let best = 0, bd = 22;
+    for (let b = 1; b <= segs.length; b++) { const d = Math.abs(bx(segs[b - 1].stop) - x); if (d < bd) { bd = d; best = b; } }
+    if (best) { barDrag = best; return; }
+    const i = Math.floor(x / BW * N), k = i >= 0 && i < N ? ledSeg[i] : -1;
+    if (k >= 0) select(k);
+  });
+  bar.addEventListener('pointermove', ev => { if (barDrag) setBoundary(barDrag, barX(ev) / BW * N); });
+  const barEnd = () => { barDrag = null; };
+  bar.addEventListener('pointerup', barEnd); bar.addEventListener('pointercancel', barEnd);
+  bar.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowRight') { select(Math.min(segs.length - 1, G.sel + 1)); ev.preventDefault(); }
+    else if (ev.key === 'ArrowLeft') { select(Math.max(0, G.sel - 1)); ev.preventDefault(); }
+  });
+
+  // ---------- segment operations ----------
+  const toastEl = document.getElementById('toast'); let toastT = 0;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); }
+  function addSeg() {
+    if (segs.length >= MAXSEG) { toast('Eight segments is the limit. Remove one first.'); return; }
+    let ns, msg;
+    const free = freeTail();
+    if (free > 0) {
+      ns = newSeg(segs[segs.length - 1].stop, N); segs.push(ns); G.sel = segs.length - 1;
+      msg = `Segment ${G.sel + 1} added on the ${free} free LED${free > 1 ? 's' : ''} at the end`;
+    } else {
+      let i = G.sel;
+      if (segs[i].stop - segs[i].start < 2) { toast(`Segment ${i + 1} has one LED and can't be split.`); return; }
+      const s = segs[i], mid = s.start + ((s.stop - s.start) >> 1);
+      ns = newSeg(mid, s.stop); s.stop = mid; segs.splice(i + 1, 0, ns); G.sel = i + 1;
+      msg = `Segment ${i + 1} split in half. The new half is segment ${i + 2}`;
+    }
+    mapLeds();
+    const c = centroid(ns), col = (segs.length + 1) % PAL.length;
+    ns.mode = 'ripples'; ns.col = col; ns.em.push({ x: c[0], y: c[1], col, ph: 0 });
+    for (let i = 0; i < 40; i++) updSeg(ns, 1 / 60);
+    segChanged(); syncUI(); toast(msg);
+  }
+  function removeSeg() {
+    if (segs.length <= 1) { toast('One segment always remains.'); return; }
+    const i = G.sel, s = segs[i];
+    if (i > 0) segs[i - 1].stop = s.stop; else segs[1].start = s.start;
+    segs.splice(i, 1); G.sel = Math.max(0, i - 1);
+    mapLeds(); segChanged(); syncUI();
+    toast(i > 0 ? `Segment ${i + 1} removed. Its LEDs joined segment ${i}` : 'Segment 1 removed. Its LEDs joined the next segment');
+  }
+  function select(k) { if (k === G.sel) return; G.sel = k; segChanged(); syncUI(); }
+
+  // ---------- pointer on the drawing canvas ----------
+  let down = null;
+  const toCell = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) / r.width * GW, (ev.clientY - r.top) / r.height * GH]; };
+  cv.addEventListener('pointerdown', ev => {
+    cv.setPointerCapture(ev.pointerId);
+    const s = selSeg(), [x, y] = toCell(ev);
+    down = { x, y, sx: x, sy: y, moved: false, rt: performance.now(), s };
+    if (s.mode === 'loop') {
+      s.cur = { pts: [[x, y, 0]] };
+      putFn(s, s.col, brushR(s))(x, y);
+    } else if (s.mode === 'path') {
+      s.pcur = { pts: [[x, y]] };
+    } else if (s.mode === 'ripples') {
+      let best = null, bd = 1.6 * K();
+      for (const e of s.em) { const d = Math.hypot(e.x - x, e.y - y); if (d < bd) { bd = d; best = e; } }
+      down.drag = best;
+    } else if (s.mode === 'frames') {
+      if (s.fplay) setPlay(false);
+      const k = Math.min(GH - 1, Math.floor(y)) * GW + Math.min(GW - 1, Math.floor(x));
+      s.fpaint = s.frames[s.fsel][k] === s.col ? -1 : s.col;
+      frPaint(s, x, y, s.fpaint); drawThumb(s.fsel);
+    }
+  });
+  cv.addEventListener('pointermove', ev => {
+    if (!down) return;
+    const s = down.s, [x, y] = toCell(ev), px = down.x, py = down.y;
+    if (Math.hypot(x - down.sx, y - down.sy) > .6 * K()) down.moved = true;
+    if (s.mode === 'loop' && s.cur) {
+      s.cur.pts.push([x, y, (performance.now() - down.rt) / 1000 * s.speed + 1e-3 * s.cur.pts.length]);
+      line(px, py, x, y, putFn(s, s.col, brushR(s)));
+    } else if (s.mode === 'path' && s.pcur) {
+      s.pcur.pts.push([x, y]);
+    } else if (s.mode === 'ripples') {
+      if (down.drag && down.moved) { down.drag.x = Math.max(0, Math.min(GW, x)); down.drag.y = Math.max(0, Math.min(GH, y)); }
+    } else if (s.mode === 'frames') {
+      line(px, py, x, y, (a, b) => frPaint(s, a, b, s.fpaint)); drawThumb(s.fsel);
+    }
+    down.x = x; down.y = y;
+  });
+  const end = () => {
+    if (!down) return;
+    const s = down.s;
+    if (s.mode === 'loop' && s.cur) { addLoop(s, s.cur.pts); s.cur = null; }
+    else if (s.mode === 'path' && s.pcur) { addPath(s, s.pcur.pts, s.col); s.pcur = null; }
+    else if (s.mode === 'ripples') {
+      if (down.drag && !down.moved) s.em.splice(s.em.indexOf(down.drag), 1);
+      else if (!down.drag && !down.moved) { s.em.push({ x: down.sx, y: down.sy, col: s.col, ph: -s.T * 5 }); if (s.em.length > 6) s.em.shift(); }
+    }
+    down = null;
+  };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+
+  // ---------- controls ----------
+  const $ = id => document.getElementById(id);
+  const sw = $('swatches');
+  PAL.forEach((p, i) => {
+    const b = document.createElement('button'); b.className = 'sw'; b.style.background = rgba(p.c, 1);
+    b.setAttribute('aria-label', p.n);
+    b.addEventListener('click', () => { selSeg().col = i; syncUI(); });
+    sw.appendChild(b);
+  });
+  document.querySelectorAll('.panel .seg[data-key]').forEach(seg => {
+    const key = seg.dataset.key;
+    seg.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      const v = b.dataset.v;
+      selSeg()[key] = key === 'beam' ? v : +v;
+      syncUI();
+    });
+  });
+  // Global (not per-segment) controls: <div class="seg" data-gkey="k"> writes G[k]; numeric keys are in GNUM.
+  // GHOOKS[k](value) runs after the write.
+  const GNUM = new Set(['grid']);
+  const GHOOKS = { strip: () => { buildStrip(); buildUnder(); }, grid: v => setGrid(v) }; // setGrid: GRID ENGINE
+  document.querySelectorAll('.seg[data-gkey]').forEach(seg => {
+    seg.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const key = seg.dataset.gkey, v = b.dataset.v;
+      G[key] = GNUM.has(key) ? +v : v;
+      if (GHOOKS[key]) GHOOKS[key](G[key]);
+    });
+  });
+  // Draw / Mix tabs: each pane is shown or hidden as a whole, so per-group hiding in syncUI is unaffected.
+  const tabs = $('tabs');
+  tabs.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.panel .tabpane').forEach(p => { p.hidden = p.dataset.tab !== b.dataset.tab; });
+  });
+  const speed = $('speed'), speedv = $('speedv');
+  speed.addEventListener('input', () => { selSeg().speed = +speed.value; speedv.textContent = (+speed.value).toFixed(1) + '×'; });
+
+  function resetTrails(s) {
+    s.field.fill(0); s.out.fill(0); s.cur = s.pcur = null;
+    for (const L of s.loops) L.last = null;
+    for (const P of s.paths) P.last = null;
+  }
+  function setMode(m) {
+    const s = selSeg(); if (s.mode === m) { syncUI(); return; }
+    s.mode = m; resetTrails(s); down = null;
+    if (m === 'frames') G.more = true;
+    syncUI();
+  }
+  document.querySelectorAll('.rail .mode[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('morebtn').addEventListener('click', () => { G.more = !G.more; syncUI(); });
+  function toggle(t, force) {
+    const s = selSeg(); if (s.mode === 'frames') { toast(`${t === 'mirror' ? 'Mirror' : 'Scan'} works with Loop, Path and Ripples.`); return; }
+    s[t] = force == null ? !s[t] : force; resetTrails(s); syncUI();
+  }
+  document.querySelectorAll('.rail .tog').forEach(b => b.addEventListener('click', () => toggle(b.dataset.tog)));
+  document.querySelectorAll('.try').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.mode) setMode(b.dataset.mode);
+    else { if (selSeg().mode === 'frames') setMode('loop'); toggle(b.dataset.tog, true); }
+    kfit.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }));
+
+  $('clearbtn').addEventListener('click', () => {
+    const s = selSeg();
+    if (s.mode === 'loop') s.loops.length = 0;
+    else if (s.mode === 'path') s.paths.length = 0;
+    else if (s.mode === 'ripples') s.em.length = 0;
+    else if (s.mode === 'frames') { s.frames[s.fsel].fill(-1); drawThumb(s.fsel); }
+    resetTrails(s);
+  });
+  const gridbtn = $('gridbtn');
+  gridbtn.addEventListener('click', () => { G.paint = !G.paint; gridbtn.textContent = G.paint ? 'Hide paint' : 'Show paint'; gridbtn.setAttribute('aria-pressed', String(G.paint)); });
+  const runbtn = $('runbtn');
+  function setRunning(v) { G.running = v; runbtn.textContent = v ? 'Pause all' : 'Play all'; }
+  runbtn.addEventListener('click', () => setRunning(!G.running));
+  $('segadd').addEventListener('click', addSeg);
+  $('segdel').addEventListener('click', removeSeg);
+
+  // press-and-hold steppers that speed up the longer they are held
+  function holdRepeat(btn, fn) {
+    let t = 0, n = 0;
+    const stop = () => clearTimeout(t);
+    btn.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); btn.setPointerCapture(ev.pointerId); n = 0; fn(1);
+      const go = () => { n++; fn(n > 14 ? 5 : 1); t = setTimeout(go, n > 14 ? 45 : 75); };
+      t = setTimeout(go, 380);
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(e => btn.addEventListener(e, stop));
+    btn.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(1); } });
+  }
+  holdRepeat($('st-dn'), k => { if (G.sel > 0) setBoundary(G.sel, selSeg().start - k); });
+  holdRepeat($('st-up'), k => { if (G.sel > 0) setBoundary(G.sel, selSeg().start + k); });
+  holdRepeat($('sp-dn'), k => setBoundary(G.sel + 1, selSeg().stop - k));
+  holdRepeat($('sp-up'), k => setBoundary(G.sel + 1, selSeg().stop + k));
+
+  // frames UI
+  const thumbs = $('thumbs'), tcv = [];
+  for (let f = 0; f < NFR; f++) {
+    const b = document.createElement('button'); b.className = 'thumb'; b.setAttribute('aria-label', 'Frame ' + (f + 1));
+    const c = document.createElement('canvas'); c.width = GW; c.height = GH; tcv.push(c);
+    const sp = document.createElement('span'); sp.textContent = f + 1;
+    b.append(c, sp);
+    b.addEventListener('click', () => { selSeg().fsel = f; setPlay(false); });
+    thumbs.appendChild(b);
+  }
+  function drawThumb(f) {
+    const c = tcv[f].getContext('2d'), img = c.createImageData(GW, GH), fr = selSeg().frames[f];
+    for (let k = 0; k < NC; k++) {
+      const v = fr[k], o = k * 4, col = v >= 0 ? PAL[v].c : [.05, .06, .09];
+      img.data[o] = col[0] * 255; img.data[o + 1] = col[1] * 255; img.data[o + 2] = col[2] * 255; img.data[o + 3] = 255;
+    }
+    c.putImageData(img, 0, 0);
+  }
+  let lastShown = -1;
+  function syncThumbs() {
+    const s = selSeg(), shown = s.fplay ? s.fidx : -1;
+    thumbs.querySelectorAll('.thumb').forEach((b, i) => { b.setAttribute('aria-pressed', String(!s.fplay && i === s.fsel)); b.classList.toggle('playing', i === shown); });
+    lastShown = shown;
+  }
+  const fplay = $('fplay');
+  function setPlay(v) { selSeg().fplay = v; fplay.textContent = v ? 'Pause frames' : 'Play frames'; syncThumbs(); }
+  fplay.addEventListener('click', () => setPlay(!selSeg().fplay));
+
+  // ---------- UI sync ----------
+  const hint = $('hint'), readout = $('readout');
+  function setDisabled(el, v) { el.setAttribute('aria-disabled', String(v)); }
+  function segChanged() {
+    const s = selSeg(), L = segs.length, free = freeTail();
+    $('segcount').textContent = `${L} / ${MAXSEG}`;
+    $('st-v').textContent = s.start; $('sp-v').textContent = s.stop;
+    setDisabled($('st-dn'), G.sel === 0 || s.start - 1 <= segs[G.sel - 1].start);
+    setDisabled($('st-up'), G.sel === 0 || s.start + 1 >= s.stop);
+    setDisabled($('sp-dn'), s.stop - 1 <= s.start);
+    setDisabled($('sp-up'), G.sel < L - 1 ? s.stop + 1 >= segs[G.sel + 1].stop : s.stop >= N);
+    const canAdd = L < MAXSEG && (free > 0 || s.stop - s.start >= 2);
+    setDisabled($('segadd'), !canAdd); setDisabled($('segdel'), L <= 1);
+    $('segadd').textContent = free > 0 ? `+ Add on ${free} free` : '+ Split';
+    const n = s.stop - s.start;
+    $('seginfo').innerHTML = `<b>Segment ${G.sel + 1}</b> · LEDs ${s.start}–${s.stop - 1} · ${n} LED${n > 1 ? 's' : ''}` + (free > 0 ? `<br>${free} free LED${free > 1 ? 's' : ''} at the end, dark` : '');
+    readout.textContent = `${GW} × ${GH} GRID · ${N} LEDS · ${L} SEGMENT${L > 1 ? 'S' : ''}`;
+    buildUnder();
+  }
+  function syncUI() {
+    const s = selSeg(), fr = s.mode === 'frames';
+    document.querySelectorAll('.rail .mode[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
+    const showFrames = G.more || fr;
+    document.querySelector('.rail .mode[data-mode="frames"]').hidden = !showFrames;
+    $('morebtn').setAttribute('aria-expanded', String(showFrames));
+    $('morelbl').textContent = showFrames ? 'Less' : 'More';
+    $('morebtn').hidden = fr;
+    document.querySelectorAll('.rail .tog').forEach(b => {
+      const on = !fr && s[b.dataset.tog];
+      b.setAttribute('aria-pressed', String(on)); setDisabled(b, fr);
+      b.querySelector('.state').textContent = on ? 'On' : 'Off';
+    });
+    sw.querySelectorAll('.sw').forEach((x, j) => x.setAttribute('aria-pressed', String(j === s.col)));
+    document.querySelectorAll('.panel .seg[data-key]').forEach(seg => {
+      const v = String(s[seg.dataset.key]);
+      seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    });
+    speed.value = s.speed; speedv.textContent = s.speed.toFixed(1) + '×';
+    $('g-frames').hidden = !fr; $('g-fade').hidden = fr;
+    $('g-sym').hidden = !usesMirror(s); $('g-beam').hidden = !usesScan(s);
+    if (fr) { for (let f = 0; f < NFR; f++) drawThumb(f); fplay.textContent = s.fplay ? 'Pause frames' : 'Play frames'; syncThumbs(); }
+    const mods = [usesMirror(s) && `Mirror ×${s.sym}`, usesScan(s) && `Scan: ${s.beam}`].filter(Boolean);
+    hint.innerHTML = `<b>Segment ${G.sel + 1} · ${MODE_NAME[s.mode]}${mods.length ? '</b> <i>' + mods.join(' · ') + '</i><b>' : ''}.</b> ${HINTS[s.mode]}`;
+    $('clearbtn').textContent = `Clear segment ${G.sel + 1}`;
+  }
+
+  // ---------- boot ----------
+  buildStrip();
+  const s1 = newSeg(0, 188), s2 = newSeg(188, 377), s3 = newSeg(377, N);
+  seedLoops(s1); seedPaths(s1, 0, 2); s1.em.push({ x: 29, y: 8, col: 0, ph: 0 }); seedFrames(s1);
+  s2.mode = 'ripples'; s2.col = 2; s2.em.push({ x: 11, y: 8, col: 2, ph: 0 }, { x: 30, y: 13, col: 4, ph: 2 }); seedFrames(s2);
+  s3.mode = 'path'; s3.col = 1; seedPaths(s3, 1, 3); seedFrames(s3);
+  segs = [s1, s2, s3];
+  mapLeds();
+  for (let i = 0; i < 110; i++) for (const s of segs) updSeg(s, 1 / 60); // prewarm so the first frame already shows trails
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) setRunning(false);
+  segChanged(); syncUI(); fit();
+  new ResizeObserver(fit).observe(kfit);
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (G.running) { for (const s of segs) updSeg(s, dt); mixTick(dt); }
+    const s = selSeg();
+    if (s.mode === 'frames' && s.fplay && s.fidx !== lastShown) syncThumbs();
+    render();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+
+<a href="../../index.html" class="rd-back-link" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:rgba(17,17,20,.85);padding:9px 13px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.35)">&larr; Back to projects</a>
+</body>
+</html>

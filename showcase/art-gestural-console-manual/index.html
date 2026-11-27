@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Gestural Console Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+</head>
+<body>
+
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #0c1017;
+  --panel: #131923;
+  --raised: #1a2230;
+  --line: #2a3446;
+  --ink: #e7edf5;
+  --muted: #a6b3c5;
+  --accent: #27d5ee;
+  --rec: #ff5c6c;
+  --play: #34e39b;
+  --warn: #ffb84d;
+  --t1: #22d3ee;
+  --t2: #ff3da8;
+  --t3: #ffb020;
+  --t4: #a66bff;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  padding-inline: 16px;
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1200px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 700; letter-spacing: .01em; }
+h2 { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; }
+h3 { font-size: 22px; font-weight: 600; }
+h4 { font-size: 19px; font-weight: 600; }
+p { margin: 0; }
+.prose { max-width: 68ch; display: grid; gap: 14px; }
+code, kbd, .mono { font-family: var(--mono); font-size: 16px; }
+kbd { background: var(--raised); border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; }
+a { color: var(--accent); }
+.eyebrow { font-family: var(--mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+header.top { padding-block: 44px 26px; display: grid; gap: 16px; }
+header.top .lede { font-size: 20px; color: var(--muted); max-width: 64ch; }
+
+nav.jump {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--ground);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  margin-inline: -16px; padding-inline: 16px;
+}
+nav.jump .row { max-width: 1200px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: thin; }
+nav.jump a {
+  flex: none; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 17px;
+  padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+}
+nav.jump a span { color: var(--muted); font-family: var(--mono); font-size: 16px; margin-right: 6px; }
+nav.jump a:hover, nav.jump a:focus-visible { border-color: var(--accent); outline: none; }
+
+section.block { padding-block: 56px 8px; display: grid; gap: 26px; scroll-margin-top: 64px; }
+.panel-head { display: grid; gap: 12px; }
+.pnum { font-family: var(--mono); font-size: 16px; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+
+/* How it fits */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.flow .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; position: relative; }
+.flow .box h4 { font-size: 18px; }
+.flow .box p { color: var(--muted); font-size: 16px; }
+.flow .box + .box::before { content: "→"; position: absolute; left: -12px; top: 50%; transform: translate(-50%, -50%); color: var(--accent); font-size: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--mono); font-size: 16px; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--raised); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; max-width: 1000px; }
+.facts p { color: var(--ink); }
+.facts b { font-family: var(--display); font-weight: 600; color: var(--accent); }
+
+/* Screenshot with hotspots */
+figure.shot { margin: 0; display: grid; gap: 8px; }
+.shot-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #05070a; }
+.shot-inner { position: relative; min-width: 1060px; }
+.shot-inner img { display: block; width: 100%; height: auto; max-width: none; }
+.mk {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 600 16px/1 var(--mono);
+  color: #06121a; background: var(--accent);
+  border: 2px solid #06121a; box-shadow: 0 0 0 2px rgba(39, 213, 238, .35);
+  cursor: pointer; padding: 0;
+}
+.mk.letter { background: var(--warn); box-shadow: 0 0 0 2px rgba(255, 184, 77, .35); }
+.mk:hover, .mk:focus-visible, .mk.flash { background: #fff; outline: none; transform: translate(-50%, -50%) scale(1.15); }
+figcaption { color: var(--muted); font-size: 16px; }
+
+/* Control reference */
+ol.controls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+ol.controls > li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  scroll-margin-top: 80px; transition: border-color .3s, background .3s;
+}
+ol.controls > li.flash { border-color: var(--accent); background: #16242e; }
+ol.controls .n {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 16px/1 var(--mono); color: #06121a; background: var(--accent); border: 0; cursor: pointer; padding: 0;
+}
+ol.controls .n.letter { background: var(--warn); }
+ol.controls .body { display: grid; gap: 6px; }
+ol.controls .how { font-family: var(--mono); font-size: 16px; color: var(--warn); }
+ol.controls .led { color: var(--muted); font-size: 16px; }
+ol.controls .led::before { content: "Light: "; color: var(--play); font-weight: 600; }
+.tag { font-family: var(--mono); font-size: 16px; padding: 0 7px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+.tag.bug { color: #ffd0d4; background: #4a1c24; }
+.tag.ro { color: var(--muted); background: var(--raised); }
+
+.quirks { background: #1a1418; border: 1px solid #4a2a33; border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; }
+.quirks h3 { color: #ffb3bb; font-size: 20px; }
+.quirks ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+
+/* Demo shell */
+.demo { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 16px; }
+.demo-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.demo-head h3 { font-size: 22px; }
+.demo-head h3 span { color: var(--play); font-family: var(--mono); font-size: 16px; margin-right: 8px; letter-spacing: .06em; }
+.demo-head p { color: var(--muted); font-size: 16px; max-width: 70ch; }
+.readout { font-family: var(--mono); font-size: 16px; color: var(--accent); white-space: nowrap; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar .sep { width: 1px; align-self: stretch; background: var(--line); margin-inline: 4px; }
+button.k {
+  font: 600 16px/1 var(--display); letter-spacing: .03em;
+  color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 8px;
+  min-height: 44px; padding: 0 14px; cursor: pointer; touch-action: manipulation; user-select: none;
+}
+button.k:hover { border-color: #3d4a61; }
+button.k:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.k.on { background: #174a36; border-color: var(--play); color: #d9ffee; }
+button.k.rec.on { background: #5a1822; border-color: var(--rec); color: #ffe1e4; }
+button.k.dub.on { background: #4d3610; border-color: var(--warn); color: #fff0d6; }
+button.k.sel { background: #123644; border-color: var(--accent); color: #dff9ff; }
+button.k.mute.on { background: #3a3f4a; border-color: #8a93a3; color: #fff; }
+button.k.solo.on { background: #123a52; border-color: #5cc8ff; color: #fff; }
+button.k.red.on { background: #6a1520; border-color: var(--rec); color: #fff; }
+button.k.small { min-height: 40px; padding: 0 10px; }
+canvas { display: block; }
+.strip { width: 100%; height: 46px; border-radius: 23px; background: #06080c; border: 1px solid var(--line); }
+.strip-row { display: grid; gap: 6px; }
+.strip-row .cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 16px; }
+.toast { font-family: var(--mono); font-size: 16px; color: var(--accent); min-height: 26px; }
+.note { color: var(--muted); font-size: 16px; }
+label.fld { display: grid; gap: 6px; font-size: 16px; color: var(--muted); }
+label.fld .v { font-family: var(--mono); color: var(--ink); }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 30px; }
+
+/* Looper demo */
+.lrows { display: grid; gap: 10px; }
+.lrow { display: grid; grid-template-columns: 210px auto minmax(0, 1fr); gap: 12px; align-items: stretch; background: #0f141d; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.lrow.active { border-color: #5b7394; }
+.linfo { display: grid; gap: 8px; align-content: center; }
+.lname { font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--c); line-height: 1.1; }
+.lname small { display: block; font-size: 16px; font-weight: 500; letter-spacing: .04em; }
+.lpills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { font: 500 16px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); }
+.pill.status.PLAY { color: var(--play); border-color: #1f6a4c; }
+.pill.status.REC { color: var(--rec); border-color: #7a2733; }
+.pill.status.DUB { color: var(--warn); border-color: #7a5a1d; }
+.pill.status.MUTE, .pill.status.SOLO { color: #cfe8ff; }
+button.pill { cursor: pointer; }
+.meter { height: 8px; border-radius: 4px; background: #222b39; overflow: hidden; }
+.meter i { display: block; height: 100%; width: calc(var(--v, .5) * 100%); background: var(--c); }
+.lbtns { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; align-content: center; }
+.lbtns button.k { padding: 0; min-height: 44px; }
+.ribbon { width: 100%; height: 108px; border-radius: 8px; background: #080b11; touch-action: none; cursor: crosshair; }
+
+/* Sculptor demo */
+.sc-grid { display: grid; grid-template-columns: 170px minmax(0, 1fr) 300px; gap: 14px; }
+.sc-tools, .sc-macro { display: grid; gap: 8px; align-content: start; }
+.sc-tools button.k { width: 100%; }
+.sc-canvas-wrap { display: grid; gap: 6px; }
+.sc-canvas { width: 100%; height: 330px; border-radius: 8px; background: #080b11; touch-action: none; cursor: crosshair; }
+.axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 16px; gap: 10px; flex-wrap: wrap; }
+.speedrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.knobrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.knob { width: 84px; height: 84px; touch-action: none; cursor: grab; }
+.knobcell { display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 16px; color: var(--muted); }
+.knobcell .v { font-family: var(--mono); color: var(--ink); }
+.timeline { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.seek { width: 100%; height: 44px; border-radius: 8px; background: #080b11; cursor: pointer; touch-action: none; }
+
+/* Mixer demo */
+.mx-grid { display: grid; grid-template-columns: repeat(2, 150px) minmax(0, 1fr) repeat(2, 150px); gap: 12px; }
+.mx-center { display: grid; gap: 12px; align-content: start; grid-column: 3; grid-row: 1; }
+.mx-ch { background: #0f141d; border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 8px; justify-items: stretch; align-content: start; }
+.mx-ch .hd { display: grid; gap: 2px; }
+.mx-ch .hd b { font-family: var(--display); font-size: 17px; color: var(--c); }
+.mx-ch .hd span { font-family: var(--mono); font-size: 16px; color: var(--muted); }
+.mx-ch .g4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.mx-ch .g3 { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 5px; }
+.mx-ch .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.mx-ch button.k { padding: 0 4px; min-height: 40px; font-size: 16px; }
+.mx-ch .faderzone { display: grid; grid-template-columns: 16px 1fr; gap: 10px; justify-items: center; }
+.vu { width: 14px; height: 210px; border-radius: 4px; background: #1b222e; position: relative; overflow: hidden; }
+.vu i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--v, 0) * 100%); background: linear-gradient(to top, #1fcf7f 0 70%, #ffb020 70% 88%, #ff5c6c 88%); }
+.vf { position: relative; width: 52px; height: 210px; touch-action: none; cursor: ns-resize; }
+.vf .vf-slot { position: absolute; left: 50%; top: 10px; bottom: 10px; width: 6px; transform: translateX(-50%); background: #222b39; border-radius: 3px; }
+.vf .vf-fill { position: absolute; left: 50%; bottom: 10px; width: 6px; transform: translateX(-50%); height: calc(var(--v) * (100% - 20px)); background: var(--c); border-radius: 3px; }
+.vf .vf-cap { position: absolute; left: 50%; bottom: calc(var(--v) * (100% - 20px)); width: 44px; height: 20px; transform: translate(-50%, 50%); background: #cfd6e0; border-radius: 4px; box-shadow: inset 0 -3px 0 var(--c); }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.pad { min-height: 96px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); font: 600 17px/1.15 var(--display); padding: 10px; cursor: pointer; touch-action: none; user-select: none; display: grid; align-content: center; gap: 4px; text-align: center; position: relative; }
+.pad small { font: 400 16px/1.2 var(--mono); color: var(--muted); }
+.pad.on { background: #2a3350; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(39, 213, 238, .25) inset; }
+.pad.latched::after { content: ""; position: absolute; top: 8px; right: 8px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; }
+.xf { display: grid; gap: 10px; background: #0f141d; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.xf .buses { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 16px; }
+.xf .buses .a { color: var(--t1); } .xf .buses .b { color: var(--warn); }
+.hf { position: relative; height: 48px; touch-action: none; cursor: ew-resize; }
+.hf .slot { position: absolute; left: 16px; right: 16px; top: 50%; height: 8px; transform: translateY(-50%); background: #222b39; border-radius: 4px; }
+.hf .cap { position: absolute; top: 50%; left: calc(16px + var(--v) * (100% - 32px)); width: 34px; height: 40px; transform: translate(-50%, -50%); background: #cfd6e0; border-radius: 6px; box-shadow: inset 3px 0 0 #7d8796, inset -3px 0 0 #7d8796; }
+.chips.live .chip { color: var(--accent); }
+
+/* Cockpit demo */
+.ck-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr) 290px; gap: 14px; }
+.ck-left, .ck-right { background: #0f141d; border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 12px; align-content: start; }
+.knobs6 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 8px; }
+.knobs6 .knob { width: 76px; height: 76px; }
+.ck-center { display: grid; gap: 10px; align-content: start; }
+.hud { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 16px; background: #0f141d; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.hud .st.rec { color: var(--rec); } .hud .st.dub { color: var(--warn); } .hud .st.play { color: var(--play); }
+.lanes { width: 100%; height: 290px; border-radius: 8px; background: #080b11; touch-action: none; cursor: crosshair; }
+.faders5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; justify-items: center; text-align: center; font: 500 16px/1.2 var(--mono); color: var(--muted); }
+.faders5 .vf { width: 44px; height: 200px; }
+.faders5 .vf .vf-cap { width: 36px; }
+.g4b { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.g4b button.k { padding: 0 4px; }
+.g2b { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.g3b { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.g3b button.k, .g2b button.k { padding: 0 6px; }
+
+/* Frame demo */
+.setup { background: #0f141d; border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 14px; }
+.setup .rowx { display: grid; gap: 8px; }
+.setup .disp { font: 500 20px/1 var(--mono); color: var(--accent); background: #080b11; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.issues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.issues > div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.issues ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+footer.end { color: var(--muted); font-size: 16px; padding-block: 40px 0; border-top: 1px solid var(--line); margin-top: 40px; }
+
+@media (max-width: 1100px) {
+  .sc-grid { grid-template-columns: 1fr; }
+  .sc-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mx-center { grid-column: 1 / -1; grid-row: 1; }
+  .ck-grid { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow .box:nth-child(3)::before { display: none; }
+}
+@media (max-width: 820px) {
+  ol.controls, .issues, .facts { grid-template-columns: 1fr; }
+  .lrow { grid-template-columns: 1fr; }
+  .lbtns { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .flow .box + .box::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <span class="eyebrow">Duo console · program one of two</span>
+  <h1>Gestural Console Manual</h1>
+  <p class="lede">Every control on the Gestural console, panel by panel, taken from its code. Each panel has the real screen with numbered controls, a live demo you can play with, and the quirks that trip people up. It starts with the Looper, the panel the console opens on.</p>
+</header>
+</div>
+
+<nav class="jump" aria-label="Sections">
+  <div class="row">
+    <a href="#model"><span>0</span>How it thinks</a>
+    <a href="#looper"><span>1</span>Looper</a>
+    <a href="#sculptor"><span>2</span>Sculptor</a>
+    <a href="#mixer"><span>3</span>Mixer</a>
+    <a href="#cockpit"><span>4</span>Cockpit</a>
+    <a href="#frame"><span>A to H</span>Frame and SETUP</a>
+    <a href="#issues"><span>!</span>Known issues</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ================================================================ MODEL -->
+<section class="block" id="model">
+  <div class="panel-head">
+    <span class="pnum">Before the panels</span>
+    <h2>How the console thinks</h2>
+  </div>
+  <div class="prose">
+    <p>The console plays <b>four tracks</b>. A track is one blob of light that travels along the strip in a loop. What it stores is a looping curve: for every moment of the loop, where the blob sits on the strip and how wide it is. You make that curve by drawing it with a finger.</p>
+    <p>The four panels are four different ways to play <b>the same four tracks</b>. Record something in the Looper and the Mixer mixes it, the Sculptor reshapes it and the Cockpit performs it. Each panel builds its own light output from the tracks, so the strip can look different depending on which panel is showing.</p>
+  </div>
+  <div class="flow" aria-label="Signal flow">
+    <div class="box"><h4>Four tracks</h4><p>Each is a looping curve of position and width, with a color, a length in bars, a level, and a speed.</p><div class="chips"><span class="chip">1 bar</span><span class="chip">2</span><span class="chip">4</span><span class="chip">8</span></div></div>
+    <div class="box"><h4>The panel on screen</h4><p>Turns the tracks into one frame of light. The Looper adds them, the Sculptor shows only track 1, the Mixer runs its buses and crossfader, the Cockpit applies its faders.</p></div>
+    <div class="box"><h4>Power limit</h4><p>Estimates the current (60 mA for a fully white LED) and dims the whole frame to stay under 94 percent of the supply set in SETUP, and under 50 mA for the brightest pixel.</p></div>
+    <div class="box"><h4>The strip</h4><p>Receives the frame over SPI. Until SETUP has been saved once, it receives only black frames.</p></div>
+  </div>
+  <div class="facts">
+    <p><b>Loop length</b> is bars × 4 beats at the current tempo. Four bars at 120 BPM is 8 seconds. Change the tempo and every loop speeds up or slows down.</p>
+    <p><b>Blob size.</b> Width 0.04 lights about 6 LEDs either side of the centre on a 300 LED strip; width 0.18 lights about 27. The glow fades smoothly at the edges.</p>
+    <p><b>Touch.</b> The Looper takes several fingers at once, one per ribbon. Every other panel only follows the first finger that touches.</p>
+    <p><b>Opening.</b> The console opens on the Looper, loaded with your last session (or the Cosmic Nebula preset the first time), and saves the session again whenever it closes.</p>
+  </div>
+  <p class="note">About the demos: they run a copy of the console's light math in this page, on a 300 LED strip, starting from the console's real Cosmic Nebula preset. The four tracks are shared between all the demos, like on the console, so something you record in the Looper demo shows up in the Mixer and Cockpit demos too. They copy what each control does to the light. Screen glitches listed under Quirks are described there, not copied.</p>
+</section>
+
+<!-- ================================================================ LOOPER -->
+<section class="block" id="looper">
+  <div class="panel-head">
+    <span class="pnum">Panel 1 · opens first</span>
+    <h2>Looper</h2>
+    <div class="prose"><p>Four rows, one per track. You record a track by drawing on its ribbon, then loop it, layer onto it, mute it or solo it. It is the only panel that takes several fingers at once, so you can record two or more tracks in the same pass.</p></div>
+  </div>
+
+  <figure class="shot" data-for="looper">
+    <div class="shot-scroll"><div class="shot-inner"><img src="looper.png" width="1920" height="720" alt="The Looper panel: a top bar with transport and tempo, four track rows with REC, PLAY, DUB, MUTE, SOLO and CLR buttons and a ribbon each, and an LED preview strip along the bottom."></div></div>
+    <figcaption>The real Looper screen. Tap a number to jump to that control. Lettered controls belong to the frame around every panel (section A to H).</figcaption>
+  </figure>
+
+  <div class="demo" id="demo-looper">
+    <div class="demo-head">
+      <h3><span>TRY IT</span>Looper</h3>
+      <p>Draw on an empty ribbon to record: press CLR on a row first, then drag across its ribbon. Left and right moves the light along the strip, up and down makes it wider. Let go and it loops.</p>
+    </div>
+    <div class="bar" data-k="topbar"></div>
+    <div class="lrows" data-k="rows"></div>
+    <div class="strip-row">
+      <canvas class="strip" data-k="strip"></canvas>
+      <div class="cap"><span>LED preview, 300 pixels, after the power limit</span><span class="readout" data-k="draw">DRAW 0.00 A · SCALE 100%</span></div>
+    </div>
+  </div>
+
+  <ol class="controls" data-for="looper">
+    <li id="looper-1" data-at="286,42"><button class="n">1</button><div class="body"><h4>PAUSE / RUN</h4><p class="how">Tap</p><p>Starts or stops the loop clock for all four tracks. It reads PAUSE while the clock runs.</p><p class="led">Motion stops; each blob holds where it is.</p></div></li>
+    <li id="looper-2" data-at="370,42"><button class="n">2</button><div class="body"><h4>RESET</h4><p class="how">Tap</p><p>Jumps the clock back to zero, the start of every loop.</p><p class="led">Every blob jumps to its loop start.</p></div></li>
+    <li id="looper-3" data-at="456,42"><button class="n">3</button><div class="body"><h4>CLEAR</h4><p class="how">Tap</p><p>Erases all four tracks at once. There is no confirmation and no undo.</p><p class="led">The strip fades to dark.</p></div></li>
+    <li id="looper-4" data-at="610,52"><button class="n">4</button><div class="body"><h4>Clock <span class="tag ro">display</span></h4><p class="how">Read only</p><p>A dial, the bar and beat, and the time. It always counts a four bar cycle, whatever length the tracks are. Most of it sits under the nav bar.</p></div></li>
+    <li id="looper-5" data-at="854,54"><button class="n">5</button><div class="body"><h4>TAP</h4><p class="how">Tap in time, twice or more</p><p>Sets the tempo from your taps: it averages up to 8 taps, starts over after a 2.2 second gap, and stays between 40 and 240 BPM. Only the lower half works; the top half is under the nav bar and opens the Mixer.</p><p class="led">Every loop speeds up or slows down.</p></div></li>
+    <li id="looper-6" data-at="966,54"><button class="n">6</button><div class="body"><h4>Beat light and BPM <span class="tag ro">display</span></h4><p class="how">Read only</p><p>Flashes on the beat and shows the tempo. Partly hidden under the nav bar.</p></div></li>
+    <li id="looper-7" data-at="1101,54"><button class="n">7</button><div class="body"><h4>DEC / INC</h4><p class="how">Tap</p><p>One BPM down or up, from 30 to 300. Only the lower half responds.</p><p class="led">Loops slow down or speed up a little.</p></div></li>
+    <li id="looper-8" data-at="1458,56"><button class="n">8</button><div class="body"><h4>FREE, 1/16, 1/8, 1/4, 1 BAR <span class="tag bug">does nothing</span></h4><p class="how">Tap to select</p><p>Meant to snap your recordings to a grid. The selection changes, but the snapping code is never called, so recordings are never snapped. 1/16 and 1/8 only add tick marks to the ribbons. The tops of these buttons overlap other controls: the top of 1 BAR can hit LOAD, which replaces your tracks with the last saved session.</p></div></li>
+    <li id="looper-9" data-at="1812,60"><button class="n">9</button><div class="body"><h4>FPS and amps <span class="tag ro">display</span></h4><p class="how">Read only</p><p>Frames per second and the estimated current, shown as “x.xx A / 7.5A”. The 7.5A is fixed text, not your SETUP value. Mostly hidden under PRESET.</p></div></li>
+    <li id="looper-10" data-at="71,128"><button class="n">10</button><div class="body"><h4>Status pill</h4><p class="how">Read only</p><p>Shows the first of these that applies: SOLO, MUTE, REC, DUB, PLAY, EMPTY.</p></div></li>
+    <li id="looper-11" data-at="146,128"><button class="n">11</button><div class="body"><h4>N BARS</h4><p class="how">Tap to cycle</p><p>1, 2, 4, 8 bars, then back to 1. Changes this track's loop length. A curve you already recorded is stretched to fit, so it plays more slowly or quickly.</p><p class="led">The blob's trip takes longer or shorter.</p></div></li>
+    <li id="looper-12" data-at="108,188"><button class="n">12</button><div class="body"><h4>Level meter <span class="tag ro">display</span></h4><p class="how">Read only</p><p>Shows the track's level, which is set by a Mixer or Cockpit fader, or by a scene.</p></div></li>
+    <li id="looper-13" data-at="229,145"><button class="n">13</button><div class="body"><h4>REC</h4><p class="how">Tap to start, tap again to finish</p><p>Records this track. You can also finish by lifting the finger that is drawing. The new take replaces the old curve. See the quirk about REC timing below.</p><p class="led">While you draw, the blob follows your finger live.</p></div></li>
+    <li id="looper-14" data-at="293,145"><button class="n">14</button><div class="body"><h4>PLAY</h4><p class="how">Tap</p><p>Finishes a REC or DUB and plays the track. On a track that is already playing it does nothing: there is no stop for a single track. Use MUTE instead.</p></div></li>
+    <li id="looper-15" data-at="357,145"><button class="n">15</button><div class="body"><h4>DUB</h4><p class="how">Tap to start, tap again to finish</p><p>Overdub. What you draw is merged into the existing curve instead of replacing it, lined up with the loop, so it replays exactly where you drew it.</p></div></li>
+    <li id="looper-16" data-at="421,145"><button class="n">16</button><div class="body"><h4>MUTE</h4><p class="how">Tap to toggle</p><p>Silences the track in every panel.</p><p class="led">The track goes dark immediately.</p></div></li>
+    <li id="looper-17" data-at="485,145"><button class="n">17</button><div class="body"><h4>SOLO</h4><p class="how">Tap to toggle</p><p>While any track is soloed, the tracks that are not soloed go dark. Solo several to hear a group.</p></div></li>
+    <li id="looper-18" data-at="540,145"><button class="n">18</button><div class="body"><h4>CLR</h4><p class="how">Tap</p><p>Erases this track only. It becomes EMPTY, ready to record by touch.</p></div></li>
+    <li id="looper-19" data-at="1300,150"><button class="n">19</button><div class="body"><h4>Ribbon</h4><p class="how">Drag with one finger; one finger per ribbon, several ribbons at once</p><p>Left to right on the ribbon is where the light sits on the strip (the left edge is the first LED). Low to high is how wide it is: from 0.04 at the bottom to 0.18 at the top. Touching an EMPTY track starts recording by itself and lifting ends it. Touching a track that is playing records nothing.</p><p>Once recorded, the ribbon draws the loop sideways: across is time through the loop, up and down is position on the strip, and thickness is width. The white line is the playhead. While recording, a red trail shows the last 60 samples.</p></div></li>
+    <li id="looper-20" data-at="960,666"><button class="n">20</button><div class="body"><h4>LED preview</h4><p class="how">Read only</p><p>The four tracks added together, after the power limit. “DRAW” is the estimated current; “SCALE” is how much the limit dimmed the frame.</p></div></li>
+  </ol>
+
+  <div class="quirks">
+    <h3>Quirks on the Looper</h3>
+    <ul>
+      <li><b>REC takes replay shifted in time.</b> A REC take counts its timing from the moment you started, but playback follows the shared clock, so the loop comes back offset by wherever the clock was when you began. DUB does not have this problem. The demo reproduces it.</li>
+      <li><b>Quantize does nothing</b> (control 8), and the light color of a track comes from the loaded scene, not from its row color. In Cosmic Nebula, row 1 is drawn cyan but its light is violet.</li>
+      <li><b>The top bar is half covered</b> by the nav bar and toolbar. Collapse the nav bar (the ▲ at its right end, or the Tab key) to free TAP, DEC and INC.</li>
+      <li>A muted ribbon is not dimmed on screen, and the finger contact circle the code tries to draw never appears.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ SCULPTOR -->
+<section class="block" id="sculptor">
+  <div class="panel-head">
+    <span class="pnum">Panel 2</span>
+    <h2>Sculptor</h2>
+    <div class="prose"><p>A precise editor for <b>track 1 only</b>. Its curve is drawn flat: across is time through the loop (in seconds), up is position on the strip (bottom is the first LED, top is the last), and the band's thickness is the width. While this panel is on screen, only track 1 reaches the strip; the other three are dark.</p></div>
+  </div>
+
+  <figure class="shot" data-for="sculptor">
+    <div class="shot-scroll"><div class="shot-inner"><img src="sculptor.png" width="1920" height="720" alt="The Sculptor panel: tool buttons on the left, a large curve canvas with nodes, a macro panel on the right, and a timeline along the bottom."></div></div>
+    <figcaption>The real Sculptor screen. Tap a number to jump to that control.</figcaption>
+  </figure>
+
+  <div class="demo" id="demo-sculptor">
+    <div class="demo-head">
+      <h3><span>TRY IT</span>Sculptor</h3>
+      <p>Pick a tool, then work on the curve. Select drags nodes and adds new ones on empty space. Smooth relaxes the whole curve with each tap. Distort pulls a node and its neighbours up or down. Scale stretches everything from the middle.</p>
+    </div>
+    <div class="sc-grid">
+      <div class="sc-tools" data-k="tools"></div>
+      <div class="sc-canvas-wrap">
+        <canvas class="sc-canvas" data-k="canvas" tabindex="0" aria-label="Track 1 curve editor"></canvas>
+        <div class="axis"><span>↑ top = far end of the strip</span><span class="readout" data-k="node">No node selected</span><span>time through the loop →</span></div>
+      </div>
+      <div class="sc-macro" data-k="macro"></div>
+    </div>
+    <div class="timeline" data-k="timeline"></div>
+    <div class="strip-row">
+      <canvas class="strip" data-k="strip"></canvas>
+      <div class="cap"><span>Strip while the Sculptor is showing: track 1 only</span><span class="readout" data-k="draw"></span></div>
+    </div>
+  </div>
+
+  <ol class="controls" data-for="sculptor">
+    <li id="sculptor-1" data-at="34,111"><button class="n">1</button><div class="body"><h4>Select</h4><p class="how">Tap, or drag a node</p><p>Tap a node to select it. Tap empty canvas to add a node (width 0.08) and keep dragging it. Drag a node anywhere; it can pass its neighbours and the curve reorders itself.</p><p class="led">The blob follows the new curve on the next frame.</p></div></li>
+    <li id="sculptor-2" data-at="172,147"><button class="n">2</button><div class="body"><h4>Smooth</h4><p class="how">Tap anywhere on the canvas</p><p>Each tap runs one smoothing pass over every node: each node moves toward the average of its neighbours, by the smoothing slider × 0.45. The ends wrap around.</p><p class="led">Motion becomes gentler with each tap.</p></div></li>
+    <li id="sculptor-3" data-at="34,183"><button class="n">3</button><div class="body"><h4>Distort</h4><p class="how">Grab a node, drag up or down</p><p>The node follows your finger. Nodes within a quarter of the loop move with it, less the further away they are. The effect does not wrap past the loop ends.</p></div></li>
+    <li id="sculptor-4" data-at="172,219"><button class="n">4</button><div class="body"><h4>Scale</h4><p class="how">Grab a node, drag up or down</p><p>Every node spreads away from the middle of the strip (up) or gathers toward it (down), and every width grows or shrinks with it, between a quarter and four times. About 98 pixels up doubles it.</p><p class="led">The blob's trip gets longer or shorter, and it gets wider or narrower.</p></div></li>
+    <li id="sculptor-5" data-at="100,350"><button class="n">5</button><div class="body"><h4>Active splines <span class="tag ro">display</span></h4><p class="how">Read only</p><p>Lists the four tracks, but Spline 01 is always the one being edited. Tapping the others does nothing.</p></div></li>
+    <li id="sculptor-6" data-at="820,330"><button class="n">6</button><div class="body"><h4>Canvas extras</h4><p class="how">Mouse wheel, Delete key</p><p>Hovering or selecting shows “Node k | Time / Position | Width”. A node's width only changes with a mouse wheel (0.01 per notch). Deleting needs the Delete or Backspace key, and at least two nodes always stay. There is no undo, zoom or reset. The little tangent handles are drawn but cannot be dragged.</p></div></li>
+    <li id="sculptor-7" data-at="1590,126"><button class="n">7</button><div class="body"><h4>0.5x, 1x, 2x, 4x</h4><p class="how">Tap</p><p>Loop speed of track 1: the blob goes round its loop at that rate.</p><p class="led">Faster or slower motion, same path.</p></div></li>
+    <li id="sculptor-8" data-at="1764,126"><button class="n">8</button><div class="body"><h4>Reverse</h4><p class="how">Tap to toggle</p><p>Runs the loop backwards.</p></div></li>
+    <li id="sculptor-9" data-at="1538,208"><button class="n">9</button><div class="body"><h4>Phase shift knob</h4><p class="how">Turn in a circle</p><p>Shifts where the loop starts, from 0 to 360 degrees; 270 degrees of turn covers the whole range and it stops at the ends. A mouse wheel moves it 3 percent per notch.</p><p class="led">The blob jumps to a different point on its path.</p></div></li>
+    <li id="sculptor-10" data-at="1630,202"><button class="n">10</button><div class="body"><h4>&lt; 45 and &gt; 45</h4><p class="how">Tap</p><p>Step the phase 45 degrees back or forward, wrapping past 360.</p></div></li>
+    <li id="sculptor-11" data-at="1680,305"><button class="n">11</button><div class="body"><h4>Spline Smoothing Jitter Filter</h4><p class="how">Tap or drag sideways, 0 to 100%</p><p>How strong Smooth and Apply are. It also sets how much future live recordings on track 1 are smoothed. Moving it changes nothing on the strip by itself.</p></div></li>
+    <li id="sculptor-12" data-at="1870,355"><button class="n">12</button><div class="body"><h4>Trail Echo Diffusion ON / OFF</h4><p class="how">Tap</p><p>OFF removes the trail completely.</p><p class="led">A sharp blob with no tail.</p></div></li>
+    <li id="sculptor-13" data-at="1680,392"><button class="n">13</button><div class="body"><h4>Decay Tail</h4><p class="how">Drag, 50 to 99%</p><p>How much of the trail survives each frame. Higher means a longer, smeared tail behind the blob.</p></div></li>
+    <li id="sculptor-14" data-at="1680,468"><button class="n">14</button><div class="body"><h4>Apply Macro Modifiers</h4><p class="how">Tap</p><p>Runs one smoothing pass, but only if smoothing is above 5% and the curve has more than two nodes.</p></div></li>
+    <li id="sculptor-15" data-at="288,544"><button class="n">15</button><div class="body"><h4>PLAY, STOP, REW</h4><p class="how">Tap</p><p>PLAY pauses and resumes the shared clock (it reads PAUS while paused). STOP pauses and rewinds to zero. REW rewinds without stopping.</p></div></li>
+    <li id="sculptor-16" data-at="820,566"><button class="n">16</button><div class="body"><h4>Seek</h4><p class="how">Tap, no drag</p><p>Jumps to the time you tap. Only a thin band responds, just above the drawn ruler.</p></div></li>
+    <li id="sculptor-17" data-at="1342,544"><button class="n">17</button><div class="body"><h4>Timecode <span class="tag ro">display</span></h4><p class="how">Read only</p><p>Time through the loop.</p></div></li>
+    <li id="sculptor-18" data-at="1680,610"><button class="n">18</button><div class="body"><h4>Subpixel LED sampling monitor <span class="tag ro">mostly decoration</span></h4><p class="how">Read only</p><p>The grid text and the S curve are fixed pictures, not live data. The strip bar at the bottom shows track 1's colors without their brightness.</p></div></li>
+  </ol>
+
+  <div class="quirks">
+    <h3>Quirks on the Sculptor</h3>
+    <ul>
+      <li>Touching any control in the macro panel writes all four values (speed, phase, smoothing, decay) to track 1 at once. The controls always start at 1x, 0°, 65%, 85% and ON; they do not read the track, so after loading a scene they can disagree with what is playing.</li>
+      <li>Tapping 1x renames the other three speed buttons to “1x”. They still set 0.5x, 2x and 4x by position.</li>
+      <li>Space pauses the clock but the PLAY label does not update.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ MIXER -->
+<section class="block" id="mixer">
+  <div class="panel-head">
+    <span class="pnum">Panel 3</span>
+    <h2>Mixer</h2>
+    <div class="prose"><p>A DJ style mixer for light. Each track gets a channel strip. Channels are combined onto bus A, bus B or straight through, the crossfader blends A against B, and four effect pads play over the top. The order each frame: track → gain → fader → blend onto its bus → crossfader → strobe → blackout → power limit.</p></div>
+  </div>
+
+  <figure class="shot" data-for="mixer">
+    <div class="shot-scroll"><div class="shot-inner"><img src="mixer.png" width="1920" height="720" alt="The Mixer panel: two channel strips on each side, a master output visualizer, four effect pads and an A/B crossfader in the middle."></div></div>
+    <figcaption>The real Mixer screen. Numbers 1 to 8 are marked on channel 1; all four strips work the same way.</figcaption>
+  </figure>
+
+  <div class="demo" id="demo-mixer">
+    <div class="demo-head">
+      <h3><span>TRY IT</span>Mixer</h3>
+      <p>Slide the crossfader to move between bus A (tracks 1 and 2) and bus B (tracks 3 and 4). Hold a pad for an effect; double tap it quickly to latch it on.</p>
+    </div>
+    <div class="bar" data-k="top"></div>
+    <div class="mx-grid" data-k="grid"></div>
+  </div>
+
+  <ol class="controls" data-for="mixer">
+    <li id="mixer-1" data-at="142,83"><button class="n">1</button><div class="body"><h4>Channel header <span class="tag ro">display</span></h4><p class="how">Read only</p><p>CH 1 to 4 with fixed names (LEAD PULSE, BASS SWEEP, NEON SHIMMER, GLITCH DRUM), not the track names. The state shows the first four letters of the track's state.</p></div></li>
+    <li id="mixer-2" data-at="142,138"><button class="n">2</button><div class="body"><h4>GAIN</h4><p class="how">Drag up or down</p><p>Channel brightness from 0 to 2 times, shown as −12 to +12 dB. It snaps to unity near the middle.</p><p class="led">Brighter or dimmer channel.</p></div></li>
+    <li id="mixer-3" data-at="140,203"><button class="n">3</button><div class="body"><h4>ADD, SCR, MPY, CDG</h4><p class="how">Tap</p><p>How this channel combines with channels before it on the same bus (channel 1 goes first). ADD adds light. SCR screens: brightens without blowing out as fast. MPY multiplies: it only shows where an earlier channel already lit the bus. CDG, color dodge, pushes lit areas brighter. MPY and CDG on an empty bus give nothing.</p></div></li>
+    <li id="mixer-4" data-at="80,241"><button class="n">4</button><div class="body"><h4>A, THRU, B</h4><p class="how">Tap</p><p>Which bus the channel feeds. A and B go through the crossfader; THRU skips it and is always on. Channels 1 and 2 start on A, 3 and 4 on B.</p></div></li>
+    <li id="mixer-5" data-at="195,221"><button class="n">5</button><div class="body"><h4>M</h4><p class="how">Tap to toggle</p><p>Mutes the track, in every panel.</p></div></li>
+    <li id="mixer-6" data-at="247,264"><button class="n">6</button><div class="body"><h4>S</h4><p class="how">Tap to toggle</p><p>Solo: while any channel is soloed, the others are silent here.</p></div></li>
+    <li id="mixer-7" data-at="42,450"><button class="n">7</button><div class="body"><h4>Meter <span class="tag ro">display</span></h4><p class="how">Read only</p><p>How much light the channel is sending, with a short peak hold.</p></div></li>
+    <li id="mixer-8" data-at="158,450"><button class="n">8</button><div class="body"><h4>Fader</h4><p class="how">Tap to jump, or drag up and down</p><p>Sets the track's level, shared with the Looper and Cockpit. It is applied twice on the way through, so brightness goes roughly with level squared. The 0 dB mark is 0.75. At the very bottom the channel is silent.</p></div></li>
+    <li id="mixer-9" data-at="960,150"><button class="n">9</button><div class="body"><h4>Master Output Visualizer <span class="tag ro">display</span></h4><p class="how">Read only</p><p>The final strip and its brightness curve, with FPS, supply current, SCALE and HEADROOM. HEADROOM is worked out against 7.5 A, not your SETUP value.</p></div></li>
+    <li id="mixer-10" data-at="637,337"><button class="n">10</button><div class="body"><h4>STROBE PUNCH</h4><p class="how">Hold; double tap to latch</p><p>The whole strip flashes full white, 14 times a second (the label says 30 Hz). The power limit then dims the flashes.</p></div></li>
+    <li id="mixer-11" data-at="852,337"><button class="n">11</button><div class="body"><h4>GLITCH STUTTER</h4><p class="how">Hold; double tap to latch</p><p>Motion jumps in sixteenth note steps (a quarter beat at a time) instead of flowing.</p></div></li>
+    <li id="mixer-12" data-at="1067,337"><button class="n">12</button><div class="body"><h4>REVERSE ALL</h4><p class="how">Hold; double tap to latch</p><p>Every track runs backwards while it is on.</p></div></li>
+    <li id="mixer-13" data-at="1282,337"><button class="n">13</button><div class="body"><h4>FREEZE LOOP</h4><p class="how">Hold; double tap to latch</p><p>Trails almost stop fading, so the light smears into long streaks.</p></div></li>
+    <li id="mixer-14" data-at="963,460"><button class="n">14</button><div class="body"><h4>CONST PWR, LINEAR, FAST CUT, EXP</h4><p class="how">Tap</p><p>The crossfader's shape. CONST PWR keeps the middle as bright as the ends. LINEAR dips in the middle. FAST CUT keeps both buses full until the last 5% at each end. EXP dips hardest.</p></div></li>
+    <li id="mixer-15" data-at="960,638"><button class="n">15</button><div class="body"><h4>A/B crossfader</h4><p class="how">Tap to jump, or drag sideways</p><p>Left is all bus A, right is all bus B. It snaps to the centre when you get within 3%. The BUS A and BUS B percentages show the mix.</p></div></li>
+    <li id="mixer-16" data-at="920,27"><button class="n">16</button><div class="body"><h4>MOTOR SNAP 0dB <span class="tag bug">hidden</span></h4><p class="how">Tap, with the nav bar collapsed</p><p>All four faders glide to 0.75. It sits under the nav bar: collapse the nav bar first (▲ or Tab). Tapping there with the nav bar open can switch you to the Cockpit instead.</p></div></li>
+    <li id="mixer-17" data-at="1048,27"><button class="n">17</button><div class="body"><h4>BLACKOUT <span class="tag bug">hidden</span></h4><p class="how">Tap to toggle, with the nav bar collapsed</p><p>The Mixer's output goes fully dark, strobe included. It stays on when you come back to the Mixer later. Same hiding problem as MOTOR SNAP.</p></div></li>
+    <li id="mixer-18" data-at="420,704"><button class="n">18</button><div class="body"><h4>Footer <span class="tag ro">display</span></h4><p class="how">Read only</p><p>Status text, including how many pixels are mapped.</p></div></li>
+  </ol>
+
+  <div class="quirks">
+    <h3>Quirks on the Mixer</h3>
+    <ul>
+      <li>There is no master fader and no routing matrix, only the A, THRU, B buttons on each strip.</li>
+      <li>Only one finger works on this panel, so you cannot hold a pad and move a fader at the same time. Latch the pad with a double tap instead.</li>
+      <li>Gain, bus, crossfader and blend belong to the Mixer. Blend is written to the track but not read back after LOAD or PRESET.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ COCKPIT -->
+<section class="block" id="cockpit">
+  <div class="panel-head">
+    <span class="pnum">Panel 4</span>
+    <h2>Cockpit</h2>
+    <div class="prose"><p>A performance layout: macro knobs on the left, a big touch surface in the middle, faders on the right. You pick the <b>active track</b> with the TRK buttons, arm RECORD or OVERDUB, and draw anywhere on the surface. The stroke always goes to the active track, whichever lane you touch. One finger at a time.</p></div>
+  </div>
+
+  <figure class="shot" data-for="cockpit">
+    <div class="shot-scroll"><div class="shot-inner"><img src="cockpit.png" width="1920" height="720" alt="The Cockpit panel: six brass knobs and three buttons on the left, four gesture lanes with a diode preview and transport buttons in the middle, faders and track buttons on the right."></div></div>
+    <figcaption>The real Cockpit screen. Tap a number to jump to that control.</figcaption>
+  </figure>
+
+  <div class="demo" id="demo-cockpit">
+    <div class="demo-head">
+      <h3><span>TRY IT</span>Cockpit</h3>
+      <p>Choose a track, press RECORD, then drag across the surface: left and right is position, higher is wider. Lifting your finger finishes the take. Knobs turn by dragging up or down.</p>
+    </div>
+    <div class="ck-grid" data-k="grid"></div>
+  </div>
+
+  <ol class="controls" data-for="cockpit">
+    <li id="cockpit-1" data-at="94,126"><button class="n">1</button><div class="body"><h4>INPUT GAIN</h4><p class="how">Drag up or down; 200 px is the full range</p><p>0.2 to 2.5. Multiplies the width of what you draw, at record time only.</p><p class="led">New strokes come out wider or narrower.</p></div></li>
+    <li id="cockpit-2" data-at="248,126"><button class="n">2</button><div class="body"><h4>TRACK LEVEL</h4><p class="how">Drag up or down</p><p>The active track's level, 0 to 1. Moves that track's fader too.</p></div></li>
+    <li id="cockpit-3" data-at="94,226"><button class="n">3</button><div class="body"><h4>LOOP LENGTH</h4><p class="how">Drag up or down</p><p>Bars for the active track, snapping to 1, 2, 4, 8 or 16. A recorded curve replays faster or slower.</p></div></li>
+    <li id="cockpit-4" data-at="248,226"><button class="n">4</button><div class="body"><h4>DECAY TAIL</h4><p class="how">Drag up or down</p><p>0.40 to 0.98, for all four tracks. Higher leaves a longer trail.</p></div></li>
+    <li id="cockpit-5" data-at="94,326"><button class="n">5</button><div class="body"><h4>SMOOTHING</h4><p class="how">Drag up or down</p><p>0.10 to 0.95, for all tracks. Smooths what you draw while recording; it does not change curves already recorded.</p></div></li>
+    <li id="cockpit-6" data-at="248,326"><button class="n">6</button><div class="body"><h4>MASTER BPM</h4><p class="how">Drag up or down</p><p>The shared tempo, 60 to 180. Every loop follows it.</p></div></li>
+    <li id="cockpit-7" data-at="73,647"><button class="n">7</button><div class="body"><h4>TAP BPM</h4><p class="how">Tap twice in time</p><p>Two taps between 0.2 and 2 seconds apart set the tempo from the gap (40 to 240 BPM; the knob stops at 60 and 180).</p></div></li>
+    <li id="cockpit-8" data-at="169,647"><button class="n">8</button><div class="body"><h4>REVERSE</h4><p class="how">Tap to toggle</p><p>All four tracks play backwards.</p></div></li>
+    <li id="cockpit-9" data-at="265,647"><button class="n">9</button><div class="body"><h4>QUANTIZE <span class="tag bug">mode not shown</span></h4><p class="how">Tap to cycle</p><p>OFF, 1/16, 1/8, 1/4, 1 BAR, starting at 1/8. Snaps the timing of what you record to that grid. The screen never shows which mode is on, and the button never lights.</p></div></li>
+    <li id="cockpit-10" data-at="960,84"><button class="n">10</button><div class="body"><h4>HUD <span class="tag ro">display</span></h4><p class="how">Read only</p><p>Bar, time and tempo on the left; the active track and its state in the middle (red while recording, amber while overdubbing); current and governor percentage on the right. The “/ 7.50A” is fixed text.</p></div></li>
+    <li id="cockpit-11" data-at="960,300"><button class="n">11</button><div class="body"><h4>Touch surface</h4><p class="how">Drag with one finger</p><p>Records only while RECORD or OVERDUB is armed; otherwise a touch just makes sparkles. Left to right is position on the strip. Higher is wider (the top is widest). Each lane shows one track across the strip; the wave shape is decoration. The line in each lane marks where that blob is now, cyan while playing.</p></div></li>
+    <li id="cockpit-12" data-at="960,499"><button class="n">12</button><div class="body"><h4>Diode preview <span class="tag ro">display</span></h4><p class="how">Read only</p><p>The final frame, after the power limit, sampled to 160 dots.</p></div></li>
+    <li id="cockpit-13" data-at="411,560"><button class="n">13</button><div class="body"><h4>RECORD</h4><p class="how">Tap, then draw</p><p>Arms recording on the active track. Lifting your finger finishes the take, or tap RECORD again. The take replaces the curve; if you drew nothing, the old curve stays.</p></div></li>
+    <li id="cockpit-14" data-at="518,560"><button class="n">14</button><div class="body"><h4>PLAY</h4><p class="how">Tap to toggle</p><p>Pauses and resumes the clock. Pausing does not finish a take in progress.</p></div></li>
+    <li id="cockpit-15" data-at="625,560"><button class="n">15</button><div class="body"><h4>OVERDUB</h4><p class="how">Tap to start, tap again or STOP to finish</p><p>Merges new strokes into the active track, lined up with the loop. Lifting your finger does not end it, so you can add several strokes. On an empty track it records normally.</p></div></li>
+    <li id="cockpit-16" data-at="732,560"><button class="n">16</button><div class="body"><h4>STOP</h4><p class="how">Tap</p><p>Stops the clock, rewinds to zero and finishes any take in progress.</p></div></li>
+    <li id="cockpit-17" data-at="839,560"><button class="n">17</button><div class="body"><h4>CLEAR</h4><p class="how">Tap</p><p>Empties the active track. No undo.</p></div></li>
+    <li id="cockpit-18" data-at="946,560"><button class="n">18</button><div class="body"><h4>FREEZE</h4><p class="how">Tap to toggle</p><p>Holds the exact frame that is on the strip and stops the clock. Nothing you change reaches the strip until you unfreeze.</p></div></li>
+    <li id="cockpit-19" data-at="1718,250"><button class="n">19</button><div class="body"><h4>TRK 1 to 4 faders</h4><p class="how">Tap to jump, or drag</p><p>Each track's level, shared with the other panels. Brightness goes roughly with level squared. The dB marks are labels only.</p></div></li>
+    <li id="cockpit-20" data-at="1860,250"><button class="n">20</button><div class="body"><h4>MASTER fader</h4><p class="how">Tap to jump, or drag</p><p>Brightness of everything together. LOAD and PRESET change it without moving the handle.</p></div></li>
+    <li id="cockpit-21" data-at="1747,609"><button class="n">21</button><div class="body"><h4>TRK 1, TRK 2, TRK 3, TRK 4</h4><p class="how">Tap</p><p>Chooses the active track. TRACK LEVEL, LOOP LENGTH, MUTE and SOLO follow it.</p></div></li>
+    <li id="cockpit-22" data-at="1678,655"><button class="n">22</button><div class="body"><h4>MUTE TRACK</h4><p class="how">Tap to toggle</p><p>The active track goes dark at once.</p></div></li>
+    <li id="cockpit-23" data-at="1814,655"><button class="n">23</button><div class="body"><h4>SOLO TRACK</h4><p class="how">Tap to toggle</p><p>While any track is soloed, the others go dark.</p></div></li>
+  </ol>
+
+  <div class="quirks">
+    <h3>Quirks on the Cockpit</h3>
+    <ul>
+      <li>The knobs in “ANALOG MACROS” are plain settings; they are not the macro automation engine in the code, which is not reachable from any screen.</li>
+      <li>The status line with the real supply value is painted over by the toolbar, so the only current shown is against a fixed 7.50 A.</li>
+      <li>Space pauses the clock but the PLAY button's light does not change. R starts RECORD on the active track.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ FRAME -->
+<section class="block" id="frame">
+  <div class="panel-head">
+    <span class="pnum">Around every panel</span>
+    <h2>Frame and SETUP</h2>
+    <div class="prose"><p>The switch button, the nav bar and the toolbar sit on top of every panel. SETUP is where the strip's hardware is described; the strip stays dark until it has been saved once.</p></div>
+  </div>
+
+  <figure class="shot" data-for="frame">
+    <div class="shot-scroll"><div class="shot-inner"><img src="looper.png" width="1920" height="720" alt="The top edge of the console: the ENGINE BAY switch button at the left, the nav bar with four tabs in the middle, and SAVE, LOAD, PRESET and SETUP on the right."></div></div>
+    <figcaption>The frame, shown on the Looper. Letters A to H.</figcaption>
+  </figure>
+
+  <ol class="controls" data-for="frame">
+    <li id="frame-A" data-at="63,22" data-letter="1"><button class="n letter">A</button><div class="body"><h4>ENGINE BAY</h4><p class="how">Press and release on it</p><p>Saves the session and hands the whole console to the Engine Bay program, which then owns the strip and screen. A press that slides off does nothing. It sits above everything, even SETUP.</p></div></li>
+    <li id="frame-B" data-at="777,24" data-letter="1"><button class="n letter">B</button><div class="body"><h4>1: LOOPER, 2: SCULPTOR, 3: MIXER, 4: COCKPIT</h4><p class="how">Tap (acts on touch)</p><p>Switches panel. The keys 1 to 4 do the same. A touch anywhere else on the nav bar does nothing, and nothing under it can be touched.</p></div></li>
+    <li id="frame-C" data-at="1130,24" data-letter="1"><button class="n letter">C</button><div class="body"><h4>Status <span class="tag ro">display</span></h4><p class="how">Read only</p><p>RUN or PAUSE, a flashing REC while any track records, the estimated current and FPS.</p></div></li>
+    <li id="frame-D" data-at="1382,24" data-letter="1"><button class="n letter">D</button><div class="body"><h4>▲ collapse</h4><p class="how">Tap; Tab key</p><p>Shrinks the nav bar to a small pill at the right, which frees the controls underneath it. Tap the pill to bring the bar back.</p></div></li>
+    <li id="frame-E" data-at="1557,22" data-letter="1"><button class="n letter">E</button><div class="body"><h4>SAVE</h4><p class="how">Tap</p><p>Saves “Last Session”: every track's curve, name, color, bars, level, mute, solo, speed, phase, decay, smoothing and blend, plus the tempo and the Cockpit's master brightness. Hardware settings are not included.</p></div></li>
+    <li id="frame-F" data-at="1657,22" data-letter="1"><button class="n letter">F</button><div class="body"><h4>LOAD</h4><p class="how">Tap</p><p>Loads Last Session into all four tracks, replacing what is there.</p></div></li>
+    <li id="frame-G" data-at="1757,22" data-letter="1"><button class="n letter">G</button><div class="body"><h4>PRESET</h4><p class="how">Tap repeatedly</p><p>Cycles the four built in scenes: Cosmic Nebula (120 BPM), Aurora Borealis (96), Staccato Fireflies (136), Cyberpunk Pulse (128). Each replaces all four tracks.</p></div></li>
+    <li id="frame-H" data-at="1857,22" data-letter="1"><button class="n letter">H</button><div class="body"><h4>SETUP</h4><p class="how">Tap</p><p>Opens the hardware settings below. It opens by itself the first time the console runs.</p></div></li>
+  </ol>
+
+  <div class="prose">
+    <p><b>Keyboard</b> (for a keyboard plugged into the Pi): <kbd>Esc</kbd> quits, <kbd>1</kbd> to <kbd>4</kbd> switch panels, <kbd>Space</kbd> pauses and resumes, <kbd>R</kbd> records on the active track, <kbd>Tab</kbd> collapses the nav bar, <kbd>F11</kbd> toggles full screen.</p>
+  </div>
+
+  <figure class="shot" data-for="setup">
+    <div class="shot-scroll"><div class="shot-inner"><img src="setup.png" width="1920" height="720" alt="The SETUP dialog: LED strip count with keypad and preset buttons, power supply capacity with presets, subpixel color order buttons, and DEFAULTS, CANCEL and SAVE & APPLY."></div></div>
+    <figcaption>The SETUP dialog. Tap a number to jump to that control.</figcaption>
+  </figure>
+
+  <div class="demo" id="demo-frame">
+    <div class="demo-head">
+      <h3><span>TRY IT</span>Toolbar and SETUP</h3>
+      <p>PRESET cycles the real built in scenes into the shared demo tracks. SETUP changes apply to every demo on this page when you press SAVE &amp; APPLY.</p>
+    </div>
+    <div class="bar" data-k="toolbar"></div>
+    <div class="toast" data-k="toast" role="status"></div>
+    <div class="setup" data-k="setup"></div>
+    <div class="strip-row">
+      <canvas class="strip" data-k="strip"></canvas>
+      <div class="cap"><span>Looper output with these settings</span><span class="readout" data-k="draw"></span></div>
+    </div>
+  </div>
+
+  <ol class="controls" data-for="setup">
+    <li id="setup-1" data-at="635,202"><button class="n">1</button><div class="body"><h4>LED strip count</h4><p class="how">Read only</p><p>How many pixels, and the most they could draw at 50 mA each before the supply limit steps in.</p></div></li>
+    <li id="setup-2" data-at="845,202"><button class="n">2</button><div class="body"><h4>KEYPAD <span class="tag bug">double taps</span></h4><p class="how">Tap</p><p>Opens a number pad for the count, from 1 to 2709. Every key press counts twice: 5 becomes 55, +10 adds 20. Use the step and preset buttons instead.</p></div></li>
+    <li id="setup-3" data-at="1030,202"><button class="n">3</button><div class="body"><h4>−50, −10, +10, +50</h4><p class="how">Tap</p><p>Step the count, staying between 1 and 2709.</p></div></li>
+    <li id="setup-4" data-at="1286,202"><button class="n">4</button><div class="body"><h4>60, 144, 300, 600</h4><p class="how">Tap</p><p>Set the count directly.</p></div></li>
+    <li id="setup-5" data-at="635,312"><button class="n">5</button><div class="body"><h4>Power supply capacity</h4><p class="how">Read only</p><p>The supply in mA and amps, the safe budget at 94%, and whether the limiter will be needed.</p></div></li>
+    <li id="setup-6" data-at="845,312"><button class="n">6</button><div class="body"><h4>KEYPAD (supply)</h4><p class="how">Tap</p><p>Number pad from 500 to 8000 mA, with the same double tap problem.</p></div></li>
+    <li id="setup-7" data-at="1058,312"><button class="n">7</button><div class="body"><h4>3.0A, 5.0A, 7.5A, 8.0A</h4><p class="how">Tap</p><p>Set the supply directly.</p></div></li>
+    <li id="setup-8" data-at="800,427"><button class="n">8</button><div class="body"><h4>GRB, RGB, BGR, BRG, GBR, RBG</h4><p class="how">Tap</p><p>The order your strip expects its colors in. Most WS2812B strips are GRB. The wrong choice swaps colors on the real strip; the on screen preview does not change.</p></div></li>
+    <li id="setup-9" data-at="585,612"><button class="n">9</button><div class="body"><h4>DEFAULTS</h4><p class="how">Tap</p><p>Fills in 300 LEDs, 7500 mA, GRB. Nothing is saved until SAVE &amp; APPLY.</p></div></li>
+    <li id="setup-10" data-at="755,612"><button class="n">10</button><div class="body"><h4>CANCEL and X</h4><p class="how">Tap; a tap outside the dialog or Esc does the same</p><p>Closes without saving. Reopening shows the saved values again.</p></div></li>
+    <li id="setup-11" data-at="1315,612"><button class="n">11</button><div class="body"><h4>SAVE &amp; APPLY</h4><p class="how">Tap</p><p>Saves the settings, restarts the LED output and turns it on. Tracks survive, but the Looper's tempo goes back to 120 BPM and its clock to zero.</p><p class="led">The strip lights for the first time.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================================================================ ISSUES -->
+<section class="block" id="issues">
+  <div class="panel-head">
+    <span class="pnum">For fixing later</span>
+    <h2>Known issues</h2>
+    <div class="prose"><p>Everything found while reading the code for this manual, in one place.</p></div>
+  </div>
+  <div class="issues">
+    <div><h4>Controls that do not work as shown</h4><ul>
+      <li>Looper quantize buttons select but never snap anything.</li>
+      <li>MOTOR SNAP and BLACKOUT are hidden under the nav bar; a tap there can open the Cockpit.</li>
+      <li>SETUP keypad counts every press twice.</li>
+      <li>Looper PLAY cannot stop a playing track.</li>
+      <li>Cockpit QUANTIZE never shows its mode.</li>
+    </ul></div>
+    <div><h4>Timing and sound of the light</h4><ul>
+      <li>Looper REC takes replay shifted by where the clock was when recording began.</li>
+      <li>A track's light color comes from the scene, not from its row color.</li>
+      <li>Fader levels are applied twice in the Mixer and Cockpit, so brightness follows level squared.</li>
+      <li>STROBE PUNCH flashes 14 times a second, not the 30 on its label.</li>
+    </ul></div>
+    <div><h4>Screen overlaps</h4><ul>
+      <li>The ENGINE BAY switch button covers the start of every panel title.</li>
+      <li>The nav bar covers the Looper's top row (TAP, DEC, INC, quantize) and parts of the clock and BPM.</li>
+      <li>The toolbar covers the Looper's FPS and the Cockpit's real supply readout; the top of Looper's 1 BAR can hit LOAD.</li>
+    </ul></div>
+    <div><h4>Built but not reachable</h4><ul>
+      <li>Macro automation (LFOs and envelopes), the MIDI bridge and audio reactive lighting exist in the code but no screen creates them.</li>
+      <li>The spatial scope power diagnostic is a separate tool, never shown.</li>
+      <li>Sculptor tangent handles, the Active splines list and the sampling monitor are decoration.</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer class="end">Written from the code in <code>duo-console/programs/gestural</code> on 27 September 2026. Screenshots are real renders of that code at 1920 × 720.</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const PRESETS = {"Cosmic Nebula":{"bpm":120.0,"brightness":0.9,"tracks":[{"name":"Nebula Swell","bars":4,"level":0.85,"color":[0.68,0.18,0.95,1.0],"decay":0.88,"speed":1.0,"blend":"ADD","points":[[0.0,0.1,0.16],[0.25,0.42,0.22],[0.5,0.86,0.18],[0.75,0.45,0.2],[1.0,0.1,0.16]]},{"name":"Astral Cyan Stream","bars":2,"level":0.8,"color":[0.12,0.85,1.0,1.0],"decay":0.82,"speed":1.0,"blend":"ADD","points":[[0.0,0.88,0.08],[0.33,0.52,0.12],[0.66,0.18,0.09],[1.0,0.88,0.08]]},{"name":"Pulsar Flare","bars":1,"level":0.9,"color":[1.0,0.3,0.85,1.0],"decay":0.7,"speed":1.0,"blend":"ADD","points":[[0.0,0.5,0.04],[0.4,0.55,0.24],[0.7,0.48,0.06],[1.0,0.5,0.04]]},{"name":"Golden Corona","bars":4,"level":0.6,"color":[1.0,0.8,0.2,1.0],"decay":0.92,"speed":0.5,"blend":"ADD","points":[[0.0,0.05,0.12],[0.3,0.75,0.15],[0.7,0.25,0.14],[1.0,0.05,0.12]]}]},"Aurora Borealis":{"bpm":96.0,"brightness":0.88,"tracks":[{"name":"Emerald Curtain","bars":4,"level":0.92,"color":[0.15,0.95,0.45,1.0],"decay":0.9,"speed":1.0,"blend":"ADD","points":[[0.0,0.18,0.22],[0.35,0.65,0.28],[0.7,0.82,0.2],[1.0,0.18,0.22]]},{"name":"Teal Magnetic Wave","bars":2,"level":0.75,"color":[0.08,0.88,0.82,1.0],"decay":0.84,"speed":1.0,"blend":"ADD","points":[[0.0,0.78,0.14],[0.45,0.32,0.18],[0.8,0.58,0.15],[1.0,0.78,0.14]]},{"name":"Violet Ion Shimmer","bars":4,"level":0.65,"color":[0.55,0.25,0.95,1.0],"decay":0.86,"speed":0.5,"blend":"ADD","points":[[0.0,0.35,0.18],[0.4,0.88,0.24],[0.85,0.2,0.16],[1.0,0.35,0.18]]},{"name":"Polar White Ray","bars":1,"level":0.7,"color":[0.9,0.98,1.0,1.0],"decay":0.65,"speed":1.0,"blend":"ADD","points":[[0.0,0.45,0.05],[0.5,0.55,0.1],[1.0,0.45,0.05]]}]},"Staccato Fireflies":{"bpm":136.0,"brightness":0.85,"tracks":[{"name":"Amber Spark","bars":1,"level":0.95,"color":[1.0,0.72,0.15,1.0],"decay":0.62,"speed":1.0,"blend":"ADD","points":[[0.0,0.22,0.04],[0.25,0.26,0.07],[0.5,0.74,0.04],[0.75,0.78,0.08],[1.0,0.22,0.04]]},{"name":"Lime Bioluminescence","bars":2,"level":0.85,"color":[0.65,1.0,0.2,1.0],"decay":0.7,"speed":1.0,"blend":"ADD","points":[[0.0,0.45,0.05],[0.3,0.88,0.08],[0.6,0.12,0.06],[1.0,0.45,0.05]]},{"name":"Golden Swarm Cluster","bars":1,"level":0.8,"color":[1.0,0.55,0.08,1.0],"decay":0.55,"speed":2.0,"blend":"ADD","points":[[0.0,0.6,0.03],[0.35,0.64,0.06],[0.7,0.38,0.04],[1.0,0.6,0.03]]},{"name":"Canopy Phosphor Warmth","bars":4,"level":0.55,"color":[0.85,0.25,0.05,1.0],"decay":0.94,"speed":0.5,"blend":"ADD","points":[[0.0,0.3,0.2],[0.5,0.7,0.25],[1.0,0.3,0.2]]}]},"Cyberpunk Pulse":{"bpm":128.0,"brightness":0.95,"tracks":[{"name":"Neon Magenta Bass","bars":2,"level":0.9,"color":[1.0,0.08,0.55,1.0],"decay":0.78,"speed":1.0,"blend":"ADD","points":[[0.0,0.1,0.12],[0.25,0.35,0.16],[0.5,0.9,0.14],[0.75,0.6,0.15],[1.0,0.1,0.12]]},{"name":"Electric Cyan Lead","bars":1,"level":0.88,"color":[0.05,0.92,1.0,1.0],"decay":0.7,"speed":2.0,"blend":"ADD","points":[[0.0,0.85,0.06],[0.33,0.48,0.1],[0.66,0.15,0.07],[1.0,0.85,0.06]]},{"name":"Acid Yellow Glitch","bars":1,"level":0.82,"color":[0.95,1.0,0.05,1.0],"decay":0.5,"speed":1.0,"blend":"ADD","points":[[0.0,0.52,0.03],[0.2,0.56,0.08],[0.5,0.3,0.04],[0.7,0.75,0.07],[1.0,0.52,0.03]]},{"name":"Ultraviolet Sub Bass","bars":4,"level":0.7,"color":[0.45,0.05,0.95,1.0],"decay":0.9,"speed":0.5,"blend":"ADD","points":[[0.0,0.2,0.18],[0.5,0.8,0.22],[1.0,0.2,0.18]]}]}};
+const PRESET_ORDER = ['Cosmic Nebula', 'Aurora Borealis', 'Staccato Fireflies', 'Cyberpunk Pulse'];
+const ROWS = [
+  { name: 'TRACK 01', sub: 'NEON SURGE', hex: '#22d3ee' },
+  { name: 'TRACK 02', sub: 'MAGENTA FLUX', hex: '#ff3da8' },
+  { name: 'TRACK 03', sub: 'AMBER GLOW', hex: '#ffb020' },
+  { name: 'TRACK 04', sub: 'VIOLET BEAM', hex: '#a66bff' },
+];
+const MX = [
+  { name: 'LEAD PULSE', hex: '#22d3ee' }, { name: 'BASS SWEEP', hex: '#ff3da8' },
+  { name: 'NEON SHIMMER', hex: '#ffb020' }, { name: 'GLITCH DRUM', hex: '#34e39b' },
+];
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const mod = (a, n) => ((a % n) + n) % n;
+const $ = (root, k) => root.querySelector(`[data-k="${k}"]`);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+function btn(label, cls, on) { const b = el('button', 'k ' + (cls || ''), label); b.type = 'button'; if (on) b.addEventListener('click', on); return b; }
+function downBtn(label, cls, on) { const b = el('button', 'k ' + (cls || ''), label); b.type = 'button'; b.addEventListener('pointerdown', e => { e.preventDefault(); on(e); }); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); on(e); } }); return b; }
+
+/* ------------------------------------------------------------ engine */
+const E = { N: 300, bpm: 120, t: 0, playing: true, psu: 7500, order: 'GRB', master: 0.9, frozen: false, tracks: [], last: null, presetIndex: 0, subs: [] };
+function blankTrack(i) {
+  return { i, name: '', bars: 4, level: 0.8, color: [1, 1, 1], decay: 0.82, speed: 1, phase: 0, smoothing: 0.65, blend: 'ADD',
+    points: [], state: 'EMPTY', muted: false, soloed: false, take: null, live: null, recStart: 0, prevPos: null, lastAt: -1, fingers: new Set() };
+}
+for (let i = 0; i < 4; i++) E.tracks.push(blankTrack(i));
+const emit = () => E.subs.forEach(f => f());
+function applyScene(sc) {
+  E.bpm = sc.bpm; if (sc.brightness != null) E.master = sc.brightness;
+  sc.tracks.forEach((s, i) => {
+    const tr = E.tracks[i];
+    Object.assign(tr, { name: s.name, bars: s.bars, level: s.level, color: s.color.slice(0, 3), decay: s.decay, speed: s.speed,
+      phase: s.phase || 0, smoothing: s.smoothing ?? 0.65, blend: s.blend || 'ADD', muted: !!s.muted, soloed: !!s.soloed,
+      points: s.points.map(p => ({ t: p[0], pos: p[1], w: p[2] })), take: null, live: null });
+    tr.fingers.clear();
+    tr.state = tr.points.length ? 'PLAYING' : 'EMPTY';
+  });
+  emit();
+}
+function snapshot() {
+  return { bpm: E.bpm, brightness: E.master, tracks: E.tracks.map(tr => ({ name: tr.name, bars: tr.bars, level: tr.level, color: tr.color.slice(),
+    decay: tr.decay, speed: tr.speed, phase: tr.phase, smoothing: tr.smoothing, blend: tr.blend, muted: tr.muted, soloed: tr.soloed,
+    points: tr.points.map(p => [p.t, p.pos, p.w]) })) };
+}
+const dur = tr => tr.bars * 4 * 60 / E.bpm;
+const phaseOf = (tr, time, speedMul) => mod((time * tr.speed * (speedMul ?? 1) + tr.phase * dur(tr)) / dur(tr), 1);
+function sortPts(pts) {
+  const s = pts.slice().sort((a, b) => a.t - b.t);
+  const out = [];
+  for (const p of s) { if (out.length && Math.abs(out[out.length - 1].t - p.t) < 1e-4) out[out.length - 1] = p; else out.push(p); }
+  return out;
+}
+function evalCurve(pts, t) {
+  const n = pts.length;
+  if (!n) return null;
+  if (n === 1) return { pos: pts[0].pos, w: pts[0].w };
+  let i = n - 1;
+  for (let k = 0; k < n; k++) { if (pts[k].t > t) { i = k - 1; break; } }
+  if (i < 0) i = n - 1;
+  const p1 = pts[i], p2 = pts[(i + 1) % n], p0 = pts[(i - 1 + n) % n], p3 = pts[(i + 2) % n];
+  let t1 = p1.t, t2 = p2.t, tt = t;
+  if (t2 <= t1) t2 += 1;
+  if (tt < t1) tt += 1;
+  const u = t2 - t1 < 1e-6 ? 0 : clamp((tt - t1) / (t2 - t1), 0, 1);
+  const cr = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u);
+  return { pos: clamp(cr(p0.pos, p1.pos, p2.pos, p3.pos), 0, 1), w: clamp(cr(p0.w, p1.w, p2.w, p3.w), 0.01, 0.3) };
+}
+function renderTrack(tr, trail, o = {}) {
+  const N = E.N, decay = o.decay ?? tr.decay;
+  for (let i = 0; i < trail.length; i++) trail[i] *= decay;
+  if (tr.muted) { trail.fill(0); return trail; }
+  let s = null;
+  if (tr.live) s = tr.live;
+  else if (tr.points.length) s = evalCurve(tr.points, phaseOf(tr, o.time ?? E.t, o.speedMul));
+  if (!s) return trail;
+  const sigma = Math.max(0.8, s.w * N * 0.5), c = s.pos * (N - 1), lvl = tr.level;
+  const a = Math.max(0, Math.floor(c - 3 * sigma)), b = Math.min(N - 1, Math.ceil(c + 3 * sigma));
+  for (let i = a; i <= b; i++) {
+    const g = Math.exp(-0.5 * ((i - c) / sigma) ** 2) * lvl;
+    for (let k = 0; k < 3; k++) { const v = tr.color[k] * g; if (v > trail[i * 3 + k]) trail[i * 3 + k] = v; }
+  }
+  return trail;
+}
+function govern(buf) {
+  let draw = 0, peak = 0;
+  for (let i = 0; i < buf.length; i += 3) {
+    const r = Math.min(1, buf[i]), g = Math.min(1, buf[i + 1]), b = Math.min(1, buf[i + 2]);
+    buf[i] = r; buf[i + 1] = g; buf[i + 2] = b;
+    const mA = (r + g + b) / 3 * 60; draw += mA; if (mA > peak) peak = mA;
+  }
+  const scale = Math.min(1, (E.psu * 0.94) / Math.max(draw, 1e-6), 50 / Math.max(peak, 1e-6));
+  for (let i = 0; i < buf.length; i++) buf[i] *= scale;
+  return { buf, draw: draw * scale / 1000, scale };
+}
+const trailSets = {};
+function trails(view) {
+  let a = trailSets[view];
+  if (!a || a[0].length !== E.N * 3) a = trailSets[view] = [0, 1, 2, 3].map(() => new Float32Array(E.N * 3));
+  return a;
+}
+function startRec(tr, mode) {
+  tr.state = mode === 'DUB' ? 'OVERDUBBING' : 'RECORDING';
+  tr.take = []; tr.recStart = E.t; tr.prevPos = null; tr.lastAt = -1;
+}
+function addSample(tr, pos, w, steps) {
+  const d = dur(tr);
+  let t = tr.state === 'OVERDUBBING' ? mod(E.t / d, 1) : mod((E.t - tr.recStart) / d, 1);
+  if (steps) t = mod(Math.round(t * steps) / steps, 1);
+  const now = performance.now() / 1000;
+  if (tr.prevPos != null && now - tr.lastAt < 0.1) pos = tr.smoothing * tr.prevPos + (1 - tr.smoothing) * pos;
+  tr.prevPos = pos; tr.lastAt = now;
+  if (!tr.take) tr.take = [];
+  tr.take.push({ t, pos, w });
+  tr.live = { pos, w };
+}
+function commit(tr) {
+  if (tr.state === 'RECORDING') { if (tr.take && tr.take.length) tr.points = sortPts(tr.take); }
+  else if (tr.state === 'OVERDUBBING') { tr.points = sortPts(tr.points.concat(tr.take || [])); }
+  tr.take = null; tr.live = null; tr.fingers.clear();
+  tr.state = tr.points.length ? 'PLAYING' : 'EMPTY';
+  emit();
+}
+function clearTrack(tr) { tr.points = []; tr.take = null; tr.live = null; tr.fingers.clear(); tr.state = 'EMPTY'; emit(); }
+function recording(tr) { return tr.state === 'RECORDING' || tr.state === 'OVERDUBBING'; }
+
+/* ------------------------------------------------------------ drawing helpers */
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  return { ctx: cv.getContext('2d'), w, h, d };
+}
+const toByte = v => Math.round(255 * Math.pow(clamp(v, 0, 1), 1 / 2.2));
+function drawStrip(cv, buf, samples) {
+  const { ctx, w, h } = fit(cv);
+  ctx.clearRect(0, 0, w, h);
+  const n = E.N, count = samples ? Math.min(n, samples) : n, pad = h * 0.5, span = w - pad * 2, cell = span / count;
+  ctx.globalCompositeOperation = 'source-over';
+  for (let j = 0; j < count; j++) {
+    const i = Math.floor(j * n / count), x = pad + (j + 0.5) * cell;
+    ctx.fillStyle = '#161c26';
+    ctx.fillRect(x - Math.max(0.5, cell * 0.2), h * 0.44, Math.max(1, cell * 0.4), h * 0.12);
+  }
+  ctx.globalCompositeOperation = 'lighter';
+  for (let j = 0; j < count; j++) {
+    const i = Math.floor(j * n / count);
+    const r = buf[i * 3], g = buf[i * 3 + 1], b = buf[i * 3 + 2];
+    if (r + g + b < 0.003) continue;
+    const x = pad + (j + 0.5) * cell, col = `rgb(${toByte(r)},${toByte(g)},${toByte(b)})`;
+    ctx.globalAlpha = 0.28; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(x, h / 2, h * 0.42, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillRect(x - Math.max(1, cell * 0.36), h * 0.36, Math.max(2, cell * 0.72), h * 0.28);
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+}
+const rgbCss = (c, a = 1) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a})`;
+
+const KNOBS = [];
+class Knob {
+  constructor(cv, o) {
+    KNOBS.push(this);
+    Object.assign(this, { min: 0, max: 1, value: 0, mode: 'vertical', perPx: 0.005, color: '#e9b949', fmt: v => v.toFixed(2), wheel: 0, snap: null, onChange: () => {} }, o);
+    this.cv = cv; let drag = false, startY = 0, startV = 0, lastA = 0;
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); drag = true; startY = e.clientY; startV = this.value; lastA = this.angle(e); });
+    cv.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (this.mode === 'circular') { const a = this.angle(e); let da = a - lastA; if (da > 180) da -= 360; if (da < -180) da += 360; lastA = a; this.set(this.value + da / 270 * (this.max - this.min), true); }
+      else this.set(startV + (startY - e.clientY) * this.perPx * (this.max - this.min), true);
+    });
+    const end = () => { drag = false; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.addEventListener('wheel', e => { if (!this.wheel) return; e.preventDefault(); this.set(this.value + (e.deltaY < 0 ? 1 : -1) * this.wheel * (this.max - this.min), true); }, { passive: false });
+    cv.addEventListener('keydown', e => { const st = (this.max - this.min) / 50; if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { e.preventDefault(); this.set(this.value + st, true); } if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { e.preventDefault(); this.set(this.value - st, true); } });
+    cv.tabIndex = 0;
+    this.draw();
+  }
+  angle(e) { const r = this.cv.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; }
+  set(v, user) { v = clamp(v, this.min, this.max); if (this.snap) v = this.snap(v); this.value = v; this.draw(); if (user) this.onChange(v); }
+  draw() {
+    const { ctx, w, h } = fit(this.cv);
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.4, a0 = Math.PI * 0.75, a1 = Math.PI * 2.25;
+    const f = (this.value - this.min) / (this.max - this.min || 1);
+    ctx.lineCap = 'round'; ctx.lineWidth = R * 0.18;
+    ctx.strokeStyle = '#2a3446'; ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1); ctx.stroke();
+    ctx.strokeStyle = this.color; ctx.beginPath(); ctx.arc(cx, cy, R, a0, a0 + (a1 - a0) * f); ctx.stroke();
+    ctx.fillStyle = '#1d2636'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2); ctx.fill();
+    const a = a0 + (a1 - a0) * f;
+    ctx.strokeStyle = '#f2f5fa'; ctx.lineWidth = R * 0.13;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * 0.2, cy + Math.sin(a) * R * 0.2); ctx.lineTo(cx + Math.cos(a) * R * 0.62, cy + Math.sin(a) * R * 0.62); ctx.stroke();
+    if (this.out) this.out.textContent = this.fmt(this.value);
+  }
+}
+class VFader {
+  constructor(host, o) {
+    Object.assign(this, { value: 0.75, color: '#22d3ee', onChange: () => {} }, o);
+    this.el = host; host.classList.add('vf'); host.innerHTML = '<i class="vf-slot"></i><i class="vf-fill"></i><b class="vf-cap"></b>';
+    host.tabIndex = 0; host.setAttribute('role', 'slider');
+    let drag = false;
+    const go = e => { const r = host.getBoundingClientRect(); this.set(1 - clamp((e.clientY - r.top - 10) / (r.height - 20), 0, 1), true); };
+    host.addEventListener('pointerdown', e => { host.setPointerCapture(e.pointerId); drag = true; go(e); });
+    host.addEventListener('pointermove', e => { if (drag) go(e); });
+    host.addEventListener('pointerup', () => { drag = false; }); host.addEventListener('pointercancel', () => { drag = false; });
+    host.addEventListener('keydown', e => { if (e.key === 'ArrowUp') { e.preventDefault(); this.set(this.value + 0.02, true); } if (e.key === 'ArrowDown') { e.preventDefault(); this.set(this.value - 0.02, true); } });
+    this.draw();
+  }
+  set(v, user) { this.value = clamp(v, 0, 1); this.draw(); if (user) this.onChange(this.value); }
+  draw() { this.el.style.setProperty('--v', this.value); this.el.style.setProperty('--c', this.color); this.el.setAttribute('aria-valuenow', this.value.toFixed(2)); }
+}
+
+/* ------------------------------------------------------------ visibility */
+const visible = {};
+const io = new IntersectionObserver(entries => entries.forEach(en => { visible[en.target.id] = en.isIntersecting; }), { rootMargin: '200px 0px' });
+
+/* ------------------------------------------------------------ LOOPER demo */
+const L = { active: 0, quant: '1/16', taps: [], root: null, rows: [] };
+function buildLooper() {
+  const root = document.getElementById('demo-looper'); L.root = root; io.observe(root);
+  const top = $(root, 'topbar');
+  L.pause = downBtn('PAUSE', 'on', () => { E.playing = !E.playing; syncLooper(); });
+  top.append(L.pause, downBtn('RESET', '', () => { E.t = 0; }), downBtn('CLEAR', '', () => { E.tracks.forEach(clearTrack); }));
+  top.append(el('span', 'sep'));
+  L.clock = el('span', 'readout', 'BAR 1.1 · 00:00.0');
+  top.append(L.clock, el('span', 'sep'));
+  top.append(downBtn('TAP', '', () => {
+    const now = performance.now() / 1000;
+    if (L.taps.length && now - L.taps[L.taps.length - 1] > 2.2) L.taps = [];
+    L.taps.push(now); if (L.taps.length > 8) L.taps.shift();
+    if (L.taps.length >= 2) { const avg = (L.taps[L.taps.length - 1] - L.taps[0]) / (L.taps.length - 1); E.bpm = clamp(60 / avg, 40, 240); emit(); }
+  }));
+  L.bpm = el('span', 'readout', '120.0 BPM');
+  top.append(L.bpm, downBtn('DEC', 'small', () => { E.bpm = clamp(Math.round(E.bpm) - 1, 30, 300); emit(); }), downBtn('INC', 'small', () => { E.bpm = clamp(Math.round(E.bpm) + 1, 30, 300); emit(); }));
+  top.append(el('span', 'sep'));
+  L.qbtns = ['FREE', '1/16', '1/8', '1/4', '1 BAR'].map(q => downBtn(q, 'small', () => { L.quant = q; syncLooper(); }));
+  top.append(...L.qbtns);
+  const rows = $(root, 'rows');
+  E.tracks.forEach((tr, i) => {
+    const r = el('div', 'lrow'); r.style.setProperty('--c', ROWS[i].hex);
+    const info = el('div', 'linfo');
+    info.append(el('div', 'lname', `${ROWS[i].name}<small>${ROWS[i].sub}</small>`));
+    const pills = el('div', 'lpills');
+    const status = el('span', 'pill status', 'PLAY');
+    const bars = el('button', 'pill', '4 BARS'); bars.type = 'button';
+    bars.addEventListener('pointerdown', e => { e.preventDefault(); L.active = i; tr.bars = { 1: 2, 2: 4, 4: 8, 8: 1 }[tr.bars] || 1; emit(); });
+    pills.append(status, bars);
+    const meter = el('div', 'meter', '<i></i>');
+    info.append(pills, meter);
+    const b = el('div', 'lbtns');
+    const act = f => () => { L.active = i; f(); emit(); };
+    const REC = downBtn('REC', 'rec', act(() => { if (tr.state === 'RECORDING') commit(tr); else startRec(tr, 'REC'); }));
+    const PLAY = downBtn('PLAY', '', act(() => { if (recording(tr)) commit(tr); else if (tr.state === 'EMPTY' && tr.points.length) tr.state = 'PLAYING'; }));
+    const DUB = downBtn('DUB', 'dub', act(() => { if (tr.state === 'OVERDUBBING') commit(tr); else startRec(tr, 'DUB'); }));
+    const MUTE = downBtn('MUTE', 'mute', act(() => { tr.muted = !tr.muted; }));
+    const SOLO = downBtn('SOLO', 'solo', act(() => { tr.soloed = !tr.soloed; }));
+    const CLR = downBtn('CLR', '', act(() => clearTrack(tr)));
+    b.append(REC, PLAY, DUB, MUTE, SOLO, CLR);
+    const cv = el('canvas', 'ribbon'); cv.setAttribute('aria-label', `Ribbon for ${ROWS[i].name}`);
+    const sample = e => {
+      const rc = cv.getBoundingClientRect();
+      const x = clamp((e.clientX - rc.left) / rc.width, 0, 1), fromBottom = clamp(1 - (e.clientY - rc.top) / rc.height, 0, 1);
+      const pressure = e.pressure > 0 ? e.pressure : 1;
+      addSample(tr, x, clamp(0.04 + 0.14 * fromBottom * Math.max(0.5, pressure), 0.02, 0.25));
+    };
+    cv.addEventListener('pointerdown', e => {
+      cv.setPointerCapture(e.pointerId); L.active = i;
+      if (tr.state === 'EMPTY') startRec(tr, 'REC');
+      if (recording(tr)) { tr.fingers.add(e.pointerId); sample(e); }
+      emit();
+    });
+    cv.addEventListener('pointermove', e => { if (tr.fingers.has(e.pointerId)) sample(e); });
+    const up = e => { if (tr.fingers.has(e.pointerId)) { tr.fingers.delete(e.pointerId); if (!tr.fingers.size) commit(tr); } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    r.append(info, b, cv);
+    rows.append(r);
+    L.rows.push({ r, status, bars, meter, REC, PLAY, DUB, MUTE, SOLO, cv });
+  });
+  E.subs.push(syncLooper);
+  syncLooper();
+}
+function statusOf(tr) {
+  if (tr.soloed) return 'SOLO'; if (tr.muted) return 'MUTE';
+  if (tr.state === 'RECORDING') return 'REC'; if (tr.state === 'OVERDUBBING') return 'DUB';
+  return tr.points.length ? 'PLAY' : 'EMPTY';
+}
+function syncLooper() {
+  if (!L.root) return;
+  L.pause.textContent = E.playing ? 'PAUSE' : 'RUN'; L.pause.classList.toggle('on', E.playing);
+  L.bpm.textContent = E.bpm.toFixed(1) + ' BPM';
+  L.qbtns.forEach(b => b.classList.toggle('sel', b.textContent === L.quant));
+  E.tracks.forEach((tr, i) => {
+    const R = L.rows[i], st = statusOf(tr);
+    R.r.classList.toggle('active', L.active === i);
+    R.status.textContent = st; R.status.className = 'pill status ' + st;
+    R.bars.textContent = tr.bars + ' BARS';
+    R.meter.style.setProperty('--v', tr.level);
+    R.REC.classList.toggle('on', tr.state === 'RECORDING');
+    R.PLAY.classList.toggle('on', tr.state === 'PLAYING' && tr.points.length > 0);
+    R.DUB.classList.toggle('on', tr.state === 'OVERDUBBING');
+    R.MUTE.classList.toggle('on', tr.muted); R.SOLO.classList.toggle('on', tr.soloed);
+  });
+}
+function drawRibbon(i) {
+  const tr = E.tracks[i], R = L.rows[i], { ctx, w, h, d } = fit(R.cv);
+  ctx.clearRect(0, 0, w, h);
+  const pad = 8 * d, H = h - pad * 2;
+  ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 1;
+  for (let b = 0; b <= tr.bars; b++) { const x = b / tr.bars * w; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  if (L.quant === '1/8' || L.quant === '1/16') {
+    const per = L.quant === '1/8' ? 8 : 16; ctx.strokeStyle = '#151b26';
+    for (let k = 0; k < tr.bars * per; k++) { const x = k / (tr.bars * per) * w; ctx.beginPath(); ctx.moveTo(x, h - 10 * d); ctx.lineTo(x, h); ctx.stroke(); }
+  }
+  const hex = ROWS[i].hex;
+  if (tr.points.length) {
+    const steps = 200, ys = [], ws = [];
+    for (let k = 0; k <= steps; k++) { const s = evalCurve(tr.points, k / steps); ys.push(pad + (1 - s.pos) * H); ws.push(s.w); }
+    ctx.lineCap = 'round';
+    for (let k = 0; k < steps; k++) {
+      ctx.strokeStyle = hex + '44'; ctx.lineWidth = Math.max(2 * d, ws[k] * H * 0.9);
+      ctx.beginPath(); ctx.moveTo(k / steps * w, ys[k]); ctx.lineTo((k + 1) / steps * w, ys[k + 1]); ctx.stroke();
+    }
+    ctx.strokeStyle = hex; ctx.lineWidth = 2 * d; ctx.beginPath();
+    ys.forEach((y, k) => { const x = k / steps * w; if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.stroke();
+    ctx.fillStyle = hex;
+    tr.points.forEach(p => { if (tr.points.length > 12) return; ctx.beginPath(); ctx.arc(p.t * w, pad + (1 - p.pos) * H, 3.5 * d, 0, Math.PI * 2); ctx.fill(); });
+  } else {
+    ctx.fillStyle = '#5b6678'; ctx.font = `${15 * d}px "DM Mono", monospace`; ctx.textBaseline = 'middle';
+    ctx.fillText('EMPTY · draw here to record', 14 * d, h / 2);
+  }
+  if (tr.take && tr.take.length) {
+    ctx.fillStyle = '#ff5c6c';
+    tr.take.slice(-60).forEach(p => { ctx.beginPath(); ctx.arc(p.t * w, pad + (1 - p.pos) * H, 2.6 * d, 0, Math.PI * 2); ctx.fill(); });
+  }
+  const ph = phaseOf(tr, E.t);
+  ctx.strokeStyle = '#f4f7fb'; ctx.lineWidth = 2 * d; ctx.beginPath(); ctx.moveTo(ph * w, 0); ctx.lineTo(ph * w, h); ctx.stroke();
+}
+function looperFrame(view = 'looper') {
+  const T = trails(view), out = new Float32Array(E.N * 3), anySolo = E.tracks.some(t => t.soloed);
+  E.tracks.forEach((tr, i) => { renderTrack(tr, T[i]); if (anySolo && !tr.soloed) return; for (let k = 0; k < out.length; k++) out[k] += T[i][k]; });
+  return govern(out);
+}
+function tickLooper() {
+  const beat = Math.floor(E.t / (60 / E.bpm));
+  const sec = mod(E.t, 16 * 60 / E.bpm);
+  L.clock.textContent = `BAR ${mod(Math.floor(beat / 4), 4) + 1}.${mod(beat, 4) + 1} · ${String(Math.floor(sec / 60)).padStart(2, '0')}:${(sec % 60).toFixed(1).padStart(4, '0')}`;
+  const g = looperFrame();
+  drawStrip($(L.root, 'strip'), g.buf);
+  $(L.root, 'draw').textContent = `DRAW ${g.draw.toFixed(2)} A · SCALE ${Math.round(g.scale * 100)}%`;
+  E.tracks.forEach((_, i) => drawRibbon(i));
+  if (E.tracks.some(recording)) syncLooper();
+}
+
+/* ------------------------------------------------------------ SCULPTOR demo */
+const S = { tool: 'Select', sel: -1, hover: -1, grab: null, smooth: 0.65, decayOn: true, decay: 0.85, speed: 1, reverse: false, phaseDeg: 0, root: null };
+const tr1 = () => E.tracks[0];
+function sculptWrite() {
+  const tr = tr1();
+  tr.speed = S.speed * (S.reverse ? -1 : 1);
+  tr.phase = S.phaseDeg / 360;
+  tr.smoothing = S.smooth;
+  tr.decay = S.decayOn ? S.decay : 0;
+}
+function smoothPass() {
+  const pts = tr1().points, n = pts.length; if (n < 3) return;
+  const w = S.smooth * 0.45, old = pts.map(p => p.pos);
+  for (let i = 0; i < n; i++) { const avg = (old[(i - 1 + n) % n] + old[(i + 1) % n]) / 2; pts[i].pos = clamp(old[i] + w * (avg - old[i]), 0.02, 0.98); }
+}
+function buildSculptor() {
+  const root = document.getElementById('demo-sculptor'); S.root = root; io.observe(root);
+  const tools = $(root, 'tools');
+  S.toolBtns = ['Select', 'Smooth', 'Distort', 'Scale'].map(t => btn(t, '', () => { S.tool = t; syncSculptor(); }));
+  tools.append(...S.toolBtns);
+  const macro = $(root, 'macro');
+  macro.append(el('div', 'note', 'Loop speed'));
+  const sr = el('div', 'speedrow');
+  S.speedBtns = [0.5, 1, 2, 4].map(v => { const b = btn(v + 'x', 'small', () => { S.speed = v; sculptWrite(); syncSculptor(); }); b.dataset.v = v; return b; });
+  S.revBtn = btn('Reverse', 'small', () => { S.reverse = !S.reverse; sculptWrite(); syncSculptor(); });
+  sr.append(...S.speedBtns, S.revBtn); macro.append(sr);
+  const kr = el('div', 'knobrow');
+  const kc = el('div', 'knobcell'); const kcv = el('canvas', 'knob'); kcv.setAttribute('aria-label', 'Phase shift');
+  const kv = el('span', 'v', '+0.0°'); kc.append(kcv, kv, el('span', '', 'PHASE SHIFT'));
+  S.knob = new Knob(kcv, { min: 0, max: 360, value: 0, mode: 'circular', wheel: 0.03, color: '#e9b949', fmt: v => '+' + v.toFixed(1) + '°', onChange: v => { S.phaseDeg = v; sculptWrite(); } });
+  S.knob.out = kv; S.knob.draw();
+  const step = dv => btn(dv < 0 ? '&lt; 45' : '&gt; 45', 'small', () => { S.phaseDeg = mod(S.phaseDeg + dv, 360); S.knob.set(S.phaseDeg); sculptWrite(); });
+  kr.append(kc, step(-45), step(45)); macro.append(kr);
+  const sm = el('label', 'fld'); sm.innerHTML = 'Spline Smoothing Jitter Filter <span class="v">65%</span><input id="sc-smooth" type="range" min="0" max="100" value="65">';
+  sm.querySelector('input').addEventListener('input', e => { S.smooth = e.target.value / 100; sm.querySelector('.v').textContent = e.target.value + '%'; sculptWrite(); });
+  macro.append(sm);
+  S.trailBtn = btn('Trail Echo Diffusion: ON', 'small on', () => { S.decayOn = !S.decayOn; sculptWrite(); syncSculptor(); });
+  macro.append(S.trailBtn);
+  const dc = el('label', 'fld'); dc.innerHTML = 'Decay Tail <span class="v">85%</span><input id="sc-decay" type="range" min="50" max="99" value="85">';
+  dc.querySelector('input').addEventListener('input', e => { S.decay = e.target.value / 100; dc.querySelector('.v').textContent = e.target.value + '%'; sculptWrite(); });
+  macro.append(dc);
+  macro.append(btn('Apply Macro Modifiers', '', () => { if (S.smooth > 0.05 && tr1().points.length > 2) { smoothPass(); tr1().state = 'PLAYING'; } }));
+  const tl = $(root, 'timeline');
+  const tb = el('div', 'bar');
+  S.playBtn = btn('PLAY', 'on', () => { E.playing = !E.playing; emit(); });
+  tb.append(S.playBtn, btn('STOP', '', () => { E.playing = false; E.t = 0; emit(); }), btn('REW', '', () => { E.t = 0; }));
+  S.seek = el('canvas', 'seek'); S.seek.setAttribute('aria-label', 'Seek');
+  S.seek.addEventListener('pointerdown', e => { const r = S.seek.getBoundingClientRect(); const f = clamp((e.clientX - r.left) / r.width, 0, 1); E.t = f * dur(tr1()); });
+  S.tc = el('span', 'readout', '00:00:00');
+  tl.append(tb, S.seek, S.tc);
+  const cv = $(root, 'canvas'); S.cv = cv;
+  const plot = () => { const r = cv.getBoundingClientRect(); return { r, x0: 12, y0: 12, W: r.width - 24, H: r.height - 24 }; };
+  S.plot = plot;
+  const toData = e => { const p = plot(); return { t: clamp((e.clientX - p.r.left - p.x0) / p.W, 0, 1), pos: clamp(1 - (e.clientY - p.r.top - p.y0) / p.H, 0, 1) }; };
+  const hit = e => { const p = plot(), pts = tr1().points; let best = -1, bd = 18; pts.forEach((n, i) => { const x = p.r.left + p.x0 + n.t * p.W, y = p.r.top + p.y0 + (1 - n.pos) * p.H; const dd = Math.hypot(e.clientX - x, e.clientY - y); if (dd < bd) { bd = dd; best = i; } }); return best; };
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId); cv.focus({ preventScroll: true });
+    const tr = tr1(), i = hit(e), dpt = toData(e);
+    if (S.tool === 'Smooth') { smoothPass(); tr.state = tr.points.length ? 'PLAYING' : tr.state; return; }
+    if (S.tool === 'Select') {
+      if (i >= 0) { S.sel = i; S.grab = { node: tr.points[i] }; }
+      else { const n = { t: dpt.t, pos: dpt.pos, w: 0.08 }; tr.points.push(n); tr.points.sort((a, b) => a.t - b.t); S.sel = tr.points.indexOf(n); S.grab = { node: n }; }
+      tr.state = 'PLAYING';
+    } else if (i >= 0) {
+      S.sel = i;
+      S.grab = { node: tr.points[i], start: tr.points.map(p => ({ pos: p.pos, w: p.w, t: p.t })), g: { ...tr.points[i] }, idx: i };
+    }
+    syncSculptor();
+  });
+  cv.addEventListener('pointermove', e => {
+    const tr = tr1();
+    if (!S.grab) { S.hover = hit(e); return; }
+    const dpt = toData(e);
+    if (S.tool === 'Select') { S.grab.node.t = dpt.t; S.grab.node.pos = dpt.pos; tr.points.sort((a, b) => a.t - b.t); S.sel = tr.points.indexOf(S.grab.node); }
+    else if (S.tool === 'Distort') {
+      const delta = dpt.pos - S.grab.g.pos;
+      tr.points.forEach((p, j) => { const f = Math.max(0, 1 - Math.abs(S.grab.start[j].t - S.grab.g.t) / 0.25); p.pos = clamp(S.grab.start[j].pos + delta * f, 0, 1); });
+    } else if (S.tool === 'Scale') {
+      const f = clamp(1 + 4 * (dpt.pos - S.grab.g.pos), 0.25, 4);
+      tr.points.forEach((p, j) => { p.pos = clamp(0.5 + (S.grab.start[j].pos - 0.5) * f, 0, 1); p.w = clamp(S.grab.start[j].w * f, 0.02, 0.25); });
+    }
+    tr.state = 'PLAYING';
+    syncSculptor();
+  });
+  const up = () => { S.grab = null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { const p = tr1().points[S.sel]; if (!p) return; e.preventDefault(); p.w = clamp(p.w + (e.deltaY < 0 ? 0.01 : -0.01), 0.02, 0.25); syncSculptor(); }, { passive: false });
+  cv.addEventListener('keydown', e => { const pts = tr1().points; if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel >= 0 && pts.length > 2) { e.preventDefault(); pts.splice(S.sel, 1); S.sel = -1; syncSculptor(); } });
+  E.subs.push(syncSculptor);
+  syncSculptor();
+}
+function syncSculptor() {
+  if (!S.root) return;
+  S.toolBtns.forEach(b => b.classList.toggle('sel', b.textContent === S.tool));
+  S.speedBtns.forEach(b => b.classList.toggle('sel', +b.dataset.v === S.speed));
+  S.revBtn.classList.toggle('on', S.reverse);
+  S.trailBtn.textContent = 'Trail Echo Diffusion: ' + (S.decayOn ? 'ON' : 'OFF'); S.trailBtn.classList.toggle('on', S.decayOn);
+  S.playBtn.textContent = E.playing ? 'PLAY' : 'PAUS'; S.playBtn.classList.toggle('on', E.playing);
+  const pts = tr1().points, k = S.sel >= 0 ? S.sel : S.hover, p = pts[k];
+  $(S.root, 'node').textContent = p ? `Node ${k + 1} | Time ${(p.t * dur(tr1())).toFixed(2)}s / Position ${p.pos.toFixed(2)} | Width ${p.w.toFixed(2)}` : `${pts.length} nodes · ${S.tool}`;
+}
+function tickSculptor() {
+  const tr = tr1(), cv = S.cv, { ctx, w, h, d } = fit(cv);
+  ctx.clearRect(0, 0, w, h);
+  const x0 = 12 * d, y0 = 12 * d, W = w - 24 * d, H = h - 24 * d, secs = dur(tr);
+  ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 1;
+  for (let s = 0; s <= Math.floor(secs); s++) { const x = x0 + s / secs * W; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + H); ctx.stroke(); }
+  for (let q = 0; q <= 6; q++) { const y = y0 + q / 6 * H; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + W, y); ctx.stroke(); }
+  const pts = tr.points;
+  if (pts.length) {
+    const steps = 240, top = [], bot = [], mid = [];
+    for (let k = 0; k <= steps; k++) { const s = evalCurve(pts, k / steps), x = x0 + k / steps * W, y = y0 + (1 - s.pos) * H, hw = s.w * 0.28 * H; top.push([x, y - hw]); bot.push([x, y + hw]); mid.push([x, y]); }
+    ctx.fillStyle = 'rgba(46, 214, 170, .22)'; ctx.beginPath();
+    top.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); bot.reverse().forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#27d5ee'; ctx.lineWidth = 2 * d; ctx.beginPath(); mid.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+    pts.forEach((p, i) => {
+      const x = x0 + p.t * W, y = y0 + (1 - p.pos) * H;
+      ctx.strokeStyle = 'rgba(39, 213, 238, .5)'; ctx.lineWidth = 1.5 * d; ctx.beginPath(); ctx.moveTo(x - 30 * d, y); ctx.lineTo(x + 30 * d, y); ctx.stroke();
+      ctx.fillStyle = i === S.sel ? '#ffd166' : '#27d5ee'; ctx.beginPath(); ctx.arc(x, y, (i === S.sel ? 8 : 6.5) * d, 0, Math.PI * 2); ctx.fill();
+      if (i === S.sel) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * d; ctx.stroke(); }
+    });
+  }
+  const ph = phaseOf(tr, E.t);
+  const x = x0 + ph * W;
+  ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2 * d; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + H); ctx.stroke();
+  if (pts.length) { const s = evalCurve(pts, ph); ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(x, y0 + (1 - s.pos) * H, 7 * d, 0, Math.PI * 2); ctx.fill(); }
+  const sk = fit(S.seek);
+  sk.ctx.clearRect(0, 0, sk.w, sk.h);
+  sk.ctx.strokeStyle = '#2a3446'; sk.ctx.lineWidth = 2 * sk.d;
+  sk.ctx.beginPath(); sk.ctx.moveTo(0, sk.h / 2); sk.ctx.lineTo(sk.w, sk.h / 2); sk.ctx.stroke();
+  for (let b = 0; b <= tr.bars; b++) { const bx = b / tr.bars * sk.w; sk.ctx.beginPath(); sk.ctx.moveTo(bx, sk.h * 0.3); sk.ctx.lineTo(bx, sk.h * 0.7); sk.ctx.stroke(); }
+  sk.ctx.fillStyle = '#ffd166'; sk.ctx.fillRect(ph * sk.w - 2 * sk.d, 0, 4 * sk.d, sk.h);
+  const tsec = ph * secs; S.tc.textContent = `00:${String(Math.floor(tsec)).padStart(2, '0')}:${String(Math.floor((tsec % 1) * 60)).padStart(2, '0')}`;
+  const T = trails('sculptor'), out = new Float32Array(E.N * 3);
+  renderTrack(tr, T[0]); out.set(T[0]);
+  const g = govern(out);
+  drawStrip($(S.root, 'strip'), g.buf);
+  $(S.root, 'draw').textContent = `DRAW ${g.draw.toFixed(2)} A · SCALE ${Math.round(g.scale * 100)}%`;
+}
+
+/* ------------------------------------------------------------ MIXER demo */
+const M = { gain: [1, 1, 1, 1], bus: ['A', 'A', 'B', 'B'], xf: 0.5, curve: 'CONST PWR', fx: {}, latch: {}, lastTap: {}, blackout: false, snap: false, vu: [0, 0, 0, 0], root: null, strips: [] };
+const FX = [['STROBE', 'STROBE PUNCH', '30Hz HYPER FLASH'], ['GLITCH', 'GLITCH STUTTER', '1/16 BEAT REPEAT'], ['REVERSE', 'REVERSE ALL', 'INVERT DIR'], ['FREEZE', 'FREEZE LOOP', 'INFINITE ECHO']];
+const fxOn = k => !!(M.fx[k] || M.latch[k]);
+function curveGains(p) {
+  switch (M.curve) {
+    case 'LINEAR': return [1 - p, p];
+    case 'FAST CUT': return [p > 0.95 ? (1 - p) / 0.05 : 1, p < 0.05 ? p / 0.05 : 1];
+    case 'EXP': return [(1 - p) ** 2, p ** 2];
+    default: return [Math.cos(p * Math.PI / 2), Math.sin(p * Math.PI / 2)];
+  }
+}
+function buildMixer() {
+  const root = document.getElementById('demo-mixer'); M.root = root; io.observe(root);
+  const top = $(root, 'top');
+  M.snapBtn = btn('MOTOR SNAP 0dB', '', () => { M.snap = true; });
+  M.blackBtn = btn('BLACKOUT', 'red', () => { M.blackout = !M.blackout; syncMixer(); });
+  top.append(M.snapBtn, M.blackBtn, el('span', 'note', 'On the console these two sit under the nav bar; collapse it first.'));
+  const grid = $(root, 'grid');
+  const center = el('div', 'mx-center');
+  const vis = el('div', 'strip-row');
+  M.stripCv = el('canvas', 'strip');
+  M.chips = el('div', 'chips live');
+  vis.append(M.stripCv, M.chips);
+  const pads = el('div', 'pads');
+  M.pads = FX.map(([k, name, sub]) => {
+    const p = el('div', 'pad', `${name}<small>${sub}</small>`); p.tabIndex = 0; p.setAttribute('role', 'button');
+    p.addEventListener('pointerdown', e => {
+      p.setPointerCapture(e.pointerId);
+      const now = performance.now() / 1000;
+      if (M.lastTap[k] && now - M.lastTap[k] < 0.32) { M.latch[k] = !M.latch[k]; M.lastTap[k] = 0; } else M.lastTap[k] = now;
+      M.fx[k] = true; syncMixer();
+    });
+    const off = () => { M.fx[k] = false; syncMixer(); };
+    p.addEventListener('pointerup', off); p.addEventListener('pointercancel', off);
+    pads.append(p); return p;
+  });
+  const xf = el('div', 'xf');
+  xf.append(el('div', 'note', 'MASTER A/B CROSSFADER'));
+  const cb = el('div', 'bar');
+  M.curveBtns = ['CONST PWR', 'LINEAR', 'FAST CUT', 'EXP'].map(c => btn(c, 'small', () => { M.curve = c; syncMixer(); }));
+  cb.append(...M.curveBtns); xf.append(cb);
+  const hf = el('div', 'hf', '<i class="slot"></i><b class="cap"></b>'); hf.tabIndex = 0; hf.setAttribute('role', 'slider'); hf.setAttribute('aria-label', 'Crossfader');
+  let drag = false;
+  const go = e => { const r = hf.getBoundingClientRect(); let v = clamp((e.clientX - r.left - 16) / (r.width - 32), 0, 1); if (Math.abs(v - 0.5) < 0.03) v = 0.5; M.xf = v; syncMixer(); };
+  hf.addEventListener('pointerdown', e => { hf.setPointerCapture(e.pointerId); drag = true; go(e); });
+  hf.addEventListener('pointermove', e => { if (drag) go(e); });
+  hf.addEventListener('pointerup', () => { drag = false; }); hf.addEventListener('pointercancel', () => { drag = false; });
+  hf.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') M.xf = clamp(M.xf - 0.02, 0, 1); if (e.key === 'ArrowRight') M.xf = clamp(M.xf + 0.02, 0, 1); syncMixer(); });
+  M.hf = hf;
+  M.buses = el('div', 'buses', '<span class="a">BUS A 71%</span><span class="b">BUS B 71%</span>');
+  xf.append(hf, M.buses);
+  center.append(vis, pads, xf);
+  const strip = i => {
+    const tr = E.tracks[i], c = el('div', 'mx-ch'); c.style.setProperty('--c', MX[i].hex);
+    const hd = el('div', 'hd', `<b>CH ${i + 1} · ${MX[i].name}</b><span data-k="st">PLAY</span>`);
+    const kc = el('div', 'knobcell'); const kcv = el('canvas', 'knob'); kcv.style.width = '64px'; kcv.style.height = '64px'; kcv.setAttribute('aria-label', `Gain channel ${i + 1}`);
+    const kv = el('span', 'v', '0.0dB'); kc.append(kcv, kv);
+    const knob = new Knob(kcv, { min: 0, max: 2, value: 1, perPx: 0.0075, color: MX[i].hex, snap: v => (Math.abs(v - 1) < 0.06 ? 1 : v),
+      fmt: v => { const db = clamp(20 * Math.log10(Math.max(v, 1e-4)), -12, 12); return (db >= 0 ? '+' : '') + db.toFixed(1) + 'dB'; }, onChange: v => { M.gain[i] = v; } });
+    knob.out = kv; knob.draw();
+    const g4 = el('div', 'g4'); const blends = ['ADD', 'SCR', 'MPY', 'CDG'].map(b => btn(b, '', () => { tr.blend = { ADD: 'ADD', SCR: 'SCREEN', MPY: 'MULTIPLY', CDG: 'COLOR_DODGE' }[b]; syncMixer(); }));
+    g4.append(...blends);
+    const g3 = el('div', 'g3'); const buses = ['A', 'THRU', 'B'].map(b => btn(b, '', () => { M.bus[i] = b; syncMixer(); })); g3.append(...buses);
+    const g2 = el('div', 'g2'); const mb = btn('M', 'mute', () => { tr.muted = !tr.muted; emit(); }); const sb = btn('S', 'solo', () => { tr.soloed = !tr.soloed; emit(); }); g2.append(mb, sb);
+    const fz = el('div', 'faderzone'); const vu = el('div', 'vu', '<i></i>'); const fh = el('div', ''); fh.setAttribute('aria-label', `Fader channel ${i + 1}`);
+    const fader = new VFader(fh, { value: tr.level, color: MX[i].hex, onChange: v => { tr.level = v; emit(); } });
+    fz.append(vu, fh);
+    c.append(hd, kc, g4, g3, g2, fz);
+    M.strips.push({ c, st: hd.querySelector('[data-k="st"]'), blends, buses, mb, sb, vu, fader, knob });
+    return c;
+  };
+  grid.append(strip(0), strip(1), center, strip(2), strip(3));
+  E.subs.push(syncMixer);
+  syncMixer();
+}
+function syncMixer() {
+  if (!M.root) return;
+  M.blackBtn.classList.toggle('on', M.blackout);
+  M.curveBtns.forEach(b => b.classList.toggle('sel', b.textContent === M.curve));
+  M.pads.forEach((p, j) => { const k = FX[j][0]; p.classList.toggle('on', fxOn(k)); p.classList.toggle('latched', !!M.latch[k]); });
+  M.hf.style.setProperty('--v', M.xf);
+  const [ga, gb] = curveGains(M.xf);
+  M.buses.innerHTML = `<span class="a">BUS A ${Math.round(ga * 100)}%</span><span class="b">BUS B ${Math.round(gb * 100)}%</span>`;
+  const lbl = { ADD: 'ADD', SCREEN: 'SCR', MULTIPLY: 'MPY', COLOR_DODGE: 'CDG' };
+  E.tracks.forEach((tr, i) => {
+    const s = M.strips[i];
+    s.st.textContent = (tr.points.length || recording(tr) ? tr.state : 'EMPTY').slice(0, 4);
+    s.blends.forEach(b => b.classList.toggle('sel', b.textContent === lbl[tr.blend]));
+    s.buses.forEach(b => b.classList.toggle('sel', b.textContent === M.bus[i]));
+    s.mb.classList.toggle('on', tr.muted); s.sb.classList.toggle('on', tr.soloed);
+    if (Math.abs(s.fader.value - tr.level) > 1e-3) s.fader.set(tr.level);
+  });
+}
+function blendInto(bus, c, mode) {
+  for (let k = 0; k < bus.length; k++) {
+    const b = bus[k], v = c[k];
+    let r;
+    if (mode === 'SCREEN') r = 1 - (1 - b) * (1 - v);
+    else if (mode === 'MULTIPLY') r = b * v;
+    else if (mode === 'COLOR_DODGE') r = v >= 1 ? 1 : Math.min(1, b / (1 - v));
+    else r = b + v;
+    bus[k] = Math.min(1, r);
+  }
+}
+function mixerFrame(dt) {
+  if (M.snap) {
+    let done = true;
+    E.tracks.forEach(tr => { const dv = 0.75 - tr.level, st = 3.2 * dt; if (Math.abs(dv) > st) { tr.level += Math.sign(dv) * st; done = false; } else tr.level = 0.75; });
+    if (done) M.snap = false;
+    syncMixer();
+  }
+  const T = trails('mixer'), N3 = E.N * 3;
+  let time = E.t;
+  if (fxOn('GLITCH')) { const q = 60 / E.bpm / 4; time = Math.floor(E.t / q) * q; }
+  const o = { time, speedMul: fxOn('REVERSE') ? -1 : 1, decay: fxOn('FREEZE') ? 0.999 : undefined };
+  const A = new Float32Array(N3), B = new Float32Array(N3), TH = new Float32Array(N3), anySolo = E.tracks.some(t => t.soloed);
+  E.tracks.forEach((tr, i) => {
+    const c = renderTrack(tr, T[i], o);
+    const silent = (anySolo && !tr.soloed) || tr.level <= 0.001;
+    const ch = new Float32Array(N3); let sq = 0;
+    if (!silent) for (let k = 0; k < N3; k++) { ch[k] = Math.min(1, c[k] * M.gain[i]) * tr.level; sq += ch[k] * ch[k]; }
+    M.vu[i] = Math.max(M.vu[i] - 0.05, Math.min(1, Math.sqrt(sq / N3) * 1.8 * 4));
+    M.strips[i].vu.style.setProperty('--v', M.vu[i]);
+    if (!silent) blendInto(M.bus[i] === 'A' ? A : M.bus[i] === 'B' ? B : TH, ch, tr.blend);
+  });
+  const [ga, gb] = curveGains(M.xf), out = new Float32Array(N3);
+  for (let k = 0; k < N3; k++) out[k] = Math.min(1, A[k] * ga + B[k] * gb + TH[k]);
+  if (fxOn('STROBE') && Math.floor(performance.now() / 1000 * 28) % 2 === 0) out.fill(1);
+  if (M.blackout) out.fill(0);
+  const g = govern(out);
+  drawStrip(M.stripCv, g.buf);
+  const head = Math.max(0, 1 - g.draw / 7.05);
+  M.chips.innerHTML = `<span class="chip">PSU ${g.draw.toFixed(2)}A</span><span class="chip">SCALE ${Math.round(g.scale * 100)}%</span><span class="chip">HEADROOM ${Math.round(head * 100)}%</span>`;
+}
+
+/* ------------------------------------------------------------ COCKPIT demo */
+const C = { active: 0, gain: 1, quant: '1/8', frozen: false, frozenOut: null, reverse: false, tapLast: 0, sparks: [], root: null };
+const QUANT_STEPS = { OFF: 0, '1/16': 16, '1/8': 8, '1/4': 4, '1 BAR': 1 };
+function buildCockpit() {
+  const root = document.getElementById('demo-cockpit'); C.root = root; io.observe(root);
+  const grid = $(root, 'grid');
+  const left = el('div', 'ck-left');
+  left.append(el('div', 'note', 'ANALOG MACROS &amp; INPUT'));
+  const k6 = el('div', 'knobs6');
+  const knob = (label, o) => { const c = el('div', 'knobcell'); const cv = el('canvas', 'knob'); cv.setAttribute('aria-label', label); const v = el('span', 'v'); c.append(cv, el('span', '', label), v); k6.append(c); const k = new Knob(cv, o); k.out = v; k.draw(); return k; };
+  C.kGain = knob('INPUT GAIN', { min: 0.2, max: 2.5, value: 1, onChange: v => { C.gain = v; } });
+  C.kLevel = knob('TRACK LEVEL', { min: 0, max: 1, value: 0.85, onChange: v => { E.tracks[C.active].level = v; emit(); } });
+  C.kLen = knob('LOOP LENGTH', { min: 1, max: 16, value: 4, snap: v => [1, 2, 4, 8, 16].reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a)), onChange: v => { E.tracks[C.active].bars = v; emit(); } });
+  C.kDecay = knob('DECAY TAIL', { min: 0.4, max: 0.98, value: 0.85, onChange: v => { E.tracks.forEach(t => { t.decay = v; }); } });
+  C.kSmooth = knob('SMOOTHING', { min: 0.1, max: 0.95, value: 0.65, onChange: v => { E.tracks.forEach(t => { t.smoothing = v; }); } });
+  C.kBpm = knob('MASTER BPM', { min: 60, max: 180, value: 120, fmt: v => Math.round(v), onChange: v => { E.bpm = v; emit(); } });
+  left.append(k6);
+  const lb = el('div', 'g3b');
+  lb.append(btn('TAP BPM', 'small', () => { const now = performance.now() / 1000, dt = now - C.tapLast; if (C.tapLast && dt >= 0.2 && dt <= 2) { E.bpm = clamp(60 / dt, 40, 240); emit(); } C.tapLast = now; }));
+  C.revBtn = btn('REVERSE', 'small', () => { C.reverse = !C.reverse; E.tracks.forEach(t => { t.speed = Math.abs(t.speed) * (C.reverse ? -1 : 1); }); syncCockpit(); });
+  lb.append(C.revBtn, btn('QUANTIZE', 'small', () => { const order = ['OFF', '1/16', '1/8', '1/4', '1 BAR']; C.quant = order[(order.indexOf(C.quant) + 1) % order.length]; syncCockpit(); }));
+  left.append(lb);
+  C.qNote = el('div', 'note', 'Quantize is on 1/8 (the console does not show this).');
+  left.append(C.qNote);
+  const center = el('div', 'ck-center');
+  C.hud = el('div', 'hud', '<span data-k="l"></span><span class="st" data-k="c"></span><span data-k="r"></span>');
+  C.lanes = el('canvas', 'lanes'); C.lanes.setAttribute('aria-label', 'Cockpit touch surface');
+  C.diode = el('canvas', 'strip');
+  const tp = el('div', 'bar');
+  const cur = () => E.tracks[C.active];
+  C.tRec = btn('RECORD', 'rec', () => { const tr = cur(); if (tr.state === 'RECORDING') commit(tr); else startRec(tr, 'REC'); emit(); });
+  C.tPlay = btn('PLAY', 'on', () => { E.playing = !E.playing; emit(); });
+  C.tDub = btn('OVERDUB', 'dub', () => { const tr = cur(); if (tr.state === 'OVERDUBBING') commit(tr); else startRec(tr, tr.points.length ? 'DUB' : 'REC'); emit(); });
+  const stop = btn('STOP', '', () => { E.playing = false; E.t = 0; E.tracks.forEach(t => { if (recording(t)) commit(t); }); emit(); });
+  const clr = btn('CLEAR', '', () => clearTrack(cur()));
+  C.tFreeze = btn('FREEZE', '', () => { C.frozen = !C.frozen; E.frozen = C.frozen; syncCockpit(); });
+  tp.append(C.tRec, C.tPlay, C.tDub, stop, clr, C.tFreeze);
+  center.append(C.hud, C.lanes, C.diode, tp);
+  const lanes = C.lanes;
+  let finger = null;
+  const sample = e => {
+    const r = lanes.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width, 0, 1), ry = clamp((e.clientY - r.top) / r.height, 0, 1);
+    const tr = cur();
+    if (recording(tr)) { const steps = QUANT_STEPS[C.quant] * tr.bars; addSample(tr, x, clamp((0.04 + (1 - ry) * 0.12) * C.gain, 0.02, 0.25), steps); }
+    else C.sparks.push({ x, y: ry, life: 1 });
+  };
+  lanes.addEventListener('pointerdown', e => { if (finger != null) return; finger = e.pointerId; lanes.setPointerCapture(e.pointerId); sample(e); });
+  lanes.addEventListener('pointermove', e => { if (e.pointerId === finger) sample(e); });
+  const up = e => { if (e.pointerId !== finger) return; finger = null; const tr = cur(); tr.live = null; if (tr.state === 'RECORDING') commit(tr); };
+  lanes.addEventListener('pointerup', up); lanes.addEventListener('pointercancel', up);
+  const right = el('div', 'ck-right');
+  right.append(el('div', 'note', 'CHANNEL STRIPS &amp; MASTER BUS'));
+  const f5 = el('div', 'faders5');
+  C.faders = E.tracks.map((tr, i) => { const cell = el('div', ''); const h = el('div', ''); h.setAttribute('aria-label', `Track ${i + 1} level`); cell.append(h, el('div', '', `TRK ${i + 1}`)); f5.append(cell); return new VFader(h, { value: tr.level, color: ROWS[i].hex, onChange: v => { tr.level = v; emit(); } }); });
+  const mcell = el('div', ''); const mh = el('div', ''); mh.setAttribute('aria-label', 'Master level'); mcell.append(mh, el('div', '', 'MASTER')); f5.append(mcell);
+  C.master = new VFader(mh, { value: E.master, color: '#e7edf5', onChange: v => { E.master = v; } });
+  right.append(f5);
+  const g4 = el('div', 'g4b');
+  C.trk = E.tracks.map((_, i) => btn(`TRK ${i + 1}`, 'small', () => { C.active = i; syncCockpit(); }));
+  g4.append(...C.trk); right.append(g4);
+  const g2 = el('div', 'g2b');
+  C.mute = btn('MUTE TRACK', 'mute', () => { cur().muted = !cur().muted; emit(); });
+  C.solo = btn('SOLO TRACK', 'solo', () => { cur().soloed = !cur().soloed; emit(); });
+  g2.append(C.mute, C.solo); right.append(g2);
+  grid.append(left, center, right);
+  E.subs.push(syncCockpit);
+  syncCockpit();
+}
+function syncCockpit() {
+  if (!C.root) return;
+  const tr = E.tracks[C.active];
+  C.trk.forEach((b, i) => b.classList.toggle('on', i === C.active));
+  C.mute.classList.toggle('on', tr.muted); C.solo.classList.toggle('on', tr.soloed);
+  C.tRec.classList.toggle('on', tr.state === 'RECORDING'); C.tDub.classList.toggle('on', tr.state === 'OVERDUBBING');
+  C.tPlay.classList.toggle('on', E.playing); C.tFreeze.classList.toggle('on', C.frozen);
+  C.revBtn.classList.toggle('on', C.reverse);
+  C.qNote.textContent = `Quantize is on ${C.quant} (the console does not show this).`;
+  if (Math.abs(C.kLevel.value - tr.level) > 1e-3) C.kLevel.set(tr.level);
+  if (C.kLen.value !== tr.bars) C.kLen.set(tr.bars);
+  if (Math.abs(C.kBpm.value - clamp(E.bpm, 60, 180)) > 0.05) C.kBpm.set(E.bpm);
+  C.faders.forEach((f, i) => { if (Math.abs(f.value - E.tracks[i].level) > 1e-3) f.set(E.tracks[i].level); });
+}
+function cockpitFrame() {
+  const tr = E.tracks[C.active], beats = E.t / (60 / E.bpm);
+  const g0 = C.frozen && C.frozenOut ? C.frozenOut : null;
+  let g = g0;
+  if (!g) {
+    const T = trails('cockpit'), out = new Float32Array(E.N * 3), anySolo = E.tracks.some(t => t.soloed);
+    E.tracks.forEach((t, i) => { renderTrack(t, T[i]); if (anySolo && !t.soloed) return; for (let k = 0; k < out.length; k++) out[k] += T[i][k] * t.level; });
+    for (let k = 0; k < out.length; k++) out[k] *= E.master;
+    g = govern(out);
+    C.frozenOut = { buf: g.buf.slice(), draw: g.draw, scale: g.scale };
+  }
+  drawStrip(C.diode, g.buf, 160);
+  const st = tr.state === 'RECORDING' ? 'RECORDING' : tr.state === 'OVERDUBBING' ? 'OVERDUBBING' : (tr.points.length ? (E.playing ? 'PLAYING' : 'PAUSED') : 'EMPTY');
+  $(C.hud, 'l').textContent = `BAR ${String(Math.floor(beats / 4) + 1).padStart(2, '0')}.${Math.floor(beats % 4) + 1} | TIME ${E.t.toFixed(2)} | BPM ${E.bpm.toFixed(1)}`;
+  const c = $(C.hud, 'c'); c.textContent = `TRK ${C.active + 1}: ${tr.name.toUpperCase() || 'EMPTY'} [${st}]`;
+  c.className = 'st ' + (st === 'RECORDING' ? 'rec' : st === 'OVERDUBBING' ? 'dub' : st === 'PLAYING' ? 'play' : '');
+  $(C.hud, 'r').textContent = `CURRENT ${g.draw.toFixed(2)}A / 7.50A | GOV ${Math.round(g.scale * 100)}%`;
+  const { ctx, w, h, d } = fit(C.lanes);
+  ctx.clearRect(0, 0, w, h);
+  const laneH = h / 4;
+  E.tracks.forEach((t, i) => {
+    const y0 = i * laneH, mid = y0 + laneH / 2;
+    ctx.fillStyle = i === C.active ? '#101824' : '#0a0e15'; ctx.fillRect(0, y0, w, laneH);
+    ctx.strokeStyle = '#1b2230'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0 + laneH); ctx.lineTo(w, y0 + laneH); ctx.stroke();
+    if (t.points.length) {
+      ctx.strokeStyle = rgbCss(t.color, 0.85); ctx.lineCap = 'round';
+      const steps = 160; let px, py;
+      for (let k = 0; k <= steps; k++) {
+        const s = evalCurve(t.points, k / steps), x = s.pos * w, y = mid + Math.sin(k / steps * Math.PI * 2) * laneH * 0.22;
+        ctx.lineWidth = Math.max(2 * d, s.w * laneH * 1.2);
+        if (k) { ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); }
+        px = x; py = y;
+      }
+      const s = t.live || evalCurve(t.points, phaseOf(t, E.t));
+      ctx.strokeStyle = E.playing ? '#27d5ee' : '#ff5c6c'; ctx.lineWidth = 2 * d;
+      ctx.beginPath(); ctx.moveTo(s.pos * w, y0 + 6 * d); ctx.lineTo(s.pos * w, y0 + laneH - 6 * d); ctx.stroke();
+    }
+    if (t.take && t.take.length) { ctx.fillStyle = '#ff5c6c'; t.take.slice(-60).forEach(p => { ctx.beginPath(); ctx.arc(p.pos * w, mid, 2.5 * d, 0, Math.PI * 2); ctx.fill(); }); }
+  });
+  C.sparks = C.sparks.filter(s => (s.life -= 0.04) > 0);
+  C.sparks.forEach(s => { ctx.fillStyle = `rgba(255, 220, 140, ${s.life})`; ctx.beginPath(); ctx.arc(s.x * w + (Math.random() - 0.5) * 20 * d, s.y * h + (Math.random() - 0.5) * 20 * d, 2.5 * d, 0, Math.PI * 2); ctx.fill(); });
+  if (E.tracks.some(recording)) syncCockpit();
+}
+
+/* ------------------------------------------------------------ FRAME demo */
+const F = { pending: null, toastT: 0, root: null };
+function buildFrame() {
+  const root = document.getElementById('demo-frame'); F.root = root; io.observe(root);
+  const toast = msg => { $(root, 'toast').textContent = msg; F.toastT = performance.now(); };
+  const tb = $(root, 'toolbar');
+  tb.append(
+    btn('SAVE', '', () => { E.last = snapshot(); toast('SESSION SAVED'); }),
+    btn('LOAD', '', () => { if (!E.last) { toast('SCENE ERROR: no Last Session saved yet'); return; } applyScene(E.last); toast('LAST SESSION'); }),
+    btn('PRESET', '', () => { const name = PRESET_ORDER[E.presetIndex % 4]; E.presetIndex++; applyScene(PRESETS[name]); toast(name.toUpperCase()); }),
+    btn('SETUP', '', () => { F.pending = { N: E.N, psu: E.psu, order: E.order }; renderSetup(); $(root, 'setup').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); toast('SETUP OPEN'); })
+  );
+  F.pending = { N: E.N, psu: E.psu, order: E.order };
+  F.toast = toast;
+  renderSetup();
+}
+function renderSetup() {
+  const root = F.root, box = $(root, 'setup'), P = F.pending;
+  box.innerHTML = '';
+  const row = (title, disp, btns, note) => { const r = el('div', 'rowx'); r.append(el('h4', '', title), el('div', 'disp', disp)); const b = el('div', 'bar'); b.append(...btns); r.append(b); if (note) r.append(el('div', 'note', note)); box.append(r); };
+  const setN = v => { P.N = clamp(v, 1, 2709); renderSetup(); };
+  row('LED STRIP COUNT', `${P.N} PIXELS`,
+    [...[-50, -10, 10, 50].map(v => btn((v > 0 ? '+' : '−') + Math.abs(v), 'small', () => setN(P.N + v))), el('span', 'sep'), ...[60, 144, 300, 600].map(v => btn(String(v), 'small' + (P.N === v ? ' sel' : ''), () => setN(v)))],
+    `Pixel limit before supply scaling: ${(P.N * 0.05).toFixed(2)} A (50 mA per pixel)`);
+  const budget = P.psu * 0.94;
+  row('POWER SUPPLY CAPACITY', `${P.psu} mA (${(P.psu / 1000).toFixed(1)} A)`,
+    [3000, 5000, 7500, 8000].map(v => btn((v / 1000).toFixed(1) + 'A', 'small' + (P.psu === v ? ' sel' : ''), () => { P.psu = v; renderSetup(); })),
+    `Safe budget: ${Math.round(budget)} mA with 94% headroom. ${P.N * 50 > budget ? 'GOVERNOR ACTIVE: the limiter dims bright frames.' : 'HEADROOM VERIFIED: the strip cannot exceed the supply.'}`);
+  row('SUBPIXEL COLOR ORDER', P.order,
+    ['GRB', 'RGB', 'BGR', 'BRG', 'GBR', 'RBG'].map(o => btn(o, 'small' + (P.order === o ? ' sel' : ''), () => { P.order = o; renderSetup(); })),
+    'Standard WS2812B is GRB. This only changes the byte order sent to the real strip.');
+  const act = el('div', 'bar');
+  act.append(
+    btn('DEFAULTS', '', () => { F.pending = { N: 300, psu: 7500, order: 'GRB' }; renderSetup(); }),
+    btn('CANCEL', '', () => { F.pending = { N: E.N, psu: E.psu, order: E.order }; renderSetup(); F.toast('SETUP CLOSED, NOTHING SAVED'); }),
+    btn('SAVE &amp; APPLY', 'on', () => { E.N = F.pending.N; E.psu = F.pending.psu; E.order = F.pending.order; E.bpm = 120; E.t = 0; emit(); F.toast('HARDWARE SETTINGS APPLIED'); })
+  );
+  box.append(act);
+}
+function frameFrame() {
+  const g = looperFrame('frame');
+  drawStrip($(F.root, 'strip'), g.buf);
+  $(F.root, 'draw').textContent = `${E.N} LEDs · ${(E.psu / 1000).toFixed(1)} A · DRAW ${g.draw.toFixed(2)} A · SCALE ${Math.round(g.scale * 100)}%`;
+  if (F.toastT && performance.now() - F.toastT > 2600) { $(F.root, 'toast').textContent = ''; F.toastT = 0; }
+}
+
+/* ------------------------------------------------------------ hotspots */
+function buildHotspots() {
+  document.querySelectorAll('ol.controls').forEach(ol => {
+    const key = ol.dataset.for;
+    const fig = document.querySelector(`figure.shot[data-for="${key}"] .shot-inner`);
+    if (!fig) return;
+    ol.querySelectorAll(':scope > li').forEach(li => {
+      const [x, y] = li.dataset.at.split(',').map(Number);
+      const numBtn = li.querySelector('.n');
+      const mk = el('button', 'mk' + (li.dataset.letter ? ' letter' : ''), numBtn.textContent);
+      mk.type = 'button'; mk.style.left = (x / 1920 * 100) + '%'; mk.style.top = (y / 720 * 100) + '%';
+      mk.setAttribute('aria-label', 'Go to ' + li.querySelector('h4').textContent);
+      mk.addEventListener('click', () => { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); li.classList.add('flash'); setTimeout(() => li.classList.remove('flash'), 1600); });
+      numBtn.setAttribute('aria-label', 'Show on screenshot');
+      numBtn.addEventListener('click', () => { fig.scrollIntoView({ behavior: 'smooth', block: 'center' }); mk.classList.add('flash'); setTimeout(() => mk.classList.remove('flash'), 1600); });
+      fig.append(mk);
+    });
+  });
+}
+
+/* ------------------------------------------------------------ run */
+applyScene(PRESETS['Cosmic Nebula']);
+buildHotspots();
+buildLooper(); buildSculptor(); buildMixer(); buildCockpit(); buildFrame();
+requestAnimationFrame(() => KNOBS.forEach(k => k.draw()));
+window.addEventListener('resize', () => KNOBS.forEach(k => k.draw()));
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (E.playing && !E.frozen) E.t += dt;
+  try {
+    if (visible['demo-looper']) tickLooper();
+    if (visible['demo-sculptor']) tickSculptor();
+    if (visible['demo-mixer']) mixerFrame(dt);
+    if (visible['demo-cockpit']) cockpitFrame();
+    if (visible['demo-frame']) frameFrame();
+  } catch (err) { console.error(err); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+
+<a href="../../index.html" class="rd-back-link" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:rgba(17,17,20,.85);padding:9px 13px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.35)">&larr; Back to projects</a>
+</body>
+</html>

@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Robert Spring · Projects</title>
+<meta name="description" content="Sixteen months of building with AI coding agents: the mistakes, the change in method each one forced, and working versions of what came out of it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --ink: #1b1d22;
+  --ink-2: #4a4f59;
+  --ink-3: #7a808b;
+  --line: #e1ddd2;
+  --accent: #c2542d;
+  --shadow: 0 1px 2px rgba(20, 20, 30, .05), 0 8px 24px rgba(20, 20, 30, .06);
+  --c-hw: #b8691b;
+  --c-cloud: #2f6fb3;
+  --c-data: #2c8a6e;
+  --c-tools: #6a4fb5;
+  --c-3d: #b0436b;
+  --c-sec: #4d6b2f;
+  --c-creative: #a5552c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121317;
+    --surface: #1a1c21;
+    --surface-2: #23262c;
+    --ink: #ecebe6;
+    --ink-2: #b4b6bc;
+    --ink-3: #868a93;
+    --line: #2d3037;
+    --accent: #ef8a5f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --c-hw: #e3a35a;
+    --c-cloud: #6ea8e8;
+    --c-data: #5cc3a2;
+    --c-tools: #a68df0;
+    --c-3d: #e27ca3;
+    --c-sec: #9cc46e;
+    --c-creative: #e39468;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121317;
+  --surface: #1a1c21;
+  --surface-2: #23262c;
+  --ink: #ecebe6;
+  --ink-2: #b4b6bc;
+  --ink-3: #868a93;
+  --line: #2d3037;
+  --accent: #ef8a5f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  --c-hw: #e3a35a;
+  --c-cloud: #6ea8e8;
+  --c-data: #5cc3a2;
+  --c-tools: #a68df0;
+  --c-3d: #e27ca3;
+  --c-sec: #9cc46e;
+  --c-creative: #e39468;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -.01em; margin: 0; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 720px) { .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); } }
+
+/* Header */
+header.top { padding: 28px 0 0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 15px; color: var(--ink-2); }
+.theme-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.theme-btn:hover { color: var(--ink); }
+.hero { padding: 48px 0 32px; max-width: 760px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-size: clamp(32px, 5.4vw, 54px); line-height: 1.05; margin: 12px 0 16px; }
+.hero p { font-size: 18px; color: var(--ink-2); margin: 0; }
+
+/* Stats */
+.stats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  margin: 8px 0 40px;
+}
+@media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--surface); padding: 18px 20px; }
+.stat .n { font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+
+/* Section heads */
+.section { margin: 0 0 56px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 18px; }
+.section-head h2 { font-size: 26px; }
+.section-head p { margin: 4px 0 0; color: var(--ink-3); font-size: 14px; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--ink-3)); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Cards */
+.grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.card {
+  position: relative; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow); transition: transform .15s ease, border-color .15s ease;
+  border-top: 4px solid var(--c);
+}
+.card:hover { transform: translateY(-2px); border-color: var(--c); }
+.card:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.rank { font-size: 13px; color: var(--ink-3); }
+.domain { font-size: 12px; font-weight: 600; color: var(--c); text-transform: uppercase; letter-spacing: .06em; }
+.card h3 { font-size: 21px; line-height: 1.2; }
+.card .pitch { color: var(--ink-2); font-size: 15px; margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.tag { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); }
+.card .foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--ink-3); }
+.status { display: inline-flex; align-items: center; gap: 6px; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c-data); }
+.more { color: var(--c); font-weight: 600; }
+
+/* Agent tools line */
+.suite { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .suite { grid-template-columns: repeat(3, 1fr); } }
+.suite .card { min-width: 0; }
+.role { font-family: "Space Grotesk", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.role-q { font-size: 14px; color: var(--ink-3); margin: 0; }
+.spec { margin: 4px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; }
+.spec dt { color: var(--ink-3); }
+.spec dd { margin: 0; color: var(--ink-2); min-width: 0; }
+
+/* Screens and diagrams */
+.shots { display: grid; gap: 14px; margin: 18px 0 0; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.shot.narrow img { max-width: 420px; }
+.shot figcaption, .diagram figcaption { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+.no-shot { font-size: 13px; color: var(--ink-3); margin: 14px 0 0; }
+.diagram { margin: 0; }
+.diagram-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px; }
+.diagram svg { display: block; width: 100%; min-width: 620px; height: auto; color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+.dg-node { fill: var(--surface); stroke: var(--ink-3); stroke-width: 1; }
+.dg-node.hi { stroke: var(--c); stroke-width: 2; }
+.dg-t { font-size: 12.5px; font-weight: 600; fill: currentColor; }
+.dg-s { font-size: 10.5px; fill: var(--ink-2); }
+.dg-e { fill: none; stroke: var(--ink-2); stroke-width: 1.3; }
+.dg-l { font-size: 10.5px; fill: var(--ink-2); }
+.dg-head { fill: var(--ink-2); }
+
+/* Interactive demos */
+.demo { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: color-mix(in srgb, var(--c) 5%, var(--surface)); }
+.demo-head h4 { font-family: "Space Grotesk", sans-serif; font-size: 18px; margin: 0 0 4px; }
+.demo-head p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; }
+.demo-mount { min-width: 0; }
+
+/* Pieces you can open */
+.pieces { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 720px) { .pieces { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .pieces { grid-template-columns: repeat(3, 1fr); } }
+.piece { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; box-shadow: var(--shadow); }
+.piece:hover { border-color: var(--accent); }
+.piece:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.piece img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.piece-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.piece-kind { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.piece h3 { font-size: 20px; line-height: 1.2; }
+.piece p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.piece ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
+.piece .open { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; color: var(--accent); }
+.more-btn { margin-top: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.more-btn:hover { border-color: var(--accent); }
+.more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pieces-group { margin-top: 28px; }
+.pieces-group h3 { font-size: 18px; margin-bottom: 12px; }
+.pieces-group h3 span { font-family: Inter, sans-serif; font-weight: 400; font-size: 14px; color: var(--ink-3); margin-left: 8px; }
+
+/* Activity timeline */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
+.tl-row { display: grid; grid-template-columns: minmax(96px, 180px) minmax(0, 1fr) 52px; gap: 12px; align-items: center; padding: 5px 0; }
+.tl-row .name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-track { position: relative; height: 14px; border-radius: 7px; background-color: var(--surface-2); background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: calc(100% / var(--months)) 100%; }
+.tl-bar { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--c); min-width: 6px; }
+.tl-row .v { font-size: 13px; text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tl-axis { position: relative; height: 18px; font-size: 12px; color: var(--ink-3); }
+.tl-axis span { position: absolute; top: 2px; white-space: nowrap; }
+.tl-head { font-size: 12px; color: var(--ink-3); text-align: right; }
+.chart-note { font-size: 13px; color: var(--ink-3); margin: 12px 0 0; }
+@media (max-width: 640px) {
+  .tl-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; padding: 7px 0; }
+  .tl-row .tl-track, .tl-row .tl-axis { grid-column: 1 / -1; grid-row: 2; }
+  .tl-row.tl-headrow > span:first-child { display: none; }
+  .tl-row.tl-headrow .tl-head { grid-column: 1 / -1; grid-row: 1; }
+}
+
+/* Approach */
+.approach { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 720px) { .approach { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .approach { grid-template-columns: repeat(4, 1fr); } }
+.approach div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.approach h3 { font-size: 17px; margin-bottom: 6px; }
+.approach p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+/* Mentions */
+.mentions { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 720px) { .mentions { grid-template-columns: repeat(2, 1fr); } }
+.mentions li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--ink-2); }
+.mentions b { color: var(--ink); font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--ink-3); font-size: 13px; }
+
+/* Dialog */
+dialog {
+  border: 1px solid var(--line); border-radius: 18px; padding: 0; width: min(940px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px); background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .3);
+}
+dialog::backdrop { background: rgba(10, 10, 15, .55); }
+.dlg-head { padding: 22px 24px 16px; border-top: 6px solid var(--c); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); }
+.dlg-head h2 { font-size: 26px; margin-top: 6px; padding-right: 40px; }
+.dlg-head .repo { font-size: 13px; color: var(--ink-3); margin-top: 6px; word-break: break-word; }
+.close {
+  position: absolute; top: 18px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 18px; cursor: pointer;
+}
+.dlg-body { padding: 18px 24px 26px; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+@media (min-width: 600px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+.fact { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.fact .k { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.fact .v { font-size: 14px; font-weight: 600; margin-top: 2px; }
+.dlg-body h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin: 20px 0 8px; font-family: Inter, sans-serif; font-weight: 600; }
+.dlg-body p { margin: 0; color: var(--ink-2); }
+.dlg-body ul { margin: 0; padding-left: 20px; color: var(--ink-2); }
+.dlg-body li { margin: 6px 0; }
+.history { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 14px; }
+.history li { position: relative; }
+.history li::before { content: ""; position: absolute; left: -24px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--c); }
+.history li:last-child::before { background: var(--c); }
+.history .h-when { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+.history b { display: block; margin: 2px 0 2px; }
+.history p { margin: 0; font-size: 15px; }
+.history-note { margin: 14px 0 0 !important; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 15px; }
+.ai-box { background: color-mix(in srgb, var(--c) 10%, var(--surface)); border-left: 3px solid var(--c); border-radius: 8px; padding: 12px 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.links a { font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.links a:hover { border-color: var(--c); color: var(--c); }
+.private { font-size: 13px; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Robert Spring</div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+    </div>
+    <div class="hero">
+      <div class="eyebrow">Selected work, 2016–2026</div>
+      <h1>Sixteen months of building with AI agents, mistakes included.</h1>
+      <p>Every summer since 2016 I have produced an AR sandbox installation for Bass Coast music festival, growing to a crew of 12. In July 2025 my first tool for an AI assistant was overbuilt and handed back made-up data. Today I run many agents side by side on firmware, cloud platforms, 3D pipelines and stories. This page shows the mistakes, the change in method each one forced, and working versions of what came out of it.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <section class="section" aria-label="What I got wrong, and what fixed it" id="storySection" hidden>
+    <div id="story"></div>
+  </section>
+
+  <section class="section" aria-labelledby="suiteTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="suiteTitle">The agent tools</h2>
+        <p>Three tools I built for working with many AI coding agents at once. Each answers a different question.</p>
+      </div>
+    </div>
+    <div class="suite" id="suite"></div>
+  </section>
+
+  <section class="section" aria-labelledby="projectsTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="projectsTitle">The projects behind it</h2>
+        <p>Select a project to try its demo and see how it works, what was hard, and where it stands.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by domain"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section" aria-labelledby="piecesTitle" id="piecesSection" hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="piecesTitle">Open and play</h2>
+        <p>Six working pieces to start with. Each one opens as its own page and runs in the browser.</p>
+      </div>
+    </div>
+    <div class="pieces" id="pieces"></div>
+    <button class="more-btn" id="piecesMoreBtn" type="button" aria-expanded="false" aria-controls="piecesMore" hidden></button>
+    <div id="piecesMore" hidden></div>
+  </section>
+
+  <section class="section" aria-labelledby="siteworkTitle" id="siteworkSection" hidden>
+    <div class="section-head">
+      <div>
+        <h2 id="siteworkTitle">The Salt &amp; Sauna site, version by version</h2>
+        <p>Each iteration of our company site, with the interactive parts called out. Every version opens and works.</p>
+      </div>
+    </div>
+    <div id="sitework"></div>
+  </section>
+
+  <section class="section" aria-labelledby="chartTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="chartTitle">When each project was active</h2>
+        <p>July 2025 to November 2026, one square per month, with each project's commit count.</p>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="section" aria-labelledby="mentionsTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="mentionsTitle">Also worth a look</h2>
+        <p>Smaller, earlier or more personal projects.</p>
+      </div>
+    </div>
+    <ul class="mentions" id="mentions"></ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Figures from each repository's default branch as of 8 November 2026; AgentViz as of 15 November 2026; Wyarden as of 27 November 2026; LED Console as of 17 November 2026. Private repositories are described here rather than linked.</div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head" id="dlgHead">
+    <div class="domain" id="dlgDomain"></div>
+    <h2 id="dlgTitle"></h2>
+    <div class="repo mono" id="dlgRepo"></div>
+    <button class="close" id="dlgClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<script>
+const DOMAINS = {
+  hw:       { label: "Hardware & firmware", color: "--c-hw" },
+  cloud:    { label: "Full-stack & cloud",  color: "--c-cloud" },
+  data:     { label: "Data engineering",    color: "--c-data" },
+  tools:    { label: "Developer & AI tools", color: "--c-tools" },
+  "3d":     { label: "3D, CAD & engineering", color: "--c-3d" },
+  sec:      { label: "Security & infra",    color: "--c-sec" },
+  creative: { label: "Creative & games",    color: "--c-creative" }
+};
+
+const PROJECTS = [
+  {
+    rank: 1, domain: "tools", short: "Entomatical",
+    title: "Entomatical",
+    repo: "entomatical",
+    pitch: "A VS Code board where every card is a live AI coding session (Claude, Codex, Grok, Antigravity) in its own git worktree.",
+    tags: ["TypeScript", "VS Code API", "Git worktrees", "C#", "Multi-provider"],
+    commits: 900, commitsLabel: "900", active: "Oct – Nov 2026",
+    state: "Released v0.8.12",
+    what: "Entomatical (formerly AgentBoard) is a VS Code extension that turns a Kanban board into a control room for AI coding agents, with one isolated branch and worktree per task.",
+    highlights: [
+      "Worktree-per-task isolation with merge and discard flows, subtasks branching from their parent, and automatic session start.",
+      "Hooks into each CLI's session data to show status (Running, Review, asked you something, Quiet, Repeating), prompt history, token use and efficiency.",
+      "Multi-account and multi-provider switching, plan files, plan-first mode, prompt refinement and watcher agents.",
+      "One codebase ships Windows and Linux packages, checked by a parity test and a package inspector."
+    ],
+    ai: "Running many agents at once without them stepping on each other. Entomatical is the tool built to solve that, and it was used to build itself: 900 commits in about four weeks.",
+    links: []
+  },
+  {
+    rank: 2, domain: "tools", short: "Wyarden",
+    title: "Wyarden 3D Monitor",
+    repo: "wyarden",
+    pitch: "A VS Code extension that draws your live Claude Code sessions in 3D: every agent and subagent wired to the tools, files, addresses and MCP servers it uses.",
+    tags: ["JavaScript", "VS Code API", "Canvas 3D", "Claude Code hooks", "Worker threads", "No native code"],
+    commits: 44, commitsLabel: "44", active: "Nov 2026",
+    state: "Public preview v0.1.3",
+    what: "Wyarden shows what your Claude Code sessions are doing across every open editor window. Each live session is a column in a 3D scene: its agent, subagents, tool calls, and the files, addresses and MCP servers those calls touch. Version 0.1.3 is a public preview for VS Code and VSCodium on Windows and Linux.",
+    highlights: [
+      "Works as soon as it is installed: live sessions come from Claude Code's own session files and their calls from the transcripts, labelled as derived.",
+      "Optional collectors add exact call events through Claude Code hooks. They are added only after the settings change is shown as a diff and confirmed, and one command removes them again.",
+      "One hub per machine, listening on 127.0.0.1 in a worker thread of the first editor window. When that window closes another takes over and rebuilds the picture from the session files and transcripts.",
+      "Prompts, file contents and command lines are dropped by a fixed field list before anything is stored or drawn. Paths are kept relative to the session's folder and addresses lose their query.",
+      "Double-click an agent to bring up its terminal or Claude Code chat panel, only when its process is confirmed as that window's own. Nothing is ever started, stopped or resumed.",
+      "Two looks (NEXUS and Glasshouse), keyboard navigation and a list for screen readers. One VSIX of plain JavaScript serves VS Code, VSCodium and Code - OSS."
+    ],
+    ai: "Showing real sessions without leaking what is in them, or claiming more than the data says. Every transcript line and hook payload passes a fixed field list before it is kept, calls read from transcripts stay labelled derived until a collector reports them exactly, and a session's terminal is opened only when its process is confirmed.",
+    links: [
+      { label: "Wyarden on GitHub", href: "https://github.com/r-spring/wyarden" },
+      { label: "Release v0.1.3", href: "https://github.com/r-spring/wyarden/releases/tag/v0.1.3" }
+    ]
+  },
+  {
+    rank: 3, domain: "3d", short: "Floating Sauna",
+    title: "Floating Sauna design & engineering stack",
+    repo: "FloatingSaunaRenders + Wind_Wave",
+    pitch: "One parametric design source drives proved floor plans, CAD, a 3D site viewer, AI photoreal renders and coastal wave engineering.",
+    tags: ["Python", "z3", "FreeCAD / IFC", "Blender", "Cesium", "SWAN", "Cloud Run"],
+    commits: 1698, commitsLabel: "1,633 + 65", active: "Apr – Nov 2026",
+    state: "In use for site proposals",
+    what: "The design, drawing and engineering toolchain behind Salt & Sauna's floating-sauna proposals for Vancouver waterfront sites.",
+    highlights: [
+      "A parametric design canon in Python feeds a floor-plan engine, schematic sheets, and layout recipes whose constraints are proved with the z3 solver.",
+      "FreeCAD builds with IFC export, Blender scenes exported to GLB, and a Cesium 3D viewer that places models on real terrain.",
+      "AI photoreal renders from six image providers, matched to real geometry using per-pixel depth recovered from 3D screenshots.",
+      "SWAN wave modelling, extreme-value wind analysis and mooring-load calculations against current marine standards, feeding a formal technical submission.",
+      "A gated review site on Google Cloud Run for sharing iterations with partners."
+    ],
+    ai: "Keeping hundreds of renders, drawings and models consistent while many agent sessions worked in parallel. The fix was a canon-first architecture, formal proofs for layouts, and written handoffs with lessons learned.",
+    links: []
+  },
+  {
+    rank: 4, domain: "data", short: "BookingTrackers",
+    title: "BookingTrackers",
+    repo: "BookingTrackers",
+    pitch: "Market intelligence for sauna and spa businesses: daily collectors, a strict evidence schema, cloud jobs and a private dashboard.",
+    tags: ["Python", "Scheduled cloud jobs", "Versioned schema", "pytest", "Dashboards"],
+    commits: 2478, commitsLabel: "2,478", active: "Mar – Oct 2026",
+    state: "Live, reads daily",
+    what: "Watches public booking pages for sauna and thermal-spa businesses, records what it sees as structured evidence, and presents it on a private dashboard.",
+    highlights: [
+      "One collector per business, all writing a versioned observation schema with replay and conformance tests.",
+      "Evidence-first rules: depletion is never a confirmed sale, unknown money stays unknown, currency and coverage limits are kept.",
+      "Scheduled jobs with health checks, debounced alert emails, retries, and a rollback record for every deployment.",
+      "About 770 test files and a full gate that runs three production suites in separate interpreters."
+    ],
+    ai: "Keeping data honest across dozens of differently built booking platforms. A strict data contract plus thousands of small, reviewed commits with an explicit owner decision log.",
+    links: []
+  },
+  {
+    rank: 5, domain: "hw", short: "Touch Light Instrument",
+    title: "Touch Light Instrument",
+    repo: "wled-touch-remote",
+    pitch: "ESP32 touchscreen firmware that plays light like an instrument, with a haunted-town game and 303/808-style synth panels.",
+    tags: ["C++", "ESP32", "LVGL", "WS2812B", "Audio", "Host renderer"],
+    commits: 500, commitsLabel: "500", active: "Sep – Nov 2026",
+    state: "Running on hardware",
+    what: "Custom firmware that turns a 4-inch ESP32 touchscreen into a standalone light instrument driving up to 1,000 LEDs, with no WiFi or server needed.",
+    highlights: [
+      "Runs on an ESP32 with no extra RAM: partial rendering, small buffers, only the active page built, artwork compiled into flash.",
+      "Light Studio with up to eight LED sections, 20+ effects, a pattern painter, scenes and a cue sequencer.",
+      "Haunted Town, an LED-linked mini adventure game, plus bass-line and drum-box panels with songs saved to SD card.",
+      "PC host renderers draw the real firmware UI pixel for pixel, so every screen is reviewed without flashing the device."
+    ],
+    ai: "Fitting a rich UI, an effects engine and audio into a tiny memory budget, with every change measured in bytes rather than guessed.",
+    links: []
+  },
+  {
+    rank: 6, domain: "hw", short: "LED Console",
+    title: "LED Console",
+    repo: "led-console",
+    pitch: "A Raspberry Pi touchscreen kiosk with seven light instruments for an LED strip, from a timeline show builder to a gesture looper and painting for kids.",
+    tags: ["Python", "Pygame", "Raspberry Pi", "SPI", "KMSDRM", "pytest", "Emulator", "Video docs"],
+    commits: 558, commitsLabel: "558", active: "May – Nov 2026",
+    state: "Released v1.0, running as a Pi kiosk",
+    what: "An offline touchscreen kiosk on a Raspberry Pi 4 that drives a WS2812B strip. A console picker switches between seven consoles: Studio (a timeline light desk), Engine Bay and Helm Desk (starship control panels), Drawn Light, Gestural (a light looper), and Light Playground and Little Painter for children.",
+    highlights: [
+      "Full-screen Pygame on KMSDRM with no desktop or web stack, driving the strip over SPI, with brightness capped from the power supply's current budget.",
+      "Seven consoles behind one picker, plus a System menu for Wi-Fi, Bluetooth, LEDs, screen, volume, games and power.",
+      "An emulator runs the whole kiosk on a Linux PC with the strip drawn in a window and every system command faked; over 5,000 automated tests.",
+      "151 how-to videos recorded from the real programs, each with captions, a script and a wiki page, plus a chaptered video per console and a gallery page.",
+      "A 28-part build tutorial, from the parts list and the exact Pi pins to the card image and first boot.",
+      "Published source-available from an allow-list, with an automated scan that blocks anything private from the release."
+    ],
+    ai: "Platform quirks, such as Pygame making touch events read-only and LED current limits, were diagnosed one by one and locked down with regression tests. Agents scripted and filmed every how-to video from the real program, a verifier checked each one against the source, and the bugs the videos exposed were fixed before release.",
+    links: [
+      { label: "Source and README", href: "projects/led-console/README.md" },
+      { label: "Build tutorial and wiki", href: "projects/led-console/docs/wiki/README.md" },
+      { label: "How-to video gallery", href: "projects/led-console/docs/videos/index.html" },
+      { label: "Videos (release v1.0)", href: "https://github.com/bottobot/ResumeDash/releases/tag/led-console-v1.0" }
+    ]
+  },
+  {
+    rank: 7, domain: "hw", short: "AR Sandbox",
+    title: "AR Sandbox",
+    repo: "arsandbox",
+    pitch: "Built every summer since 2016 for Bass Coast music festival: a Kinect scans real sand and a projector paints live terrain, water and creatures back onto it.",
+    tags: ["C++", "OpenGL / GLSL", "Kinect", "GPU simulation", "Projection"],
+    commits: 253, commitsLabel: "253 (current repo)", active: "Every summer since 2016",
+    state: "Built for Bass Coast every summer",
+    what: "I have built an AR sandbox for Bass Coast music festival every summer since 2016, as producer and team lead, and I set us a different challenge each year. The current build extends Oliver Kreylos's SARndbox with new visuals, interaction and stability fixes (about 190 of its 253 commits are mine).",
+    highlights: [
+      "Repaired AR sandboxes at Science World, the Pacific Museum of Earth at UBC, and the humpback whale sanctuary visitor center in Maui.",
+      "Fixed a long-standing freeze where the main loop stopped when camera frames paused, plus Kinect calibration fixes.",
+      "A shader adapter that blends GLSL effects into the terrain colours, driven by hand and fist-bump tracking.",
+      "An ocean ecosystem: AI-generated 3D whale and giant squid, schooling fish, terrain-aware pathing and choreographed fights.",
+      "Multi-instance isolation so parallel sessions can run separate sandboxes on one machine."
+    ],
+    historyNote: "Beyond Bass Coast, I have repaired AR sandboxes at Science World in Vancouver, the Pacific Museum of Earth at UBC, and the Hawaiian Islands Humpback Whale National Marine Sanctuary Visitor Center in Kīhei, Maui.",
+    history: [{"when": "2016 · first build", "title": "Learning the software, first cabinet", "text": "I taught myself enough Linux to install an early version of Oliver Kreylos's AR Sandbox software, and built our first cabinet at home with hardware I supplied. A talented friend worked remotely on changes to the software so visitors could press arcade buttons to change colour maps and other functions. We met on site, assembled and calibrated it, and ran our first successful art installation."}, {"when": "Second build · crew of 3", "title": "A grant and a proper cabinet", "text": "As producer I wrote the plan and budget and applied for a grant through the Bass Coast Art Grant program. I recruited another friend to design and build our first proper cabinet, the one we still use today."}, {"when": "Third build · crew of 3", "title": "The sandbox, projected into the trees", "text": "Our developer built more elaborate software changes, which I installed and tested. I built two canvas screens and projected the view from inside the cabinet up into the trees above the installation."}, {"when": "Fourth build", "title": "A second unit floating above a dance floor", "text": "As producer and team lead, I took us into more elaborate visual changes and a second unit: a housing rigged to the trees so it floated above the ground, creating a dance floor."}, {"when": "Fifth build", "title": "Clamshell seating and lanterns", "text": "We built clamshell seating and rigged LED lanterns: laser-cut icosahedrons that our team designed and I manufactured at MakerLabs."}, {"when": "The Sandbox Lounge · crew of 12", "title": "The Sandbox Lounge", "text": "Two seating areas around the sandbox, projection rigged from the trees, custom software projecting onto the ground, and signage, so visitors felt they were in a space of its own in the forest. It took a crew of 12 hundreds of hours."}, {"when": "2026 · Into the Deep", "title": "Rebuilt with AI coding agents", "text": "For Bass Coast 2026 I took on the software myself, working with AI coding agents: six ocean worlds switched with arcade buttons, bioluminescent crust that grows on undisturbed sand, and a whale-versus-kraken game. That work is the current repository and the demo on this page."}],
+    ai: "Working inside a large, older C++/OpenGL codebase and hardware with sparse documentation, and coordinating several AI sessions sharing one machine.",
+    links: []
+  },
+  {
+    rank: 8, domain: "cloud", short: "Quest Card",
+    title: "Quest Card",
+    repo: "quest-card-pipeline",
+    pitch: "A three-role gifting platform: web app, background worker and mobile app, with payments, print mail and AI-generated card art.",
+    tags: ["TypeScript", "Next.js", "Expo", "BullMQ", "Postgres", "Stripe", "Cloud Run"],
+    commits: 531, commitsLabel: "531", active: "Mar – Oct 2026",
+    state: "Production stack built",
+    what: "An architect designs a campaign, gifters pay and write notes, and the giftee completes quests to unlock a printed keepsake card.",
+    highlights: [
+      "pnpm monorepo in a ports-and-adapters layout: Next.js web app and API, a BullMQ worker, and an Expo mobile app.",
+      "Postgres with Drizzle, Redis, cloud storage, Stripe payments, and AI image generation with a headless-browser card renderer.",
+      "Deployed on Google Cloud Run with keyless CI deploys and scheduled jobs.",
+      "Security and privacy work: safe handling of untrusted images, tested personal-data erasure, and idempotent order processing."
+    ],
+    ai: "Growing a Google Sheets prototype into a tested, multi-service production platform, while turning third-party design boards into themed UI systems.",
+    links: []
+  },
+  {
+    rank: 9, domain: "creative", short: "Marrowmere",
+    title: "Marrowmere",
+    repo: "Marrowmere + marrowmere-site",
+    pitch: "An original game world about a quarry town that keeps its unfinished dead: 78,000 words of canon and a playable story prototype.",
+    tags: ["Narrative design", "Branching dialogue", "Generative art", "Web", "Game prototype"],
+    commits: 295, commitsLabel: "295", active: "Sep – Oct 2026",
+    state: "Playable prototype + site",
+    what: "A creative world-building and game project, backed by real production tooling.",
+    highlights: [
+      "About 78,000 words of canon: town bible, mystery plot, 30 principal characters, history, locations and short stories.",
+      "Playable branching conversation trees with clue rewards, and a 929-person generated census with family trees.",
+      "92+ illustrations, 15 animations, character emotion portraits and sprite rigs.",
+      "An illustrated web companion with a map, cast and searchable census, plus a store-page preview generator."
+    ],
+    ai: "Keeping a large generated world consistent and good, including auditing another model's draft line by line and writing a critique before rebuilding the canon.",
+    links: [{ label: "Site repo on GitHub", href: "https://github.com/bottobot/marrowmere-site" }]
+  },
+  {
+    rank: 10, domain: "sec", short: "Homelab NetSec",
+    title: "Homelab NetSec",
+    repo: "netsec",
+    pitch: "A segmented home and workshop network with a SIEM, runtime security rules, WiFi and radio monitoring, and gated AI access.",
+    tags: ["OPNsense", "VLANs", "Loki / Grafana", "Falco", "HackRF", "SSH"],
+    commits: 280, commitsLabel: "280", active: "May – Nov 2026",
+    state: "Running",
+    what: "Design, hardening and monitoring for a segmented home and workshop network.",
+    highlights: [
+      "OPNsense firewall with a 10G VLAN trunk and eight isolated networks.",
+      "A Loki/Grafana SIEM with tuned Falco runtime-security rules and WiFi deauthentication-attack detection.",
+      "Radio-frequency monitoring with HackRF and PortaPack.",
+      "An SSH broker with approval prompts, deny-by-default and auto-deny timeouts, so AI agents get audited access."
+    ],
+    ai: "Giving AI agents safe, auditable access to real infrastructure through brokered SSH and approval gates, and turning investigations into repeatable runbooks.",
+    links: []
+  },
+  {
+    rank: 11, domain: "tools", short: "MCP servers",
+    title: "MCP servers for AI tools",
+    repo: "touchdesigner-mcp-server + defense-mcp-server",
+    pitch: "Two published plugins that give AI assistants new skills: TouchDesigner expertise with live control, and Linux security hardening.",
+    tags: ["TypeScript", "Model Context Protocol", "npm", "TouchDesigner", "Linux security"],
+    commits: 126, commitsLabel: "37 + 89", active: "Jul 2025 – Jun 2026",
+    state: "Published on npm",
+    what: "Two Model Context Protocol servers, published as npm packages, that plug specialist knowledge and tools into AI assistants.",
+    highlights: [
+      "TouchDesigner: 661 operators, 214 Python API classes, 14 tutorials and 32 workflow patterns behind 21 tools.",
+      "An experimental live-control bridge (16 tools) tested against TouchDesigner 2025.",
+      "Defense: 31 defensive-security tools with 250+ actions for Linux hardening, compliance and incident response.",
+      "OpenSSF Scorecard checks and dependency audits in CI; listed on Smithery."
+    ],
+    ai: "Getting models to build correct TouchDesigner networks took better reference data and a live bridge, not just more docs. The security server needed safe-by-default design around powerful system tools.",
+    links: [
+      { label: "TouchDesigner MCP on GitHub", href: "https://github.com/bottobot/touchdesigner-mcp-server" },
+      { label: "@bottobot/td-mcp on npm", href: "https://www.npmjs.com/package/@bottobot/td-mcp" },
+      { label: "defense-mcp-server on npm", href: "https://www.npmjs.com/package/defense-mcp-server" }
+    ]
+  },
+  {
+    rank: 12, domain: "tools", short: "AgentViz",
+    title: "AgentViz",
+    repo: "AgentViz",
+    pitch: "A live picture of one Claude Code or Codex session in a VS Code tab: where the work went, agent lanes, task progress and file footprint.",
+    tags: ["JavaScript", "VS Code API", "SVG", "Transcript parsing", "No dependencies"],
+    commits: 37, commitsLabel: "37", active: "Nov 2026",
+    state: "Local development build",
+    what: "A VS Code extension that follows one local Claude Code or Codex session and draws what it is doing, read straight from the session transcript. Version 0.1.0, verified on Windows 11 and not yet published.",
+    highlights: [
+      "A map of six stations (files, edits, shell, network, agents, memory), agent lanes with subagents on one time axis, task-list progress, a file footprint and a 30-minute activity strip.",
+      "Reads the followed transcript incrementally about once a second, and filters across every transcript by project, saved name or session ID.",
+      "Private by design: the live view receives only categories, short labels and timings. Prompts, code and tool output are read only when you open one call.",
+      "No network requests, no hooks, no server and no runtime dependencies. The view is plain SVG, CSS and JavaScript under a nonce-only content security policy.",
+      "A strict openSession command lets another extension open the view on a session by ID."
+    ],
+    ai: "Showing what an agent is doing without claiming more than the transcript records. Progress comes only from the agent's own task list and is never estimated, \"quiet\" means no records for thirty seconds and not a health check, and a lane shows an end only where the source recorded one.",
+    links: []
+  }
+];
+
+// The agent tools line: which question each tool answers
+const SUITE = [
+  { rank: 1,  role: "Run",     q: "How do I run many agents without collisions?", form: "VS Code extension", agents: "Claude, Codex, Grok, Antigravity" },
+  { rank: 2,  role: "Watch",   q: "What are all my sessions doing right now?",  form: "VS Code extension", agents: "Claude Code; more planned" },
+  { rank: 12, role: "Inspect", q: "What is this one session actually doing?",     form: "VS Code editor tab", agents: "Claude Code, Codex" }
+];
+
+// Screenshots and architecture diagrams, keyed by project rank.
+// Diagram nodes are [id, column, row, title, subtitle, highlight]; edges are [from, to, label, route].
+const MEDIA = {
+  1: {
+    shots: [],
+    caption: "Each card owns a worktree and a branch, so parallel agents never share files. Session data flows back to the card.",
+    nodes: [
+      ["board", 0, 0, "Kanban board", "VS Code webview", 1],
+      ["wt", 1, 0, "Worktree + branch", "one per card"],
+      ["cli", 2, 0, "Agent CLI session", "four providers"],
+      ["merge", 3, 0, "Merge or discard", "back to the parent"],
+      ["status", 0, 1, "Card status", "running, review, asked"],
+      ["hooks", 2, 1, "Session data", "registries, Stop hooks"]
+    ],
+    edges: [
+      ["board", "wt", "creates"], ["wt", "cli", "starts in"], ["cli", "merge", "review"],
+      ["cli", "hooks", "records"], ["hooks", "status", "status, tokens, prompts"], ["status", "board", "updates"]
+    ]
+  },
+  2: {
+    shots: [
+      ["wyarden-live-session.jpg", 1400, 875, "Wyarden in VS Code on a live Claude Code session: the agent in its column, wired to the tools it called and the files they touched."]
+    ],
+    caption: "Sessions are found from Claude Code's own files with nothing set up, and collectors add exact calls. The hub drops every field outside a fixed list before anything is stored or drawn.",
+    nodes: [
+      ["files", 0, 0, "Session files", "transcripts, local"],
+      ["hub", 1, 0, "Hub", "worker thread, 127.0.0.1", 1],
+      ["view", 2, 0, "3D Monitor", "editor tab"],
+      ["hooks", 0, 1, "Collectors", "opt-in hooks"],
+      ["windows", 2, 1, "Editor windows", "one connection each"]
+    ],
+    edges: [
+      ["files", "hub", "sessions, calls"], ["hub", "view", "fixed fields only"],
+      ["hooks", "hub", "exact calls", "hv"], ["windows", "hub", "open folders", "hv"]
+    ]
+  },
+  3: {
+    shots: [
+      ["sauna-render.jpg", 1280, 612, "Photoreal render of a waterfront proposal, from the render pipeline's acceptance set."],
+      ["sauna-floorplan.jpg", 900, 585, "Floor-plan sheet generated from the design canon."]
+    ],
+    caption: "One design source feeds every output, so plans, models, renders and engineering stay consistent.",
+    nodes: [
+      ["canon", 0, 1, "Design canon", "parametric Python", 1],
+      ["floor", 1, 0, "Floor-plan engine", "z3 proves layouts"],
+      ["cad", 1, 1, "FreeCAD + Blender", "IFC and GLB models"],
+      ["wave", 1, 2, "Wind + wave model", "SWAN, mooring loads"],
+      ["sheets", 2, 0, "Schematic sheets", "drawings"],
+      ["viewer", 2, 1, "Cesium 3D viewer", "real terrain"],
+      ["sub", 2, 2, "Technical submission", "marine standards"],
+      ["renders", 3, 1, "AI photoreal renders", "six image providers"],
+      ["review", 3, 0, "Review site", "Cloud Run, gated"]
+    ],
+    edges: [
+      ["canon", "floor", "dimensions", "vh"], ["canon", "cad", "geometry"], ["canon", "wave", "site, hull", "vh"],
+      ["floor", "sheets", "proved plan"], ["cad", "viewer", "GLB"], ["wave", "sub", "loads"],
+      ["viewer", "renders", "depth maps"], ["renders", "review", "published"]
+    ]
+  },
+  4: {
+    shots: [],
+    caption: "Every collector writes the same versioned evidence schema, and tests gate what reaches the dashboard.",
+    nodes: [
+      ["jobs", 1, 0, "Scheduled cloud jobs", "health checks, retries"],
+      ["alerts", 2, 0, "Alert emails", "debounced"],
+      ["pages", 0, 1, "Public booking pages", "dozens of platforms"],
+      ["coll", 1, 1, "Collectors", "one per business"],
+      ["schema", 2, 1, "Observation schema", "versioned evidence", 1],
+      ["dash", 3, 1, "Private dashboard", "estimates, coverage"],
+      ["tests", 2, 2, "Replay tests", "conformance gate"]
+    ],
+    edges: [
+      ["pages", "coll", "daily read"], ["coll", "schema", "writes"], ["schema", "dash", "reads"],
+      ["jobs", "coll", "runs"], ["jobs", "alerts", "on failure"], ["tests", "schema", "checks"]
+    ]
+  },
+  5: {
+    shots: [
+      ["touch-rings.jpg", 990, 480, "Effect presets in Light Studio."],
+      ["touch-haunted.jpg", 980, 487, "Haunted Town locations on the 4-inch screen."]
+    ],
+    caption: "The same UI code builds into the firmware and into a PC renderer, so screens are reviewed without flashing the device.",
+    nodes: [
+      ["ui", 0, 0, "UI code", "LVGL screens", 1],
+      ["fw", 1, 0, "ESP32 firmware", "no extra RAM"],
+      ["leds", 2, 0, "LED strip", "up to 1,000 WS2812B"],
+      ["host", 0, 1, "PC host renderer", "same UI code"],
+      ["audio", 1, 1, "Synth panels", "bass line, drum box"],
+      ["sd", 2, 1, "SD card", "saved songs"],
+      ["review", 0, 2, "Screen review", "no device needed"]
+    ],
+    edges: [
+      ["ui", "fw", "builds into"], ["fw", "leds", "frames"], ["ui", "host", "also builds"],
+      ["host", "review", "pixel-exact images"], ["fw", "audio", "notes"], ["audio", "sd", "saves"]
+    ]
+  },
+  6: {
+    shots: [
+      ["led-cockpit.jpg", 1400, 525, "Cockpit view, from the console's manual."],
+      ["led-mixer.jpg", 1400, 525, "Mixer view, from the console's manual."]
+    ],
+    caption: "Touch goes straight to the LEDs with no desktop or web stack. The power budget caps brightness before any frame is sent.",
+    nodes: [
+      ["touch", 0, 0, "Touchscreen", "multi-touch, 1920x720"],
+      ["app", 1, 0, "Pygame app", "KMSDRM, no desktop", 1],
+      ["drv", 2, 0, "SPI LED driver", "worker thread"],
+      ["strip", 3, 0, "LED strip", "WS2812B"],
+      ["replay", 1, 1, "Replay tools", "replays input cycles"],
+      ["budget", 2, 1, "Current budget", "from the power supply"]
+    ],
+    edges: [
+      ["touch", "app", "events"], ["app", "drv", "frames"], ["drv", "strip", "pixels"],
+      ["replay", "app", "recorded input"], ["budget", "drv", "caps brightness"]
+    ]
+  },
+  7: {
+    shots: [["ar-electric-storm.jpg", 1100, 825, "Electric Storm colour world: a preview of what the projector paints onto the sand."]],
+    caption: "The Kinect's depth frames drive both the terrain simulation and the hand tracking, and the projector paints the result back onto the sand.",
+    nodes: [
+      ["sand", 0, 0, "Real sand", "shaped by hand"],
+      ["kinect", 1, 0, "Kinect depth camera", "calibrated"],
+      ["sim", 2, 0, "Terrain + water sim", "GPU, GLSL", 1],
+      ["proj", 3, 0, "Projector", "onto the sand"],
+      ["hands", 1, 1, "Hand tracking", "fist bumps"],
+      ["fx", 2, 1, "Effects + sea life", "whale, squid, fish"]
+    ],
+    edges: [
+      ["sand", "kinect", "scanned"], ["kinect", "sim", "height map"], ["sim", "proj", "image"],
+      ["kinect", "hands", "same frames"], ["hands", "fx", "gestures"], ["fx", "sim", "blends into colours"]
+    ]
+  },
+  8: {
+    shots: [["quest-cover.jpg", 840, 840, "AI-generated cover art for a quest card.", "narrow"]],
+    caption: "The web app takes orders and queues the slow work. A separate worker generates the card art and sends the printed card.",
+    nodes: [
+      ["mobile", 0, 0, "Mobile app", "Expo"],
+      ["web", 1, 0, "Web app + API", "Next.js, Stripe", 1],
+      ["queue", 2, 0, "Job queue", "BullMQ on Redis"],
+      ["worker", 3, 0, "Worker", "idempotent orders"],
+      ["db", 1, 1, "Postgres", "Drizzle"],
+      ["card", 3, 1, "Card art + print", "AI image, mailed card"]
+    ],
+    edges: [
+      ["mobile", "web", "API calls"], ["web", "queue", "enqueues"], ["queue", "worker", "consumes"],
+      ["web", "db", "campaigns, orders"], ["worker", "card", "renders, mails"]
+    ]
+  },
+  9: {
+    shots: [["marrowmere-gate.jpg", 1280, 720, "The town gate, one of the place illustrations on the companion site."]],
+    caption: "The written canon is the source for the dialogue, the generated census and the art, which the prototype and the site then use.",
+    nodes: [
+      ["canon", 0, 0, "Canon", "78,000 words", 1],
+      ["dlg", 1, 0, "Dialogue trees", "clue rewards"],
+      ["proto", 2, 0, "Playable prototype", "branching story"],
+      ["census", 0, 1, "Generated census", "929 people"],
+      ["site", 1, 1, "Web companion", "map, cast, census"],
+      ["art", 2, 1, "Art + sprites", "92+ illustrations"]
+    ],
+    edges: [
+      ["canon", "dlg", "characters"], ["dlg", "proto", "plays"], ["canon", "census", "town rules"],
+      ["census", "site", "searchable"], ["art", "site", "images"], ["art", "proto", "portraits"]
+    ]
+  },
+  10: {
+    shots: [],
+    caption: "Traffic is split into isolated networks and logged centrally. AI agents reach hosts only through a broker that asks first.",
+    nodes: [
+      ["net", 0, 0, "Internet", ""],
+      ["fw", 1, 0, "OPNsense firewall", "routes and filters", 1],
+      ["vlans", 2, 0, "Eight VLANs", "isolated, 10G trunk"],
+      ["siem", 3, 0, "Loki + Grafana SIEM", "Falco rules"],
+      ["agent", 0, 1, "AI agent", ""],
+      ["broker", 1, 1, "SSH broker", "approve or deny"],
+      ["rf", 3, 1, "WiFi + RF monitoring", "HackRF, PortaPack"]
+    ],
+    edges: [
+      ["net", "fw", "traffic"], ["fw", "vlans", "segments"], ["vlans", "siem", "logs"],
+      ["agent", "broker", "requests"], ["broker", "vlans", "approved SSH only", "hv"], ["rf", "siem", "detections"]
+    ]
+  },
+  11: {
+    shots: [],
+    caption: "Each server turns an assistant's tool calls into specialist actions: one drives TouchDesigner, the other hardens Linux.",
+    nodes: [
+      ["ai", 0, 0, "AI assistant", "any MCP client"],
+      ["td", 1, 0, "TouchDesigner MCP", "21 tools, 661 operators", 1],
+      ["live", 2, 0, "Live TouchDesigner", "experimental bridge"],
+      ["def", 1, 1, "Defense MCP", "31 tools, 250+ actions", 1],
+      ["linux", 2, 1, "Linux system", "hardening, compliance"]
+    ],
+    edges: [
+      ["ai", "td", "tool calls"], ["td", "live", "controls"],
+      ["ai", "def", "tool calls", "vh"], ["def", "linux", "audits, fixes"]
+    ]
+  },
+  12: {
+    shots: [],
+    caption: "The live view only ever receives labels and timings. Full text leaves the transcript once, for the one call you open.",
+    nodes: [
+      ["files", 0, 0, "Session transcripts", "Claude Code, Codex"],
+      ["host", 1, 0, "Extension host", "incremental read, ~1/s", 1],
+      ["view", 2, 0, "Live view", "SVG in an editor tab"],
+      ["detail", 2, 1, "Details panel", "one call"]
+    ],
+    edges: [
+      ["files", "host", "new records"], ["host", "view", "labels only"],
+      ["view", "detail", "you open a call"], ["host", "detail", "that call's text, once", "vh"]
+    ]
+  }
+};
+
+// Draws a diagram on a fixed grid: straight arrows along rows and columns, elbows where a route is given.
+function diagramSvg(m, label) {
+  const CW = 232, RH = 98, NW = 150, NH = 50, PAD = 14;
+  const cols = Math.max(...m.nodes.map((n) => n[1])) + 1, rows = Math.max(...m.nodes.map((n) => n[2])) + 1;
+  const W = PAD * 2 + (cols - 1) * CW + NW, H = PAD * 2 + (rows - 1) * RH + NH;
+  const pos = {};
+  m.nodes.forEach(([id, c, r]) => { pos[id] = { x: PAD + c * CW, y: PAD + r * RH, c, r }; });
+  const head = (x, y, dx, dy) => {
+    const a = 7, b = 3.5;
+    const pts = dx ? [[x, y], [x - dx * a, y - b], [x - dx * a, y + b]] : [[x, y], [x - b, y - dy * a], [x + b, y - dy * a]];
+    return `<polygon class="dg-head" points="${pts.map((q) => q.join(",")).join(" ")}"/>`;
+  };
+  const text = (x, y, t, anchor) => `<text class="dg-l" x="${x}" y="${y}" text-anchor="${anchor}">${esc(t)}</text>`;
+  const edges = m.edges.map(([a, b, l, route]) => {
+    const A = pos[a], B = pos[b];
+    const ax = A.x + NW / 2, ay = A.y + NH / 2, bx = B.x + NW / 2, by = B.y + NH / 2;
+    if (!route && A.r === B.r) {
+      const d = B.c > A.c ? 1 : -1, x1 = d > 0 ? A.x + NW : A.x, x2 = d > 0 ? B.x : B.x + NW;
+      return `<line class="dg-e" x1="${x1}" y1="${ay}" x2="${x2 - d * 6}" y2="${by}"/>${head(x2, by, d, 0)}${text((x1 + x2) / 2, ay - 6, l, "middle")}`;
+    }
+    if (!route && A.c === B.c) {
+      const d = B.r > A.r ? 1 : -1, y1 = d > 0 ? A.y + NH : A.y, y2 = d > 0 ? B.y : B.y + NH;
+      return `<line class="dg-e" x1="${ax}" y1="${y1}" x2="${bx}" y2="${y2 - d * 6}"/>${head(bx, y2, 0, d)}${text(ax + 8, (y1 + y2) / 2 + 4, l, "start")}`;
+    }
+    if (route === "vh") { // down or up from the source, then across into the target's side
+      const dy = B.r > A.r ? 1 : -1, dx = B.c > A.c ? 1 : -1, sx = ax + dx * 28;
+      const y1 = dy > 0 ? A.y + NH : A.y, x2 = dx > 0 ? B.x : B.x + NW;
+      return `<polyline class="dg-e" points="${sx},${y1} ${sx},${by} ${x2 - dx * 6},${by}"/>${head(x2, by, dx, 0)}${text((sx + x2) / 2 + dx * 4, by - 6, l, "middle")}`;
+    }
+    // "hv": across from the source's side, then up or down into the target
+    const dy = B.r > A.r ? 1 : -1, dx = B.c > A.c ? 1 : -1, tx = bx - dx * 28;
+    const x1 = dx > 0 ? A.x + NW : A.x, y2 = dy > 0 ? B.y : B.y + NH;
+    return `<polyline class="dg-e" points="${x1},${ay} ${tx},${ay} ${tx},${y2 - dy * 6}"/>${head(tx, y2, 0, dy)}${text((x1 + tx) / 2, ay - 6, l, "middle")}`;
+  }).join("");
+  const nodes = m.nodes.map(([id, c, r, t, sub, hi]) => {
+    const { x, y } = pos[id];
+    return `<rect class="dg-node${hi ? " hi" : ""}" x="${x}" y="${y}" width="${NW}" height="${NH}" rx="8"/>` +
+      `<text class="dg-t" x="${x + NW / 2}" y="${y + (sub ? 21 : 30)}" text-anchor="middle">${esc(t)}</text>` +
+      (sub ? `<text class="dg-s" x="${x + NW / 2}" y="${y + 37}" text-anchor="middle">${esc(sub)}</text>` : "");
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W}px" role="img" aria-label="${esc(label)}">${edges}${nodes}</svg>`;
+}
+
+// Interactive demos: one folder per project under demos/, loaded when its panel opens.
+const DEMO_SLUGS = { 1: "entomatical", 2: "wyarden", 3: "floating-sauna", 4: "booking-trackers", 5: "touch-light", 6: "led-console", 7: "ar-sandbox", 8: "quest-card", 9: "marrowmere", 10: "netsec", 11: "mcp-servers", 12: "agentviz" };
+const DEMOS_READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+// Extra sections inside a project panel: [heading, scripts to load, render function on window.ResumeDash].
+const EXTRAS = { 7: ["Worlds and builds", ["sandscapes/data.js", "sandscapes/section.js"], "renderSandscapes"] };
+const loadScript = (src) => new Promise((ok, no) => {
+  const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = () => no(new Error("load failed: " + src));
+  document.head.appendChild(el);
+});
+window.ResumeDash = { demos: {}, registerDemo(rank, def) { this.demos[rank] = def; } };
+let demoCleanup = null;
+function stopDemo() { if (typeof demoCleanup === "function") { try { demoCleanup(); } catch (e) {} } demoCleanup = null; }
+async function startDemo(rank) {
+  const box = document.getElementById("demoBox"); if (!box) return;
+  const slug = DEMO_SLUGS[rank], base = `demos/${slug}/`;
+  try {
+    if (!window.ResumeDash.demos[rank]) await loadScript(base + "demo.js");
+    const def = window.ResumeDash.demos[rank];
+    if (!def || +box.dataset.rank !== rank) return;
+    box.querySelector("h4").textContent = def.title;
+    box.querySelector("p").textContent = def.blurb;
+    demoCleanup = def.mount(box.querySelector(".demo-mount"), { base, loadScript: (f) => loadScript(base + f) });
+  } catch (e) { box.closest(".demo-section").hidden = true; }
+}
+
+const loadedOnce = {};
+const loadOnce = (src) => loadedOnce[src] || (loadedOnce[src] = loadScript(src));
+async function startExtra(rank) {
+  const box = document.getElementById("extraBox"); if (!box) return;
+  const [, scripts, fn] = EXTRAS[rank];
+  try {
+    for (const src of scripts) await loadOnce(src);
+    if (+box.dataset.rank === rank) window.ResumeDash[fn](box);
+  } catch (e) { box.closest(".extra-section").hidden = true; }
+}
+document.addEventListener("rd-open-project", (e) => { if (e.detail && e.detail.rank) openProject(+e.detail.rank); });
+
+// Standalone pieces: each source is a data file plus a function that turns its global into tiles.
+const PIECE_SOURCES = [
+  ["iterate/data.js", () => (window.RD_ITERATE ? [{ kind: "Floating Sauna", title: "Floor plan to photoreal, and the Iterate site", text: window.RD_ITERATE.summary, href: window.RD_ITERATE.href, shot: window.RD_ITERATE.shot }] : [])],
+  ["crows/data.js", () => (window.RD_CROWS ? [{ kind: "Novel teaser", title: window.RD_CROWS.title, text: window.RD_CROWS.logline, tips: [window.RD_CROWS.status], href: window.RD_CROWS.href, shot: window.RD_CROWS.shot }] : [])],
+  ["showcase/data.js", () => (window.RD_SHOWCASE || []).map((x) => ({ kind: "Built piece", title: x.title, text: x.summary, tips: x.tryThis, href: x.href, shot: x.shot }))],
+  ["consoles/manifest-web.js", () => (window.RD_CONSOLES_WEB || []).map((x) => ({ kind: "LED console · original web build", title: x.title, text: x.blurb, href: x.href }))],
+  ["consoles/manifest-ports.js", () => (window.RD_CONSOLES_PORTS || []).map((x) => ({ kind: "LED console · browser port", title: x.title, text: x.blurb, href: x.href }))],
+  ["consoles/manifest-ports-b.js", () => (window.RD_CONSOLES_PORTS_B || []).map((x) => ({ kind: "LED console · browser port", title: x.title, text: x.blurb, href: x.href }))],
+  ["consoles/manifest-ports-c.js", () => (window.RD_CONSOLES_PORTS_C || []).map((x) => ({ kind: "LED console · browser port", title: x.title, text: x.blurb, href: x.href }))],
+  ["showcase/data-artifacts.js", () => (window.RD_SHOWCASE_ARTIFACTS || []).map((x) => ({ kind: x.group, title: x.title, text: x.summary, tips: x.tryThis, href: x.href, shot: x.shot }))]
+];
+// Six featured pieces, in this order; the rest are grouped by project behind a button.
+const FEATURED = ["crows/index.html", "iterate/index.html", "consoles/port-helm-desk/index.html", "consoles/port-gestural/index.html", "showcase/crimp-off/index.html", "showcase/lumi-keys-studio/index.html"];
+// Left off the page: working documents with nothing to operate, and web studies of consoles shown as ports.
+const NOT_SHOWN = ["showcase/art-looper-redesign/index.html", "showcase/art-quest-card/index.html", "showcase/art-marrowmere-rigs/index.html", "showcase/art-touch-atlas/index.html", "consoles/helm-desk/index.html", "consoles/engine-bay/index.html"];
+const EXTRA_SHOTS = { "consoles/port-helm-desk/index.html": "consoles/shots/port-helm-desk.jpg", "consoles/port-gestural/index.html": "consoles/shots/port-gestural.jpg" };
+const EXTRA_NOTE = { "consoles/port-helm-desk/index.html": " An earlier web study of this console also exists.", "consoles/port-engine-bay/index.html": " An earlier web study of this console also exists." };
+const GROUP_ORDER = ["LED consoles", "Touch Light / Lumi", "Salt & Sauna", "AR Sandbox", "Other"];
+const groupOf = (t) => (t.kind.startsWith("LED console") ? "LED consoles" : GROUP_ORDER.includes(t.kind) ? t.kind : "Other");
+const pieceTile = (t, i, list, eager) => `
+    <a class="piece" href="${esc(t.href)}">
+      ${t.shot ? `<img src="${esc(t.shot)}" alt="" ${eager === true ? "" : 'loading="lazy"'}>` : ""}
+      <div class="piece-body">
+        <span class="piece-kind">${esc(t.kind)}</span>
+        <h3>${esc(t.title)}</h3>
+        <p>${esc((t.text || "") + (EXTRA_NOTE[t.href] || ""))}</p>
+        ${t.tips && t.tips.length ? `<ul>${t.tips.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        <span class="open">Open →</span>
+      </div>
+    </a>`;
+(async function renderPieces() {
+  let tiles = [];
+  for (const [src, read] of PIECE_SOURCES) { try { await loadOnce(src); tiles.push(...read()); } catch (e) {} }
+  tiles = tiles.filter((t) => !NOT_SHOWN.includes(t.href)).map((t) => ({ ...t, shot: t.shot || EXTRA_SHOTS[t.href] }));
+  if (!tiles.length) return;
+  const featured = FEATURED.map((h) => tiles.find((t) => t.href === h)).filter(Boolean);
+  const rest = tiles.filter((t) => !FEATURED.includes(t.href));
+  $("#pieces").innerHTML = (featured.length ? featured : tiles).map((t) => pieceTile(t, 0, null, true)).join("");
+  $("#piecesSection").hidden = false;
+  if (!featured.length || !rest.length) return;
+  $("#piecesMore").innerHTML = GROUP_ORDER.map((g) => {
+    const list = rest.filter((t) => groupOf(t) === g);
+    return list.length ? `<div class="pieces-group"><h3>${esc(g)}<span>${list.length}</span></h3><div class="pieces">${list.map(pieceTile).join("")}</div></div>` : "";
+  }).join("");
+  const btn = $("#piecesMoreBtn"), label = (open) => (open ? "Show fewer" : `Show ${rest.length} more, grouped by project`);
+  btn.textContent = label(false); btn.hidden = false;
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open)); $("#piecesMore").hidden = !open; btn.textContent = label(open);
+  });
+})();
+
+(async function renderSiteworkSection() {
+  try {
+    await loadOnce("sitework/data.js");
+    try { await loadOnce("sitework/data-dev.js"); } catch (e) {}
+    await loadOnce("sitework/section.js");
+    window.ResumeDash.renderSitework($("#sitework"));
+    $("#siteworkSection").hidden = false;
+  } catch (e) {}
+})();
+
+(async function renderStorySection() {
+  try {
+    await loadOnce("story/data.js"); await loadOnce("story/section.js");
+    window.ResumeDash.renderStory($("#story"));
+    $("#storySection").hidden = false;
+  } catch (e) {}
+})();
+
+const MENTIONS = [
+  ["Kobo-Stuff", "Interactive story adventures and KOReader plugins for a child's e-reader, plus USB-SSH and Tailscale tooling."],
+  ["Clan of Crows", "A 260,000-word drafted YA novel with a canon ledger, and a finished 35-chapter children's book with reproducible EPUB builds."],
+  ["godot-mcp", "A zero-dependency MCP server and Godot 4.7 addon for live game and editor control. Spec-driven and tested, still very new."],
+  ["Astroctopi", "A Unity HDRP cockpit with 68 interactive controls and joystick flight, built from kiosk artwork. Early stage."],
+  ["Discover New Tunes", "Festival posters to artist playlists with OCR and the Spotify API (2024–25, paused). A lesson in cost and accuracy trade-offs."]
+];
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const colorOf = (p) => `var(${DOMAINS[p.domain].color})`;
+
+// Stats
+const totalCommits = PROJECTS.reduce((a, p) => a + p.commits, 0);
+const usedDomains = Object.keys(DOMAINS).filter((d) => PROJECTS.some((p) => p.domain === d));
+$("#stats").innerHTML = [
+  [String(PROJECTS.length), "projects, idea to working result"],
+  [totalCommits.toLocaleString("en-US"), "commits across them"],
+  [String(usedDomains.length), "technical domains"],
+  ["65", "repositories reviewed to choose them"]
+].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+// Filters
+let active = "all";
+try { active = sessionStorage.getItem("rd-filter") || "all"; } catch (e) {}
+if (active !== "all" && !usedDomains.includes(active)) active = "all";
+function renderFilters() {
+  const items = [["all", "All", null], ...usedDomains.map((d) => [d, DOMAINS[d].label, DOMAINS[d].color])];
+  $("#filters").innerHTML = items.map(([k, l, c]) =>
+    `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === active}" ${c ? `style="--dot: var(${c})"` : ""}>${c ? '<span class="dot"></span>' : ""}${esc(l)}</button>`
+  ).join("");
+}
+$("#filters").addEventListener("click", (e) => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  active = b.dataset.k;
+  try { sessionStorage.setItem("rd-filter", active); } catch (err) {}
+  renderFilters(); renderGrid();
+});
+
+// Cards
+function renderGrid() {
+  const list = PROJECTS.filter((p) => active === "all" || p.domain === active);
+  $("#grid").innerHTML = list.map((p) => `
+    <button class="card" type="button" data-rank="${p.rank}" style="--c: ${colorOf(p)}">
+      <div class="row"><span class="domain">${esc(DOMAINS[p.domain].label)}</span><span class="rank mono">#${p.rank}</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p class="pitch">${esc(p.pitch)}</p>
+      <div class="tags">${p.tags.slice(0, 5).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="foot"><span class="status">${esc(p.state)}</span><span class="more">Details →</span></div>
+    </button>`).join("");
+}
+$("#grid").addEventListener("click", (e) => {
+  const c = e.target.closest(".card"); if (c) openProject(+c.dataset.rank);
+});
+
+// Agent tools line
+$("#suite").innerHTML = SUITE.map((s) => {
+  const p = PROJECTS.find((x) => x.rank === s.rank);
+  return `
+    <button class="card" type="button" data-rank="${p.rank}" style="--c: ${colorOf(p)}">
+      <div class="row"><span class="role">${esc(s.role)}</span><span class="rank mono">#${p.rank}</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p class="role-q">${esc(s.q)}</p>
+      <p class="pitch">${esc(p.pitch)}</p>
+      <dl class="spec">
+        <dt>Form</dt><dd>${esc(s.form)}</dd>
+        <dt>Agents</dt><dd>${esc(s.agents)}</dd>
+      </dl>
+      <div class="foot"><span class="status">${esc(p.state)}</span><span class="more">Details →</span></div>
+    </button>`;
+}).join("");
+$("#suite").addEventListener("click", (e) => {
+  const c = e.target.closest(".card"); if (c) openProject(+c.dataset.rank);
+});
+
+// Activity timeline: months a project was active, from its repository history.
+const SPANS = {
+  1: [["2026-10", "2026-11"]], 2: [["2026-11", "2026-11"]], 3: [["2026-04", "2026-11"]], 4: [["2026-03", "2026-10"]],
+  5: [["2026-09", "2026-11"]], 6: [["2026-05", "2026-11"]], 7: [["2026-04", "2026-07"]], 8: [["2026-03", "2026-10"]],
+  9: [["2026-09", "2026-10"]], 10: [["2026-05", "2026-11"]], 11: [["2025-07", "2025-08"], ["2026-02", "2026-06"]], 12: [["2026-11", "2026-11"]]
+};
+(function renderTimeline() {
+  const T0 = [2025, 7], MONTHS = 17;                       // July 2025 to November 2026
+  const idx = (ym) => { const [y, m] = ym.split("-").map(Number); return (y - T0[0]) * 12 + (m - T0[1]); };
+  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const sorted = [...PROJECTS].sort((a, b) => idx(SPANS[a.rank][0][0]) - idx(SPANS[b.rank][0][0]) || a.rank - b.rank);
+  const ticks = [0, 3, 6, 9, 12, 15].map((i) => {
+    const m = (T0[1] - 1 + i) % 12, y = T0[0] + Math.floor((T0[1] - 1 + i) / 12);
+    return `<span style="left:${(i / MONTHS * 100).toFixed(2)}%">${names[m]} ${String(y).slice(2)}</span>`;
+  }).join("");
+  $("#chart").innerHTML =
+    `<div class="tl-row tl-headrow"><span></span><div class="tl-axis" aria-hidden="true">${ticks}</div><span class="tl-head">commits</span></div>` +
+    sorted.map((p) => `
+    <div class="tl-row" style="--c: ${colorOf(p)}">
+      <span class="name" title="${esc(p.title)}">${esc(p.short)}</span>
+      <div class="tl-track" style="--months: ${MONTHS}" role="img" aria-label="${esc(p.short)} active ${esc(p.active)}">${SPANS[p.rank].map(([a, b]) =>
+        `<span class="tl-bar" style="left:${(idx(a) / MONTHS * 100).toFixed(2)}%;width:${((idx(b) - idx(a) + 1) / MONTHS * 100).toFixed(2)}%"></span>`).join("")}</div>
+      <span class="v mono">${p.commits.toLocaleString("en-US")}</span>
+    </div>`).join("") +
+    `<p class="chart-note">Bars show the months with activity in each project's repository. The MCP servers have two bars: the first server in mid-2025, then the rework and the second server in 2026. The AR Sandbox goes back to 2016; its bar covers only the current repository. Commit counts reward many small changes, so they show iteration, not size.</p>`;
+})();
+
+// Mentions
+$("#mentions").innerHTML = MENTIONS.map(([n, d]) => `<li><b>${esc(n)}</b>: ${esc(d)}</li>`).join("");
+
+// Dialog
+const dlg = $("#dlg");
+function openProject(rank) {
+  const p = PROJECTS.find((x) => x.rank === rank); if (!p) return;
+  dlg.style.setProperty("--c", colorOf(p));
+  $("#dlgHead").style.setProperty("--c", colorOf(p));
+  $("#dlgDomain").textContent = `#${p.rank} · ${DOMAINS[p.domain].label}`;
+  $("#dlgTitle").textContent = p.title;
+  $("#dlgRepo").textContent = p.repo;
+  const media = MEDIA[p.rank];
+  const links = p.links.length
+    ? `<div class="links">${p.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>`
+    : `<p class="private">Private repository. Source available on request.</p>`;
+  $("#dlgBody").innerHTML = `
+    <div class="facts">
+      <div class="fact"><div class="k">Commits</div><div class="v mono">${esc(p.commitsLabel)}</div></div>
+      <div class="fact"><div class="k">Active</div><div class="v">${esc(p.active)}</div></div>
+      <div class="fact"><div class="k">State</div><div class="v">${esc(p.state)}</div></div>
+      <div class="fact"><div class="k">Domain</div><div class="v">${esc(DOMAINS[p.domain].label)}</div></div>
+    </div>
+    <p>${esc(p.what)}</p>
+    ${media.shots.length
+      ? `<div class="shots">${media.shots.map(([f, w, h, cap, cls]) => `<figure class="shot${cls ? " " + cls : ""}"><img src="assets/shots/${f}" width="${w}" height="${h}" loading="lazy" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>`
+      : ""}
+    ${DEMOS_READY.includes(p.rank) ? `<div class="demo-section"><h3>Try it</h3><div class="demo" id="demoBox" data-rank="${p.rank}"><div class="demo-head"><h4>Loading…</h4><p></p></div><div class="demo-mount"></div></div></div>` : ""}
+    ${EXTRAS[p.rank] ? `<div class="extra-section"><h3>${esc(EXTRAS[p.rank][0])}</h3><div id="extraBox" data-rank="${p.rank}"></div></div>` : ""}
+    <h3>How it fits together</h3>
+    <figure class="diagram"><div class="diagram-scroll">${diagramSvg(media, media.caption)}</div><figcaption>${esc(media.caption)}</figcaption></figure>
+    ${p.history ? `<h3>At Bass Coast since 2016</h3><ol class="history">${p.history.map((h) => `<li><span class="h-when">${esc(h.when)}</span><b>${esc(h.title)}</b><p>${esc(h.text)}</p></li>`).join("")}</ol>${p.historyNote ? `<p class="history-note">${esc(p.historyNote)}</p>` : ""}` : ""}
+    <h3>Technical highlights</h3>
+    <ul>${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+    <h3>The hard part, solved with AI</h3>
+    <div class="ai-box"><p>${esc(p.ai)}</p></div>
+    <h3>Stack</h3>
+    <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <h3>Links</h3>
+    ${links}`;
+  stopDemo();
+  dlg.showModal();
+  if (DEMOS_READY.includes(p.rank)) startDemo(p.rank);
+  if (EXTRAS[p.rank]) startExtra(p.rank);
+  dlg.scrollTop = 0;
+  try { history.replaceState(null, "", `#project-${p.rank}`); } catch (e) {}
+}
+function closeDlg() { dlg.close(); }
+$("#dlgClose").addEventListener("click", closeDlg);
+dlg.addEventListener("click", (e) => { if (e.target === dlg) closeDlg(); });
+dlg.addEventListener("close", () => { stopDemo(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} });
+
+// Theme
+const root = document.documentElement;
+try { const t = localStorage.getItem("rd-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+$("#themeBtn").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("rd-theme", root.dataset.theme); } catch (e) {}
+});
+
+renderFilters();
+renderGrid();
+const m = location.hash.match(/^#project-(\d+)$/);
+if (m) openProject(+m[1]);
+</script>
+</body>
+</html>

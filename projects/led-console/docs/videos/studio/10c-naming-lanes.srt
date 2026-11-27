@@ -1,0 +1,197 @@
+1
+00:00:02,800 --> 00:00:06,967
+Name lanes after what they light: the timeline reads like the room.
+
+2
+00:00:06,967 --> 00:00:09,633
+Lane 2, the rainbow, is selected.
+
+3
+00:00:09,633 --> 00:00:11,967
+STEP 1
+Tap NAME.
+
+4
+00:00:11,967 --> 00:00:14,433
+The keyboard opens on the lane's name.
+
+5
+00:00:14,433 --> 00:00:16,967
+STEP 2
+Tap clear.
+
+6
+00:00:16,967 --> 00:00:18,967
+The box is empty.
+
+7
+00:00:18,967 --> 00:00:21,200
+STEP 3
+Tap done.
+
+8
+00:00:21,200 --> 00:00:24,500
+An empty name is ignored: Lane 2 stays.
+
+9
+00:00:24,500 --> 00:00:26,733
+STEP 4
+Tap NAME.
+
+10
+00:00:26,733 --> 00:00:29,167
+STEP 5
+Tap clear.
+
+11
+00:00:29,167 --> 00:00:32,400
+STEP 6
+Tap space twice.
+
+12
+00:00:32,400 --> 00:00:34,867
+STEP 7
+Tap done.
+
+13
+00:00:34,867 --> 00:00:37,867
+Only spaces: ignored too. Lane 2 stays.
+
+14
+00:00:37,867 --> 00:00:40,100
+STEP 8
+Tap NAME.
+
+15
+00:00:40,100 --> 00:00:42,533
+STEP 9
+Tap clear.
+
+16
+00:00:42,533 --> 00:00:44,967
+STEP 10
+Tap shift.
+
+17
+00:00:44,967 --> 00:00:47,400
+STEP 11
+Tap P.
+
+18
+00:00:47,400 --> 00:00:49,967
+Shift gives one capital, then turns off.
+
+19
+00:00:49,967 --> 00:00:53,633
+STEP 12
+Type orch and a space.
+
+20
+00:00:53,633 --> 00:00:55,900
+STEP 13
+Tap 123.
+
+21
+00:00:55,900 --> 00:00:58,800
+Digits and symbols. ABC goes back to letters.
+
+22
+00:00:58,800 --> 00:01:01,000
+STEP 14
+Tap 2.
+
+23
+00:01:01,000 --> 00:01:03,533
+STEP 15
+Tap done.
+
+24
+00:01:03,533 --> 00:01:05,700
+Porch 2 in the list.
+
+25
+00:01:05,700 --> 00:01:08,167
+STEP 16
+Tap SHOW.
+
+26
+00:01:08,167 --> 00:01:10,933
+Its timeline row has the new name too.
+
+27
+00:01:10,933 --> 00:01:13,100
+STEP 17
+Tap the name Porch 2.
+
+28
+00:01:13,100 --> 00:01:15,233
+STEP 18
+Tap NAME.
+
+29
+00:01:15,233 --> 00:01:17,667
+STEP 19
+Tap clear.
+
+30
+00:01:17,667 --> 00:01:30,633
+STEP 20
+Type Kitchen window left sides.
+
+31
+00:01:30,633 --> 00:01:34,767
+The last s is refused: FULL. 24 characters at most.
+
+32
+00:01:34,767 --> 00:01:37,133
+STEP 21
+Tap done.
+
+33
+00:01:37,133 --> 00:01:39,600
+The list shows as much as fits.
+
+34
+00:01:39,600 --> 00:01:41,933
+STEP 22
+Tap NAME.
+
+35
+00:01:41,933 --> 00:01:44,367
+STEP 23
+Tap clear.
+
+36
+00:01:44,367 --> 00:01:48,367
+STEP 24
+Type Oops.
+
+37
+00:01:48,367 --> 00:01:50,367
+The box reads Oops.
+
+38
+00:01:50,367 --> 00:01:52,900
+STEP 25
+Tap cancel.
+
+39
+00:01:52,900 --> 00:01:55,600
+cancel keeps the old name: no Oops.
+
+40
+00:01:55,600 --> 00:01:58,067
+STEP 26
+Tap SHOW.
+
+41
+00:01:58,067 --> 00:02:01,200
+The row shows the long name, cut to fit.
+
+42
+00:02:01,200 --> 00:02:05,867
+Recap: NAME opens the keyboard; done saves, cancel keeps the old name.
+
+43
+00:02:05,867 --> 00:02:09,433
+Next: video 11a, START and STOP LED.

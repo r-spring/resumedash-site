@@ -1,0 +1,101 @@
+1
+00:00:02,800 --> 00:00:07,867
+The GALLERY scrolls when there are more than nine drawings, and each has a bin.
+
+2
+00:00:07,867 --> 00:00:11,167
+Her drawing on the page now: a green ring.
+
+3
+00:00:11,167 --> 00:00:13,367
+STEP 1
+Tap GALLERY.
+
+4
+00:00:13,367 --> 00:00:17,267
+Eleven drawings. The bar at the side: there are more below.
+
+5
+00:00:17,267 --> 00:00:21,100
+STEP 2
+Drag up.
+
+6
+00:00:21,100 --> 00:00:23,367
+At the end, the oldest drawing.
+
+7
+00:00:23,367 --> 00:00:27,333
+STEP 3
+Drag down.
+
+8
+00:00:27,333 --> 00:00:29,567
+STEP 4
+Tap the bin on the newest drawing.
+
+9
+00:00:29,567 --> 00:00:32,900
+The bin turns red and waits for a second tap.
+
+10
+00:00:32,900 --> 00:00:35,100
+STEP 5
+Tap the bin on the next drawing.
+
+11
+00:00:35,100 --> 00:00:38,733
+Now that one waits instead. The first is back to normal.
+
+12
+00:00:38,733 --> 00:00:40,967
+STEP 6
+Tap the drawing beside it.
+
+13
+00:00:40,967 --> 00:00:43,667
+Never mind: nothing deleted and nothing opened.
+
+14
+00:00:43,667 --> 00:00:45,900
+STEP 7
+Tap the bin on the newest drawing.
+
+15
+00:00:45,900 --> 00:00:48,133
+STEP 8
+Tap it again.
+
+16
+00:00:48,133 --> 00:00:51,433
+Deleted: the others move up to fill the gap.
+
+17
+00:00:51,433 --> 00:00:55,400
+Not destroyed: it moves to the saved/deleted folder on the kiosk.
+
+18
+00:00:55,400 --> 00:00:57,633
+STEP 9
+Tap between two drawings.
+
+19
+00:00:57,633 --> 00:00:59,633
+The gallery stays open.
+
+20
+00:00:59,633 --> 00:01:01,667
+STEP 10
+Tap CLEAR.
+
+21
+00:01:01,667 --> 00:01:05,567
+Any tool just closes the gallery: her green ring is safe.
+
+22
+00:01:05,567 --> 00:01:09,700
+Recap: drag to scroll; the bin deletes on its second tap.
+
+23
+00:01:09,700 --> 00:01:13,200
+Next: video 8, sound, and leaving Little Painter.

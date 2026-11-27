@@ -1,0 +1,106 @@
+1
+00:00:02,800 --> 00:00:06,133
+SAVE / LOAD keeps drawings to bring back later.
+
+2
+00:00:06,133 --> 00:00:08,367
+STEP 1
+Tap GROWN-UPS.
+
+3
+00:00:08,367 --> 00:00:10,800
+STEP 2
+Tap SAVE / LOAD.
+
+4
+00:00:10,800 --> 00:00:12,800
+Nothing saved yet.
+
+5
+00:00:12,800 --> 00:00:15,033
+STEP 3
+Tap SAVE NEW.
+
+6
+00:00:15,033 --> 00:00:17,433
+A name is offered: My drawing.
+
+7
+00:00:17,433 --> 00:00:20,033
+STEP 4
+Type S, U, N.
+
+8
+00:00:20,033 --> 00:00:22,500
+The first letter replaced the whole name.
+
+9
+00:00:22,500 --> 00:00:25,167
+STEP 5
+Tap SAVE.
+
+10
+00:00:25,167 --> 00:00:29,300
+Saved: SUN, as a card with a picture of the strip.
+
+11
+00:00:29,300 --> 00:00:31,533
+STEP 6
+Tap SAVE NEW.
+
+12
+00:00:31,533 --> 00:00:33,733
+STEP 7
+Tap BACKSPACE.
+
+13
+00:00:33,733 --> 00:00:35,733
+The name box is empty.
+
+14
+00:00:35,733 --> 00:00:38,100
+STEP 8
+Tap SAVE.
+
+15
+00:00:38,100 --> 00:00:40,800
+Refused: Give your drawing a name first.
+
+16
+00:00:40,800 --> 00:00:43,400
+STEP 9
+Type A, SPACE, B.
+
+17
+00:00:43,400 --> 00:00:45,700
+SPACE puts a gap between words.
+
+18
+00:00:45,700 --> 00:00:48,300
+The keyboard has capitals and SPACE only.
+
+19
+00:00:48,300 --> 00:01:02,400
+STEP 10
+Keep typing, past 32.
+
+20
+00:01:02,400 --> 00:01:06,367
+The 33rd is not added: 32 characters at most.
+
+21
+00:01:06,367 --> 00:01:08,800
+STEP 11
+Tap CANCEL.
+
+22
+00:01:08,800 --> 00:01:12,100
+CANCEL saves nothing: SUN is the only card.
+
+23
+00:01:12,100 --> 00:01:15,467
+Recap: SAVE NEW, type a name, SAVE.
+
+24
+00:01:15,467 --> 00:01:18,367
+Next: video 7b, loading and replacing.

@@ -1,0 +1,68 @@
+1
+00:00:02,800 --> 00:00:06,133
+The picker moves the kiosk from one console to another.
+
+2
+00:00:06,133 --> 00:00:08,233
+STEP 1
+In Studio, tap CONSOLES.
+
+3
+00:00:08,233 --> 00:00:10,933
+The picker opens: one button per console.
+
+4
+00:00:10,933 --> 00:00:13,333
+Blue: the console you came from.
+
+5
+00:00:13,333 --> 00:00:16,367
+The strip stays dark while the picker is open.
+
+6
+00:00:16,367 --> 00:00:18,300
+STEP 2
+Tap ENGINE BAY.
+
+7
+00:00:18,300 --> 00:00:21,833
+Engine Bay takes over the screen and the strip.
+
+8
+00:00:21,833 --> 00:00:25,167
+It is now also the console the kiosk starts with.
+
+9
+00:00:25,167 --> 00:00:27,267
+STEP 3
+Tap Engine Bay's CONSOLES.
+
+10
+00:00:27,267 --> 00:00:30,567
+The picker again: now ENGINE BAY is blue.
+
+11
+00:00:30,567 --> 00:00:34,533
+STEP 4
+Press GESTURAL, slide off, then let go.
+
+12
+00:00:34,533 --> 00:00:38,467
+Nothing happens. A button acts only if you let go on it.
+
+13
+00:00:38,467 --> 00:00:40,300
+STEP 5
+Tap BACK.
+
+14
+00:00:40,300 --> 00:00:44,533
+BACK returns to the console you came from: Engine Bay.
+
+15
+00:00:44,533 --> 00:00:48,233
+Recap: tap a console to switch; BACK to return.
+
+16
+00:00:48,233 --> 00:00:52,733
+Next: video 2, FLIP SCREEN, the System menu, and waiting.

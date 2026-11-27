@@ -1,0 +1,103 @@
+1
+00:00:02,800 --> 00:00:06,133
+Two ways out of Studio. Both save your work first.
+
+2
+00:00:06,133 --> 00:00:08,333
+STEP 1
+Tap the Fire block.
+
+3
+00:00:08,333 --> 00:00:10,533
+STEP 2
+Tap Plasma.
+
+4
+00:00:10,533 --> 00:00:12,733
+STEP 3
+Tap DONE.
+
+5
+00:00:12,733 --> 00:00:16,733
+A change to keep: Plasma on the left, where Fire was.
+
+6
+00:00:16,733 --> 00:00:20,333
+CONSOLES opens the list of consoles, to run another program.
+
+7
+00:00:20,333 --> 00:00:24,367
+It acts on release, only if the finger is still on it.
+
+8
+00:00:24,367 --> 00:00:28,933
+STEP 4
+Press CONSOLES, slide off, let go.
+
+9
+00:00:28,933 --> 00:00:31,933
+Nothing happens: a stray swipe never leaves Studio.
+
+10
+00:00:31,933 --> 00:00:35,667
+This corner square belongs to the system menu, not to Studio.
+
+11
+00:00:35,667 --> 00:00:40,433
+Four quick taps in it open the menu: at most 1.5 s apart.
+
+12
+00:00:40,433 --> 00:00:46,400
+STEP 5
+Tap it three times, pause, tap once.
+
+13
+00:00:46,400 --> 00:00:49,400
+No menu: the pause started the count again.
+
+14
+00:00:49,400 --> 00:00:54,633
+STEP 6
+Tap it three times, then once outside it.
+
+15
+00:00:54,633 --> 00:00:58,533
+No menu: a tap anywhere else starts the count again too.
+
+16
+00:00:58,533 --> 00:01:01,700
+STEP 7
+Tap it four times, quickly.
+
+17
+00:01:01,700 --> 00:01:04,267
+Studio saves, blanks the strip and closes.
+
+18
+00:01:04,267 --> 00:01:08,833
+The system menu opens; this computer has none, so the screen stays black.
+
+19
+00:01:08,833 --> 00:01:13,267
+Leave the system menu: Studio starts again. Kept: Plasma on the left.
+
+20
+00:01:13,267 --> 00:01:15,667
+STEP 8
+Tap CONSOLES.
+
+21
+00:01:15,667 --> 00:01:18,233
+Studio saves, blanks the strip and closes.
+
+22
+00:01:18,233 --> 00:01:22,400
+The console list opens; the next console starts on a cleared strip.
+
+23
+00:01:22,400 --> 00:01:26,233
+Recap: CONSOLES or four corner taps leave Studio, saving first.
+
+24
+00:01:26,233 --> 00:01:29,433
+Next: 15b, automatic saving and power cuts.

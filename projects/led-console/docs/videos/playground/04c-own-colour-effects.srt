@@ -1,0 +1,169 @@
+1
+00:00:02,800 --> 00:00:06,967
+These six bring their own colours: the picked colour does not matter.
+
+2
+00:00:06,967 --> 00:00:09,033
+STEP 1
+Tap EFFECTS.
+
+3
+00:00:09,033 --> 00:00:11,467
+STEP 2
+Tap GRADIENT.
+
+4
+00:00:11,467 --> 00:00:16,167
+Gradient: red at the start, yellow, then blue. It holds still.
+
+5
+00:00:16,167 --> 00:00:18,233
+STEP 3
+Tap EFFECTS.
+
+6
+00:00:18,233 --> 00:00:20,567
+STEP 4
+Tap RAINBOW.
+
+7
+00:00:20,567 --> 00:00:25,233
+Rainbow: every colour, scrolling slowly toward the start.
+
+8
+00:00:25,233 --> 00:00:27,300
+STEP 5
+Tap EFFECTS.
+
+9
+00:00:27,300 --> 00:00:29,700
+STEP 6
+Tap FIRE.
+
+10
+00:00:29,700 --> 00:00:34,067
+Fire: red and orange embers, brightest toward the far end.
+
+11
+00:00:34,067 --> 00:00:37,333
+The embers shift slowly, over seconds.
+
+12
+00:00:37,333 --> 00:00:41,133
+The last three use where each LED is on the screen.
+
+13
+00:00:41,133 --> 00:00:43,200
+STEP 7
+Tap EFFECTS.
+
+14
+00:00:43,200 --> 00:00:45,500
+STEP 8
+Tap RINGS.
+
+15
+00:00:45,500 --> 00:00:50,900
+Rings: colour rings spread out from the middle of the panel.
+
+16
+00:00:50,900 --> 00:00:52,967
+STEP 9
+Tap EFFECTS.
+
+17
+00:00:52,967 --> 00:00:55,267
+STEP 10
+Tap WAVE.
+
+18
+00:00:55,267 --> 00:01:00,067
+Wave: colour bands sweep across from left to right.
+
+19
+00:01:00,067 --> 00:01:02,133
+STEP 11
+Tap EFFECTS.
+
+20
+00:01:02,133 --> 00:01:04,567
+STEP 12
+Tap PLASMA.
+
+21
+00:01:04,567 --> 00:01:09,067
+Plasma: warm patches of colour that drift slowly.
+
+22
+00:01:09,067 --> 00:01:12,800
+Wave and Rings again, on a strip laid in a circle.
+
+23
+00:01:12,800 --> 00:01:15,033
+STEP 13
+Tap GROWN-UPS.
+
+24
+00:01:15,033 --> 00:01:17,367
+STEP 14
+Tap SHAPE SETUP.
+
+25
+00:01:17,367 --> 00:01:19,433
+STEP 15
+Tap PRESETS.
+
+26
+00:01:19,433 --> 00:01:21,533
+STEP 16
+Tap CIRCLE.
+
+27
+00:01:21,533 --> 00:01:24,133
+STEP 17
+Tap USE SHAPE.
+
+28
+00:01:24,133 --> 00:01:26,433
+STEP 18
+Tap DONE.
+
+29
+00:01:26,433 --> 00:01:28,500
+STEP 19
+Tap EFFECTS.
+
+30
+00:01:28,500 --> 00:01:30,800
+STEP 20
+Tap WAVE.
+
+31
+00:01:30,800 --> 00:01:36,200
+Wave on a circle: the top and bottom halves light alike.
+
+32
+00:01:36,200 --> 00:01:38,267
+STEP 21
+Tap EFFECTS.
+
+33
+00:01:38,267 --> 00:01:40,567
+STEP 22
+Tap RINGS.
+
+34
+00:01:40,567 --> 00:01:45,200
+Rings on a circle: every LED is the same distance from the middle.
+
+35
+00:01:45,200 --> 00:01:49,833
+So the whole strip pulses together, bright then dark.
+
+36
+00:01:49,833 --> 00:01:54,567
+Recap: these six ignore the picked colour; the last three follow the shape.
+
+37
+00:01:54,567 --> 00:01:57,900
+Next: video 5a, GROWN-UPS and BRIGHTNESS.

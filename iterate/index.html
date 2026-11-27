@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating Sauna Iterate</title>
+<meta name="description" content="How a floating-sauna design went from a script-drawn floor plan to concept renders and photoreal images, and a replay of the gated Iterate site built so a non-programmer partner could steer the renders herself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    /* page frame: the hosted Photo Real page (dark, warm amber) */
+    --bg: #0d0c0a;
+    --panel: #17150f;
+    --card: #141209;
+    --ink: #efe9dc;
+    --dim: #a59d8c;
+    --faint: #6b6555;
+    --gold: #e0a53f;
+    --gold-soft: rgba(224, 165, 63, 0.14);
+    --line: #2a251c;
+    /* the Iterate site's own brand tokens (docs/site/_brand/brand.css) */
+    --blue-bg: #2B4E8A;
+    --blue-dark: #1C3D6E;
+    --blue-light: #2E6DB4;
+    --white: #FFFFFF;
+    --white-20: rgba(255, 255, 255, 0.20);
+    --white-25: rgba(255, 255, 255, 0.25);
+    --white-60: rgba(255, 255, 255, 0.66);
+    --card-surface: rgba(28, 61, 110, 0.55);
+    --card-surface-hover: rgba(28, 61, 110, 0.75);
+    --img-bg: #0A1A2D;
+    --ok: #4ade80;
+    --err: #f87171;
+    --pending: #fbbf24;
+    --focus: #ffd38a;
+    --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-label: Montserrat, "Segoe UI", system-ui, sans-serif;
+    --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--gold); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; margin: 0; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+  .kick { font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+  .muted { color: var(--dim); }
+
+  .back { position: fixed; top: 12px; left: 12px; z-index: 50; display: inline-flex; align-items: center; gap: 6px;
+          padding: 7px 12px; border-radius: 999px; background: rgba(13, 12, 10, .86); border: 1px solid var(--line);
+          color: var(--ink); text-decoration: none; font: 600 12px/1 var(--font-label); letter-spacing: .06em;
+          backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .back:hover { border-color: var(--gold); color: var(--gold); }
+
+  header.hero { padding: 72px 0 34px; border-bottom: 1px solid var(--line);
+                background: radial-gradient(120% 140% at 50% 0%, #241d10 0%, var(--bg) 62%); }
+  .hero h1 { font-size: clamp(30px, 5.4vw, 54px); margin: 10px 0 16px; max-width: 18ch; }
+  .hero .lead { font-size: clamp(16px, 2vw, 18.5px); color: var(--dim); max-width: 64ch; }
+  .hero .lead b { color: var(--ink); font-weight: 600; }
+  .stat { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; font-size: 14px; color: var(--dim); }
+  .stat b { color: var(--ink); font-weight: 600; }
+  .hero-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 28px; }
+  .hero-strip figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .hero-strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .hero-strip figcaption { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 4px; font: 600 11px/1.3 var(--font-label);
+                           letter-spacing: .08em; text-transform: uppercase; background: rgba(13, 12, 10, .82); color: var(--gold); }
+
+  section.block { padding: 64px 0 18px; }
+  section.block > .wrap > h2 { font-size: clamp(26px, 3.6vw, 36px); margin: 8px 0 12px; }
+  .intro { color: var(--dim); max-width: 70ch; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; padding: 30px 0; border-top: 1px solid var(--line); }
+  .stage:first-of-type { border-top: 0; }
+  .stage .num { font: 700 13px/1 var(--font-label); color: var(--gold); letter-spacing: .2em; }
+  .stage h3 { font-size: 24px; margin: 8px 0 12px; }
+  .stage p { color: var(--dim); }
+  .stage p b { color: var(--ink); font-weight: 600; }
+  .note { font-size: 13.5px; color: var(--faint); border-left: 2px solid var(--line); padding-left: 10px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--dim); margin-top: 8px; }
+  .shot { border-radius: 8px; border: 1px solid var(--line); background: #000; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .trio figure img { border-radius: 6px; border: 1px solid var(--line); width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .duo img { border-radius: 6px; border: 1px solid var(--line); width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+  /* before/after comparison */
+  .compare { position: relative; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); background: #000;
+             touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+  .compare img { width: 100%; pointer-events: none; -webkit-user-drag: none; }
+  .compare .top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+  .compare .top img { height: 100%; object-fit: cover; }
+  .compare .bar { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: var(--gold); pointer-events: none; }
+  .compare .knob { position: absolute; top: 50%; left: var(--pos, 50%); width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+                   background: var(--bg); border: 2px solid var(--gold); display: grid; place-items: center; pointer-events: none; color: var(--gold); }
+  .compare .tag { position: absolute; top: 10px; padding: 3px 9px; border-radius: 4px; background: rgba(13, 12, 10, .82); color: var(--ink);
+                  font: 600 11px/1.4 var(--font-label); letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+  .compare .tag.l { left: 10px; } .compare .tag.r { right: 10px; }
+  .compare input[type=range] { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+  .compare:has(input:focus-visible) .knob { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .compare-help { font-size: 12.5px; color: var(--faint); margin-top: 6px; }
+
+  /* ---------- the Iterate replay (styles follow the real per-scene page) ---------- */
+  .replay-note { display: flex; gap: 12px; align-items: flex-start; background: var(--gold-soft); border: 1px solid rgba(224,165,63,.4);
+                 border-radius: 8px; padding: 12px 14px; margin: 18px 0; font-size: 14.5px; }
+  .replay-note b { color: var(--gold); }
+  .starter { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; align-items: stretch; }
+  .starter .lbl { font: 700 11px/1.4 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); width: 100%; }
+  .starter button { display: flex; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); color: var(--ink);
+                    border-radius: 8px; padding: 6px 12px 6px 6px; cursor: pointer; font: 500 13.5px/1.3 var(--font-body); text-align: left; }
+  .starter button img { width: 74px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+  .starter button[aria-pressed=true] { border-color: var(--gold); background: #211b0f; }
+  .starter button small { display: block; color: var(--dim); font-size: 12px; }
+
+  .itr { --pad: clamp(12px, 2.4vw, 28px); position: relative; border-radius: 10px; overflow: hidden; border: 1px solid #3b5f99;
+         background: radial-gradient(ellipse 70% 50% at 30% 70%, rgba(28,61,110,.4) 0%, transparent 70%),
+                     linear-gradient(175deg, #2B4E8A 0%, #274882 50%, #2B4E8A 100%);
+         color: var(--white); font-family: var(--font-body); }
+  .itr .brand-topnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+                       padding: 14px var(--pad); border-bottom: 1px solid var(--white-20); }
+  .itr .brand-lockup { font: 700 1.05rem/1 var(--font-display); color: #7fb0ea; }
+  .itr .brand-lockup i { font-weight: 400; }
+  .itr .site-label { font: 700 .7rem/1 var(--font-label); letter-spacing: .18em; text-transform: uppercase; color: var(--white-60); }
+  .itr header { position: relative; background: rgba(28, 61, 110, 0.85); padding: 12px var(--pad); border-bottom: 1px solid var(--white-20);
+                display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+  .itr header h1 { font: 600 1.05rem/1.3 var(--font-display); }
+  .itr header .meta { color: var(--white-60); font: 12px/1.3 var(--font-label); letter-spacing: .06em; }
+  .itr header select { background: rgba(255,255,255,.06); color: var(--white); border: 1px solid var(--white-20); border-radius: 4px;
+                       padding: 7px 9px; font: 13px var(--font-body); max-width: 100%; }
+  .itr header select option { background: var(--blue-dark); }
+  .itr header .spacer { flex: 1; }
+  .itr header .sel-count { font: 12px/1 var(--font-label); color: var(--white-60); letter-spacing: .08em; text-transform: uppercase; }
+  .itr header .back-scenes { color: var(--white-60); font: 12px/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
+  .itr .btn { padding: 10px 18px; background: var(--blue-light); color: var(--white); border: 0; border-radius: 4px; cursor: pointer;
+              font: 600 .72rem/1 var(--font-label); letter-spacing: .12em; text-transform: uppercase; }
+  .itr .btn:hover:not(:disabled) { background: #3a7ec8; }
+  .itr .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .itr .btn.secondary { background: transparent; border: 1px solid var(--white-25); }
+  .itr main { padding: 18px var(--pad) 22px; }
+  .itr .tabs { display: flex; gap: 4px; margin-bottom: 14px; }
+  .itr .tab { padding: 8px 18px; cursor: pointer; background: rgba(255,255,255,.04); border: 1px solid var(--white-20); border-radius: 4px;
+              font: 600 11px/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--white-60); }
+  .itr .tab[aria-selected=true] { background: var(--blue-light); color: var(--white); border-color: var(--blue-light); }
+  .itr .prev-strip { font-size: 12.5px; color: var(--white-60); margin: -4px 0 12px; }
+  .itr .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .itr .card { background: var(--card-surface); border: 1px solid var(--white-20); border-radius: 6px; padding: 12px; transition: background .2s, border-color .2s; }
+  .itr .card:hover { background: var(--card-surface-hover); }
+  .itr .card.selected { border-color: #6aa6ea; box-shadow: 0 0 0 3px rgba(46,109,180,.45); }
+  .itr .card h3 { font: 600 14px/1.3 var(--font-display); margin: 0 0 6px; }
+  .itr .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 9px/1.6 var(--font-label); letter-spacing: .12em;
+              text-transform: uppercase; background: rgba(255,255,255,.12); color: var(--white); margin: 0 4px 2px 0; }
+  .itr .tag.status-ready { background: rgba(74,222,128,.15); color: var(--ok); }
+  .itr .tag.status-error { background: rgba(239,68,68,.18); color: #ffb4b4; }
+  .itr .tag.kept { background: rgba(251,191,36,.16); color: var(--pending); }
+  .itr .notes { font-size: 12px; color: var(--white-60); margin: 4px 0 8px; line-height: 1.5; }
+  .itr .img-wrap { position: relative; width: 100%; aspect-ratio: 3 / 2; background: var(--img-bg); border-radius: 4px; overflow: hidden; }
+  .itr .img-wrap button { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+  .itr .img-wrap button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .itr .img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+  .itr .err-msg { padding: 8px; color: #ffb4b4; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(239,68,68,.1);
+                  border-radius: 4px; margin-top: 6px; display: grid; place-items: center; height: 100%; text-align: center; }
+  .itr label.chk { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 9px 10px; margin-top: 8px; background: rgba(255,255,255,.04);
+                   border: 1px solid var(--white-20); border-radius: 4px; user-select: none; font-size: 13px; }
+  .itr label.chk input { width: 16px; height: 16px; accent-color: var(--blue-light); }
+  .itr label.chk.off { cursor: not-allowed; color: var(--white-60); }
+  .itr .fb-card { background: var(--card-surface); border: 1px solid var(--white-20); border-radius: 6px; padding: 16px; display: grid;
+                  grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 18px; }
+  .itr .fb-card h3 { font: 600 15px/1.3 var(--font-display); margin: 0 0 6px; }
+  .itr .fb-card .img-col img { border-radius: 4px; border: 1px solid var(--white-20); width: 100%; }
+  .itr .fblbl { display: block; margin: 12px 0 6px; font: 700 11px/1.3 var(--font-label); letter-spacing: .12em; text-transform: uppercase; color: var(--white-60); }
+  .itr textarea { width: 100%; min-height: 84px; padding: 9px 11px; background: rgba(255,255,255,.04); color: var(--white); border: 1px solid var(--white-20);
+                  border-radius: 4px; font: 13.5px/1.5 var(--font-body); resize: vertical; }
+  .itr .reqs { display: grid; gap: 6px; margin: 2px 0 4px; border: 0; padding: 0; }
+  .itr .reqs legend { font: 700 10px/1.3 var(--font-label); letter-spacing: .12em; text-transform: uppercase; color: var(--pending); margin-bottom: 6px; padding: 0; }
+  .itr .reqs label { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; padding: 7px 9px; border: 1px solid var(--white-20); border-radius: 4px;
+                     background: rgba(255,255,255,.03); cursor: pointer; }
+  .itr .reqs label:has(input:checked) { border-color: #6aa6ea; background: rgba(46,109,180,.18); }
+  .itr .reqs input { accent-color: var(--blue-light); margin-top: 3px; }
+  .itr .multi { font-size: 12.5px; color: var(--white-60); margin: 6px 0 0; padding-left: 18px; }
+  .itr .multi li { margin: 2px 0; }
+  .itr .prev-prompt { margin-top: 12px; padding: 9px 11px; border-radius: 4px; background: rgba(255,255,255,.03); border: 1px solid var(--white-20); }
+  .itr .prev-prompt-label { font: 700 10px/1.3 var(--font-label); letter-spacing: .12em; text-transform: uppercase; color: var(--white-60); margin-bottom: 4px; }
+  .itr .prev-prompt-text { font-size: 13px; line-height: 1.5; }
+  .itr .prev-prompt-meta { font-size: 11px; color: var(--white-60); margin-top: 5px; }
+  .itr .gen-progress { display: flex; flex-direction: column; gap: 5px; min-width: 170px; }
+  .itr .gen-track { position: relative; height: 6px; border-radius: 999px; background: var(--white-20); overflow: hidden; }
+  .itr .gen-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--blue-light); border-radius: 999px; }
+  .itr .gen-eta { font: 600 10px/1.2 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--white-60); }
+  .itr .toast { position: absolute; right: 16px; bottom: 16px; background: var(--blue-light); color: var(--white); padding: 10px 16px; border-radius: 4px;
+                font: 600 11px/1.4 var(--font-label); letter-spacing: .12em; text-transform: uppercase; opacity: 0; pointer-events: none;
+                transition: opacity .3s; z-index: 5; max-width: calc(100% - 32px); }
+  .itr .toast.show { opacity: 1; }
+  .itr .hint { font-size: 13px; color: var(--white-60); }
+  .itr .hint a, .itr .linkish { color: #9cc4f2; background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+
+  .serverlog { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-height: 64px; }
+  .serverlog h3 { font: 700 11px/1.3 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .serverlog ol { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--dim); }
+  .serverlog li { margin: 3px 0; }
+  .serverlog li b { color: var(--ink); font-weight: 600; }
+  .serverlog code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
+
+  .history { margin-top: 14px; }
+  .history h3 { font: 700 11px/1.3 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .history ol { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .history li { flex: 0 0 auto; }
+  .history button { display: block; width: 126px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+                    padding: 4px; color: var(--ink); cursor: pointer; font: 12px/1.35 var(--font-body); }
+  .history button img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; margin-bottom: 3px; }
+  .history button[aria-current=true] { border-color: var(--gold); background: #211b0f; }
+  .history button span { color: var(--dim); display: block; font-size: 11px; }
+
+  dialog.lb { border: 1px solid var(--white-20); background: rgba(11,26,45,.97); padding: 12px; border-radius: 6px; max-width: min(1200px, 96vw); color: var(--white); }
+  dialog.lb::backdrop { background: rgba(11,26,45,.86); }
+  dialog.lb img { max-height: 78vh; width: auto; margin: 0 auto; border-radius: 4px; }
+  dialog.lb .lbbar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 8px; font-size: 13px; }
+
+  /* wiring */
+  .wiring { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 18px; }
+  .wiring svg { width: 100%; height: auto; color: var(--ink); }
+  .wiring svg .box { fill: var(--panel); stroke: currentColor; stroke-opacity: .55; }
+  .wiring svg .box.hot { fill: #241d10; stroke: var(--gold); stroke-opacity: 1; }
+  .wiring svg .t1 { font: 600 14px var(--font-body); fill: currentColor; }
+  .wiring svg .t2 { font: 400 11.5px var(--font-body); fill: currentColor; opacity: .72; }
+  .wiring svg .ar { stroke: currentColor; stroke-width: 1.5; fill: none; }
+  .wiring svg .ret { stroke: var(--gold); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+  .wiring svg .al { font: 500 11px var(--font-body); fill: currentColor; }
+  .wiring svg .al.g { fill: var(--gold); }
+  .steps { margin: 0; padding-left: 22px; color: var(--dim); font-size: 15px; }
+  .steps li { margin: 0 0 12px; }
+  .steps b { color: var(--ink); font-weight: 600; }
+
+  .outcome { margin: 34px 0 0; padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--gold); background: var(--panel);
+             border-radius: 6px; font-size: 16.5px; }
+  footer { padding: 40px 0 70px; color: var(--faint); font-size: 13px; }
+
+  @media (max-width: 860px) {
+    .stage, .wiring { grid-template-columns: 1fr; }
+    .wiring svg { max-width: 470px; margin: 0 auto; }
+    .itr .fb-card { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero-strip { grid-template-columns: 1fr 1fr; }
+    .hero-strip figure:last-child { grid-column: span 2; }
+    .trio { grid-template-columns: 1fr 1fr; }
+    .trio figure:last-child { grid-column: span 2; }
+    .itr header .spacer { display: none; }
+    header.hero { padding-top: 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="back" href="../index.html">&larr; Back to projects</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">Floating sauna &middot; design pipeline</div>
+    <h1>From floor plan to photograph, and a site to steer it</h1>
+    <p class="lead">A floating sauna had to be designed before it could be pitched, and the person shaping how it should look and feel, my business partner <b>Cassidy</b>, is not a programmer. Every change she wanted used to wait for me to run scripts by hand. So I built a pipeline that turns the design's numbers into a <b>floor plan</b>, <b>concept renders</b> and <b>photoreal images</b>, and a private website, <b>Iterate</b>, where she ticks a render, types the change she wants, presses Submit and gets new versions back a couple of minutes later.</p>
+    <div class="stat">
+      <span><b>3</b> stages, one design family</span>
+      <span><b>5</b> image models wired in</span>
+      <span><b>~2 min</b> from Submit to a new round</span>
+      <span><b>13</b> real rounds to replay below</span>
+    </div>
+    <div class="hero-strip" aria-hidden="true">
+      <figure><img src="img/plan-sheet.jpg" alt="" width="1600" height="1040"><figcaption>Floor plan</figcaption></figure>
+      <figure><img src="img/concept-watercolor.jpg" alt="" width="1536" height="1024"><figcaption>Concept render</figcaption></figure>
+      <figure><img src="img/photoreal-sauna.jpg" alt="" width="1600" height="893"><figcaption>Photoreal</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="stages" aria-labelledby="stages-h">
+  <div class="wrap">
+    <div class="kick">The progression</div>
+    <h2 id="stages-h">Three stages, each built from the one before</h2>
+    <p class="intro">The design is a 50 &times; 30 ft floating platform carrying a barrel-vaulted hot room for twenty and a lounge, joined by a glazed entry link, with a roof patio on each volume. Every picture below is a real output from the project repository.</p>
+
+    <article class="stage">
+      <div>
+        <div class="num">01</div>
+        <h3>Floor plan</h3>
+        <p>Drawn by a <b>Python script</b>, not by hand. The room sizes come from the design's locked numbers (hot room 20 &times; 13 ft with a three-tier bench, lounge 18 &times; 19 ft, 4&nbsp;m&sup2; electrical), and the script lays them out, labels them and prints an area ledger against those locks. Changing a number and rerunning redraws the sheet.</p>
+        <p class="note">This sheet is the reference for everything in stage 03.</p>
+      </div>
+      <figure>
+        <img class="shot" src="img/plan-sheet.jpg" width="1600" height="1040" loading="lazy" alt="Script-drawn floor plan on a navy background: a rounded 50 by 30 foot platform with an orange hot room on the left, a grey lounge on the right, a glazed entry link between them, a towel room and stair along the top, swim steps along the bottom and a legend and area ledger on the right.">
+        <figcaption>KYC-X floor plan, generated by <code>kycx_floor_plan.py</code> (matplotlib). North is up; the glazed face is south.</figcaption>
+      </figure>
+    </article>
+
+    <article class="stage">
+      <div>
+        <div class="num">02</div>
+        <h3>Concept render: sketch and watercolour</h3>
+        <p>A <b>3D massing model</b> is rendered from fixed cameras. That render is the only image the AI model sees, with a short prompt that says to keep the camera and every proportion and change only the style: first a <b>graphite sketch</b>, then a <b>watercolour</b> painted from the sketch. GPT Image 2, Gemini 3 Pro, FLUX.2 and Ideogram each ran every view, and any colour leaking into a sketch was flagged automatically.</p>
+        <p class="note">The prompt says to keep the camera, yet the sketch still zoomed in about a quarter on the model; the watercolour then held the sketch&#8217;s framing closely, as the slider shows.</p>
+        <p class="note">These views are of KYC-S, a sibling revision of the same layout (hot room west, lounge east) on a slightly longer platform with a drum-shaped east end.</p>
+      </div>
+      <div>
+        <div class="trio">
+          <figure><img src="img/model-massing.jpg" width="1536" height="1024" loading="lazy" alt="Flat-shaded 3D massing model of the floating sauna seen from the water at dusk: green and orange blocks on a pale deck with rails and a roof terrace."><figcaption>3D massing model</figcaption></figure>
+          <figure><img src="img/concept-sketch.jpg" width="1536" height="1024" loading="lazy" alt="Graphite and ink sketch of the same floating sauna from the same camera, with hatched shadows and reflections."><figcaption>Sketch (GPT Image 2)</figcaption></figure>
+          <figure><img src="img/concept-watercolor.jpg" width="1536" height="1024" loading="lazy" alt="Watercolour painting of the same view: grey timber walls, dark glazing, roof terrace glass and blue water reflections."><figcaption>Watercolour from the sketch</figcaption></figure>
+        </div>
+        <div class="compare" data-compare style="margin-top:12px">
+          <img src="img/concept-sketch.jpg" width="1536" height="1024" loading="lazy" alt="Graphite sketch concept render, the input to the watercolour.">
+          <div class="top"><img src="img/concept-watercolor.jpg" width="1536" height="1024" loading="lazy" alt="Watercolour concept render of the same view."></div>
+          <div class="bar"></div><div class="knob" aria-hidden="true">&#x2194;</div>
+          <span class="tag l">Watercolour</span><span class="tag r">Sketch</span>
+          <input type="range" min="0" max="100" value="50" step="1" aria-label="Compare the watercolour with the sketch it was painted from: 0 shows the sketch, 100 the watercolour">
+        </div>
+        <p class="compare-help">Drag across the image, or focus it and use the arrow keys.</p>
+      </div>
+    </article>
+
+    <article class="stage">
+      <div>
+        <div class="num">03</div>
+        <h3>Photorealism</h3>
+        <p>The floor-plan sheet from stage 01 is the <b>only reference image</b>. The prompt restates its dimensions room by room and asks the model to build exactly that structure; Gemini 3 Pro Image and GPT Image 2 each rendered a hero view, a top-down cutaway and two interiors. The cutaway is the check: drag across it and the rooms, benches, stoves and counter sit where the plan put them.</p>
+        <p>For views in the real surroundings, a second pipeline takes a screenshot of the 3D model in a 3D map viewer, has a vision model caption it, re-renders it as a photograph and runs a judge pass that rejects any change to the building.</p>
+        <p class="note">For the comparison, the render is scaled to the plan's platform outline (the model drew the deck about 10% wider than 50 &times; 30).</p>
+      </div>
+      <div>
+        <div class="compare" data-compare>
+          <img src="img/compare-plan.jpg" width="1400" height="920" loading="lazy" alt="The KYC-X floor plan, cropped to the platform.">
+          <div class="top"><img src="img/compare-photoreal.jpg" width="1400" height="920" loading="lazy" alt="Photoreal top-down cutaway generated from that plan: cedar deck, three-tier sauna bench with two stoves on the left, glazed link, lounge with banquettes, low table and tea counter on the right, swim steps below."></div>
+          <div class="bar"></div><div class="knob" aria-hidden="true">&#x2194;</div>
+          <span class="tag l">Photoreal</span><span class="tag r">Floor plan</span>
+          <input type="range" min="0" max="100" value="50" step="1" aria-label="Compare the photoreal cutaway with the floor plan: 0 shows the plan, 100 the render">
+        </div>
+        <p class="compare-help">Drag across the image, or focus it and use the arrow keys.</p>
+        <div class="duo">
+          <figure><img src="img/photoreal-sauna.jpg" width="1600" height="893" loading="lazy" alt="Photoreal interior of the barrel-vaulted hot room: three cedar bench tiers with warm strip lighting, a round porthole and steam."><figcaption>Hot room interior (Gemini 3 Pro Image)</figcaption></figure>
+          <figure><img src="img/photoreal-lounge.jpg" width="1536" height="864" loading="lazy" alt="Photoreal lounge interior: two long banquettes, a low timber table, a tea counter with urns and a round porthole."><figcaption>Lounge interior (GPT Image 2)</figcaption></figure>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="iterate" aria-labelledby="iterate-h">
+  <div class="wrap">
+    <div class="kick">The Iterate site</div>
+    <h2 id="iterate-h">Try it: replay a real lineage</h2>
+    <p class="intro">Iterate shows each round of renders as cards. You tick the one worth keeping, switch to Feedback, write the one change you want and press Submit. The server boils the notes down to a single instruction, renders four new variants from the kept image and the next round appears. Below is the same interface, rebuilt from its code, driven by one stored concept lineage: its real images, the notes typed on the site, the instruction the server derived and how long each round really took.</p>
+    <div class="replay-note" role="note"><span aria-hidden="true">&#9432;</span><span><b>A replay of real iterations; the live site calls image models.</b> Nothing on this page is generated. Pressing Submit plays back the round that request actually produced, sped up.</span></div>
+
+    <div class="starter" id="starter" role="group" aria-label="Pick a starting render"><span class="lbl">1 &middot; Pick a starting render</span></div>
+
+    <div class="itr" id="itr">
+      <div class="brand-topnav">
+        <span class="brand-lockup">iterate <i>&middot;</i> replay</span>
+        <span class="site-label">Iterate &middot; Round Review</span>
+      </div>
+      <header>
+        <span class="back-scenes" aria-hidden="true">&larr; all scenes</span>
+        <h1>C1 -- Concept 1 <span id="round-label"></span></h1>
+        <label class="sr-only" for="round-select" style="position:absolute;left:-9999px">Round</label>
+        <select id="round-select" title="Select round"></select>
+        <div class="meta" id="meta"></div>
+        <div class="spacer"></div>
+        <div class="sel-count" id="sel-count" aria-live="polite"></div>
+        <label for="variant-count" style="position:absolute;left:-9999px">Variants per round</label>
+        <select id="variant-count" title="Variants per round (every round in this lineage used 4)" disabled>
+          <option value="2">2 variants</option><option value="3">3 variants</option><option value="4" selected>4 variants</option>
+        </select>
+        <button class="btn" id="submit-btn" type="button" disabled>Submit feedback</button>
+      </header>
+      <main>
+        <div class="tabs" role="tablist" aria-label="View">
+          <button class="tab" role="tab" id="tab-gallery" data-mode="gallery" aria-selected="true" aria-controls="content">Gallery</button>
+          <button class="tab" role="tab" id="tab-feedback" data-mode="feedback" aria-selected="false" aria-controls="content">Feedback</button>
+        </div>
+        <div id="content" role="tabpanel" aria-live="polite"></div>
+      </main>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+
+    <div class="serverlog" id="serverlog" aria-live="polite">
+      <h3>What the server did</h3>
+      <ol id="log"><li>Tick the kept card in the Gallery, open Feedback, choose the request and press Submit feedback.</li></ol>
+    </div>
+    <div class="history">
+      <h3>Version history</h3>
+      <ol id="history"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="wiring" aria-labelledby="wiring-h">
+  <div class="wrap">
+    <div class="kick">Under the hood</div>
+    <h2 id="wiring-h">How it was wired</h2>
+    <div class="wiring">
+      <figure>
+        <svg viewBox="0 0 470 700" role="img" aria-labelledby="wire-t wire-d">
+          <title id="wire-t">Iterate request flow</title>
+          <desc id="wire-d">The partner's browser signs in and sends picks and notes to a gated site on Cloud Run, which distils the notes, queues a job, and returns a round number. A background worker sends the base image and one instruction to the image models, writes the new round and its state file to a private storage bucket, and the browser polls that file until the new round appears.</desc>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e0a53f"/></marker>
+          </defs>
+          <!-- browser -->
+          <rect class="box hot" x="60" y="10" width="400" height="66" rx="8"/>
+          <text class="t1" x="76" y="38">Partner&#8217;s browser</text>
+          <text class="t2" x="76" y="58">Iterate page: tick a card, write one change, Submit</text>
+          <!-- arrow to gate -->
+          <line class="ar" x1="110" y1="76" x2="110" y2="134" marker-end="url(#ah)"/>
+          <text class="al" x="120" y="98">sign-in &#8594; ID token in a cookie</text>
+          <text class="al" x="120" y="114">POST picks + notes + variant count</text>
+          <line class="ar" x1="390" y1="134" x2="390" y2="76" marker-end="url(#ah)"/>
+          <text class="al" x="398" y="96">202 with</text>
+          <text class="al" x="398" y="110">round no.</text>
+          <text class="al" x="398" y="124">+ ETA</text>
+          <!-- gate -->
+          <rect class="box" x="60" y="136" width="400" height="80" rx="8"/>
+          <text class="t1" x="76" y="162">Gated site (Firebase Hosting &#8594; Cloud Run)</text>
+          <text class="t2" x="76" y="181">checks the token and the user roster, serves</text>
+          <text class="t2" x="76" y="198">pages only from a private bucket</text>
+          <!-- arrow to refine -->
+          <line class="ar" x1="200" y1="216" x2="200" y2="262" marker-end="url(#ah)"/>
+          <text class="al" x="210" y="244">refine request</text>
+          <!-- refine -->
+          <rect class="box" x="60" y="264" width="400" height="80" rx="8"/>
+          <text class="t1" x="76" y="290">Refine endpoint</text>
+          <text class="t2" x="76" y="309">rate limits, allocates the round, Gemini 2.5 Flash</text>
+          <text class="t2" x="76" y="326">distils every note into ONE change (&#8804;120 words)</text>
+          <!-- arrow to worker -->
+          <line class="ar" x1="160" y1="344" x2="160" y2="398" marker-end="url(#ah)"/>
+          <text class="al" x="170" y="376">job in a Firestore queue</text>
+          <!-- worker -->
+          <rect class="box" x="60" y="400" width="190" height="96" rx="8"/>
+          <text class="t1" x="74" y="426">Background worker</text>
+          <text class="t2" x="74" y="446">one job per scene at a</text>
+          <text class="t2" x="74" y="462">time; leases survive a</text>
+          <text class="t2" x="74" y="478">restart</text>
+          <!-- providers -->
+          <rect class="box" x="290" y="400" width="170" height="96" rx="8"/>
+          <text class="t1" x="304" y="426">Image models</text>
+          <text class="t2" x="304" y="446">Gemini 3 Pro Image,</text>
+          <text class="t2" x="304" y="462">GPT Image 2 (also</text>
+          <text class="t2" x="304" y="478">FLUX.2, Ideogram)</text>
+          <line class="ar" x1="250" y1="428" x2="288" y2="428" marker-end="url(#ah)"/>
+          <line class="ar" x1="290" y1="470" x2="252" y2="470" marker-end="url(#ah)"/>
+          <text class="al" x="258" y="420" font-size="10">base</text>
+          <text class="al" x="256" y="488" font-size="10">images</text>
+          <!-- arrow to storage -->
+          <line class="ar" x1="160" y1="496" x2="160" y2="562" marker-end="url(#ah)"/>
+          <text class="al" x="170" y="524">new round images +</text>
+          <text class="al" x="170" y="540">merged state.json</text>
+          <!-- storage -->
+          <rect class="box" x="60" y="564" width="400" height="80" rx="8"/>
+          <text class="t1" x="76" y="590">Private storage bucket: the lineage</text>
+          <text class="t2" x="76" y="609">per scene: round_NNN/ images and one state.json</text>
+          <text class="t2" x="76" y="626">(candidates, picks, notes, base image per round)</text>
+          <!-- return path -->
+          <path class="ret" d="M60,604 H26 V44 H58" marker-end="url(#ahg)"/>
+          <text class="al g" transform="translate(18,470) rotate(-90)">browser polls state.json every 10 s &#8594; new round, sound, notification</text>
+          <text class="al" x="60" y="684">Arrows are labelled with what moves; the dashed line is how results return.</text>
+        </svg>
+      </figure>
+      <ol class="steps">
+        <li><b>Gate.</b> Sign-in is Firebase email and password. The browser keeps the 1-hour ID token in the one cookie Firebase Hosting forwards, and re-mints it before it expires. Every page, image and API call goes through one Cloud Run service that verifies the token against a user roster; the bucket itself is never public, and read-only accounts can look but not submit.</li>
+        <li><b>Request.</b> Submit posts the round, the ticked cards and each card's note. The server checks per-scene and per-user rate limits, refuses locked scenes, and allocates the round number in a Firestore transaction so two people submitting at once never collide.</li>
+        <li><b>One change per round.</b> Gemini 2.5 Flash condenses all the notes into a single instruction. Long multi-change prompts made the image models drift, so the pipeline enforces one change at a time and builds on the first ticked image.</li>
+        <li><b>Job.</b> The endpoint answers 202 straight away with the round number and an ETA, the median of the last ten real renders. A worker renders the variants in a separate process, then merges the new round into <code>state.json</code> without overwriting anyone else's.</li>
+        <li><b>Results.</b> The page polls <code>state.json</code> every 10 seconds, shows a countdown meanwhile, and when the round lands plays a sound and posts a notification. Any card can also be forked into a new scene with its own prompt and model list.</li>
+      </ol>
+    </div>
+    <p class="outcome">Outcome: on 30 July 2026 the hand-run request queue was retired, because Cassidy now generates images directly on Iterate; the five requests run by hand before that are kept as an archive.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Images, notes and timings come from the project repository: the floor-plan script output, the concept and photoreal render runs, and one stored Iterate scene (renamed here). Prompts and notes are lightly trimmed.</div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Enlarged render">
+  <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  <div class="lbbar"><span id="lb-cap"></span><button class="btn" type="button" id="lb-close" style="padding:8px 14px;background:#2E6DB4;color:#fff;border:0;border-radius:4px;font:600 11px var(--font-label);letter-spacing:.12em;text-transform:uppercase;cursor:pointer">Close (Esc)</button></div>
+</dialog>
+
+<script src="lineage.js"></script>
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- comparison sliders: pointer drag + range input ---------- */
+  document.querySelectorAll('[data-compare]').forEach(function (el) {
+    var range = el.querySelector('input[type=range]');
+    function set(v) {
+      v = Math.max(0, Math.min(100, v));
+      el.style.setProperty('--pos', v + '%');
+      range.value = Math.round(v);
+    }
+    function fromEvent(e) {
+      var r = el.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 100);
+    }
+    var dragging = false;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      fromEvent(e);
+      range.focus({ preventScroll: true });
+      e.preventDefault();
+    });
+    el.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    function end(e) { dragging = false; try { el.releasePointerCapture(e.pointerId); } catch (err) {} }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    range.addEventListener('input', function () { set(+range.value); });
+    set(50);
+  });
+
+  /* ---------- Iterate replay ---------- */
+  var L = window.RD_ITERATE_LINEAGE;
+  if (!L) return;
+  var R = L.rounds;
+  var SPEED = 40;                       // replay runs 40x faster than the real round
+  var STARTS = [
+    { round: 1, id: 'r1_v1', label: 'Round 1', sub: 'first render (Gemini 3 Pro)' },
+    { round: 5, id: 'r5_v3', label: 'Round 5', sub: 'rooftop patio added' },
+    { round: 9, id: 'r9_v4', label: 'Round 9', sub: 'second fire table' }
+  ];
+  var entries = [];                     // version history: {round, keep, req}
+  var view = 0;
+  var mode = 'gallery';
+  var busy = false;
+  var chosenReq = {};                   // candidate id -> index of chosen request
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function cand(n, id) { var r = R[n]; for (var i = 0; i < r.candidates.length; i++) if (r.candidates[i].id === id) return r.candidates[i]; return null; }
+  function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function cur() { return entries[view]; }
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+  function thumbOf(e) { var c = (e.keep && cand(e.round, e.keep)) || R[e.round].candidates.filter(function (c) { return c.img; })[0]; return c; }
+
+  // Starter buttons
+  STARTS.forEach(function (s, i) {
+    var c = cand(s.round, s.id);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.innerHTML = '<img src="' + c.img + '" alt="" width="74" height="49" loading="lazy"><span>' + s.label + ' &middot; ' + s.id + '<small>' + esc(s.sub) + '</small></span>';
+    b.addEventListener('click', function () {
+      if (busy) return;
+      document.querySelectorAll('#starter button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', 'true');
+      start(s.round, s.id);
+    });
+    $('starter').appendChild(b);
+  });
+
+  function start(n, id) {
+    entries = [{ round: n, keep: id, req: null }];
+    view = 0; mode = 'gallery';
+    $('log').innerHTML = '<li>Started from <b>' + id + '</b> (Round ' + n + '). It is already ticked; open <b>Feedback</b> to choose what to change.</li>';
+    render();
+  }
+
+  function requestsFor(id) {
+    var list = (L.requests[id] || []).slice();
+    if (L.tail && L.tail.from === id) list.push({ round: L.tail.round, notes: L.tail.notes, instruction: L.tail.instruction, tail: true });
+    return list;
+  }
+  function noteText(q) { return q.notes.length ? q.notes.map(function (n) { return n.text; }).join('\n') : ''; }
+
+  function render() {
+    var e = cur(), r = R[e.round];
+    $('round-label').textContent = '-- Round ' + r.round;
+    $('meta').textContent = r.status + ' | ' + r.candidates.length + ' candidates | ' + r.date;
+    var sel = $('round-select');
+    sel.innerHTML = entries.map(function (x, i) { return '<option value="' + i + '">Round ' + x.round + ' (' + R[x.round].status + ')</option>'; }).join('');
+    sel.value = String(view);
+    document.querySelectorAll('.itr .tab').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.mode === mode ? 'true' : 'false'); });
+    $('sel-count').textContent = (e.keep ? 1 : 0) + ' selected';
+    if (mode === 'gallery') renderGallery(e, r); else renderFeedback(e, r);
+    updateSubmit();
+    renderHistory();
+  }
+
+  function prevStrip(e) {
+    if (!e.req) return '';
+    return '<p class="prev-strip">Built from <b>' + esc(R[e.round].base) + '</b> with: &ldquo;' + esc(e.req.instruction) + '&rdquo;</p>';
+  }
+
+  function renderGallery(e, r) {
+    var html = prevStrip(e) + '<div class="grid">' + r.candidates.map(function (c) {
+      var kept = r.kept.indexOf(c.id) !== -1;
+      var checked = e.keep === c.id;
+      var img = c.img
+        ? '<button type="button" data-zoom="' + c.img + '" data-cap="' + esc(c.id + ' -- ' + c.name) + '" aria-label="Enlarge ' + esc(c.id) + '"><img src="' + c.img + '" width="' + c.w + '" height="' + c.h + '" loading="lazy" alt="' + esc(c.id + ', ' + c.name + ' render of the floating sauna concept, round ' + r.round) + '"></button>'
+        : '<div class="err-msg">ERROR<br>' + esc(c.error) + '</div>';
+      var chk = c.status !== 'ready' ? '' : kept
+        ? '<label class="chk"><input type="checkbox" data-id="' + c.id + '"' + (checked ? ' checked' : '') + '> Keep this for feedback / next round</label>'
+        : '<label class="chk off"><input type="checkbox" disabled> ' + (r.round === 1 ? 'Ticked too; its note went in, but the next round built on r1_v1' : 'Not carried forward in the real session') + '</label>';
+      return '<div class="card' + (checked ? ' selected' : '') + '">' +
+        '<h3>' + c.id + ' -- ' + esc(c.name) + '</h3>' +
+        '<div><span class="tag">' + esc(c.provider) + '</span><span class="tag status-' + esc(c.status) + '">' + esc(c.status) + '</span>' + (kept ? '<span class="tag kept">kept</span>' : '') + '</div>' +
+        '<div class="notes">' + esc(c.notes) + (c.secs ? ' <span style="opacity:.75">&middot; ' + mmss(c.secs) + '</span>' : '') + '</div>' +
+        '<div class="img-wrap">' + img + '</div>' + chk + '</div>';
+    }).join('') + '</div>';
+    if (!r.kept.length) html += '<p class="hint" style="margin-top:14px">This branch ended here: no card from Round ' + r.round + ' was carried forward. Step back in the version history to try the other request.</p>';
+    $('content').innerHTML = html;
+  }
+
+  function renderFeedback(e, r) {
+    if (!e.keep) {
+      $('content').innerHTML = '<p class="hint">No candidates selected for Round ' + r.round + '. <button type="button" class="linkish" data-go="gallery">Back to gallery</button> and tick at least one card.</p>';
+      return;
+    }
+    var c = cand(e.round, e.keep);
+    var reqs = requestsFor(c.id);
+    var k = chosenReq[c.id] || 0;
+    if (k >= reqs.length) k = 0;
+    var q = reqs[k];
+    var opts = '';
+    if (reqs.length > 1) {
+      opts = '<fieldset class="reqs"><legend>Real requests made from ' + c.id + '</legend>' + reqs.map(function (x, i) {
+        var label = x.notes.length > 1 ? 'Notes from all five Round 1 cards' : x.notes.length ? '&ldquo;' + esc(x.notes[0].text.slice(0, 90)) + (x.notes[0].text.length > 90 ? '&hellip;' : '') + '&rdquo;' : 'Round 2 request (only its distilled instruction was stored): &ldquo;' + esc(x.instruction) + '&rdquo;';
+        return '<label><input type="radio" name="req" value="' + i + '"' + (i === k ? ' checked' : '') + '><span>' + label + ' <small style="opacity:.7">&rarr; Round ' + x.round + '</small></span></label>';
+      }).join('') + '</fieldset>';
+    }
+    var body;
+    if (q && q.notes.length > 1) {
+      body = '<textarea readonly aria-label="Change requested">' + esc(q.notes.filter(function (n) { return n.card === c.id; }).map(function (n) { return n.text; }).join('')) + '</textarea>' +
+        '<p class="hint" style="margin:6px 0 0">In the real round all five cards were ticked, each with its own note, and submitted together:</p><ul class="multi">' +
+        q.notes.map(function (n) { return '<li><b>' + n.card + ':</b> ' + esc(n.text) + '</li>'; }).join('') + '</ul>';
+    } else if (q && q.notes.length) {
+      body = '<textarea readonly aria-label="Change requested">' + esc(noteText(q)) + '</textarea>';
+    } else if (q) {
+      body = '<textarea readonly aria-label="Change requested" placeholder="Describe the single change for the next render...">' + esc(q.instruction) + '</textarea>';
+    } else {
+      body = '<p class="hint">No request was made from this card.</p>';
+    }
+    var prev = '';
+    if (e.req && e.req.notes.length) {
+      prev = '<div class="prev-prompt"><div class="prev-prompt-label">Previous prompt</div>' +
+        e.req.notes.map(function (n) { return '<div class="prev-prompt-text">' + esc(n.text) + '</div>'; }).join('') +
+        '<div class="prev-prompt-meta">-- round ' + (e.round === 3 ? 1 : R[e.round].base.split('_')[0].slice(1)) + '</div></div>';
+    }
+    $('content').innerHTML = '<div class="fb-card"><div class="img-col"><img src="' + c.img + '" width="' + c.w + '" height="' + c.h + '" loading="lazy" alt="' + esc(c.id + ' render, the card being changed') + '"></div><div>' +
+      '<h3>' + c.id + ' -- ' + esc(c.name) + '</h3><div><span class="tag">' + esc(c.provider) + '</span><span class="tag">' + esc(c.model) + '</span></div>' +
+      '<label class="fblbl">What to change next round? (one change works best)</label>' + opts + body + prev + '</div></div>';
+  }
+
+  function updateSubmit() {
+    var b = $('submit-btn');
+    if (busy) return;
+    b.style.display = mode === 'gallery' ? 'none' : '';
+    b.textContent = 'Submit feedback';
+    var e = cur();
+    b.disabled = !(e.keep && requestsFor(e.keep).length);
+  }
+
+  function renderHistory() {
+    $('history').innerHTML = entries.map(function (x, i) {
+      var c = thumbOf(x);
+      return '<li><button type="button" data-v="' + i + '"' + (i === view ? ' aria-current="true"' : '') + '><img src="' + c.img + '" alt="" width="118" height="79" loading="lazy">v' + (i + 1) + ' &middot; Round ' + x.round +
+        '<span>' + (x.keep ? 'kept ' + x.keep : 'no card kept') + '</span></button></li>';
+    }).join('');
+    var a = $('history').querySelector('[aria-current=true]');
+    if (a && a.scrollIntoView && entries.length > 1) a.parentNode.parentNode.scrollLeft = a.parentNode.offsetLeft - 8;
+  }
+
+  function submit() {
+    var e = cur();
+    if (busy || !e.keep) return;
+    var reqs = requestsFor(e.keep);
+    var q = reqs[chosenReq[e.keep] || 0] || reqs[0];
+    if (!q) return;
+    if (q.tail) {
+      $('log').innerHTML = '<li><b>Request accepted:</b> distilled to &ldquo;' + esc(q.instruction) + '&rdquo;</li>' +
+        '<li>That request produced Round ' + q.round + '. The stored lineage runs ' + q.remaining + ' more rounds (a swimming couple, their poses, then charred-black siding); the replay stops at Round 13 to keep this page light.</li>';
+      toast('End of replay - ' + q.remaining + ' more rounds in the lineage');
+      return;
+    }
+    var next = R[q.round];
+    var real = next.secs;
+    var dur = reduce ? 500 : Math.max(1800, Math.min(4200, real * 1000 / SPEED));
+    busy = true;
+    var b = $('submit-btn');
+    b.disabled = true; b.textContent = 'Generating...';
+    var wrap = document.createElement('div');
+    wrap.className = 'gen-progress'; wrap.id = 'gen-progress';
+    wrap.innerHTML = '<div class="gen-track"><div class="gen-fill" id="gen-fill"></div></div><div class="gen-eta" id="gen-eta"></div>';
+    b.insertAdjacentElement('afterend', wrap);
+    var models = next.candidates.map(function (c) { return c.name; });
+    var counts = {}; models.forEach(function (m) { counts[m] = (counts[m] || 0) + 1; });
+    var mtxt = Object.keys(counts).map(function (m) { return m + ' &times;' + counts[m]; }).join(', ');
+    var failed = next.candidates.filter(function (c) { return c.status !== 'ready'; }).length;
+    var steps = [
+      '<b>202 accepted</b>: round ' + q.round + ' allocated, ETA about ' + mmss(real) + '.',
+      '<b>Distilled to one change:</b> &ldquo;' + esc(q.instruction) + '&rdquo;',
+      '<b>Base image:</b> <code>' + esc(next.base) + '</code>. Rendering ' + next.candidates.length + ' variants: ' + mtxt + '.',
+      '<b>Round ' + q.round + ' ready</b> after ' + mmss(real) + ' of real time' + (failed ? ' (' + failed + ' variant rejected by the provider&#8217;s safety filter)' : '') + '. state.json updated; the page&#8217;s poll picked it up.'
+    ];
+    $('log').innerHTML = '';
+    var t0 = performance.now(), shown = 0;
+    (function tick() {
+      var f = Math.min(1, (performance.now() - t0) / dur);
+      $('gen-fill').style.width = (f * 95).toFixed(1) + '%';
+      $('gen-eta').textContent = 'about ' + mmss(real * (1 - f)) + ' left (replay x' + SPEED + ')';
+      var want = Math.min(3, Math.floor(f * 3) + 1);
+      while (shown < want) { var li = document.createElement('li'); li.innerHTML = steps[shown]; $('log').appendChild(li); shown++; }
+      if (f < 1) { requestAnimationFrame(tick); return; }
+      var li = document.createElement('li'); li.innerHTML = steps[3]; $('log').appendChild(li);
+      wrap.remove();
+      busy = false;
+      if (view < entries.length - 1) entries = entries.slice(0, view + 1);
+      entries[view].req = entries[view].req;    // unchanged
+      entries.push({ round: q.round, keep: null, req: q });
+      view = entries.length - 1;
+      mode = 'gallery';
+      render();
+      toast('Round ' + q.round + ' ready - ' + next.candidates.length + ' candidates');
+    })();
+  }
+
+  // events
+  $('itr').addEventListener('click', function (ev) {
+    var t = ev.target;
+    var tab = t.closest('.tab');
+    if (tab && !busy) { mode = tab.dataset.mode; render(); return; }
+    var go = t.closest('[data-go]');
+    if (go) { mode = go.dataset.go; render(); return; }
+    var z = t.closest('[data-zoom]');
+    if (z) { openLb(z.dataset.zoom, z.dataset.cap); }
+  });
+  $('itr').addEventListener('keydown', function (ev) {
+    var tab = ev.target.closest('.tab');
+    if (tab && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') && !busy) {
+      mode = mode === 'gallery' ? 'feedback' : 'gallery'; render();
+      $(mode === 'gallery' ? 'tab-gallery' : 'tab-feedback').focus();
+    }
+  });
+  $('itr').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.matches('input[type=checkbox][data-id]')) {
+      cur().keep = t.checked ? t.dataset.id : null;
+      render();
+      var again = $('content').querySelector('input[data-id="' + t.dataset.id + '"]');
+      if (again) again.focus();
+    } else if (t.name === 'req') {
+      chosenReq[cur().keep] = +t.value;
+      render();
+      var r2 = $('content').querySelector('input[name=req][value="' + t.value + '"]');
+      if (r2) r2.focus();
+    }
+  });
+  $('round-select').addEventListener('change', function () { if (busy) { this.value = String(view); return; } view = +this.value; render(); });
+  $('submit-btn').addEventListener('click', submit);
+  $('history').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-v]');
+    if (!b || busy) return;
+    view = +b.dataset.v; mode = 'gallery'; render();
+    $('log').innerHTML = '<li>Viewing <b>v' + (view + 1) + ' &middot; Round ' + entries[view].round + '</b>.' + (view < entries.length - 1 ? ' Submitting from here starts a new branch and replaces the later versions.' : '') + '</li>';
+    var again = $('history').querySelector('[data-v="' + view + '"]'); if (again) again.focus();
+  });
+
+  var lb = $('lb');
+  function openLb(src, cap) {
+    $('lb-img').src = src; $('lb-img').alt = cap + ', enlarged';
+    $('lb-cap').textContent = cap;
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }
+  $('lb-close').addEventListener('click', function () { lb.close ? lb.close() : lb.removeAttribute('open'); });
+  lb.addEventListener('click', function (ev) { if (ev.target === lb) lb.close(); });
+
+  start(1, 'r1_v1');
+})();
+</script>
+</body>
+</html>

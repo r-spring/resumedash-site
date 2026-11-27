@@ -1,0 +1,131 @@
+1
+00:00:02,800 --> 00:00:07,633
+A new LED COUNT moves the lanes of your shows to fit the strip.
+
+2
+00:00:07,633 --> 00:00:12,167
+A lane is one stretch of the strip. Its LEDs are under its name.
+
+3
+00:00:12,167 --> 00:00:14,833
+Left is red, Middle green, Right blue.
+
+4
+00:00:14,833 --> 00:00:19,700
+The strip was made longer: 400 LEDs, but the count is 300.
+
+5
+00:00:19,700 --> 00:00:22,000
+STEP 1
+Tap SETUP.
+
+6
+00:00:22,000 --> 00:00:23,933
+STEP 2
+Tap +100.
+
+7
+00:00:23,933 --> 00:00:26,667
+STEP 3
+Tap SAVE.
+
+8
+00:00:26,667 --> 00:00:30,833
+Amber label: Studio is dimming the strip to protect the power supply.
+
+9
+00:00:30,833 --> 00:00:36,200
+Right ran to the end, so it follows it: 200 to 400.
+
+10
+00:00:36,200 --> 00:00:38,367
+Left and Middle keep their LEDs.
+
+11
+00:00:38,367 --> 00:00:40,667
+STEP 4
+Tap SETUP.
+
+12
+00:00:40,667 --> 00:00:43,033
+STEP 5
+Tap -100 twice.
+
+13
+00:00:43,033 --> 00:00:45,867
+STEP 6
+Tap SAVE.
+
+14
+00:00:45,867 --> 00:00:49,167
+Count 200. Middle already ended there: it stays.
+
+15
+00:00:49,167 --> 00:00:53,467
+Right follows the end and is squeezed to one LED.
+
+16
+00:00:53,467 --> 00:00:55,767
+STEP 7
+Tap SETUP.
+
+17
+00:00:55,767 --> 00:00:58,133
+STEP 8
+Tap +100 twice.
+
+18
+00:00:58,133 --> 00:01:00,867
+STEP 9
+Tap SAVE.
+
+19
+00:01:00,867 --> 00:01:05,500
+Count 400. Now Middle ends at the end too, so it follows.
+
+20
+00:01:05,500 --> 00:01:09,300
+Right paints over Middle: green stops at 199.
+
+21
+00:01:09,300 --> 00:01:12,067
+So growing back does not put lanes back.
+
+22
+00:01:12,067 --> 00:01:15,467
+Blocks are times, not LEDs: none of them moved.
+
+23
+00:01:15,467 --> 00:01:19,667
+Shows you have changed, like this recoloured one, are refitted this way.
+
+24
+00:01:19,667 --> 00:01:21,967
+STEP 10
+Tap SHOWS.
+
+25
+00:01:21,967 --> 00:01:24,400
+STEP 11
+Tap Ember to twinkle.
+
+26
+00:01:24,400 --> 00:01:27,133
+STEP 12
+Tap LOAD.
+
+27
+00:01:27,133 --> 00:01:32,400
+A ready-made show you never changed is rebuilt to fit: halves of 400.
+
+28
+00:01:32,400 --> 00:01:36,600
+Set LED COUNT first. After a change, fix lanes on SEGMENTS.
+
+29
+00:01:36,600 --> 00:01:41,900
+Recap: a lane at the end follows the new end; the others keep their LEDs.
+
+30
+00:01:41,900 --> 00:01:45,000
+Next: video 3a, ON / OFF.

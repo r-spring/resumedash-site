@@ -1,0 +1,109 @@
+1
+00:00:02,800 --> 00:00:07,733
+The tempo sets how fast loops lap; QUANTIZE plays them on a beat grid.
+
+2
+00:00:07,733 --> 00:00:11,633
+Only Track 1 plays here: one sweep across the strip.
+
+3
+00:00:11,633 --> 00:00:16,333
+At 120 BPM this 2-bar loop takes 4 seconds a lap.
+
+4
+00:00:16,333 --> 00:00:18,633
+STEP 1
+Tap + three times.
+
+5
+00:00:18,633 --> 00:00:23,567
++ and - change the tempo 1 BPM a tap: now 123.
+
+6
+00:00:23,567 --> 00:00:27,900
+TAP takes the tempo from your taps: tap along with the music.
+
+7
+00:00:27,900 --> 00:00:31,133
+STEP 2
+Tap TAP four times, a third of a second apart.
+
+8
+00:00:31,133 --> 00:00:34,867
+Taps a third of a second apart: 180 BPM.
+
+9
+00:00:34,867 --> 00:00:39,767
+Every loop laps faster: this one now takes 2.7 seconds.
+
+10
+00:00:39,767 --> 00:00:42,033
+STEP 3
+Tap TAP as fast as you can.
+
+11
+00:00:42,033 --> 00:00:45,200
+TAP stops at 240 BPM, its fastest.
+
+12
+00:00:45,200 --> 00:00:49,400
+A pause of over 2 seconds, and TAP starts counting afresh.
+
+13
+00:00:49,400 --> 00:00:53,267
+STEP 4
+Tap TAP four times, slowly.
+
+14
+00:00:53,267 --> 00:00:58,300
+Taps two-thirds of a second apart: 90 BPM, 5.3 seconds a lap.
+
+15
+00:00:58,300 --> 00:01:02,300
+QUANTIZE makes the light hold still, then jump, on the beat.
+
+16
+00:01:02,300 --> 00:01:07,767
+It starts on 1/16: 16 short holds per bar, too short to notice.
+
+17
+00:01:07,767 --> 00:01:10,867
+STEP 5
+Tap QUANTIZE three times.
+
+18
+00:01:10,867 --> 00:01:19,933
+1/8, 1/4, then 1 BAR: one hold per bar, two per lap here.
+
+19
+00:01:19,933 --> 00:01:22,600
+One bar: the light holds here...
+
+20
+00:01:22,600 --> 00:01:25,067
+...then jumps here for the next bar.
+
+21
+00:01:25,067 --> 00:01:28,967
+The ribbon still shows your stroke as drawn: only playback holds.
+
+22
+00:01:28,967 --> 00:01:31,133
+STEP 6
+Tap QUANTIZE once.
+
+23
+00:01:31,133 --> 00:01:35,967
+FREE: no grid, the light glides the whole way again.
+
+24
+00:01:35,967 --> 00:01:41,567
+One grid for all four tracks. Cockpit's QUANT button sets the same one (video 11c).
+
+25
+00:01:41,567 --> 00:01:46,600
+Recap: TAP or - + for tempo; QUANTIZE to move on the beat.
+
+26
+00:01:46,600 --> 00:01:50,167
+Next: video 6, loop length, transport and clearing.

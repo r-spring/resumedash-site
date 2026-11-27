@@ -1,0 +1,167 @@
+1
+00:00:02,800 --> 00:00:06,133
+The picker moves the kiosk from one console to another.
+
+2
+00:00:06,133 --> 00:00:08,233
+STEP 1
+In Studio, tap CONSOLES.
+
+3
+00:00:08,233 --> 00:00:10,933
+The picker opens: one button per console.
+
+4
+00:00:10,933 --> 00:00:13,333
+Blue: the console you came from.
+
+5
+00:00:13,333 --> 00:00:16,367
+The strip stays dark while the picker is open.
+
+6
+00:00:16,367 --> 00:00:18,300
+STEP 2
+Tap ENGINE BAY.
+
+7
+00:00:18,300 --> 00:00:21,833
+Engine Bay takes over the screen and the strip.
+
+8
+00:00:21,833 --> 00:00:25,167
+It is now also the console the kiosk starts with.
+
+9
+00:00:25,167 --> 00:00:27,267
+STEP 3
+Tap Engine Bay's CONSOLES.
+
+10
+00:00:27,267 --> 00:00:30,567
+The picker again: now ENGINE BAY is blue.
+
+11
+00:00:30,567 --> 00:00:34,533
+STEP 4
+Press GESTURAL, slide off, then let go.
+
+12
+00:00:34,533 --> 00:00:38,467
+Nothing happens. A button acts only if you let go on it.
+
+13
+00:00:38,467 --> 00:00:40,300
+STEP 5
+Tap BACK.
+
+14
+00:00:40,300 --> 00:00:44,533
+BACK returns to the console you came from: Engine Bay.
+
+15
+00:00:44,533 --> 00:00:48,233
+Recap: tap a console to switch; BACK to return.
+
+16
+00:00:48,233 --> 00:00:52,733
+Next: video 2, FLIP SCREEN, the System menu, and waiting.
+
+17
+00:00:55,533 --> 00:00:58,866
+FLIP SCREEN is for a panel mounted upside down.
+
+18
+00:00:58,866 --> 00:01:00,900
+STEP 1
+Tap FLIP SCREEN.
+
+19
+00:01:00,900 --> 00:01:03,400
+The whole picture turns over.
+
+20
+00:01:03,400 --> 00:01:07,600
+FLIP SCREEN turned with it: taps land on what you see.
+
+21
+00:01:07,600 --> 00:01:09,466
+STEP 2
+Tap BACK.
+
+22
+00:01:09,466 --> 00:01:14,133
+Studio starts upside down too: the setting is saved for every console.
+
+23
+00:01:14,133 --> 00:01:18,166
+On a panel mounted upside down, it looks the right way up.
+
+24
+00:01:18,166 --> 00:01:22,800
+From here, the video shows that panel, as its viewer sees it.
+
+25
+00:01:22,800 --> 00:01:26,133
+Four quick taps in this corner open the System menu.
+
+26
+00:01:26,133 --> 00:01:34,966
+STEP 3
+Tap the corner four times, slowly.
+
+27
+00:01:34,966 --> 00:01:38,866
+Nothing: taps more than 1.5 s apart do not count.
+
+28
+00:01:38,866 --> 00:01:41,966
+STEP 4
+Tap the top-left corner four times, quickly.
+
+29
+00:01:41,966 --> 00:01:46,700
+The System menu opens. The code stays in the top left you see.
+
+30
+00:01:46,700 --> 00:01:48,433
+STEP 5
+Tap EXIT TO STUDIO.
+
+31
+00:01:48,433 --> 00:01:50,500
+STEP 6
+Tap CONSOLES.
+
+32
+00:01:50,500 --> 00:01:52,800
+STEP 7
+Tap FLIP SCREEN again.
+
+33
+00:01:52,800 --> 00:01:58,033
+Turned back, for a panel the right way up, as shown from here on.
+
+34
+00:01:58,033 --> 00:02:01,166
+Left alone, the picker does not wait for ever.
+
+35
+00:02:01,166 --> 00:02:04,533
+The video now skips 55 seconds with no touch.
+
+36
+00:02:04,533 --> 00:02:08,366
+After a minute it goes back to Studio by itself.
+
+37
+00:02:08,366 --> 00:02:11,700
+So a picker opened by mistake never strands the kiosk.
+
+38
+00:02:11,700 --> 00:02:16,133
+Recap: FLIP SCREEN for every console; four corner taps for System.
+
+39
+00:02:16,133 --> 00:02:18,266
+Next: the System menu videos.

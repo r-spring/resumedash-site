@@ -1,0 +1,120 @@
+1
+00:00:02,800 --> 00:00:06,433
+LED SETUP tells Drawn Light what strip is plugged in.
+
+2
+00:00:06,433 --> 00:00:09,200
+On a first start it opens by itself.
+
+3
+00:00:09,200 --> 00:00:12,100
+The strip stays dark until you tap SAVE.
+
+4
+00:00:12,100 --> 00:00:15,400
+LED COUNT: how many LEDs your strip has.
+
+5
+00:00:15,400 --> 00:00:17,267
+STEP 1
+Tap −100 twice.
+
+6
+00:00:17,267 --> 00:00:21,033
+365: too few for this 565 LED strip.
+
+7
+00:00:21,033 --> 00:00:23,267
+STEP 2
+Tap SAVE.
+
+8
+00:00:23,267 --> 00:00:28,600
+Not saved yet: segment 3 starts past LED 365, and would be deleted.
+
+9
+00:00:28,600 --> 00:00:31,233
+STEP 3
+Tap SAVE again.
+
+10
+00:00:31,233 --> 00:00:37,367
+The first 365 LEDs light. The last 200 get no data and stay dark.
+
+11
+00:00:37,367 --> 00:00:41,900
+The colours: the demo drawing, over a moving effect (video 12a).
+
+12
+00:00:41,900 --> 00:00:45,533
+The canvas spreads the 365 LEDs along the whole shape.
+
+13
+00:00:45,533 --> 00:00:49,833
+Segment 3 is gone, drawing and all: two segments are left.
+
+14
+00:00:49,833 --> 00:00:52,267
+STEP 4
+Tap SETUP.
+
+15
+00:00:52,267 --> 00:00:55,767
+It opens at the saved values. Nothing changes until SAVE.
+
+16
+00:00:55,767 --> 00:00:58,067
+STEP 5
+Tap +100 three times.
+
+17
+00:00:58,067 --> 00:01:00,767
+665: more than the strip has.
+
+18
+00:01:00,767 --> 00:01:03,500
+STEP 6
+Tap SAVE.
+
+19
+00:01:03,500 --> 00:01:09,300
+All 565 LEDs light. Segment 2 stretched to the new end, 665.
+
+20
+00:01:09,300 --> 00:01:14,567
+The last 100 LEDs of the drawing are past the strip: never seen.
+
+21
+00:01:14,567 --> 00:01:17,000
+STEP 7
+Tap SETUP.
+
+22
+00:01:17,000 --> 00:01:19,500
+STEP 8
+Tap −100.
+
+23
+00:01:19,500 --> 00:01:22,333
+STEP 9
+Tap SAVE.
+
+24
+00:01:22,333 --> 00:01:26,433
+565 again: the drawing ends where the strip ends.
+
+25
+00:01:26,433 --> 00:01:28,900
+Segment 3 does not come back.
+
+26
+00:01:28,900 --> 00:01:31,767
+Count your LEDs, or read the reel label.
+
+27
+00:01:31,767 --> 00:01:37,100
+Recap: LED COUNT must match the strip; a count that deletes segments asks first.
+
+28
+00:01:37,100 --> 00:01:39,467
+Next: video 2b, SUPPLY.

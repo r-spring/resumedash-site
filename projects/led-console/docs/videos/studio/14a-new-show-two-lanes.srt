@@ -1,0 +1,150 @@
+1
+00:00:02,800 --> 00:00:06,833
+Four parts take one show from empty to finished, all by finger.
+
+2
+00:00:06,833 --> 00:00:09,133
+STEP 1
+Tap SHOWS.
+
+3
+00:00:09,133 --> 00:00:11,367
+STEP 2
+Tap NEW.
+
+4
+00:00:11,367 --> 00:00:14,167
+A new card, loaded: it is blue.
+
+5
+00:00:14,167 --> 00:00:16,433
+Empty, so the strip goes dark.
+
+6
+00:00:16,433 --> 00:00:18,567
+STEP 3
+Tap RENAME.
+
+7
+00:00:18,567 --> 00:00:20,633
+STEP 4
+Tap clear.
+
+8
+00:00:20,633 --> 00:00:29,167
+STEP 5
+Type Sunset porch.
+
+9
+00:00:29,167 --> 00:00:31,367
+STEP 6
+Tap DONE.
+
+10
+00:00:31,367 --> 00:00:33,367
+The card reads Sunset porch.
+
+11
+00:00:33,367 --> 00:00:37,300
+A lane is a stretch of the strip with its own light.
+
+12
+00:00:37,300 --> 00:00:39,733
+STEP 7
+Tap SEGMENTS.
+
+13
+00:00:39,733 --> 00:00:42,700
+One lane, Main, over all 300 LEDs.
+
+14
+00:00:42,700 --> 00:00:44,900
+STEP 8
+Tap ADD.
+
+15
+00:00:44,900 --> 00:00:48,600
+No LEDs free, so ADD splits Main, and says so.
+
+16
+00:00:48,600 --> 00:00:51,067
+Lane 2 gets the right half.
+
+17
+00:00:51,067 --> 00:00:53,400
+STEP 9
+Tap 1 Main.
+
+18
+00:00:53,400 --> 00:00:58,133
+Main keeps the left half: START 0, STOP LED 150.
+
+19
+00:00:58,133 --> 00:01:00,067
+STEP 10
+Tap NAME.
+
+20
+00:01:00,067 --> 00:01:02,400
+STEP 11
+Tap clear.
+
+21
+00:01:02,400 --> 00:01:06,667
+STEP 12
+Type Left.
+
+22
+00:01:06,667 --> 00:01:08,967
+STEP 13
+Tap DONE.
+
+23
+00:01:08,967 --> 00:01:11,400
+STEP 14
+Tap 2 Lane 2.
+
+24
+00:01:11,400 --> 00:01:13,333
+STEP 15
+Tap NAME.
+
+25
+00:01:13,333 --> 00:01:15,667
+STEP 16
+Tap clear.
+
+26
+00:01:15,667 --> 00:01:20,467
+STEP 17
+Type Right.
+
+27
+00:01:20,467 --> 00:01:22,767
+STEP 18
+Tap DONE.
+
+28
+00:01:22,767 --> 00:01:25,467
+Left and Right: one lane per half.
+
+29
+00:01:25,467 --> 00:01:27,900
+STEP 19
+Tap SHOW.
+
+30
+00:01:27,900 --> 00:01:30,367
+The timeline has a row per lane.
+
+31
+00:01:30,367 --> 00:01:34,500
+Still dark: a lane lights only its blocks (video 14b).
+
+32
+00:01:34,500 --> 00:01:38,733
+Recap: NEW, RENAME, then ADD and NAME on SEGMENTS.
+
+33
+00:01:38,733 --> 00:01:41,533
+Next: video 14b, the first blocks.

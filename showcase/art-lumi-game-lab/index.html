@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Lumi Game Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+</head>
+<body>
+
+<style>
+:root{
+  --bg:#f5f4f0;--fg:#1c1c1f;--muted:#606067;--line:#d3d1ca;--chip:#e8e6df;--surface:#ffffff;
+  --accent:#2f6fde;--accent-fg:#ffffff;--bezel:#1d1e22;--bezel-edge:#a9a7a0;
+  --screen:#0c0d10;--screen-fg:#f2f2f2;--led-off:#2c2d33;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131416;--fg:#ececee;--muted:#9b9ba3;--line:#34353b;--chip:#222328;--surface:#1b1c20;
+  --accent:#6d9df1;--accent-fg:#0b0c0f;--bezel:#07080a;--bezel-edge:#3b3c42;
+  --screen:#0c0d10;--screen-fg:#f2f2f2;--led-off:#1f2024;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131416;--fg:#ececee;--muted:#9b9ba3;--line:#34353b;--chip:#222328;--surface:#1b1c20;
+  --accent:#6d9df1;--accent-fg:#0b0c0f;--bezel:#07080a;--bezel-edge:#3b3c42;
+  --screen:#0c0d10;--screen-fg:#f2f2f2;--led-off:#1f2024;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+#lumi{max-width:720px;margin:0 auto}
+.lumi-head{padding-top:24px}
+h1{font-size:1.5rem;margin:0 0 6px}
+h2{font-size:1.2rem;margin:0}
+.lumi-intro{margin:0;color:var(--muted)}
+.lumi-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lumi-chip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:4px 10px;font-size:13px}
+input,button,select{font:inherit;accent-color:var(--accent)}
+input[type=number],select{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:1px 4px}
+.lumi-chip input[type=number]{width:4.2em}
+button{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lumi-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 16px}
+.lumi-tabs button{border-radius:999px}
+.lumi-tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.lumi-from{margin:2px 0 6px;font-size:13px;color:var(--muted)}
+.lumi-what{margin:0 0 12px}
+.lumi-bezel{max-width:498px;box-sizing:border-box;padding:8px 8px 10px;background:var(--bezel);border:1px solid var(--bezel-edge);border-radius:14px}
+.lumi-bezel canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.lumi-leds{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:9px}
+.lumi-led{height:9px;border-radius:5px;background:var(--c,var(--led-off));transition:background-color .25s,box-shadow .25s}
+.lumi-led.on{transition:none;box-shadow:0 0 8px 1px var(--c)}
+.lumi-panel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;max-width:498px}
+.lumi-panel label{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+</style>
+
+<main id="lumi"></main>
+
+<script>
+// Lumi sim kit: screen, LEDs, synth with Bluetooth lag, clock, theory, page shell.
+const Lumi = (() => {
+  'use strict';
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  // el('button', {type: 'button'}, 'Play') -> element. 'class' sets className.
+  function el(tag, attrs = {}, text) {
+    const e = document.createElement(tag);
+    for (const k in attrs) k === 'class' ? (e.className = attrs[k]) : e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ---------- theory ----------
+  const scales = {
+    major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10], pent: [0, 2, 4, 7, 9],
+    minorPent: [0, 3, 5, 7, 10], blues: [0, 3, 5, 6, 7, 10], chromatic: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  };
+  const palette = ['#e04b3a', '#f28c28', '#e6c229', '#3fae6a', '#3b82d9', '#6b5bd6', '#b455c8'];
+  const keyNames = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  // scale may be a name or an array of semitones; degree may be negative or past the scale end.
+  function midi(key, degree, octave = 4, scale = 'major') {
+    const s = Array.isArray(scale) ? scale : scales[scale] || scales.major, n = s.length;
+    return 12 * (octave + 1) + key + s[((degree % n) + n) % n] + 12 * Math.floor(degree / n);
+  }
+  const theory = {
+    scales, keyNames, midi,
+    degreeName: ['do', 're', 'mi', 'fa', 'so', 'la', 'ti'],
+    degreeColor: d => palette[((d % 7) + 7) % 7],
+    chord: (key, degree, scale = 'major', notes = 3) =>
+      Array.from({ length: notes }, (_, i) => midi(key, degree + 2 * i, 4, scale)),
+    noteName: m => { m = Math.round(m); return keyNames[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); },
+    nearestScaleDegree: (x01, count) => clamp(Math.floor(x01 * count), 0, count - 1),
+  };
+
+  // ---------- audio: everything -> lagDelay (the BT speaker) -> compressor -> out ----------
+  let ac = null, lagDelay = null, noiseBuf = null, lagOn = true, lagBox = null;
+  const voices = [{}, {}, {}]; // per voice: {osc, filter, amp, midi, start, end} of its latest note
+  const midiToHz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const now = () => (ac ? ac.currentTime : 0);
+  function ensure() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ac = new AC();
+      const comp = ac.createDynamicsCompressor();
+      lagDelay = ac.createDelay(1);
+      lagDelay.delayTime.value = lagOn ? 0.2 : 0;
+      lagDelay.connect(comp).connect(ac.destination);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  // Chrome counts pointerup, not pointerdown, as the gesture for touch, so listen to both.
+  ['pointerdown', 'pointerup', 'keydown'].forEach(t => document.addEventListener(t, () => ensure(), true));
+
+  function setLag(on) {
+    lagOn = !!on;
+    if (lagBox) lagBox.checked = lagOn;
+    if (lagDelay) lagDelay.delayTime.setValueAtTime(lagOn ? 0.2 : 0, ac.currentTime);
+  }
+  function pickVoice(at) {
+    let oldest = 0;
+    for (let i = 0; i < voices.length; i++) {
+      if (!voices[i].osc || voices[i].end <= at) return i;
+      if (voices[i].start < voices[oldest].start) oldest = i;
+    }
+    return oldest;
+  }
+  function release(s, t, tau) {
+    t = Math.max(t, s.start + 0.006); // never cut into the 5 ms attack ramp
+    s.amp.gain.cancelScheduledValues(t);
+    s.amp.gain.setTargetAtTime(0, t, tau); // exponential release
+    s.osc.stop(t + tau * 8);
+    s.end = t;
+  }
+  function note(m, o = {}) {
+    const c = ac || ensure();
+    if (!c) return -1;
+    const at = Math.max(o.at ?? c.currentTime, c.currentTime), dur = o.dur ?? 0.3, glide = o.glide || 0;
+    const v = (o.voice ?? 'any') === 'any' ? pickVoice(at) : o.voice;
+    const s = voices[v], hz = midiToHz(m);
+    if (s.osc && s.end > at) release(s, at, 0.008); // steal: fast fade of what this voice was playing
+    const osc = c.createOscillator(), filter = c.createBiquadFilter(), amp = c.createGain();
+    osc.type = o.wave || 'square';
+    if (glide > 0 && s.midi != null) {
+      osc.frequency.setValueAtTime(midiToHz(s.midi), at);
+      osc.frequency.exponentialRampToValueAtTime(hz, at + glide);
+    } else osc.frequency.setValueAtTime(hz, at);
+    filter.type = 'lowpass'; filter.frequency.value = o.cutoff ?? 2200; filter.Q.value = 1;
+    amp.gain.setValueAtTime(0.0001, at);
+    amp.gain.exponentialRampToValueAtTime(Math.max(o.gain ?? 0.25, 0.0001), at + 0.005);
+    osc.connect(filter).connect(amp).connect(lagDelay);
+    osc.start(at);
+    Object.assign(s, { osc, filter, amp, midi: m, start: at, end: Infinity });
+    if (isFinite(dur)) release(s, at + dur, 0.04);
+    return v;
+  }
+  // Releases whatever the voice is playing now (it may have been stolen since you started it).
+  function noteOff(v, at = now()) {
+    const s = voices[v];
+    if (s && s.osc && s.end > at) release(s, at, 0.04);
+  }
+  function setCutoff(v, hz) {
+    const s = voices[v];
+    if (s && s.filter) s.filter.frequency.setTargetAtTime(hz, now(), 0.01);
+  }
+  function setPitch(v, m, glide = 0) {
+    const s = voices[v];
+    if (!s || !s.osc) return;
+    const f = s.osc.frequency, t = now();
+    f.cancelScheduledValues(t);
+    if (glide > 0) { f.setValueAtTime(midiToHz(s.midi), t); f.exponentialRampToValueAtTime(midiToHz(m), t + glide); }
+    else f.setValueAtTime(midiToHz(m), t);
+    s.midi = m;
+  }
+  function noiseHit(at, dur, gain, type, freq) {
+    const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = noiseBuf; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(gain, at); g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+    src.connect(f).connect(g).connect(lagDelay);
+    src.start(at, Math.random() * 0.5); src.stop(at + dur + 0.02);
+  }
+  function tone(at, type, f0, f1, dur, gain) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, at);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, at + dur * 0.6);
+    g.gain.setValueAtTime(gain, at); g.gain.exponentialRampToValueAtTime(0.001, at + dur);
+    o.connect(g).connect(lagDelay); o.start(at); o.stop(at + dur + 0.02);
+  }
+  function drum(name, o = {}) {
+    const c = ac || ensure();
+    if (!c) return;
+    const at = Math.max(o.at ?? c.currentTime, c.currentTime), g = o.gain ?? 0.8;
+    if (name === 'kick') tone(at, 'sine', 150, 40, 0.25, g);
+    else if (name === 'snare') { noiseHit(at, 0.15, g * 0.7, 'highpass', 1200); tone(at, 'triangle', 180, 180, 0.1, g * 0.5); }
+    else if (name === 'hat') noiseHit(at, 0.05, g * 0.5, 'highpass', 7000);
+    else if (name === 'clap') [0, 0.012, 0.024].forEach((d, i) => noiseHit(at + d, i < 2 ? 0.03 : 0.12, g * 0.6, 'bandpass', 1500));
+  }
+  const audio = {
+    get ctx() { return ac; },
+    get lag() { return lagOn ? 0.2 : 0; }, // seconds the speaker currently adds
+    ensure, now, midiToHz, setLag, note, noteOff, setCutoff, setPitch, drum,
+  };
+
+  // ---------- clock: lookahead scheduler in 16th notes ----------
+  let bpm = 100, running = false, step = 0, nextStep = 0, nextTime = 0, timer = 0, bpmInput = null;
+  const stepFns = new Set(), visualFns = new Set(), pending = new Set();
+  const secondsPerStep = () => 60 / bpm / 4;
+  function tick() {
+    if (nextTime < now() - 0.05) nextTime = now() + 0.02; // tab was throttled: skip ahead, no burst
+    while (nextTime < now() + 0.12) {
+      const n = nextStep, at = nextTime;
+      step = n; nextStep++; nextTime += secondsPerStep(); // advance first so a throwing listener loses only one step
+      stepFns.forEach(fn => fn(n, at));
+      const id = setTimeout(() => { pending.delete(id); visualFns.forEach(fn => fn(n)); }, Math.max(0, (at - now()) * 1000));
+      pending.add(id);
+    }
+  }
+  function start() {
+    if (running || !ensure()) return;
+    running = true; step = 0; nextStep = 0; nextTime = now() + 0.05;
+    tick();
+    timer = setInterval(tick, 25);
+  }
+  function stop() {
+    clearInterval(timer);
+    running = false; step = 0; nextStep = 0;
+    pending.forEach(clearTimeout); pending.clear();
+  }
+  const clock = {
+    stepsPerBar: 16,
+    get bpm() { return bpm; },
+    set bpm(v) { bpm = clamp(Math.round(+v) || 100, 60, 180); if (bpmInput) bpmInput.value = bpm; },
+    get running() { return running; },
+    get step() { return step; },
+    start, stop, secondsPerStep,
+    timeOfStep: n => (running ? nextTime + (n - nextStep) * secondsPerStep() : now() + 0.05 + n * secondsPerStep()),
+    onStep(fn) { stepFns.add(fn); return () => stepFns.delete(fn); },
+    onVisual(fn) { visualFns.add(fn); return () => visualFns.delete(fn); },
+  };
+
+  // ---------- screen: 480x320 canvas, single-pointer touch, LED strip ----------
+  function screen(host) {
+    const W = 480, H = 320, dpr = window.devicePixelRatio || 1;
+    const bezel = el('div', { class: 'lumi-bezel' });
+    const canvas = el('canvas', { width: Math.round(W * dpr), height: Math.round(H * dpr), 'aria-label': 'Lumi screen, 480 by 320' });
+    const strip = el('div', { class: 'lumi-leds', 'aria-hidden': 'true' });
+    const cells = Array.from({ length: 16 }, () => strip.appendChild(el('div', { class: 'lumi-led' })));
+    bezel.append(canvas, strip);
+    host.append(bezel);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    const bg = cssVar('--screen') || '#0c0d10', fg = cssVar('--screen-fg') || '#f2f2f2';
+    const font = (size, bold) => `${bold ? '600 ' : ''}${size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+
+    // Pointer: one contact at a time, like the resistive panel.
+    const fns = { down: [], move: [], up: [] };
+    let active = null;
+    const pos = e => {
+      const r = canvas.getBoundingClientRect();
+      return { x: clamp(Math.floor((e.clientX - r.left) * W / r.width), 0, W - 1),
+               y: clamp(Math.floor((e.clientY - r.top) * H / r.height), 0, H - 1) };
+    };
+    const emit = (k, e) => { const p = pos(e); fns[k].forEach(fn => fn(p)); };
+    canvas.addEventListener('pointerdown', e => {
+      if (active !== null || e.button !== 0) return;
+      active = e.pointerId;
+      canvas.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      emit('down', e);
+    });
+    canvas.addEventListener('pointermove', e => { if (e.pointerId === active) emit('move', e); });
+    const end = e => { if (e.pointerId !== active) return; active = null; emit('up', e); };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => canvas.addEventListener(t, end));
+
+    // LEDs: falsy colour = off.
+    const ledTimers = [];
+    function led(i, color) {
+      const c = cells[i];
+      if (!c) return;
+      clearTimeout(ledTimers[i]);
+      if (color) { c.style.setProperty('--c', color); c.classList.add('on'); }
+      else { c.style.removeProperty('--c'); c.classList.remove('on'); }
+    }
+
+    let raf = 0;
+    const api = {
+      canvas, ctx, w: W, h: H,
+      onDown: fn => { fns.down.push(fn); }, onMove: fn => { fns.move.push(fn); }, onUp: fn => { fns.up.push(fn); },
+      isDown: () => active !== null,
+      clear(color = bg) { ctx.fillStyle = color; ctx.fillRect(0, 0, W, H); },
+      rect(x, y, w, h, fill, stroke) {
+        if (fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1); }
+      },
+      circle(x, y, r, fill, stroke) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      },
+      text(str, x, y, o = {}) {
+        ctx.font = font(o.size || 14, o.bold);
+        ctx.fillStyle = o.color || fg; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.baseline || 'top';
+        ctx.fillText(String(str), x, y);
+      },
+      line(x1, y1, x2, y2, color = fg, width = 1) {
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+      },
+      // Cells are drawn with a 2 px gap, but hit testing splits each gap at its middle: no dead pixels.
+      grid(cols, rows, x = 0, y = 0, w = W, h = H) {
+        const cw = w / cols, ch = h / rows;
+        return {
+          cols, rows,
+          cellAt(px, py) {
+            if (px < x || py < y || px >= x + w || py >= y + h) return null;
+            return { c: Math.min(cols - 1, Math.floor((px - x) / cw)), r: Math.min(rows - 1, Math.floor((py - y) / ch)) };
+          },
+          cellRect: (c, r) => ({ x: x + c * cw + 1, y: y + r * ch + 1, w: cw - 2, h: ch - 2 }),
+        };
+      },
+      loop(fn) {
+        api.stopLoop();
+        const t0 = performance.now();
+        let last = t0;
+        const frame = t => {
+          raf = requestAnimationFrame(frame); // queue first so fn may call stopLoop()
+          const dt = clamp((t - last) / 1000, 0, 0.1);
+          last = t;
+          fn(dt, Math.max(0, (t - t0) / 1000));
+        };
+        raf = requestAnimationFrame(frame);
+      },
+      stopLoop() { cancelAnimationFrame(raf); raf = 0; },
+      led,
+      leds(arr) { for (let i = 0; i < 16; i++) led(i, arr[i]); },
+      ledsOff() { for (let i = 0; i < 16; i++) led(i, null); },
+      ledPulse(i, color, ms = 120) { led(i, color); ledTimers[i] = setTimeout(() => led(i, null), ms); },
+    };
+    return api;
+  }
+
+  // ---------- page shell: header, facts, tabs, one live sim ----------
+  function page({ title, intro, sims }) {
+    const root = document.getElementById('lumi') || document.body.appendChild(el('main', { id: 'lumi' }));
+    lagBox = el('input', { type: 'checkbox' });
+    lagBox.checked = lagOn;
+    lagBox.addEventListener('change', () => setLag(lagBox.checked));
+    bpmInput = el('input', { type: 'number', min: 60, max: 180, step: 1, value: bpm });
+    bpmInput.addEventListener('change', () => { clock.bpm = bpmInput.value; }); // 'change', not 'input': don't clamp mid-typing
+    const lagLabel = el('label', { class: 'lumi-chip' });
+    lagLabel.append(lagBox, 'Speaker lag 200 ms');
+    const tempoLabel = el('label', { class: 'lumi-chip' });
+    tempoLabel.append('Tempo', bpmInput, 'BPM');
+    const facts = el('div', { class: 'lumi-facts' });
+    facts.append(...['480 × 320, one stylus', '3 voices + drums', '16 LEDs'].map(t => el('span', { class: 'lumi-chip' }, t)), lagLabel, tempoLabel);
+    const head = el('header', { class: 'lumi-head' });
+    head.append(el('h1', {}, title), el('p', { class: 'lumi-intro' }, intro), facts);
+
+    const tabs = el('nav', { class: 'lumi-tabs', 'aria-label': 'Simulations' });
+    const area = el('section', { class: 'lumi-sim' });
+    const buttons = sims.map(s => {
+      const b = el('button', { type: 'button', 'aria-pressed': 'false' }, s.name);
+      b.addEventListener('click', () => show(s.id));
+      return b;
+    });
+    tabs.append(...buttons);
+    root.replaceChildren(head, tabs, area);
+
+    let cur = null;
+    function show(id) {
+      const sim = sims.find(s => s.id === id) || sims[0];
+      if (cur) {
+        try { cur.api.stop && cur.api.stop(); } catch (e) { console.error(e); }
+        cur.scr.stopLoop();
+      }
+      stop(); stepFns.clear(); visualFns.clear(); // safety net: no clock or listener outlives its sim
+      const panel = el('div', { class: 'lumi-panel' });
+      area.replaceChildren(el('h2', {}, sim.name), el('p', { class: 'lumi-from' }, sim.from), el('p', { class: 'lumi-what' }, sim.what));
+      const scr = screen(area);
+      area.append(panel);
+      cur = { scr, api: sim.build(scr, panel) || {} };
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(sims[i] === sim)));
+      try { history.replaceState(null, '', '#' + sim.id); } catch (e) { /* sandboxed frame may refuse */ }
+      if (cur.api.start) cur.api.start();
+    }
+    show(decodeURIComponent(location.hash.slice(1)));
+  }
+
+  console.assert(midi(0, 0) === 60 && midi(0, 7) === 72 && midi(0, -1) === 59 && midi(9, 0, 4, 'minor') === 69 &&
+    theory.noteName(61) === 'C#4' && theory.chord(0, 0).join() === '60,64,67', 'Lumi.theory self-check failed');
+  return { page, screen, audio, clock, theory, el };
+})();
+</script>
+
+<script>
+// Lumi Game Lab: ten sims in which play teaches. Shared helpers first, then the sims.
+const mod = (a, n) => ((a % n) + n) % n, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = p => p * p * (3 - 2 * p);
+const help = (screen, s) => screen.text(s, 240, 305, { size: 11, align: 'center', color: '#9aa0aa' });
+// White text with a dark edge, readable on any colour.
+function label(screen, s, x, y, size = 12) {
+  screen.text(s, x + 1, y + 1, { size, bold: true, align: 'center', baseline: 'middle', color: '#000000' });
+  screen.text(s, x, y, { size, bold: true, align: 'center', baseline: 'middle', color: '#ffffff' });
+}
+function mkBtn(panel, id, text, fn, pressed) {
+  const b = Lumi.el('button', { class: 'btn', type: 'button', id }, text);
+  if (pressed != null) b.setAttribute('aria-pressed', String(pressed));
+  b.addEventListener('click', () => fn(b));
+  panel.append(b);
+  return b;
+}
+function keyPicker(id, onChange) {
+  const sel = Lumi.el('select', { id }), lab = Lumi.el('label', {}, 'Key');
+  Lumi.theory.keyNames.forEach((k, i) => sel.append(Lumi.el('option', { value: i }, k + ' major')));
+  sel.addEventListener('change', () => onChange(+sel.value));
+  lab.append(sel);
+  return { lab, sel };
+}
+// Wall-clock record of the VISUAL beat: at(n) = performance.now() at which step n shows on screen; pos() = smooth step position.
+function visTrack(extra) {
+  const C = Lumi.clock; let s = 0, t = performance.now() + 50; // the clock's first step falls 50 ms after start
+  const off = C.onVisual(n => { s = n; t = performance.now(); if (extra) extra(n); });
+  return { off, at: n => t + (n - s) * C.secondsPerStep() * 1000,
+    pos: () => s + clamp((performance.now() - t) / 1000 / C.secondsPerStep(), 0, 1) };
+}
+// Play/Stop toggle that owns its clock listeners.
+function transport(id, panel, hooks) {
+  const C = Lumi.clock; let offs = [];
+  const btn = mkBtn(panel, id, 'Play', () => (offs.length ? stop() : go()), false);
+  function go() {
+    if (offs.length) return;
+    offs = [C.onStep(hooks.step), C.onVisual(hooks.visual)];
+    C.start(); btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop';
+  }
+  function stop() {
+    if (offs.length) C.stop(); // only stop the clock if this toggle started it
+    offs.forEach(off => off()); offs = [];
+    btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Play';
+    hooks.halt();
+  }
+  return { stop, start: go, running: () => offs.length > 0 };
+}
+// Pointy-top hex grid in axial coordinates (q right, r down). cells() lays out cols x rows as odd-r offset rows.
+function hexGrid(R, x0, y0) {
+  const W = Math.sqrt(3) * R;
+  const center = (q, r) => ({ x: x0 + W * (q + r / 2), y: y0 + 1.5 * R * r });
+  function at(x, y) { // nearest hex: fractional axial, then cube rounding
+    const fq = ((Math.sqrt(3) / 3) * (x - x0) - (y - y0) / 3) / R, fr = ((2 / 3) * (y - y0)) / R;
+    let q = Math.round(fq), r = Math.round(fr); const s = Math.round(-fq - fr);
+    const dq = Math.abs(q - fq), dr = Math.abs(r - fr), ds = Math.abs(s + fq + fr);
+    if (dq > dr && dq > ds) q = -r - s; else if (dr > ds) r = -q - s;
+    return { q, r };
+  }
+  function path(ctx, q, r, k) {
+    const c = center(q, r); ctx.beginPath();
+    for (let i = 0; i < 6; i++) { const a = (Math.PI / 180) * (60 * i - 30); ctx[i ? 'lineTo' : 'moveTo'](c.x + R * k * Math.cos(a), c.y + R * k * Math.sin(a)); }
+    ctx.closePath();
+  }
+  function draw(screen, q, r, fill, stroke, k = 0.94) {
+    const c = screen.ctx; path(c, q, r, k);
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); }
+  }
+  function cells(cols, rows) {
+    const list = [], set = new Set();
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const q = c - (r >> 1); list.push({ q, r, ...center(q, r) }); set.add(q + ',' + r); }
+    return { list, has: (q, r) => set.has(q + ',' + r) };
+  }
+  return { R, center, at, path, draw, cells };
+}
+
+const loom = {
+  id: 'loom', name: 'Drafts by ear', from: 'From Loom.',
+  what: 'Tap a draft name in the book to hear its four notes, then play them back on the eight keys. A right draft shows its effect: a door opens, the light comes up, the grid twists, a crack heals. Switch on Expert and the keys stop lighting while the draft plays, so you must use your ears.',
+  build(screen, panel) {
+    const { theory: T, audio: A } = Lumi;
+    const DRAFTS = [['Open', [0, 2, 4, 7]], ['Light', [4, 4, 2, 0]], ['Twist', [0, 4, 1, 5]], ['Heal', [7, 4, 2, 0]]];
+    const keys = screen.grid(8, 1, 0, 180, 480, 116), S = i => ({ x: 4 + i * 119, y: 40, w: 114, h: 132 });
+    const solved = [false, false, false, false], prog = [0, 0, 0, 0];
+    let sel = -1, got = [], lit = -1, shake = 0, expert = false, timers = [];
+    const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+    const scenes = [
+      (R, p) => { // door
+        screen.rect(R.x, R.y, R.w, R.h, `rgb(${(40 + 200 * p) | 0},${(30 + 160 * p) | 0},20)`);
+        const w = (R.w / 2) * (1 - p);
+        screen.rect(R.x, R.y, w, R.h, '#6b4a2b', '#3a2812'); screen.rect(R.x + R.w - w, R.y, w, R.h, '#6b4a2b', '#3a2812');
+      },
+      (R, p) => { // light
+        screen.rect(R.x, R.y, R.w, R.h, `rgb(${(16 + 60 * p) | 0},${(16 + 56 * p) | 0},${(24 + 10 * p) | 0})`);
+        screen.circle(R.x + R.w / 2, R.y + R.h / 2, 12 + 46 * p, `rgba(255,220,120,${0.25 + 0.75 * p})`);
+      },
+      (R, p) => { // twist
+        screen.rect(R.x, R.y, R.w, R.h, '#16171b');
+        const c = screen.ctx;
+        for (let i = 0; i < 9; i++) {
+          c.save(); c.translate(R.x + 24 + (i % 3) * 33, R.y + 26 + ((i / 3) | 0) * 40);
+          c.rotate(p * (Math.PI / 4) * (1 + (i % 2))); c.fillStyle = T.degreeColor(i); c.fillRect(-12, -12, 24, 24); c.restore();
+        }
+      },
+      (R, p) => { // heal
+        screen.rect(R.x, R.y, R.w, R.h, '#3a3d48');
+        const pts = [0, 1, 2, 3, 4, 5].map(k => [R.x + R.w / 2 + (k % 2 ? 12 : -12), R.y + (k / 5) * R.h]);
+        for (let k = 0; k < 5; k++) screen.line(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], p > 0.98 ? '#ffd166' : '#0c0d10', Math.max(1.5, 10 * (1 - p)));
+      },
+    ];
+    function draw() {
+      screen.clear();
+      DRAFTS.forEach(([name], i) => {
+        const R = S(i), on = i === sel;
+        screen.rect(R.x, 4, R.w, 32, on ? T.degreeColor(i * 2) : '#26272d', '#6b6e78');
+        label(screen, name + (solved[i] ? ' ✓' : ''), R.x + R.w / 2, 20, 13);
+        scenes[i](R, ease(prog[i]));
+        if (on && shake > 0) screen.rect(R.x, R.y, R.w, R.h, 'rgba(224,75,58,0.45)');
+        if (on) for (let j = 0; j < 4; j++) screen.circle(R.x + R.w / 2 - 27 + j * 18, R.y + R.h - 10, 5, j < got.length ? '#ffffff' : '#555a66');
+        screen.rect(R.x, R.y, R.w, R.h, null, on ? '#ffffff' : '#3a3b42');
+      });
+      for (let k = 0; k < 8; k++) {
+        const R = keys.cellRect(k, 0);
+        screen.rect(R.x, R.y, R.w, R.h, T.degreeColor(k));
+        if (k === lit) screen.rect(R.x, R.y, R.w, R.h, 'rgba(255,255,255,0.45)', '#ffffff');
+        label(screen, T.degreeName[k % 7], R.x + R.w / 2, R.y + R.h - 18);
+      }
+      help(screen, sel < 0 ? 'Tap a draft name to hear it, then play it on the keys' : 'Play the four notes back · tap the name to hear again');
+    }
+    const note = k => A.note(T.midi(0, k), { at: A.now(), dur: 0.35, wave: 'triangle', gain: 0.3 });
+    function hear(i) {
+      timers.forEach(clearTimeout); timers = [];
+      sel = i; got = []; lit = -1;
+      DRAFTS[i][1].forEach((k, j) => {
+        A.note(T.midi(0, k), { at: A.now() + j * 0.45, dur: 0.4, wave: 'triangle', gain: 0.3 });
+        later(() => { lit = expert ? -1 : k; }, j * 450); later(() => { lit = -1; }, j * 450 + 380);
+      });
+    }
+    screen.onDown(p => {
+      const i = DRAFTS.findIndex((_, n) => p.y < 38 && p.x >= S(n).x && p.x < S(n).x + S(n).w + 5);
+      if (i >= 0) return hear(i);
+      const c = keys.cellAt(p.x, p.y);
+      if (!c) return;
+      lit = c.c; note(c.c); screen.ledPulse(c.c * 2, T.degreeColor(c.c), 250); screen.ledPulse(c.c * 2 + 1, T.degreeColor(c.c), 250);
+      if (sel < 0) return;
+      got.push(c.c);
+      if (got[got.length - 1] !== DRAFTS[sel][1][got.length - 1]) { shake = 0.5; got = []; }
+      else if (got.length === 4) {
+        solved[sel] = true; got = [];
+        for (let k = 0; k < 16; k++) later(() => screen.ledPulse(k, T.degreeColor(k % 7), 180), k * 40); // LED sweep
+      }
+    });
+    screen.onUp(() => { lit = -1; });
+    mkBtn(panel, 'loom-expert', 'Expert mode', b => { expert = !expert; b.setAttribute('aria-pressed', String(expert)); }, false);
+    return {
+      start() { draw(); screen.loop(dt => { shake = Math.max(0, shake - dt); DRAFTS.forEach((_, i) => { if (solved[i]) prog[i] = Math.min(1, prog[i] + dt / 1.2); }); draw(); }); },
+      stop() { screen.stopLoop(); timers.forEach(clearTimeout); timers = []; screen.ledsOff(); },
+    };
+  },
+};
+
+const collect = {
+  id: 'collect', name: 'Collect to unlock', from: 'From Sound Shapes.',
+  what: 'Notes slide in along four lanes at the speed of the beat. Tap a lane to jump the square into it and catch the dots: every catch joins a melody layer that then loops by itself. Catch all eight and a bass layer unlocks. Notes you miss come round again.',
+  build(screen, panel) {
+    const { theory: T, audio: A, clock: C } = Lumi;
+    const LOOP = 32, RX = 90, PX = 22, LY = l => 250 - l * 60, DEG = [0, 2, 3, 4];
+    const mk = () => [[2, 0], [6, 1], [10, 2], [14, 1], [18, 3], [22, 2], [26, 1], [30, 0]].map(([s, l]) => ({ s, l, got: false }));
+    let notes = mk(), lane = 0, ry = LY(0), bass = false, msg = 0, flash = 0, offs = [], vt = null;
+    const pitch = l => T.midi(0, DEG[l], 4, 'pent'), gotN = () => notes.filter(n => n.got).length;
+    const relOf = (n, p) => mod(n.s - p + 8, LOOP) - 8;
+    function draw(p) {
+      screen.clear();
+      for (let l = 0; l < 4; l++) {
+        screen.rect(0, LY(l) - 28, 480, 56, l % 2 ? '#14151a' : '#101115');
+        screen.line(0, LY(l), 480, LY(l), '#2c2d33');
+      }
+      screen.line(RX, 20, RX, 280, 'rgba(255,255,255,0.25)');
+      notes.forEach(n => {
+        const x = RX + relOf(n, p) * PX;
+        if (x < -20 || x > 500) return;
+        if (n.got) screen.circle(x, LY(n.l), 9, null, T.degreeColor(DEG[n.l]));
+        else screen.circle(x, LY(n.l), 12, T.degreeColor(DEG[n.l]), '#ffffff');
+      });
+      screen.rect(RX - 14, ry - 14, 28, 28, flash > 0 ? '#ffffff' : '#f2f2f2', '#0c0d10');
+      for (let i = 0; i < 8; i++) screen.rect(8 + i * 24, 6, 20, 20, i < gotN() ? T.degreeColor(DEG[notes[i].l]) : '#26272d', '#6b6e78');
+      screen.rect(210, 6, 76, 20, bass ? '#3b82d9' : '#26272d', '#6b6e78');
+      screen.text(bass ? 'BASS ON' : 'BASS: lock', 248, 16, { size: 11, bold: true, align: 'center', baseline: 'middle' });
+      screen.text(gotN() + ' / 8 caught', 472, 16, { size: 12, align: 'right', baseline: 'middle', color: '#c8ccd4' });
+      if (msg > 0) screen.text('Bass layer unlocked!', 300, 150, { size: 20, bold: true, align: 'center', color: '#ffd166' });
+      help(screen, 'Tap a lane to jump into it and catch the dots · caught notes loop');
+    }
+    function frame(dt) {
+      const p = vt ? vt.pos() : 0;
+      ry += (LY(lane) - ry) * Math.min(1, dt * 18); msg = Math.max(0, msg - dt); flash = Math.max(0, flash - dt);
+      if (C.running) notes.forEach(n => {
+        if (n.got || n.l !== lane || Math.abs(relOf(n, p)) > 0.7) return;
+        n.got = true; flash = 0.15;
+        A.note(pitch(n.l), { at: A.now(), dur: 0.25, wave: 'square', gain: 0.2 });
+        screen.ledPulse(n.l * 4, T.degreeColor(DEG[n.l]), 200);
+        if (gotN() === 8 && !bass) { bass = true; msg = 3; }
+      });
+      draw(p);
+    }
+    screen.onDown(p => { lane = clamp(Math.floor((282 - p.y) / 60), 0, 3); });
+    mkBtn(panel, 'collect-restart', 'Restart', () => { notes = mk(); bass = false; });
+    return {
+      start() {
+        draw(0);
+        vt = visTrack(n => notes.forEach(x => { if (x.got && x.s === n % LOOP) screen.ledPulse(x.l * 4 + 1, T.degreeColor(DEG[x.l]), 150); }));
+        offs = [vt.off, C.onStep((n, at) => {
+          notes.forEach(x => { if (x.got && x.s === n % LOOP) A.note(pitch(x.l), { at, dur: 0.2, voice: x.l % 2, wave: 'square', gain: 0.16 }); });
+          if (bass && n % 8 === 0) A.note(T.midi(0, [0, 0, 2, 1][(n >> 3) % 4], 2, 'pent'), { at, dur: 0.45, voice: 2, wave: 'sawtooth', cutoff: 700, gain: 0.22 });
+        })];
+        C.start(); screen.loop(frame);
+      },
+      stop() { offs.forEach(f => f()); offs = []; C.stop(); screen.stopLoop(); screen.ledsOff(); },
+    };
+  },
+};
+
+const fract = {
+  id: 'fract', name: 'Match the sound', from: 'From Fract OSC and Ableton Learning Synths.',
+  what: 'Press Hear target, then set your own tone to match it: drag the big knob up and down for the filter cutoff and the slider for the note length. Let go to hear yours. Get both bars inside the shaded band and the lock opens. Five locks, each band narrower than the last.',
+  build(screen, panel) {
+    const { audio: A } = Lumi;
+    const GOAL = [[0.7, 0.3], [0.25, 0.65], [0.5, 0.85], [0.85, 0.45], [0.35, 0.15]], TOL = [0.25, 0.18, 0.12, 0.08, 0.05];
+    const hz = v => 250 * Math.pow(16, v), len = v => 0.12 + 0.88 * v;
+    const KX = 110, KY = 124, KR = 58, SX = 236, SW = 220, SY = 112, BX = 90, BW = 360;
+    let puz = 0, v = [0.5, 0.5], mode = '', y0 = 0, v0 = 0, u = -1, done = false;
+    const play = t => A.note(48, { at: A.now(), wave: 'sawtooth', cutoff: hz(t[0]), dur: len(t[1]), gain: 0.3 });
+    const err = () => [Math.abs(v[0] - GOAL[puz][0]), Math.abs(v[1] - GOAL[puz][1])];
+    function bar(y, name, val, tgt, tol) {
+      screen.text(name, 14, y + 9, { size: 12, baseline: 'middle', color: '#c8ccd4' });
+      screen.rect(BX, y, BW, 18, '#1c1d22', '#4a4c55');
+      screen.rect(BX + Math.max(0, tgt - tol) * BW, y, (Math.min(1, tgt + tol) - Math.max(0, tgt - tol)) * BW, 18, 'rgba(63,174,106,0.4)');
+      screen.rect(BX, y + 4, val * BW, 10, '#6d9df1');
+      screen.line(BX + tgt * BW, y - 4, BX + tgt * BW, y + 22, '#ffffff', 2);
+    }
+    function draw() {
+      screen.clear();
+      for (let i = 0; i < 5; i++) screen.circle(20 + i * 22, 16, 7, i < puz || done ? '#3fae6a' : '#26272d', i === puz && !done ? '#ffffff' : '#6b6e78');
+      screen.text(done ? 'All five locks open' : 'Lock ' + (puz + 1) + ' of 5 · tolerance ±' + Math.round(TOL[puz] * 100) + '%', 140, 16, { size: 12, baseline: 'middle', color: '#c8ccd4' });
+      const a = 0.75 * Math.PI, c = screen.ctx;
+      c.beginPath(); c.arc(KX, KY, KR + 8, a, a + 1.5 * Math.PI); c.strokeStyle = '#3a3b42'; c.lineWidth = 4; c.stroke();
+      c.beginPath(); c.arc(KX, KY, KR + 8, a, a + 1.5 * Math.PI * v[0]); c.strokeStyle = '#6d9df1'; c.lineWidth = 4; c.stroke();
+      screen.circle(KX, KY, KR, '#26272d', '#6b6e78');
+      const ang = a + 1.5 * Math.PI * v[0];
+      screen.line(KX, KY, KX + (KR - 6) * Math.cos(ang), KY + (KR - 6) * Math.sin(ang), '#ffffff', 4);
+      screen.text('cutoff', KX, KY + KR + 18, { size: 12, align: 'center', color: '#c8ccd4' });
+      screen.text('note length', SX + SW / 2, SY - 30, { size: 12, align: 'center', color: '#c8ccd4' });
+      screen.rect(SX, SY - 3, SW, 6, '#3a3b42'); screen.circle(SX + v[1] * SW, SY, 15, '#6d9df1', '#ffffff');
+      const o = done ? 1 : u < 0 ? 0 : Math.min(1, u / 0.6), lx = 400, ly = 62;
+      c.beginPath(); c.arc(lx, ly - 14 * o, 14, Math.PI, 2 * Math.PI); c.strokeStyle = '#c8ccd4'; c.lineWidth = 5; c.stroke();
+      screen.rect(lx - 22, ly, 44, 32, o > 0.5 ? '#3fae6a' : '#e6c229', '#0c0d10');
+      const e = Math.max(...err());
+      bar(190, 'cutoff', v[0], GOAL[puz][0], TOL[puz]); bar(226, 'length', v[1], GOAL[puz][1], TOL[puz]);
+      screen.text('your tone (blue) vs target (white line)  ·  closeness ' + Math.round(clamp(1 - e / 0.5, 0, 1) * 100) + '%', 240, 262, { size: 12, align: 'center', color: '#c8ccd4' });
+      help(screen, 'Hear target below, drag the knob and slider, let go to hear yours');
+    }
+    screen.onDown(p => {
+      if (done || u >= 0) return;
+      if (Math.hypot(p.x - KX, p.y - KY) < KR + 18) { mode = 'k'; y0 = p.y; v0 = v[0]; }
+      else if (p.x >= SX - 20 && p.y > SY - 36 && p.y < SY + 36) { mode = 's'; v[1] = clamp((p.x - SX) / SW, 0, 1); }
+    });
+    screen.onMove(p => { if (mode === 'k') v[0] = clamp(v0 + (y0 - p.y) / 130, 0, 1); else if (mode === 's') v[1] = clamp((p.x - SX) / SW, 0, 1); });
+    screen.onUp(() => {
+      if (!mode) return;
+      mode = ''; play(v);
+      const [a, b] = err();
+      if (u < 0 && a < TOL[puz] && b < TOL[puz]) u = 0;
+    });
+    mkBtn(panel, 'fract-hear', 'Hear target', () => play(GOAL[puz]));
+    mkBtn(panel, 'fract-mine', 'Hear mine', () => play(v));
+    mkBtn(panel, 'fract-again', 'Start over', () => { puz = 0; done = false; u = -1; v = [0.5, 0.5]; });
+    return {
+      start() {
+        draw();
+        screen.loop(dt => {
+          if (u >= 0) { u += dt; if (u > 1.5) { u = -1; if (puz >= 4) done = true; else { puz++; v = [0.5, 0.5]; } } }
+          draw();
+        });
+      },
+      stop() { screen.stopLoop(); },
+    };
+  },
+};
+
+const wheel = {
+  id: 'wheel', name: 'Song wheel', from: 'From Wandersong and Trombone Champ.',
+  what: 'Eight pentatonic notes sit round a ring. Put the stylus on the ring and drag round it: the voice glides to the note under the stylus and holds until you lift. A tune is waiting: hold the glowing segment for a moment to hit each note in order. Your angle is your pitch accuracy.',
+  build(screen, panel) {
+    const { theory: T, audio: A } = Lumi;
+    const CX = 168, CY = 152, RO = 134, RI = 42, SEG = Math.PI / 4, MD = [0, 1, 2, 4, 5], TUNE = [0, 2, 4, 2, 5, 4, 3, 0];
+    const m = i => T.midi(0, i, 4, 'pent');
+    let held = false, seg = -1, ang = 0, voice = -1, idx = 0, dwell = 0, wait = 0, t = 0;
+    const segOf = a => Math.floor(mod(a + Math.PI / 2, 2 * Math.PI) / SEG) % 8, aOf = p => Math.atan2(p.y - CY, p.x - CX);
+    function wedge(i, r0, r1, fill) {
+      const c = screen.ctx, a0 = -Math.PI / 2 + i * SEG + 0.02, a1 = a0 + SEG - 0.04;
+      c.beginPath(); c.arc(CX, CY, r1, a0, a1); c.arc(CX, CY, r0, a1, a0, true); c.closePath(); c.fillStyle = fill; c.fill();
+    }
+    const mid = (i, r) => { const a = -Math.PI / 2 + (i + 0.5) * SEG; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+    function draw() {
+      screen.clear();
+      const tgt = idx < TUNE.length ? TUNE[idx] : -1;
+      for (let i = 0; i < 8; i++) {
+        wedge(i, RI, RO, T.degreeColor(MD[i % 5]));
+        if (i !== tgt) wedge(i, RI, RO, 'rgba(0,0,0,0.4)');
+        if (i === seg && held) wedge(i, RI, RO, 'rgba(255,255,255,0.35)');
+        const [x, y] = mid(i, (RI + RO) / 2); label(screen, T.noteName(m(i)), x, y, 13);
+      }
+      if (tgt >= 0) {
+        wedge(tgt, RI, RO, `rgba(255,255,255,${0.25 + 0.25 * Math.sin(t * 6)})`);
+        for (let k = 1; k < 3 && idx + k < TUNE.length; k++) { const [x, y] = mid(TUNE[idx + k], RO - 14); screen.circle(x, y, 9, '#0c0d10', '#ffffff'); label(screen, k + 1, x, y, 11); }
+      }
+      screen.circle(CX, CY, RI - 4, '#16171b', '#4a4c55');
+      if (held) screen.line(CX, CY, CX + RO * Math.cos(ang), CY + RO * Math.sin(ang), '#ffffff', 2);
+      screen.text('The tune', 405, 20, { size: 14, bold: true, align: 'center' });
+      for (let i = 0; i < TUNE.length; i++) screen.circle(358 + (i % 4) * 32, 62 + (i >> 2) * 32, 11, i < idx ? T.degreeColor(MD[TUNE[i] % 5]) : '#26272d', i === idx ? '#ffffff' : '#6b6e78');
+      const err = tgt >= 0 && held ? Math.abs(mod(ang + Math.PI / 2 - (tgt + 0.5) * SEG + Math.PI, 2 * Math.PI) - Math.PI) : Math.PI;
+      screen.text('pitch accuracy', 405, 150, { size: 12, align: 'center', color: '#c8ccd4' });
+      screen.rect(340, 170, 130, 16, '#1c1d22', '#4a4c55'); screen.rect(342, 172, 126 * clamp(1 - err / SEG, 0, 1), 12, '#3fae6a');
+      screen.text(idx >= TUNE.length ? 'Tune played!' : 'hold the glowing segment', 405, 206, { size: 12, align: 'center', color: idx >= TUNE.length ? '#ffd166' : '#c8ccd4' });
+      help(screen, 'Drag round the ring · the voice glides and holds · lift to stop');
+    }
+    function tune(dt) {
+      t += dt;
+      if (idx >= TUNE.length) { wait += dt; if (wait > 2) { idx = 0; wait = 0; } }
+      else if (held && seg === TUNE[idx]) {
+        dwell += dt;
+        if (dwell >= 0.3) { screen.ledPulse(TUNE[idx] * 2, T.degreeColor(MD[TUNE[idx] % 5]), 250); screen.ledPulse(TUNE[idx] * 2 + 1, T.degreeColor(MD[TUNE[idx] % 5]), 250); idx++; dwell = 0; }
+      } else dwell = 0;
+      draw();
+    }
+    const ring = p => { const d = Math.hypot(p.x - CX, p.y - CY); return d > 24 && d < RO + 16; };
+    screen.onDown(p => {
+      if (!ring(p)) return;
+      held = true; ang = aOf(p); seg = segOf(ang);
+      voice = A.note(m(seg), { at: A.now(), dur: Infinity, wave: 'triangle', gain: 0.3, voice: 0 });
+    });
+    screen.onMove(p => {
+      if (!held) return;
+      ang = aOf(p); const s = segOf(ang);
+      if (s !== seg) { seg = s; A.setPitch(voice, m(s), 0.07); }
+    });
+    screen.onUp(() => { if (held) A.noteOff(voice); held = false; seg = -1; });
+    mkBtn(panel, 'wheel-restart', 'Restart tune', () => { idx = 0; dwell = 0; });
+    return { start() { draw(); screen.loop(tune); }, stop() { if (held) A.noteOff(voice); held = false; screen.stopLoop(); screen.ledsOff(); } };
+  },
+};
+
+const lane = {
+  id: 'lane', name: 'Falling lane', from: 'From Synthesia, Yousician and Melodics.',
+  what: 'Notes fall down eight lanes. Tap the lane as a note touches the floor line: the floor and the LED strip flash at that moment, and that flash is your cue. The speaker is 200 ms late, so tapping on what you hear is always behind. Density ramps up every eight bars.',
+  build(screen, panel) {
+    const { theory: T, audio: A, clock: C } = Lumi;
+    const FLOOR = 244, PY = 20, LW = 60, SPACING = [4, 2, 2, 1], CHANCE = [100, 100, 70, 50];
+    const hash = s => { let x = Math.imul(s + 1, 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; return ((x ^ (x >>> 13)) >>> 0) % 100; };
+    const keys = screen.grid(8, 1, 0, 254, 480, 42);
+    let notes = [], gen = 6, flash = Array(8).fill(0), score = { perfect: 0, good: 0, miss: 0 }, combo = 0, msg = '', msgT = 0, vt = null, offs = [], pressed = -1;
+    const level = s => Math.min(3, Math.floor(s / 128));
+    function spawn(upTo) {
+      for (; gen <= upTo; gen++) {
+        const L = level(gen);
+        if (gen % SPACING[L] === 0 && hash(gen) < CHANCE[L]) notes.push({ s: gen, l: hash(gen * 3 + 1) % 8, st: 0 });
+      }
+    }
+    function say(s) { msg = s; msgT = 0.7; }
+    function draw(p) {
+      screen.clear();
+      for (let l = 0; l < 8; l++) screen.rect(l * LW, 0, LW, FLOOR, l % 2 ? '#13141a' : '#101115');
+      screen.line(0, FLOOR, 480, FLOOR, '#8a8d98', 2);
+      notes.forEach(n => {
+        const y = FLOOR - (n.s - p) * PY;
+        if (n.st === 1 || y < -12 || y > FLOOR + 30) return;
+        screen.rect(n.l * LW + 5, y - 8, LW - 10, 16, n.st === 2 ? '#4a4c55' : T.degreeColor(n.l), n.st === 2 ? null : '#ffffff');
+      });
+      for (let l = 0; l < 8; l++) {
+        if (flash[l] > 0) { screen.ctx.globalAlpha = flash[l]; screen.rect(l * LW, FLOOR - 7, LW, 14, T.degreeColor(l)); screen.ctx.globalAlpha = 1; }
+        const R = keys.cellRect(l, 0);
+        screen.rect(R.x, R.y, R.w, R.h, T.degreeColor(l)); if (l === pressed) screen.rect(R.x, R.y, R.w, R.h, 'rgba(255,255,255,0.5)', '#ffffff');
+        label(screen, T.degreeName[l % 7], R.x + R.w / 2, R.y + R.h / 2);
+      }
+      screen.rect(0, 0, 480, 18, '#0c0d10');
+      screen.text('Speaker is 200 ms late: tap on the floor FLASH (and the LEDs), not on the sound.', 240, 4, { size: 11, align: 'center', color: '#c8ccd4' });
+      screen.text('level ' + (level(p) + 1) + '/4 · bar ' + (Math.floor(p / 16) + 1), 472, 20, { size: 11, align: 'right', color: '#9aa0aa' });
+      screen.text(`perfect ${score.perfect}  good ${score.good}  miss ${score.miss}  combo ${combo}`, 472, 34, { size: 11, align: 'right', color: '#9aa0aa' });
+      if (msgT > 0) screen.text(msg, 240, 120, { size: 22, bold: true, align: 'center', color: '#ffd166' });
+      help(screen, 'Tap a lane as its note reaches the line');
+    }
+    function frame(dt) {
+      const p = vt.pos(), now = performance.now();
+      spawn(Math.ceil(p + 14)); notes = notes.filter(n => n.s > p - 6);
+      notes.forEach(n => { if (n.st === 0 && now > vt.at(n.s) + 170) { n.st = 2; score.miss++; combo = 0; say('miss'); } });
+      flash = flash.map(f => Math.max(0, f - dt * 5)); msgT = Math.max(0, msgT - dt);
+      draw(p);
+    }
+    screen.onDown(p => {
+      const l = clamp(Math.floor(p.x / LW), 0, 7), now = performance.now(); pressed = l;
+      A.note(T.midi(0, l), { at: A.now(), dur: 0.3, wave: 'triangle', gain: 0.3 });
+      let best = null;
+      notes.forEach(n => { if (n.st === 0 && n.l === l && (!best || Math.abs(now - vt.at(n.s)) < Math.abs(now - vt.at(best.s)))) best = n; });
+      if (!best) return;
+      const dt = now - vt.at(best.s);
+      if (Math.abs(dt) > 200) return;
+      best.st = 1; combo++;
+      if (Math.abs(dt) <= 75) { score.perfect++; say('perfect'); } else { score.good++; say(dt < 0 ? 'early' : 'late'); }
+    });
+    screen.onUp(() => { pressed = -1; });
+    return {
+      start() {
+        notes = []; gen = 6; vt = visTrack(n => notes.forEach(x => {
+          if (x.s !== n) return;
+          flash[x.l] = 1; screen.ledPulse(x.l * 2, T.degreeColor(x.l), 150); screen.ledPulse(x.l * 2 + 1, T.degreeColor(x.l), 150);
+        }));
+        offs = [vt.off, C.onStep((n, at) => {
+          if (n % 8 === 0) A.drum('kick', { at, gain: 0.6 }); if (n % 8 === 4) A.drum('snare', { at, gain: 0.4 }); if (n % 2 === 0) A.drum('hat', { at, gain: 0.25 });
+        })];
+        spawn(20); draw(0); C.start(); screen.loop(frame);
+      },
+      stop() { offs.forEach(f => f()); offs = []; C.stop(); screen.stopLoop(); screen.ledsOff(); },
+    };
+  },
+};
+
+const onetap = {
+  id: 'onetap', name: 'One tap, one song', from: 'From A Dance of Fire and Ice and Sayonara Wild Hearts.',
+  what: 'One pad, one finger. Dots scroll along the line towards the ring: tap as each one arrives. The drum part of the song plays only the hits you land, so every miss is a hole you can hear. Three stages, each more syncopated than the last; clear 60% to move on.',
+  build(screen, panel) {
+    const { theory: T, audio: A, clock: C } = Lumi;
+    const LOOP = 32, HX = 110, PX = 26, LINE = 112;
+    const STAGES = [[0, 4, 8, 12, 16, 20, 24, 28], [0, 4, 6, 10, 12, 16, 20, 22, 26, 28], [0, 3, 6, 8, 11, 14, 16, 19, 22, 24, 27, 30]];
+    const DR = ['kick', 'snare', 'hat', 'clap'];
+    let res, stage, s0, hits, tot, msg, msgT, vt = null, offs = [], padT = 0;
+    const reset = () => { res = new Map(); stage = 0; s0 = 8; hits = 0; tot = 0; msg = ''; msgT = 0; };
+    function dots() { // absolute step, pattern index, for the current stage window (two loops)
+      const out = [];
+      for (let k = 0; k < 2; k++) STAGES[stage].forEach((off, i) => out.push({ s: s0 + k * LOOP + off, i }));
+      return out;
+    }
+    function draw(p) {
+      screen.clear();
+      screen.line(0, LINE, 480, LINE, '#4a4c55', 3);
+      screen.circle(HX, LINE, 22, null, '#ffffff');
+      dots().forEach(d => {
+        const x = HX + (d.s - p) * PX, r = res.get(d.s);
+        if (x < -20 || x > 500) return;
+        if (r === 2) screen.text('×', x, LINE, { size: 24, bold: true, align: 'center', baseline: 'middle', color: '#e04b3a' });
+        else screen.circle(x, LINE, r === 1 ? 8 : 12, r === 1 ? '#3fae6a' : T.degreeColor(d.i % 7), '#ffffff');
+      });
+      const R = padT > 0 ? 62 : 56;
+      screen.circle(240, 232, R, padT > 0 ? '#ffffff' : '#26272d', '#8a8d98');
+      screen.text('TAP', 240, 232, { size: 22, bold: true, align: 'center', baseline: 'middle', color: padT > 0 ? '#0c0d10' : '#f2f2f2' });
+      screen.text(`Stage ${stage + 1} of 3 · hits ${hits}/${tot}`, 12, 12, { size: 13, bold: true });
+      screen.text('misses are holes in the drums', 12, 32, { size: 12, color: '#9aa0aa' });
+      if (msgT > 0) screen.text(msg, 330, 56, { size: 20, bold: true, align: 'center', color: '#ffd166' });
+      help(screen, 'Tap the pad (anywhere) as each dot reaches the ring');
+    }
+    function frame(dt) {
+      const p = vt.pos(), now = performance.now(); padT = Math.max(0, padT - dt); msgT = Math.max(0, msgT - dt);
+      dots().forEach(d => { if (!res.has(d.s) && now > vt.at(d.s) + 170) { res.set(d.s, 2); tot++; } });
+      if (p >= s0 + 2 * LOOP + 4) { // end of the stage window
+        const ok = hits >= 0.6 * tot;
+        if (ok && stage < 2) { stage++; msg = 'Stage ' + (stage + 1) + '!'; } else msg = ok ? 'Song complete!' : 'Again';
+        msgT = 2; s0 += 2 * LOOP + 16; hits = 0; tot = 0;
+      }
+      draw(p);
+    }
+    screen.onDown(() => {
+      padT = 0.12; const now = performance.now();
+      let best = null;
+      dots().forEach(d => { if (!res.has(d.s) && Math.abs(now - vt.at(d.s)) <= 170 && (!best || Math.abs(now - vt.at(d.s)) < Math.abs(now - vt.at(best.s)))) best = d; });
+      if (!best) return;
+      res.set(best.s, 1); hits++; tot++;
+      A.drum(DR[best.i % 4], { at: A.now(), gain: 0.8 });
+      screen.ledPulse(best.i % 16, T.degreeColor(best.i % 7), 180);
+    });
+    return {
+      start() {
+        reset(); vt = visTrack(n => { if (n % 4 === 0) screen.ledPulse((n >> 2) % 16 + 0, '#9aa0aa', 120); });
+        offs = [vt.off, C.onStep((n, at) => { if (n % 4 === 0) A.drum('hat', { at, gain: 0.15 }); })];
+        draw(0); C.start(); screen.loop(frame);
+      },
+      stop() { offs.forEach(f => f()); offs = []; C.stop(); screen.stopLoop(); screen.ledsOff(); },
+    };
+  },
+};
+
+const wicki = {
+  id: 'wicki', name: 'Wicki-Hayden', from: 'From the Wicki-Hayden layout.',
+  what: 'A hex keyboard: each row is a whole-tone scale, up-right is a fifth (+7) and up-left a fourth (+5). Tap a hex to play it, or sweep along a row to play a scale. Hexes are coloured by degree in the chosen key and dim when out of key. The white outline is a major scale; change the key and it moves, but its shape never changes.',
+  build(screen, panel) {
+    const { theory: T, audio: A } = Lumi;
+    const hg = hexGrid(22, 22, 52), grid = hg.cells(12, 6);
+    const midi = (q, r) => 40 + 2 * q + 5 * (5 - r);
+    grid.list.forEach(c => { c.m = midi(c.q, c.r); });
+    let key = 0, held = null;
+    const deg = m => T.scales.major.indexOf(mod(m - key, 12));
+    function shape() { // tonic nearest the middle, then the nearest hex for each scale note up to the octave
+      const d2 = (c, o) => (c.x - o.x) ** 2 + (c.y - o.y) ** 2;
+      const tonic = grid.list.filter(c => mod(c.m, 12) === key).sort((a, b) => d2(a, { x: 240, y: 140 }) - d2(b, { x: 240, y: 140 }))[0];
+      return [0, 2, 4, 5, 7, 9, 11, 12].map(o => grid.list.filter(c => c.m === tonic.m + o).sort((a, b) => d2(a, tonic) - d2(b, tonic))[0]).filter(Boolean);
+    }
+    function draw() {
+      screen.clear();
+      screen.text('Key of ' + T.keyNames[key] + ' major · row = whole tones · up-right +7 · up-left +5', 240, 8, { size: 12, align: 'center', color: '#c8ccd4' });
+      grid.list.forEach(c => {
+        const d = deg(c.m), on = held && held.q === c.q && held.r === c.r;
+        hg.draw(screen, c.q, c.r, d < 0 ? '#23242a' : T.degreeColor(d), on ? '#ffffff' : null);
+        label(screen, d < 0 ? T.noteName(c.m).replace(/\d/, '') : T.degreeName[d], c.x, c.y, 11);
+      });
+      const sh = shape(); sh.forEach(c => hg.draw(screen, c.q, c.r, null, '#ffffff', 1));
+      hg.draw(screen, sh[0].q, sh[0].r, null, '#ffffff', 0.62);
+      screen.text('outlined: the major scale, the same shape in every key', 240, 252, { size: 12, align: 'center', color: '#c8ccd4' });
+      help(screen, 'Tap a hex to play · sweep along a row to play a scale');
+    }
+    function hit(h) {
+      const c = grid.has(h.q, h.r) && grid.list.find(x => x.q === h.q && x.r === h.r);
+      if (!c) { held = null; return draw(); }
+      if (held && held.q === h.q && held.r === h.r) return;
+      held = h;
+      A.note(c.m, { at: A.now(), dur: 0.5, wave: 'triangle', gain: 0.3 });
+      screen.ledPulse(mod(c.m, 12), deg(c.m) < 0 ? '#9aa0aa' : T.degreeColor(deg(c.m)), 250);
+      draw();
+    }
+    screen.onDown(p => hit(hg.at(p.x, p.y)));
+    screen.onMove(p => { if (held) hit(hg.at(p.x, p.y)); });
+    screen.onUp(() => { held = null; draw(); });
+    const picker = keyPicker('wicki-key', k => { key = k; draw(); });
+    panel.append(picker.lab);
+    return { start: draw, stop: () => screen.ledsOff() };
+  },
+};
+
+const harmonic = {
+  id: 'harmonic', name: 'Harmonic Table', from: 'From the Axis-49 layout.',
+  what: 'A hex grid where the neighbours are intervals: right +7, up-right +4, down-right +3 (the Axis-49 turned a sixth of a turn so the hexes point up). Tap a hex: it plays, and the triangle of its triad lights for a second with three notes on three voices. Switch to Minor and the triangle flips. The shape is the same on every root.',
+  build(screen, panel) {
+    const { theory: T, audio: A } = Lumi;
+    const hg = hexGrid(22, 22, 28), grid = hg.cells(12, 7);
+    const pc = (q, r) => mod(7 * q + 3 * r, 12), midi = (q, r) => 48 + mod(7 * q + 3 * r, 24);
+    let minor = false, lit = null, timer = 0;
+    const tri = (q, r) => (minor ? [[q, r], [q, r + 1], [q + 1, r]] : [[q, r], [q + 1, r - 1], [q + 1, r]]);
+    const dcol = (q, r) => { const d = T.scales.major.indexOf(pc(q, r)); return d < 0 ? '#2a2b31' : T.degreeColor(d); };
+    function draw() {
+      screen.clear();
+      grid.list.forEach(c => {
+        hg.draw(screen, c.q, c.r, dcol(c.q, c.r));
+        label(screen, T.keyNames[pc(c.q, c.r)], c.x, c.y, 11);
+      });
+      if (lit) {
+        lit.cells.forEach(([q, r]) => { if (grid.has(q, r)) hg.draw(screen, q, r, 'rgba(255,255,255,0.45)', '#ffffff'); });
+        const c = screen.ctx, pts = lit.cells.map(([q, r]) => hg.center(q, r));
+        c.beginPath(); pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p.x, p.y)); c.closePath(); c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.stroke();
+      }
+      screen.text(minor ? 'Minor triangle: root, +3, +7 (points the other way)' : 'Major triangle: root, +4, +7', 240, 262, { size: 13, align: 'center', color: '#c8ccd4' });
+      screen.text(lit ? lit.name + ': ' + lit.names : 'same shape on every root', 240, 282, { size: 12, align: 'center', color: '#ffd166' });
+      help(screen, 'Tap a hex: it plays its triad triangle');
+    }
+    screen.onDown(p => {
+      const h = hg.at(p.x, p.y);
+      if (!grid.has(h.q, h.r)) return;
+      const root = midi(h.q, h.r), ms = [root, root + (minor ? 3 : 4), root + 7];
+      ms.forEach((m, v) => A.note(m, { at: A.now(), dur: 0.8, voice: v, wave: 'triangle', gain: 0.22 }));
+      ms.forEach(m => screen.ledPulse(mod(m, 12), T.scales.major.includes(mod(m, 12)) ? T.degreeColor(T.scales.major.indexOf(mod(m, 12))) : '#9aa0aa', 1000));
+      lit = { cells: tri(h.q, h.r), name: T.keyNames[pc(h.q, h.r)] + (minor ? 'm' : ''), names: ms.map(m => T.keyNames[mod(m, 12)]).join(' ') };
+      clearTimeout(timer); timer = setTimeout(() => { lit = null; draw(); }, 1000);
+      draw();
+    });
+    mkBtn(panel, 'harmonic-minor', 'Minor triangle', b => { minor = !minor; b.setAttribute('aria-pressed', String(minor)); lit = null; draw(); }, false);
+    return { start: draw, stop() { clearTimeout(timer); screen.ledsOff(); } };
+  },
+};
+
+const tonnetz = {
+  id: 'tonnetz', name: 'Tonnetz', from: 'From neo-Riemannian theory.',
+  what: 'Pitches sit on a lattice (fifths run right, major thirds up-right) and every small triangle is a triad. Tap one to hear it. Its three neighbours across an edge are labelled: P (parallel: major to minor), L (leading tone) and R (relative). Tap a neighbour to move; one note changes, and it flashes. The path is drawn as a trail.',
+  build(screen, panel) {
+    const { theory: T, audio: A } = Lumi;
+    const hg = hexGrid(34, 52, 44), nodes = hg.cells(7, 5), tris = [];
+    const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+    nodes.list.forEach(({ q, r }) => [false, true].forEach(minor => {
+      const ids = minor ? [[q, r], [q + 1, r], [q, r + 1]] : [[q, r], [q + 1, r], [q + 1, r - 1]];
+      if (!ids.every(([a, b]) => nodes.has(a, b))) return;
+      const pts = ids.map(([a, b]) => hg.center(a, b)), root = mod(7 * q + 3 * r, 12);
+      tris.push({ minor, ids, pts, root, cx: (pts[0].x + pts[1].x + pts[2].x) / 3, cy: (pts[0].y + pts[1].y + pts[2].y) / 3, name: T.keyNames[root] + (minor ? 'm' : '') });
+    }));
+    const nbr = tris.map(t => tris.filter(u => u !== t && u.ids.filter(a => t.ids.some(b => same(a, b))).length === 2));
+    const rel = (t, u) => { const d = mod(u.root - t.root, 12); return d === 0 ? 'P' : d === (t.minor ? 3 : 9) ? 'R' : 'L'; };
+    let cur = -1, trail = [], fl = null, timer = 0;
+    const col = t => { const d = T.scales.major.indexOf(t.root); return d < 0 ? '#3a3b44' : T.degreeColor(d); };
+    function poly(pts, fill, stroke) {
+      const c = screen.ctx; c.beginPath(); pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p.x, p.y)); c.closePath();
+      if (fill) { c.fillStyle = fill; c.fill(); }
+      if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); }
+    }
+    function draw() {
+      screen.clear();
+      const ns = cur >= 0 ? nbr[cur] : [];
+      tris.forEach((t, i) => {
+        poly(t.pts, i === cur ? '#ffffff' : col(t), ns.includes(t) ? '#ffd166' : '#0c0d10');
+        if (i === cur) poly(t.pts, col(t), null);
+        if (i === cur) poly(t.pts.map(p => ({ x: t.cx + (p.x - t.cx) * 0.6, y: t.cy + (p.y - t.cy) * 0.6 })), '#ffffff', null);
+        label(screen, ns.includes(t) ? rel(tris[cur], t) : t.name, t.cx, t.cy, ns.includes(t) ? 18 : 11);
+      });
+      nodes.list.forEach(c => { screen.circle(c.x, c.y, 10, '#0c0d10', '#6b6e78'); screen.text(T.keyNames[mod(7 * c.q + 3 * c.r, 12)], c.x, c.y, { size: 10, align: 'center', baseline: 'middle' }); });
+      if (trail.length > 1) trail.forEach((i, k) => { if (k) screen.line(tris[trail[k - 1]].cx, tris[trail[k - 1]].cy, tris[i].cx, tris[i].cy, '#ffffff', 3); });
+      if (fl) screen.circle(fl.x, fl.y, 16, 'rgba(255,255,255,0.6)', '#ffffff');
+      screen.text(cur >= 0 ? tris[cur].name + (trail.length > 1 ? ' · ' + (trail.length - 1) + ' moves' : '') : 'tap a triangle', 240, 282, { size: 13, align: 'center', color: '#ffd166' });
+      help(screen, 'Tap a triad · then a lettered neighbour: P parallel, L leading tone, R relative');
+    }
+    screen.onDown(p => {
+      let best = 0;
+      tris.forEach((t, i) => { if (Math.hypot(t.cx - p.x, t.cy - p.y) < Math.hypot(tris[best].cx - p.x, tris[best].cy - p.y)) best = i; });
+      const t = tris[best];
+      if (Math.hypot(t.cx - p.x, t.cy - p.y) > 45) return;
+      const move = cur >= 0 && nbr[cur].includes(t);
+      fl = move ? hg.center(...t.ids.find(a => !tris[cur].ids.some(b => same(a, b)))) : null;
+      trail = move ? trail.concat(best) : [best]; cur = best;
+      const ms = [t.root, t.root + (t.minor ? 3 : 4), t.root + 7].map(m => 48 + m);
+      ms.forEach((m, v) => A.note(m, { at: A.now(), dur: 0.8, voice: v, wave: 'triangle', gain: 0.22 }));
+      ms.forEach(m => screen.ledPulse(m % 12, T.degreeColor(T.scales.major.indexOf(m % 12) < 0 ? 0 : T.scales.major.indexOf(m % 12)), 600));
+      clearTimeout(timer); timer = setTimeout(() => { fl = null; draw(); }, 450);
+      draw();
+    });
+    mkBtn(panel, 'tonnetz-clear', 'Clear trail', () => { trail = cur >= 0 ? [cur] : []; fl = null; draw(); });
+    return { start: draw, stop() { clearTimeout(timer); screen.ledsOff(); } };
+  },
+};
+
+const fifths = {
+  id: 'fifths', name: 'Circle of fifths', from: 'From circle-of-fifths controllers.',
+  what: 'Twelve keys in a ring, each a fifth from the next, with its relative minor inside. Tap a key to set the key: a four-bar progression (I vi IV V) plays in it. The neighbours on the ring are the nearby keys, one sharp or flat away. Modulate steps one key clockwise at the next bar line; Jump leaps to the opposite side at once.',
+  build(screen, panel) {
+    const { theory: T, audio: A, clock: C } = Lumi;
+    const RING = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5], NAME = ['C', 'G', 'D', 'A', 'E', 'B', 'F#', 'Db', 'Ab', 'Eb', 'Bb', 'F'];
+    const CX = 240, CY = 150, RO = 106, RI = 62, PROG = [0, 5, 3, 4], NUM = ['I', 'vi', 'IV', 'V'];
+    let pos = 0, pend = -1, bar = -1;
+    const xy = (i, r) => { const a = ((i * 30 - 90) * Math.PI) / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+    const keyPc = () => RING[pos], deg = i => T.scales.major.indexOf(mod(RING[i] - keyPc(), 12));
+    function draw() {
+      screen.clear();
+      for (let i = 0; i < 12; i++) {
+        const [x, y] = xy(i, RO), [mx, my] = xy(i, RI), d = deg(i), near = i === mod(pos + 1, 12) || i === mod(pos - 1, 12);
+        screen.circle(x, y, 25, d < 0 ? '#2a2b31' : T.degreeColor(d), i === pos ? '#ffffff' : near ? '#ffd166' : i === pend ? '#6d9df1' : null);
+        if (i === pos) screen.circle(x, y, 29, null, '#ffffff');
+        label(screen, NAME[i], x, y, 14);
+        screen.circle(mx, my, 17, '#1c1d22', '#4a4c55');
+        screen.text(T.keyNames[mod(RING[i] + 9, 12)] + 'm', mx, my, { size: 10, align: 'center', baseline: 'middle', color: '#c8ccd4' });
+      }
+      screen.text('Key of ' + NAME[pos], CX, CY - 22, { size: 18, bold: true, align: 'center', baseline: 'middle' });
+      NUM.forEach((n, k) => screen.text(n, CX - 45 + k * 30, CY + 6, { size: 14, bold: k === bar, align: 'center', baseline: 'middle', color: k === bar ? '#ffd166' : '#9aa0aa' }));
+      screen.text(pend >= 0 ? 'next: ' + NAME[pend] : 'outlined: nearby keys', CX, CY + 30, { size: 11, align: 'center', color: '#9aa0aa' });
+      help(screen, 'Tap a key to set it · Modulate waits for the bar line, Jump is at once');
+    }
+    function leds() {
+      const a = [];
+      for (let i = 0; i < 12; i++) a[i] = i === pos ? '#ffffff' : i === mod(pos + 1, 12) ? T.degreeColor(4) : i === mod(pos - 1, 12) ? T.degreeColor(3) : null;
+      if (bar >= 0) a[12 + bar] = T.degreeColor(PROG[bar]);
+      screen.leds(a);
+    }
+    const tr = transport('fifths-play', panel, {
+      step: (n, at) => {
+        if (n % 16) return;
+        if (pend >= 0) { pos = pend; pend = -1; }
+        T.chord(keyPc(), PROG[(n >> 4) % 4]).forEach((m, j) => A.note(m, { at, dur: 15 * C.secondsPerStep(), voice: j, wave: 'triangle', gain: 0.2 }));
+      },
+      visual: n => { if (n % 16 === 0) { bar = (n >> 4) % 4; draw(); leds(); } },
+      halt: () => { bar = -1; draw(); leds(); },
+    });
+    function setKey(i) {
+      pos = mod(i, 12); pend = -1;
+      if (tr.running()) T.chord(keyPc(), 0).forEach((m, j) => A.note(m, { at: A.now(), dur: 0.5, voice: j, wave: 'triangle', gain: 0.2 }));
+      else tr.start();
+      draw(); leds();
+    }
+    screen.onDown(p => {
+      const dx = p.x - CX, dy = p.y - CY, d = Math.hypot(dx, dy);
+      if (d > 36 && d < 140) setKey(mod(Math.round((Math.atan2(dy, dx) * 180 / Math.PI + 90) / 30), 12));
+    });
+    mkBtn(panel, 'fifths-modulate', 'Modulate', () => { pend = mod(pos + 1, 12); if (!tr.running()) { pos = pend; pend = -1; tr.start(); } draw(); });
+    mkBtn(panel, 'fifths-jump', 'Jump', () => setKey(pos + 6));
+    return { start() { draw(); leds(); }, stop() { tr.stop(); screen.ledsOff(); } };
+  },
+};
+
+Lumi.page({
+  title: 'Lumi Game Lab',
+  intro: 'Play that teaches, and the first shapes of harmony: ten small games and layouts where the picture and lights answer at once and the speaker answers 200 ms later.',
+  sims: [loom, collect, fract, wheel, lane, onetap, wicki, harmonic, tonnetz, fifths],
+});
+</script>
+
+<a href="../../index.html" class="rd-back-link" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:rgba(17,17,20,.85);padding:9px 13px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.35)">&larr; Back to projects</a>
+</body>
+</html>

@@ -1,0 +1,77 @@
+1
+00:00:02,800 --> 00:00:07,333
+STRIP SHAPE lays the strip over the canvas the way it really hangs.
+
+2
+00:00:07,333 --> 00:00:11,333
+The canvas holds a still picture: rose, amber and ice bands.
+
+3
+00:00:11,333 --> 00:00:15,800
+Amber label: the console is dimming the strip to protect the power supply.
+
+4
+00:00:15,800 --> 00:00:18,067
+STEP 1
+Tap STRIP.
+
+5
+00:00:18,067 --> 00:00:20,333
+STEP 2
+Tap LINE.
+
+6
+00:00:20,333 --> 00:00:25,167
+A straight line through the middle: every LED sits on amber.
+
+7
+00:00:25,167 --> 00:00:27,567
+STEP 3
+Tap WAVE.
+
+8
+00:00:27,567 --> 00:00:32,600
+A wave swings through all three bands, two and a half times.
+
+9
+00:00:32,600 --> 00:00:35,033
+STEP 4
+Tap CIRCLE.
+
+10
+00:00:35,033 --> 00:00:41,000
+A circle: amber at both sides, ice at the bottom, rose at the top.
+
+11
+00:00:41,000 --> 00:00:43,433
+STEP 5
+Tap SPIRAL.
+
+12
+00:00:43,433 --> 00:00:49,000
+A spiral from the centre out: amber first, then wider and wider swings.
+
+13
+00:00:49,000 --> 00:00:51,367
+STEP 6
+Tap LOOP 8.
+
+14
+00:00:51,367 --> 00:00:57,700
+LOOP 8, the shape it starts in: a figure eight across all three bands.
+
+15
+00:00:57,700 --> 00:01:01,633
+The picture never moves. Only where the LEDs sit on it changes.
+
+16
+00:01:01,633 --> 00:01:05,967
+Pick the shape nearest to your strip, so light lands where you draw.
+
+17
+00:01:05,967 --> 00:01:11,567
+Recap: STRIP SHAPE sets where each LED sits on the canvas, for the whole strip.
+
+18
+00:01:11,567 --> 00:01:14,467
+Next: video 12a, the effect underneath.

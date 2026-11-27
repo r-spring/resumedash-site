@@ -1,0 +1,181 @@
+1
+00:00:02,800 --> 00:00:06,600
+Three buttons: copy a block, delete it, close the editor.
+
+2
+00:00:06,600 --> 00:00:09,500
+One lane: red, then blue, then nothing.
+
+3
+00:00:09,500 --> 00:00:11,700
+STEP 1
+Tap the red block.
+
+4
+00:00:11,700 --> 00:00:14,967
+DUP copies it: same effect, colours and fade.
+
+5
+00:00:14,967 --> 00:00:17,333
+STEP 2
+Tap DUP.
+
+6
+00:00:17,333 --> 00:00:21,067
+No room after red, so the copy fills the first gap.
+
+7
+00:00:21,067 --> 00:00:23,767
+The copy is now selected: blue outline.
+
+8
+00:00:23,767 --> 00:00:26,267
+STEP 3
+Tap the ruler at 17 s.
+
+9
+00:00:26,267 --> 00:00:28,400
+Blue until 20 s...
+
+10
+00:00:28,400 --> 00:00:30,533
+...then the copy: red again.
+
+11
+00:00:30,533 --> 00:00:32,767
+STEP 4
+Tap DUP again.
+
+12
+00:00:32,767 --> 00:00:34,767
+Refused: no gap left.
+
+13
+00:00:34,767 --> 00:00:36,867
+STEP 5
+Tap the blue block.
+
+14
+00:00:36,867 --> 00:00:39,233
+STEP 6
+Tap DELETE.
+
+15
+00:00:39,233 --> 00:00:41,367
+Armed: tap again to delete.
+
+16
+00:00:41,367 --> 00:00:46,067
+After 3 s it turns grey and the message goes: disarmed.
+
+17
+00:00:46,067 --> 00:00:48,433
+STEP 7
+Tap DELETE.
+
+18
+00:00:48,433 --> 00:00:50,633
+STEP 8
+Tap the red block.
+
+19
+00:00:50,633 --> 00:00:54,067
+Red's DELETE is grey: arming belongs to one block.
+
+20
+00:00:54,067 --> 00:00:56,367
+STEP 9
+Tap the blue block.
+
+21
+00:00:56,367 --> 00:00:59,767
+STEP 10
+Tap DELETE twice.
+
+22
+00:00:59,767 --> 00:01:02,167
+Blue is gone; the editor closes.
+
+23
+00:01:02,167 --> 00:01:04,733
+STEP 11
+Tap the ruler at 8 s.
+
+24
+00:01:04,733 --> 00:01:08,133
+Red until 10 s, then dark: a gap.
+
+25
+00:01:08,133 --> 00:01:10,833
+Deleting is final: there is no undo.
+
+26
+00:01:10,833 --> 00:01:15,500
+STEP 12
+Drag the red copy left, to 16 s.
+
+27
+00:01:15,500 --> 00:01:18,567
+A 6-second gap after the first red block.
+
+28
+00:01:18,567 --> 00:01:20,767
+STEP 13
+Tap the first red block.
+
+29
+00:01:20,767 --> 00:01:23,133
+STEP 14
+Tap DUP.
+
+30
+00:01:23,133 --> 00:01:27,467
+The copy goes right after red, cut to 6 s to fit.
+
+31
+00:01:27,467 --> 00:01:29,800
+STEP 15
+Tap DONE.
+
+32
+00:01:29,800 --> 00:01:31,800
+Editor closed, timeline full width.
+
+33
+00:01:31,800 --> 00:01:34,400
+STEP 16
+Tap the ruler at 8 s.
+
+34
+00:01:34,400 --> 00:01:38,000
+Red straight through 10 s: the gap is filled.
+
+35
+00:01:38,000 --> 00:01:41,500
+Use DUP to repeat a look later in the show.
+
+36
+00:01:41,500 --> 00:01:45,700
+Off camera: two switched-off lanes filled the show to 64 blocks.
+
+37
+00:01:45,700 --> 00:01:47,900
+STEP 17
+Tap the first red block.
+
+38
+00:01:47,900 --> 00:01:50,267
+STEP 18
+Tap DUP.
+
+39
+00:01:50,267 --> 00:01:53,867
+Refused: 64 blocks is the most a show holds.
+
+40
+00:01:53,867 --> 00:01:57,800
+Recap: DUP copies, DELETE takes two taps, DONE closes.
+
+41
+00:01:57,800 --> 00:02:00,767
+Next: video 10a, lanes and ADD.

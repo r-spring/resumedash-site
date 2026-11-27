@@ -1,0 +1,117 @@
+1
+00:00:02,800 --> 00:00:06,233
+Draw the path your strip really takes, with one finger.
+
+2
+00:00:06,233 --> 00:00:08,467
+STEP 1
+Tap GROWN-UPS.
+
+3
+00:00:08,467 --> 00:00:10,900
+STEP 2
+Tap SHAPE SETUP.
+
+4
+00:00:10,900 --> 00:00:14,333
+DRAW is on: a drag draws a new path.
+
+5
+00:00:14,333 --> 00:00:19,267
+STEP 3
+Draw a hump from left to right.
+
+6
+00:00:19,267 --> 00:00:22,767
+The draft follows the finger. START is where you began.
+
+7
+00:00:22,767 --> 00:00:25,033
+STEP 4
+Tap once in the panel.
+
+8
+00:00:25,033 --> 00:00:29,033
+A tap is refused: Draw a line, not just a tap.
+
+9
+00:00:29,033 --> 00:00:31,467
+STEP 5
+Tap REVERSE.
+
+10
+00:00:31,467 --> 00:00:35,500
+START and END swap: START is on the right now.
+
+11
+00:00:35,500 --> 00:00:37,967
+STEP 6
+Tap USE SHAPE.
+
+12
+00:00:37,967 --> 00:00:40,267
+STEP 7
+Tap DONE.
+
+13
+00:00:40,267 --> 00:00:42,433
+The light tube is the hump.
+
+14
+00:00:42,433 --> 00:00:46,833
+STEP 8
+Draw on the left end.
+
+15
+00:00:46,833 --> 00:00:51,567
+The far end of the strip lights: START is on the right.
+
+16
+00:00:51,567 --> 00:00:55,367
+Use REVERSE when the strip is wired from the other side.
+
+17
+00:00:55,367 --> 00:00:57,600
+STEP 9
+Tap GROWN-UPS.
+
+18
+00:00:57,600 --> 00:01:00,033
+STEP 10
+Tap SHAPE SETUP.
+
+19
+00:01:00,033 --> 00:01:02,100
+STEP 11
+Tap PRESETS.
+
+20
+00:01:02,100 --> 00:01:04,267
+STEP 12
+Tap LINE.
+
+21
+00:01:04,267 --> 00:01:06,733
+The draft is a straight line now.
+
+22
+00:01:06,733 --> 00:01:09,167
+STEP 13
+Tap CANCEL.
+
+23
+00:01:09,167 --> 00:01:11,300
+STEP 14
+Tap DONE.
+
+24
+00:01:11,300 --> 00:01:14,467
+Still the hump: CANCEL threw the draft away.
+
+25
+00:01:14,467 --> 00:01:20,167
+Recap: draw the path, REVERSE if wired the other way, USE SHAPE to keep it.
+
+26
+00:01:20,167 --> 00:01:23,733
+Next: video 6c, POINTS and UNDO SHAPE.

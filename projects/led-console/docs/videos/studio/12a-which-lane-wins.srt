@@ -1,0 +1,187 @@
+1
+00:00:02,800 --> 00:00:06,733
+Lanes can share LEDs. Then one of them is what you see.
+
+2
+00:00:06,733 --> 00:00:09,500
+Red owns LEDs 0 to 199.
+
+3
+00:00:09,500 --> 00:00:12,267
+Blue owns LEDs 100 to 299.
+
+4
+00:00:12,267 --> 00:00:16,467
+LEDs 100 to 199 belong to both: they show blue.
+
+5
+00:00:16,467 --> 00:00:18,800
+STEP 1
+Tap SEGMENTS.
+
+6
+00:00:18,800 --> 00:00:21,200
+The rule: later paints over earlier.
+
+7
+00:00:21,200 --> 00:00:24,633
+Blue is after Red in the list, so Blue wins.
+
+8
+00:00:24,633 --> 00:00:26,800
+STEP 2
+Tap Blue's green square.
+
+9
+00:00:26,800 --> 00:00:28,933
+Blue off: Red shows through.
+
+10
+00:00:28,933 --> 00:00:32,533
+No other lane under 200 to 299: dark.
+
+11
+00:00:32,533 --> 00:00:34,567
+STEP 3
+Tap the red square.
+
+12
+00:00:34,567 --> 00:00:36,500
+STEP 4
+Tap 2 Blue.
+
+13
+00:00:36,500 --> 00:00:40,700
+STEP 5
+Drag SEG BRI to the left end.
+
+14
+00:00:40,700 --> 00:00:45,200
+SEG BRI 0 is not off: Blue paints black over Red.
+
+15
+00:00:45,200 --> 00:00:49,000
+STEP 6
+Drag SEG BRI to the right end.
+
+16
+00:00:49,000 --> 00:00:53,600
+STEP 7
+Drag SPACE to 5.
+
+17
+00:00:53,600 --> 00:00:57,333
+SPACE's gaps are black too: Red does not show through.
+
+18
+00:00:57,333 --> 00:01:01,667
+STEP 8
+Drag SPACE back to 0.
+
+19
+00:01:01,667 --> 00:01:03,800
+STEP 9
+Tap SHOW.
+
+20
+00:01:03,800 --> 00:01:06,267
+Blue's block ends at 20 s.
+
+21
+00:01:06,267 --> 00:01:08,500
+STEP 10
+Tap the ruler at 17 s.
+
+22
+00:01:08,500 --> 00:01:12,833
+STEP 11
+Tap PLAY.
+
+23
+00:01:12,833 --> 00:01:17,600
+At 20 s Blue's block ends: it fades out over 3 s.
+
+24
+00:01:17,600 --> 00:01:20,300
+No Blue block now: Red shows again.
+
+25
+00:01:20,300 --> 00:01:23,300
+An empty moment paints nothing: lanes below show.
+
+26
+00:01:23,300 --> 00:01:25,533
+STEP 12
+Tap STOP.
+
+27
+00:01:25,533 --> 00:01:28,867
+No button reorders lanes. A new lane joins the bottom.
+
+28
+00:01:28,867 --> 00:01:30,900
+STEP 13
+Tap SEGMENTS.
+
+29
+00:01:30,900 --> 00:01:33,100
+STEP 14
+Tap ADD.
+
+30
+00:01:33,100 --> 00:01:36,400
+No free LEDs, so ADD took Blue's second half.
+
+31
+00:01:36,400 --> 00:01:40,500
+STEP 15
+Drag START to 50.
+
+32
+00:01:40,500 --> 00:01:45,100
+STEP 16
+Drag STOP LED to 100.
+
+33
+00:01:45,100 --> 00:01:49,700
+Lane 3: LEDs 50 to 99, last in the list.
+
+34
+00:01:49,700 --> 00:01:51,967
+No block yet, so nothing changes.
+
+35
+00:01:51,967 --> 00:01:54,233
+STEP 17
+Tap SHOW.
+
+36
+00:01:54,233 --> 00:01:56,967
+STEP 18
+Tap the Lane 3 row at the playhead.
+
+37
+00:01:56,967 --> 00:01:59,167
+STEP 19
+Tap Rainbow.
+
+38
+00:01:59,167 --> 00:02:01,300
+STEP 20
+Tap DONE.
+
+39
+00:02:01,300 --> 00:02:06,867
+Lane 3 paints last: on LEDs 50 to 99 it covers Red.
+
+40
+00:02:06,867 --> 00:02:11,200
+Use a late, short lane to accent one spot over a wide one.
+
+41
+00:02:11,200 --> 00:02:15,633
+Recap: later lanes paint over earlier; off or empty lanes paint nothing.
+
+42
+00:02:15,633 --> 00:02:18,600
+Next: video 12b, the ALL lane.

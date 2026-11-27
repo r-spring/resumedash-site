@@ -1,0 +1,127 @@
+1
+00:00:02,800 --> 00:00:05,567
+Four controls change which colours the strip shows.
+
+2
+00:00:05,567 --> 00:00:08,900
+The helm wheel turns every colour around the colour circle.
+
+3
+00:00:08,900 --> 00:00:12,700
+STEP 1
+Drag the wheel clockwise.
+
+4
+00:00:12,700 --> 00:00:15,867
+The whole strip turns from blue to pink.
+
+5
+00:00:15,867 --> 00:00:20,167
+STEP 2
+Tap the wheel rim three times.
+
+6
+00:00:20,167 --> 00:00:23,767
+Each tap turns it a small step: now orange.
+
+7
+00:00:23,767 --> 00:00:26,200
+STEP 3
+Fling the wheel, then touch it.
+
+8
+00:00:26,200 --> 00:00:28,667
+The touch stops the spin at once.
+
+9
+00:00:28,667 --> 00:00:31,433
+Spread fans the colour out along the strip.
+
+10
+00:00:31,433 --> 00:00:34,933
+STEP 4
+Turn spread up a little.
+
+11
+00:00:34,933 --> 00:00:39,367
+Colour shifts from end to end, like a sunset along a shelf.
+
+12
+00:00:39,367 --> 00:00:42,267
+STEP 5
+Turn spread back to zero.
+
+13
+00:00:42,267 --> 00:00:45,933
+The pink gauge sets drift: the colours cycle by themselves.
+
+14
+00:00:45,933 --> 00:00:49,533
+STEP 6
+Turn the pink gauge up.
+
+15
+00:00:49,533 --> 00:00:54,367
+The strip changes colour with no hand on the wheel.
+
+16
+00:00:54,367 --> 00:00:57,633
+The galaxy porthole spins faster with it.
+
+17
+00:00:57,633 --> 00:00:59,600
+STEP 7
+Tap the motion switch.
+
+18
+00:00:59,600 --> 00:01:02,000
+Motion off: the drift stops too.
+
+19
+00:01:02,000 --> 00:01:03,933
+STEP 8
+Tap motion again.
+
+20
+00:01:03,933 --> 00:01:06,933
+STEP 9
+Tap the gauge twice.
+
+21
+00:01:06,933 --> 00:01:12,233
+A tap steps it up; past the top it drops to zero: the colour holds.
+
+22
+00:01:12,233 --> 00:01:15,267
+Spectrum swaps the two colours for a full rainbow.
+
+23
+00:01:15,267 --> 00:01:17,233
+STEP 10
+Tap spectrum.
+
+24
+00:01:17,233 --> 00:01:21,367
+A rainbow runs along the strip, toward its start.
+
+25
+00:01:21,367 --> 00:01:23,367
+STEP 11
+Tap the brass key.
+
+26
+00:01:23,367 --> 00:01:27,267
+Still a rainbow: the key does nothing while spectrum is on.
+
+27
+00:01:27,267 --> 00:01:29,200
+STEP 12
+Tap the key again.
+
+28
+00:01:29,200 --> 00:01:33,733
+Wheel to choose, spread to fan, drift to cycle, spectrum for a rainbow.
+
+29
+00:01:33,733 --> 00:01:37,433
+Next: video 8, the key switch and comet chase.

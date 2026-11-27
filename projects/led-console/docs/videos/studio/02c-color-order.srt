@@ -1,0 +1,157 @@
+1
+00:00:02,800 --> 00:00:06,733
+COLOR ORDER makes the colours on your strip match the screen.
+
+2
+00:00:06,733 --> 00:00:10,233
+The preview shows what Studio means: red, green, blue.
+
+3
+00:00:10,233 --> 00:00:14,533
+This strip is wired GRB, and GRB is saved: they match.
+
+4
+00:00:14,533 --> 00:00:16,833
+STEP 1
+Tap SETUP.
+
+5
+00:00:16,833 --> 00:00:19,300
+Six orders. The saved one is outlined.
+
+6
+00:00:19,300 --> 00:00:21,633
+STEP 2
+Tap RGB.
+
+7
+00:00:21,633 --> 00:00:24,500
+Only marked: the strip waits for SAVE.
+
+8
+00:00:24,500 --> 00:00:27,233
+STEP 3
+Tap SAVE.
+
+9
+00:00:27,233 --> 00:00:30,200
+Red and green swapped on the strip.
+
+10
+00:00:30,200 --> 00:00:33,500
+The preview did not change: this order is wrong.
+
+11
+00:00:33,500 --> 00:00:35,767
+The other orders, the same way.
+
+12
+00:00:35,767 --> 00:00:37,867
+STEP 4
+Tap SETUP.
+
+13
+00:00:37,867 --> 00:00:39,967
+STEP 5
+Tap BGR.
+
+14
+00:00:39,967 --> 00:00:42,267
+STEP 6
+Tap SAVE.
+
+15
+00:00:42,267 --> 00:00:44,267
+BGR: all three wrong.
+
+16
+00:00:44,267 --> 00:00:46,467
+STEP 7
+Tap SETUP.
+
+17
+00:00:46,467 --> 00:00:48,567
+STEP 8
+Tap BRG.
+
+18
+00:00:48,567 --> 00:00:50,833
+STEP 9
+Tap SAVE.
+
+19
+00:00:50,833 --> 00:00:53,100
+BRG: green and blue swap.
+
+20
+00:00:53,100 --> 00:00:55,300
+STEP 10
+Tap SETUP.
+
+21
+00:00:55,300 --> 00:00:57,367
+STEP 11
+Tap GBR.
+
+22
+00:00:57,367 --> 00:00:59,600
+STEP 12
+Tap SAVE.
+
+23
+00:00:59,600 --> 00:01:01,867
+GBR: red and blue swap.
+
+24
+00:01:01,867 --> 00:01:04,067
+STEP 13
+Tap SETUP.
+
+25
+00:01:04,067 --> 00:01:06,100
+STEP 14
+Tap RBG.
+
+26
+00:01:06,100 --> 00:01:08,333
+STEP 15
+Tap SAVE.
+
+27
+00:01:08,333 --> 00:01:10,333
+RBG: all three wrong.
+
+28
+00:01:10,333 --> 00:01:12,533
+STEP 16
+Tap SETUP.
+
+29
+00:01:12,533 --> 00:01:14,700
+STEP 17
+Tap GRB.
+
+30
+00:01:14,700 --> 00:01:17,100
+STEP 18
+Tap SAVE.
+
+31
+00:01:17,100 --> 00:01:20,167
+GRB: strip and preview match again.
+
+32
+00:01:20,167 --> 00:01:22,500
+Most WS2812B strips are GRB.
+
+33
+00:01:22,500 --> 00:01:26,433
+Wrong colours on a new strip? Try each order until they match.
+
+34
+00:01:26,433 --> 00:01:30,900
+Recap: set COLOR ORDER so the strip shows what the preview shows.
+
+35
+00:01:30,900 --> 00:01:35,033
+Next: video 2d, a new LED count and your shows.

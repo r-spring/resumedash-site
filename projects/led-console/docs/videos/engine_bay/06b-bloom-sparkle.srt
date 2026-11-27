@@ -1,0 +1,77 @@
+1
+00:00:02,800 --> 00:00:05,400
+BLOOM sets how strongly the light glows.
+
+2
+00:00:05,400 --> 00:00:07,400
+SPARKLE adds white glints.
+
+3
+00:00:07,400 --> 00:00:09,633
+STEP 1
+Tap the BLOOM knob.
+
+4
+00:00:09,633 --> 00:00:13,633
+A tap steps up a tenth: 100 %, the top.
+
+5
+00:00:13,633 --> 00:00:15,767
+STEP 2
+Tap it again.
+
+6
+00:00:15,767 --> 00:00:20,933
+Past the top, a tap wraps to 15 %: a dim glow.
+
+7
+00:00:20,933 --> 00:00:24,600
+STEP 3
+Hold it.
+
+8
+00:00:24,600 --> 00:00:27,400
+Swept back up: a strong glow.
+
+9
+00:00:27,400 --> 00:00:31,200
+STEP 4
+Hold the SPARKLE knob.
+
+10
+00:00:31,200 --> 00:00:36,133
+SPARKLE at the top: white glints all along the strip.
+
+11
+00:00:36,133 --> 00:00:40,400
+Amber label: glints draw current, so the console dims the strip more.
+
+12
+00:00:40,400 --> 00:00:42,533
+STEP 5
+Tap it.
+
+13
+00:00:42,533 --> 00:00:47,833
+Past the top, a tap wraps to 15 %: faint glints.
+
+14
+00:00:47,833 --> 00:00:53,700
+STEP 6
+Hold it until it reaches the bottom.
+
+15
+00:00:53,700 --> 00:00:59,267
+Up to the top, then down to the bottom: no glints at all.
+
+16
+00:00:59,267 --> 00:01:02,567
+BLOOM sets the glow; SPARKLE sets the glints.
+
+17
+00:01:02,567 --> 00:01:06,967
+Keep BLOOM high and use THRUST for brightness; SPARKLE to taste.
+
+18
+00:01:06,967 --> 00:01:09,767
+Next: video 7, the two dials.

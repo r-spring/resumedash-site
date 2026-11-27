@@ -1,0 +1,79 @@
+1
+00:00:02,800 --> 00:00:06,800
+Last part of Sunset porch: set its length, then watch it.
+
+2
+00:00:06,800 --> 00:00:10,367
+Left: red, sunset, fire. Right: blue twinkles, rainbow.
+
+3
+00:00:10,367 --> 00:00:14,567
+The blocks end at 30 s; the show runs 40.
+
+4
+00:00:14,567 --> 00:00:17,967
+STEP 1
+Tap -5s twice.
+
+5
+00:00:17,967 --> 00:00:21,333
+Now 30 s: the timeline stretches to fit.
+
+6
+00:00:21,333 --> 00:00:23,367
+STEP 2
+Tap -5s again.
+
+7
+00:00:23,367 --> 00:00:25,500
+Refused: a block ends later.
+
+8
+00:00:25,500 --> 00:00:28,533
+A show is never shorter than its last block.
+
+9
+00:00:28,533 --> 00:00:31,067
+STEP 3
+Tap the ruler at 0 s.
+
+10
+00:00:31,067 --> 00:00:32,800
+STEP 4
+Tap PLAY.
+
+11
+00:00:32,800 --> 00:00:37,067
+Red on the left, blue twinkles on the right.
+
+12
+00:00:37,067 --> 00:00:41,967
+Amber label: dimmed to protect the power supply.
+
+13
+00:00:41,967 --> 00:00:45,567
+At 10 s red melts into the sunset.
+
+14
+00:00:45,567 --> 00:00:51,167
+At 15 s the twinkles fade into a rainbow.
+
+15
+00:00:51,167 --> 00:00:55,767
+At 20 s the sunset turns to fire.
+
+16
+00:00:55,767 --> 00:01:00,767
+At 25 s the rainbow fades: the right half goes dark.
+
+17
+00:01:00,767 --> 00:01:04,167
+At 30 s the show loops to the start.
+
+18
+00:01:04,167 --> 00:01:09,033
+Recap: NEW, two lanes, blocks with looks and fades, the length, PLAY.
+
+19
+00:01:09,033 --> 00:01:11,567
+Next: video 15a, leaving Studio.

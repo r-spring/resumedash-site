@@ -1,0 +1,105 @@
+1
+00:00:02,800 --> 00:00:06,833
+Wi-Fi joins the kiosk to a network, for the remote and updates.
+
+2
+00:00:06,833 --> 00:00:08,967
+STEP 1
+Tap WI-FI.
+
+3
+00:00:08,967 --> 00:00:11,433
+It scans for networks as it opens.
+
+4
+00:00:11,433 --> 00:00:15,800
+Networks, names and addresses here are invented; the label shows each command.
+
+5
+00:00:15,800 --> 00:00:18,600
+Green: joined to HomeNet, at this address.
+
+6
+00:00:18,600 --> 00:00:21,233
+The joined network first, then the strongest.
+
+7
+00:00:21,233 --> 00:00:23,500
+LOCK: it needs a password.
+
+8
+00:00:23,500 --> 00:00:26,067
+Signal, in bars out of 4.
+
+9
+00:00:26,067 --> 00:00:28,433
+SAVED: networks the Pi remembers.
+
+10
+00:00:28,433 --> 00:00:30,633
+STEP 2
+Tap SCAN.
+
+11
+00:00:30,633 --> 00:00:33,533
+The heading reads SCANNING until it is done.
+
+12
+00:00:33,533 --> 00:00:35,733
+STEP 3
+Tap SCAN again meanwhile.
+
+13
+00:00:35,733 --> 00:00:40,433
+Ignored while a scan runs: no message, no second scan.
+
+14
+00:00:40,433 --> 00:00:43,467
+A network that came in range since shows up.
+
+15
+00:00:43,467 --> 00:00:45,500
+STEP 4
+Tap HomeNet.
+
+16
+00:00:45,500 --> 00:00:47,633
+Already joined: nothing to do.
+
+17
+00:00:47,633 --> 00:00:49,467
+STEP 5
+Tap Cafe Free WiFi.
+
+18
+00:00:49,467 --> 00:00:51,300
+STEP 6
+Tap another one at once.
+
+19
+00:00:51,300 --> 00:00:53,700
+Refused: one job at a time.
+
+20
+00:00:53,700 --> 00:00:57,767
+Meanwhile the first join carries on.
+
+21
+00:00:57,767 --> 00:01:01,200
+Joined with no password asked: Cafe has no LOCK.
+
+22
+00:01:01,200 --> 00:01:04,433
+CONNECTED moves to it, and it joins SAVED.
+
+23
+00:01:04,433 --> 00:01:07,867
+Use it when the kiosk moves, or the router changes.
+
+24
+00:01:07,867 --> 00:01:11,867
+Recap: SCAN looks again; tap a network to join it.
+
+25
+00:01:11,867 --> 00:01:14,967
+Next: video 2b, networks with a password.

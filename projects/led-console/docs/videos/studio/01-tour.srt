@@ -1,0 +1,120 @@
+1
+00:00:02,800 --> 00:00:08,067
+Studio builds a show out of blocks of light and loops it on your LED strip.
+
+2
+00:00:08,067 --> 00:00:11,200
+This band is your strip, as it really looks.
+
+3
+00:00:11,200 --> 00:00:13,967
+The screen draws its own preview of it.
+
+4
+00:00:13,967 --> 00:00:18,133
+Amber label: Studio is dimming the strip to protect the power supply.
+
+5
+00:00:18,133 --> 00:00:21,567
+STEP 1
+Drag BRIGHTNESS left.
+
+6
+00:00:21,567 --> 00:00:24,167
+The whole strip dims.
+
+7
+00:00:24,167 --> 00:00:27,567
+STEP 2
+Drag it back.
+
+8
+00:00:27,567 --> 00:00:29,333
+STEP 3
+Tap ON.
+
+9
+00:00:29,333 --> 00:00:31,633
+Strip off. The button reads OFF.
+
+10
+00:00:31,633 --> 00:00:33,467
+STEP 4
+Tap OFF.
+
+11
+00:00:33,467 --> 00:00:36,533
+SETUP: strip length, power supply, colour order.
+
+12
+00:00:36,533 --> 00:00:39,400
+CONSOLES: back to the list of consoles.
+
+13
+00:00:39,400 --> 00:00:42,500
+Three pages. SHOW, open now, is the timeline.
+
+14
+00:00:42,500 --> 00:00:45,533
+The ruler is time. The orange playhead is now.
+
+15
+00:00:45,533 --> 00:00:47,467
+STEP 5
+Tap STOP.
+
+16
+00:00:47,467 --> 00:00:51,600
+The playhead stops. The effects on the strip keep moving.
+
+17
+00:00:51,600 --> 00:00:53,433
+STEP 6
+Tap PLAY.
+
+18
+00:00:53,433 --> 00:00:58,067
+LENGTH: the show gets 5 seconds shorter or longer. It always loops.
+
+19
+00:00:58,067 --> 00:01:02,467
+Each row is a lane: one stretch of the strip.
+
+20
+00:01:02,467 --> 00:01:07,633
+A bar is a block: one effect, playing from its left edge to its right.
+
+21
+00:01:07,633 --> 00:01:09,767
+STEP 7
+Tap SEGMENTS.
+
+22
+00:01:09,767 --> 00:01:12,933
+SEGMENTS: where each lane sits on the strip.
+
+23
+00:01:12,933 --> 00:01:15,033
+STEP 8
+Tap SHOWS.
+
+24
+00:01:15,033 --> 00:01:17,200
+Every saved show is a card.
+
+25
+00:01:17,200 --> 00:01:19,367
+STEP 9
+Tap SHOW.
+
+26
+00:01:19,367 --> 00:01:24,400
+No save button: Studio saves a moment after your finger lifts (video 15b).
+
+27
+00:01:24,400 --> 00:01:30,267
+Recap: the top row sets the light, the tabs pick a page, the timeline holds the show.
+
+28
+00:01:30,267 --> 00:01:33,967
+Next: video 2a, first start and LED COUNT.

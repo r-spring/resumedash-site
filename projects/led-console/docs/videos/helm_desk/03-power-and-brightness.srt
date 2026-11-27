@@ -1,0 +1,158 @@
+1
+00:00:02,800 --> 00:00:05,833
+Five controls set how bright the whole strip is.
+
+2
+00:00:05,833 --> 00:00:10,800
+Amber label: the strip is dimmed a little to protect the LEDs and supply.
+
+3
+00:00:10,800 --> 00:00:13,333
+The thrust lever is the master brightness.
+
+4
+00:00:13,333 --> 00:00:17,033
+STEP 1
+Drag the thrust lever to the bottom.
+
+5
+00:00:17,033 --> 00:00:19,433
+The strip goes dark.
+
+6
+00:00:19,433 --> 00:00:22,033
+STEP 2
+Tap above the handle three times.
+
+7
+00:00:22,033 --> 00:00:25,267
+Each tap above the handle brightens a notch.
+
+8
+00:00:25,267 --> 00:00:27,100
+STEP 3
+Tap below the handle once.
+
+9
+00:00:27,100 --> 00:00:29,667
+Each tap below dims a notch.
+
+10
+00:00:29,667 --> 00:00:33,167
+STEP 4
+Drag thrust back to the top.
+
+11
+00:00:33,167 --> 00:00:35,667
+Mains: instant blackout, every setting kept.
+
+12
+00:00:35,667 --> 00:00:37,733
+STEP 5
+Tap mains.
+
+13
+00:00:37,733 --> 00:00:41,333
+The strip goes dark; the thrust lever has not moved.
+
+14
+00:00:41,333 --> 00:00:43,267
+STEP 6
+Tap mains again.
+
+15
+00:00:43,267 --> 00:00:45,733
+The light comes back as it was.
+
+16
+00:00:45,733 --> 00:00:48,300
+The white gauge sets opacity, another dimmer.
+
+17
+00:00:48,300 --> 00:00:51,667
+STEP 7
+Turn the white gauge down to zero.
+
+18
+00:00:51,667 --> 00:00:53,833
+At zero the strip goes dark.
+
+19
+00:00:53,833 --> 00:00:57,133
+STEP 8
+Turn it back up to full.
+
+20
+00:00:57,133 --> 00:00:59,167
+STEP 9
+Tap the white gauge once.
+
+21
+00:00:59,167 --> 00:01:03,800
+A tap past the top drops it to a third, never to dark.
+
+22
+00:01:03,800 --> 00:01:07,100
+STEP 10
+Turn it back up to full.
+
+23
+00:01:07,100 --> 00:01:09,667
+This knob sets bloom, one more dimmer.
+
+24
+00:01:09,667 --> 00:01:11,767
+STEP 11
+Tap the bloom knob twice.
+
+25
+00:01:11,767 --> 00:01:16,933
+Each tap turns a knob up a tenth; past the top, back to zero.
+
+26
+00:01:16,933 --> 00:01:18,767
+STEP 12
+Tap it once more.
+
+27
+00:01:18,767 --> 00:01:21,200
+A tenth: a faint glow.
+
+28
+00:01:21,200 --> 00:01:24,500
+STEP 13
+Turn bloom back up.
+
+29
+00:01:24,500 --> 00:01:28,200
+Opacity and bloom: set a ceiling there, ride thrust live.
+
+30
+00:01:28,200 --> 00:01:31,533
+The glare limiter holds the strip to about a third.
+
+31
+00:01:31,533 --> 00:01:33,633
+STEP 14
+Tap the limiter.
+
+32
+00:01:33,633 --> 00:01:37,633
+About a third of the light; the amber label clears.
+
+33
+00:01:37,633 --> 00:01:39,667
+STEP 15
+Tap the limiter again.
+
+34
+00:01:39,667 --> 00:01:41,667
+Full light again.
+
+35
+00:01:41,667 --> 00:01:45,800
+Thrust for live dimming, mains to black out, limiter for late nights.
+
+36
+00:01:45,800 --> 00:01:49,400
+Next: video 4, speed, steer, reverse and motion.

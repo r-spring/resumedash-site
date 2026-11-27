@@ -1,0 +1,140 @@
+1
+00:00:02,800 --> 00:00:07,667
+Part 3 of Sunset porch: fire on the left, then the Right lane.
+
+2
+00:00:07,667 --> 00:00:11,900
+Left so far: red, then a sunset. Stopped at 0:00.
+
+3
+00:00:11,900 --> 00:00:14,500
+STEP 1
+Tap the Left lane at 20 s.
+
+4
+00:00:14,500 --> 00:00:18,100
+Labelled Gradient: a new block gets the last effect picked.
+
+5
+00:00:18,100 --> 00:00:20,367
+STEP 2
+Tap the ruler at 25 s.
+
+6
+00:00:20,367 --> 00:00:22,700
+STEP 3
+Tap Fire.
+
+7
+00:00:22,700 --> 00:00:27,000
+The left half burns: Fire makes its own colours.
+
+8
+00:00:27,000 --> 00:00:30,667
+STEP 4
+Drag FADE to 2 s.
+
+9
+00:00:30,667 --> 00:00:33,433
+STEP 5
+Tap the Right lane at 0 s.
+
+10
+00:00:33,433 --> 00:00:35,667
+STEP 6
+Tap the ruler at 5 s.
+
+11
+00:00:35,667 --> 00:00:38,367
+Fire for now: the last effect picked.
+
+12
+00:00:38,367 --> 00:00:40,567
+STEP 7
+Tap Twinkle.
+
+13
+00:00:40,567 --> 00:00:43,967
+Twinkle: random LEDs flash and fade.
+
+14
+00:00:43,967 --> 00:00:46,967
+Amber label: dimmed to protect the power supply.
+
+15
+00:00:46,967 --> 00:00:49,100
+STEP 8
+Tap COLOR.
+
+16
+00:00:49,100 --> 00:00:51,267
+STEP 9
+Tap the blue of the ring.
+
+17
+00:00:51,267 --> 00:00:55,133
+Blue sparks: Twinkle uses the FX colour.
+
+18
+00:00:55,133 --> 00:00:57,567
+STEP 10
+Tap the ruler at 12 s.
+
+19
+00:00:57,567 --> 00:01:02,067
+Right is dark at 12 s: its block ends at 10.
+
+20
+00:01:02,067 --> 00:01:06,467
+STEP 11
+Drag its right end to 15 s.
+
+21
+00:01:06,467 --> 00:01:12,267
+Now 0 to 15 s: blue twinkles at 12 s too.
+
+22
+00:01:12,267 --> 00:01:14,700
+STEP 12
+Tap the Right lane at 15 s.
+
+23
+00:01:14,700 --> 00:01:16,933
+STEP 13
+Tap the ruler at 20 s.
+
+24
+00:01:16,933 --> 00:01:19,133
+STEP 14
+Tap EFFECT.
+
+25
+00:01:19,133 --> 00:01:21,267
+STEP 15
+Tap Rainbow.
+
+26
+00:01:21,267 --> 00:01:25,133
+A rainbow on the right, beside the fire.
+
+27
+00:01:25,133 --> 00:01:28,833
+STEP 16
+Drag FADE to 2 s.
+
+28
+00:01:28,833 --> 00:01:31,233
+STEP 17
+Tap the ruler at 27 s.
+
+29
+00:01:31,233 --> 00:01:35,433
+After 25 s Right has no block: that half is dark.
+
+30
+00:01:35,433 --> 00:01:39,533
+Recap: each block has its own effect, colour, length and fade.
+
+31
+00:01:39,533 --> 00:01:42,800
+Next: video 14d, the length and PLAY.

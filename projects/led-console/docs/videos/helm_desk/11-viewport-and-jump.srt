@@ -1,0 +1,112 @@
+1
+00:00:02,800 --> 00:00:06,900
+Look out the window for a calm glow, or jump to lightspeed.
+
+2
+00:00:06,900 --> 00:00:09,367
+The strip shows your desk pattern now.
+
+3
+00:00:09,367 --> 00:00:13,067
+STEP 1
+Tap this glass.
+
+4
+00:00:13,067 --> 00:00:17,633
+You look out into space; the strip turns a calm blue glow.
+
+5
+00:00:17,633 --> 00:00:20,267
+STEP 2
+Tap the glass to jump.
+
+6
+00:00:20,267 --> 00:00:23,400
+The engine spins up, and the strip glows amber.
+
+7
+00:00:23,400 --> 00:00:27,867
+Amber label: bright white light is dimmed a little to protect the LEDs.
+
+8
+00:00:27,867 --> 00:00:30,667
+Lightspeed: white streaks race along the strip.
+
+9
+00:00:30,667 --> 00:00:32,733
+STEP 3
+Tap the glass during lightspeed.
+
+10
+00:00:32,733 --> 00:00:34,733
+A new spin starts.
+
+11
+00:00:34,733 --> 00:00:36,567
+STEP 4
+Tap again during the spin.
+
+12
+00:00:36,567 --> 00:00:40,667
+A tap during the spin is ignored: it carries on.
+
+13
+00:00:40,667 --> 00:00:48,067
+The jump lasts about eleven seconds, then ends by itself.
+
+14
+00:00:48,067 --> 00:00:50,633
+Back to the calm view, by itself.
+
+15
+00:00:50,633 --> 00:00:54,067
+While you look out, SETUP and CONSOLES are hidden.
+
+16
+00:00:54,067 --> 00:00:56,833
+Tap the bottom edge to look back down.
+
+17
+00:00:56,833 --> 00:00:59,867
+STEP 5
+Tap the bottom edge.
+
+18
+00:00:59,867 --> 00:01:03,300
+Back at the desk, every setting as you left it.
+
+19
+00:01:03,300 --> 00:01:05,367
+STEP 6
+Tap mains.
+
+20
+00:01:05,367 --> 00:01:07,767
+Mains off: the strip is dark.
+
+21
+00:01:07,767 --> 00:01:11,133
+STEP 7
+Tap the glass at the top.
+
+22
+00:01:11,133 --> 00:01:14,667
+Looking out, the strip glows even with mains off.
+
+23
+00:01:14,667 --> 00:01:17,800
+STEP 8
+Tap the bottom edge.
+
+24
+00:01:17,800 --> 00:01:19,867
+STEP 9
+Tap mains.
+
+25
+00:01:19,867 --> 00:01:24,733
+Look out for a calm glow, jump for a show; the desk stays set.
+
+26
+00:01:24,733 --> 00:01:28,700
+Next: video 12a, a USB flight stick: PILOT.

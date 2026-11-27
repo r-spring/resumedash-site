@@ -1,0 +1,105 @@
+1
+00:00:02,800 --> 00:00:06,600
+SUPPLY keeps the strip within what your power supply can give.
+
+2
+00:00:06,600 --> 00:00:11,067
+Amber label: this bright strip wants more than the 5.6 A supply.
+
+3
+00:00:11,067 --> 00:00:13,333
+STEP 1
+Tap SETUP.
+
+4
+00:00:13,333 --> 00:00:17,467
+SUPPLY is in milliamps: 5600 mA is 5.6 A.
+
+5
+00:00:17,467 --> 00:00:20,867
+STEP 2
+Tap -1000 five times.
+
+6
+00:00:20,867 --> 00:00:22,767
+STEP 3
+Tap -500 twice.
+
+7
+00:00:22,767 --> 00:00:25,633
+It stops at 500 mA, the lowest.
+
+8
+00:00:25,633 --> 00:00:27,900
+STEP 4
+Tap SAVE.
+
+9
+00:00:27,900 --> 00:00:32,400
+A tiny supply: the strip is dimmed to 8 %.
+
+10
+00:00:32,400 --> 00:00:36,300
+The conduits stay bright: only the real strip is held back.
+
+11
+00:00:36,300 --> 00:00:38,433
+STEP 5
+Tap SETUP.
+
+12
+00:00:38,433 --> 00:00:42,067
+These keys step by 100 or by 500 mA.
+
+13
+00:00:42,067 --> 00:00:46,967
+STEP 6
+Tap +1000 eight times.
+
+14
+00:00:46,967 --> 00:00:49,833
+It stops at 8000 mA, the highest.
+
+15
+00:00:49,833 --> 00:00:52,033
+STEP 7
+Tap SAVE.
+
+16
+00:00:52,033 --> 00:00:57,100
+At 8 A nothing is held back: the amber label is gone.
+
+17
+00:00:57,100 --> 00:00:59,233
+STEP 8
+Tap SETUP.
+
+18
+00:00:59,233 --> 00:01:01,367
+STEP 9
+Tap -1000.
+
+19
+00:01:01,367 --> 00:01:04,233
+7000 mA on screen, not yet saved.
+
+20
+00:01:04,233 --> 00:01:06,367
+STEP 10
+Tap CANCEL.
+
+21
+00:01:06,367 --> 00:01:09,467
+Cancelled: the supply stays at 8.0 A.
+
+22
+00:01:09,467 --> 00:01:13,633
+Set SUPPLY to the rating on your power supply, never above it.
+
+23
+00:01:13,633 --> 00:01:17,667
+SUPPLY: the strip never draws more than your supply can give.
+
+24
+00:01:17,667 --> 00:01:20,500
+Next: video 2c, COLOR ORDER.

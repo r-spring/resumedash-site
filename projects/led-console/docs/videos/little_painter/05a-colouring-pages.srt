@@ -1,0 +1,153 @@
+1
+00:00:02,800 --> 00:00:06,767
+EASY and COMPLEX are colouring pages: lines to colour inside.
+
+2
+00:00:06,767 --> 00:00:09,067
+STEP 1
+Tap EASY.
+
+3
+00:00:09,067 --> 00:00:12,167
+The first time, the picker opens: nine pictures.
+
+4
+00:00:12,167 --> 00:00:14,300
+STEP 2
+Tap PICTURES.
+
+5
+00:00:14,300 --> 00:00:17,433
+No picture chosen yet, so the picker stays open.
+
+6
+00:00:17,433 --> 00:00:21,567
+EASY: a few big shapes in thick lines, for small hands.
+
+7
+00:00:21,567 --> 00:00:23,767
+STEP 3
+Tap the owl.
+
+8
+00:00:23,767 --> 00:00:25,867
+STEP 4
+Tap orange.
+
+9
+00:00:25,867 --> 00:00:28,300
+STEP 5
+Colour the owl's tummy, over the lines.
+
+10
+00:00:28,300 --> 00:00:33,367
+Half a shape painted: a sparkle and a ting sound. It counts as coloured in.
+
+11
+00:00:33,367 --> 00:00:37,700
+STEP 6
+Colour the rest of it, over the lines.
+
+12
+00:00:37,700 --> 00:00:41,300
+Paint goes under the lines: they always stay on top.
+
+13
+00:00:41,300 --> 00:00:43,633
+STEP 7
+Tap ERASER.
+
+14
+00:00:43,633 --> 00:00:47,133
+STEP 8
+Rub across the owl.
+
+15
+00:00:47,133 --> 00:00:50,133
+The ERASER takes paint away, never the lines.
+
+16
+00:00:50,133 --> 00:00:52,500
+STEP 9
+Tap the round brush.
+
+17
+00:00:52,500 --> 00:00:54,800
+STEP 10
+Tap COMPLEX.
+
+18
+00:00:54,800 --> 00:00:57,933
+The same nine pictures, with more and smaller shapes.
+
+19
+00:00:57,933 --> 00:01:00,133
+STEP 11
+Tap the owl.
+
+20
+00:01:00,133 --> 00:01:04,033
+Thinner lines and small parts: for an older or steadier hand.
+
+21
+00:01:04,033 --> 00:01:06,333
+STEP 12
+Tap EASY.
+
+22
+00:01:06,333 --> 00:01:10,667
+Her EASY owl is still there: each mode keeps its own picture.
+
+23
+00:01:10,667 --> 00:01:12,800
+STEP 13
+Tap PICTURES.
+
+24
+00:01:12,800 --> 00:01:15,500
+Orange edge: the picture she is on.
+
+25
+00:01:15,500 --> 00:01:17,700
+STEP 14
+Tap the turtle.
+
+26
+00:01:17,700 --> 00:01:21,333
+A fresh turtle. The owl and its paint are put aside.
+
+27
+00:01:21,333 --> 00:01:23,467
+STEP 15
+Tap PICTURES.
+
+28
+00:01:23,467 --> 00:01:25,900
+STEP 16
+Tap UNDO.
+
+29
+00:01:25,900 --> 00:01:30,067
+UNDO closes the picker, and brings the owl back with her paint.
+
+30
+00:01:30,067 --> 00:01:32,200
+STEP 17
+Tap PICTURES.
+
+31
+00:01:32,200 --> 00:01:34,233
+STEP 18
+Tap PICTURES again.
+
+32
+00:01:34,233 --> 00:01:37,533
+The picker closes with no change: still her owl.
+
+33
+00:01:37,533 --> 00:01:41,633
+Recap: EASY or COMPLEX, pick a picture, colour it in.
+
+34
+00:01:41,633 --> 00:01:45,400
+Next: video 5b, colouring a page to the end.

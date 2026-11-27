@@ -1,0 +1,45 @@
+0:00 1  A tour of the desk
+1:33 2a  First start and LED COUNT
+3:47 2b  SUPPLY
+5:38 2c  COLOR ORDER
+7:13 2d  A new LED count and your shows
+8:58 3a  The ON / OFF button
+10:22 3b  The BRIGHTNESS bar
+11:54 4a  PLAY, STOP and the ruler
+13:20 4b  The loop LENGTH
+14:54 5a  Lanes, blocks and adding a block
+17:05 5b  Selecting and moving blocks
+19:31 5c  Changing a block's length
+21:17 5d  ALL lane, lane names, block limit
+23:06 6a  Solid and Gradient
+25:32 6b  Rainbow and Wave
+27:28 6c  Pulse and Chase
+29:21 6d  Comet and Twinkle
+31:11 6e  Fire and Plasma
+33:00 7a  The twelve palettes
+34:53 7b  Which effects use the palette
+36:24 8a  Colour slots, ring and square
+38:20 8b  R G B, KELVIN and recent colours
+40:22 9a  FADE
+42:14 9b  DUP, DELETE and DONE
+44:15 10a  Lanes, on/off and ADD
+46:29 10b  Deleting lanes
+47:52 10c  Naming a lane
+50:02 11a  START and STOP LED
+52:06 11b  OFFSET, GROUP and SPACE
+53:45 11c  SEG BRI, REV and MIRROR
+55:29 12a  Which lane wins
+57:47 12b  The ALL lane
+59:29 13a  Cards, picking and LOAD
+61:12 13b  The four ready-made shows
+63:09 13c  NEW and RENAME
+65:04 13d  DUPLICATE and DELETE
+66:57 13e  The 24-show limit and the last show
+68:15 14a  A new show with two lanes
+69:56 14b  The first blocks
+71:45 14c  Filling both lanes
+73:28 14d  Setting the length and playing
+74:40 15a  Leaving Studio
+76:09 15b  Automatic saving and power cuts
+78:03 15c  Limits: show length and lanes
+80:01 15d  Limits: blocks and shows

@@ -1,0 +1,152 @@
+1
+00:00:02,800 --> 00:00:06,733
+A palette gives a block a ready-made colour scheme in one tap.
+
+2
+00:00:06,733 --> 00:00:12,567
+Staged: brightness 145 on an 8 A supply, so no power limit dims a palette.
+
+3
+00:00:12,567 --> 00:00:16,767
+One Gradient block (video 6a) blends its colours along the strip.
+
+4
+00:00:16,767 --> 00:00:18,967
+STEP 1
+Tap the block.
+
+5
+00:00:18,967 --> 00:00:20,967
+The block editor opens.
+
+6
+00:00:20,967 --> 00:00:24,000
+Twelve palette chips. The lit one is the block's.
+
+7
+00:00:24,000 --> 00:00:27,600
+Slots: the block's own colours, orange, dark brown, cream.
+
+8
+00:00:27,600 --> 00:00:32,233
+The colours run in order, from the start of the lane to its end.
+
+9
+00:00:32,233 --> 00:00:34,367
+STEP 2
+Tap Rainbow.
+
+10
+00:00:34,367 --> 00:00:38,067
+Rainbow: red, orange, yellow, green, blue, purple.
+
+11
+00:00:38,067 --> 00:00:40,100
+STEP 3
+Tap Party.
+
+12
+00:00:40,100 --> 00:00:43,800
+Party: pink, orange, yellow, aqua, blue, violet.
+
+13
+00:00:43,800 --> 00:00:45,833
+STEP 4
+Tap Ocean.
+
+14
+00:00:45,833 --> 00:00:49,333
+Ocean: navy, blue, bright cyan, pale aqua.
+
+15
+00:00:49,333 --> 00:00:51,367
+STEP 5
+Tap Forest.
+
+16
+00:00:51,367 --> 00:00:55,467
+Forest: near black, dark green, leaf green, pale lime.
+
+17
+00:00:55,467 --> 00:00:57,500
+STEP 6
+Tap Heat.
+
+18
+00:00:57,500 --> 00:01:01,300
+Heat: near black, dark red, red orange, amber.
+
+19
+00:01:01,300 --> 00:01:03,500
+STEP 7
+Tap Aurora.
+
+20
+00:01:03,500 --> 00:01:07,000
+Aurora: deep indigo, green, sky blue, violet.
+
+21
+00:01:07,000 --> 00:01:09,033
+STEP 8
+Tap Lava.
+
+22
+00:01:09,033 --> 00:01:13,133
+Lava: near black, dark red brown, orange red, peach.
+
+23
+00:01:13,133 --> 00:01:15,167
+STEP 9
+Tap Ice.
+
+24
+00:01:15,167 --> 00:01:19,267
+Ice: near black, steel blue, pale ice blue, white.
+
+25
+00:01:19,267 --> 00:01:21,300
+STEP 10
+Tap Magenta.
+
+26
+00:01:21,300 --> 00:01:25,400
+Magenta: dark plum, deep pink, hot pink, pale pink.
+
+27
+00:01:25,400 --> 00:01:27,433
+STEP 11
+Tap Sunset.
+
+28
+00:01:27,433 --> 00:01:31,233
+Sunset: deep purple, red orange, amber, pale yellow.
+
+29
+00:01:31,233 --> 00:01:33,267
+STEP 12
+Tap Cloud.
+
+30
+00:01:33,267 --> 00:01:37,667
+Cloud: dark blue grey, grey blue, pale grey, warm white.
+
+31
+00:01:37,667 --> 00:01:39,867
+STEP 13
+Tap Slots.
+
+32
+00:01:39,867 --> 00:01:42,333
+Back to the block's own three colours.
+
+33
+00:01:42,333 --> 00:01:46,667
+Use a palette for a finished scheme, Slots for colours of your own.
+
+34
+00:01:46,667 --> 00:01:49,800
+One tap on a chip recolours the whole block.
+
+35
+00:01:49,800 --> 00:01:53,200
+Next: video 7b, which effects use the palette.

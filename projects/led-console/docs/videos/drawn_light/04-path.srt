@@ -1,0 +1,109 @@
+1
+00:00:02,800 --> 00:00:07,233
+PATH: draw a road, and a comet of light runs along it.
+
+2
+00:00:07,233 --> 00:00:11,133
+STEP 1
+Draw a road along the strip.
+
+3
+00:00:11,133 --> 00:00:15,667
+The road shows dashed. Its ends are apart, so it is open.
+
+4
+00:00:15,667 --> 00:00:23,600
+On an open road the comet runs to the end and back.
+
+5
+00:00:23,600 --> 00:00:25,833
+STEP 2
+Tap ICE.
+
+6
+00:00:25,833 --> 00:00:30,867
+STEP 3
+Draw a road back to its start.
+
+7
+00:00:30,867 --> 00:00:38,767
+Ends meet: a closed road. The comet goes round and round.
+
+8
+00:00:38,767 --> 00:00:41,800
+Each road keeps the colour it was drawn in.
+
+9
+00:00:41,800 --> 00:00:44,267
+STEP 4
+Tap L.
+
+10
+00:00:44,267 --> 00:00:50,067
+BRUSH sets the comet size for every road in the segment.
+
+11
+00:00:50,067 --> 00:00:52,200
+STEP 5
+Tap S.
+
+12
+00:00:52,200 --> 00:00:56,200
+S: both comets shrink.
+
+13
+00:00:56,200 --> 00:00:58,133
+STEP 6
+Tap M.
+
+14
+00:00:58,133 --> 00:01:01,233
+STEP 7
+Draw a tiny stroke.
+
+15
+00:01:01,233 --> 00:01:04,233
+Too short for a road: nothing is added.
+
+16
+00:01:04,233 --> 00:01:07,000
+Two roads so far. A segment keeps four.
+
+17
+00:01:07,000 --> 00:01:13,600
+STEP 8
+Draw three more roads.
+
+18
+00:01:13,600 --> 00:01:18,200
+The fifth replaced the oldest: the amber road is gone.
+
+19
+00:01:18,200 --> 00:01:20,333
+STEP 9
+Tap CLEAR SEGMENT 1.
+
+20
+00:01:20,333 --> 00:01:22,333
+The first tap only asks.
+
+21
+00:01:22,333 --> 00:01:24,333
+STEP 10
+Tap it again.
+
+22
+00:01:24,333 --> 00:01:27,833
+Every road is gone: the strip is dark.
+
+23
+00:01:27,833 --> 00:01:32,367
+Use PATH for light that travels: a chase, a runway, an orbit.
+
+24
+00:01:32,367 --> 00:01:36,767
+Recap: open roads bounce, closed roads circle; BRUSH sizes the comets.
+
+25
+00:01:36,767 --> 00:01:39,300
+Next: video 5, Ripples mode.

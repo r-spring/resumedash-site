@@ -1,0 +1,16 @@
+0:00 1  A tour of the helm
+1:20 2a  First start and LED COUNT
+2:44 2b  SUPPLY
+4:05 2c  COLOR ORDER
+4:58 3  Brightness, Mains and Limiter
+6:47 4  Speed, Steer, Reverse and Motion
+8:10 5  Bands, Width, Softness and Mirror
+10:43 6  Palettes, Jacks, Saturation and Wash
+12:32 7  Helm Wheel, Spread, Drift and Rainbow
+14:10 8  Key Switch and Comet Chase
+15:41 9  Sparkles, Gem Burst and Floor
+17:28 10  Pulse, Jellyfish, Thirds and Reset
+19:17 11  Viewport and Lightspeed Jump
+20:46 12a  Flight stick: PILOT
+22:24 12b  Flight stick: IMPACT
+23:48 12c  Flight stick: SPOTLIGHT and buttons

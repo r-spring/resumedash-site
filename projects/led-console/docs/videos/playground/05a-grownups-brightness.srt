@@ -1,0 +1,140 @@
+1
+00:00:02,800 --> 00:00:05,867
+GROWN-UPS keeps the settings away from small fingers.
+
+2
+00:00:05,867 --> 00:00:08,300
+STEP 1
+Tap GROWN-UPS.
+
+3
+00:00:08,300 --> 00:00:10,867
+Four settings pages, plus two kiosk buttons.
+
+4
+00:00:10,867 --> 00:00:13,133
+STEP 2
+Tap BRIGHTNESS.
+
+5
+00:00:13,133 --> 00:00:15,833
+BRIGHTNESS is set to 59 %.
+
+6
+00:00:15,833 --> 00:00:20,900
+The grey label is the supply cap: every colour is sent at 29 %.
+
+7
+00:00:20,900 --> 00:00:26,567
+The two multiply: 59 % of 29 % is about 17 % of full.
+
+8
+00:00:26,567 --> 00:00:31,067
+STEP 3
+Drag the yellow knob to the left end.
+
+9
+00:00:31,067 --> 00:00:35,600
+The strip dims as you drag. 2 % is the lowest.
+
+10
+00:00:35,600 --> 00:00:40,133
+2 % of the 29 % cap leaves the strip barely lit.
+
+11
+00:00:40,133 --> 00:00:44,333
+STEP 4
+Tap BRIGHTER three times.
+
+12
+00:00:44,333 --> 00:00:46,900
+Each tap adds 10 %.
+
+13
+00:00:46,900 --> 00:00:51,433
+STEP 5
+Drag the knob to the right end.
+
+14
+00:00:51,433 --> 00:00:54,233
+Full brightness: 100 %.
+
+15
+00:00:54,233 --> 00:00:58,733
+The supply cap still applies: 100 % here sends 29 %.
+
+16
+00:00:58,733 --> 00:01:01,233
+STEP 6
+Tap LIGHT ON.
+
+17
+00:01:01,233 --> 00:01:04,233
+LIGHT ON works here too: strip dark.
+
+18
+00:01:04,233 --> 00:01:07,467
+STEP 7
+Tap DIMMER twice.
+
+19
+00:01:07,467 --> 00:01:11,167
+Light off: the new level waits, the strip stays dark.
+
+20
+00:01:11,167 --> 00:01:13,767
+STEP 8
+Tap LIGHT OFF.
+
+21
+00:01:13,767 --> 00:01:16,433
+On again, at 80 %.
+
+22
+00:01:16,433 --> 00:01:18,767
+STEP 9
+Tap BACK.
+
+23
+00:01:18,767 --> 00:01:20,967
+STEP 10
+Tap EFFECTS.
+
+24
+00:01:20,967 --> 00:01:24,000
+The same ten effects as on the child page.
+
+25
+00:01:24,000 --> 00:01:26,400
+STEP 11
+Tap RAINBOW.
+
+26
+00:01:26,400 --> 00:01:30,433
+It plays at once, with a white frame round it.
+
+27
+00:01:30,433 --> 00:01:33,200
+Effect selected. Done returns to the light preview.
+
+28
+00:01:33,200 --> 00:01:35,533
+STEP 12
+Tap BACK.
+
+29
+00:01:35,533 --> 00:01:37,667
+STEP 13
+Tap DONE.
+
+30
+00:01:37,667 --> 00:01:41,700
+The child page plays the rainbow, at the new 80 %.
+
+31
+00:01:41,700 --> 00:01:47,100
+Recap: BRIGHTNESS times the supply cap; LIGHT ON and EFFECTS work here too.
+
+32
+00:01:47,100 --> 00:01:50,500
+Next: video 5b, when the strip stays dark.

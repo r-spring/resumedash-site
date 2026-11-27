@@ -1,0 +1,14 @@
+0:00 1  The tiles, BACK and EXIT
+1:05 2a  Wi-Fi, scanning and joining
+2:20 2b  Wi-Fi with a password
+4:01 2c  Forgetting a Wi-Fi network
+4:56 3a  Bluetooth, scanning and pairing
+5:58 3b  Bluetooth, disconnect and forget
+7:10 4  Changing the password
+8:42 5a  LED COUNT, from the System menu
+10:08 5b  MAX BRIGHTNESS and SUPPLY LIMIT
+11:33 6  Screen brightness and volume
+13:07 7a  Picking and starting a game
+14:21 7b  Empty folders, drags and the way out
+15:17 8  VERSION and OLD APP
+16:43 9  Restart, reboot and power off

@@ -1,0 +1,55 @@
+1
+00:00:02,800 --> 00:00:07,167
+Without its LED setup, Playground keeps the strip dark, and says why.
+
+2
+00:00:07,167 --> 00:00:11,667
+STEP 1
+Draw along the line.
+
+3
+00:00:11,667 --> 00:00:15,200
+Pink on the screen, but the strip stays dark.
+
+4
+00:00:15,200 --> 00:00:21,267
+The label: a 0.5 A supply is assumed, so every colour is sent at 0 %.
+
+5
+00:00:21,267 --> 00:00:23,700
+STEP 2
+Tap GROWN-UPS.
+
+6
+00:00:23,700 --> 00:00:27,767
+An orange line says the LED count and supply are not set.
+
+7
+00:00:27,767 --> 00:00:30,033
+STEP 3
+Tap BRIGHTNESS.
+
+8
+00:00:30,033 --> 00:00:32,267
+The Brightness page says it too.
+
+9
+00:00:32,267 --> 00:00:36,367
+STEP 4
+Drag the knob to the right end.
+
+10
+00:00:36,367 --> 00:00:40,133
+100 %, and still dark: brightness cannot fix it.
+
+11
+00:00:40,133 --> 00:00:44,467
+Playground has no screen to set them: ask whoever installed the kiosk.
+
+12
+00:00:44,467 --> 00:00:49,100
+Recap: dark strip and the orange line mean the LED setup is missing.
+
+13
+00:00:49,100 --> 00:00:52,800
+Next: video 6a, SHAPE SETUP and its presets.

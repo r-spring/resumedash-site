@@ -1,0 +1,80 @@
+1
+00:00:02,800 --> 00:00:07,067
+Gestural plays four light loops; four tabs show them in different ways.
+
+2
+00:00:07,067 --> 00:00:11,533
+Each loop has its own colour: on its row and on the strip.
+
+3
+00:00:11,533 --> 00:00:16,167
+When this label turns amber, the console is dimming the strip to protect it.
+
+4
+00:00:16,167 --> 00:00:20,900
+1 LOOPER: one row per loop, a white playhead crossing each ribbon.
+
+5
+00:00:20,900 --> 00:00:23,367
+STEP 1
+Tap 2 SCULPTOR.
+
+6
+00:00:23,367 --> 00:00:27,900
+Sculptor edits Track 1 as a curve. The strip still plays all four.
+
+7
+00:00:27,900 --> 00:00:30,067
+STEP 2
+Tap 3 MIXER.
+
+8
+00:00:30,067 --> 00:00:33,833
+Mixer: a channel per loop, a crossfader and effect pads.
+
+9
+00:00:33,833 --> 00:00:38,067
+Its faders and effects reach the strip only while this tab is open.
+
+10
+00:00:38,067 --> 00:00:40,233
+STEP 3
+Tap 4 COCKPIT.
+
+11
+00:00:40,233 --> 00:00:43,933
+Cockpit: one big ribbon, knobs and faders on one screen.
+
+12
+00:00:43,933 --> 00:00:48,267
+Its MASTER fader dims the strip on every tab (video 11a).
+
+13
+00:00:48,267 --> 00:00:50,467
+STEP 4
+Tap 1 LOOPER.
+
+14
+00:00:50,467 --> 00:00:55,400
+MASTER, SAVE, LOAD, PRESET, SETUP and CONSOLES are on every tab.
+
+15
+00:00:55,400 --> 00:00:59,633
+The phone remote can switch the LEDs off. LEDS ON then appears.
+
+16
+00:00:59,633 --> 00:01:02,100
+STEP 5
+Tap LEDS ON.
+
+17
+00:01:02,100 --> 00:01:04,100
+The strip lights again.
+
+18
+00:01:04,100 --> 00:01:07,600
+Recap: four tabs, one set of loops, one strip.
+
+19
+00:01:07,600 --> 00:01:11,300
+Next: video 2, drawing a loop with your finger.

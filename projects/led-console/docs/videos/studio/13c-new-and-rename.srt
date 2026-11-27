@@ -1,0 +1,157 @@
+1
+00:00:02,800 --> 00:00:07,867
+NEW starts an empty show; RENAME names a show so you can find it.
+
+2
+00:00:07,867 --> 00:00:10,167
+STEP 1
+Tap SHOWS.
+
+3
+00:00:10,167 --> 00:00:12,400
+STEP 2
+Tap NEW.
+
+4
+00:00:12,400 --> 00:00:16,200
+A fifth card, Show 5, made and loaded: blue.
+
+5
+00:00:16,200 --> 00:00:19,200
+Strip goes dark: the new show is empty.
+
+6
+00:00:19,200 --> 00:00:21,467
+STEP 3
+Tap SHOW.
+
+7
+00:00:21,467 --> 00:00:24,133
+One lane, Main, over the whole strip.
+
+8
+00:00:24,133 --> 00:00:27,000
+No blocks yet, and 40 s long.
+
+9
+00:00:27,000 --> 00:00:31,033
+Use NEW to build a show from scratch: video 14a.
+
+10
+00:00:31,033 --> 00:00:33,333
+STEP 4
+Tap SHOWS.
+
+11
+00:00:33,333 --> 00:00:35,833
+STEP 5
+Tap RENAME.
+
+12
+00:00:35,833 --> 00:00:38,600
+The keyboard opens on the picked show's name.
+
+13
+00:00:38,600 --> 00:00:40,833
+STEP 6
+Tap CLEAR.
+
+14
+00:00:40,833 --> 00:00:43,433
+CLEAR empties the box in one tap.
+
+15
+00:00:43,433 --> 00:00:59,300
+STEP 7
+Type Saturday night back garden.
+
+16
+00:00:59,300 --> 00:01:03,000
+Full at 24 characters: "gard", no "en".
+
+17
+00:01:03,000 --> 00:01:05,333
+STEP 8
+Tap DONE.
+
+18
+00:01:05,333 --> 00:01:08,100
+The card now reads Saturday night back gard.
+
+19
+00:01:08,100 --> 00:01:10,067
+STEP 9
+Tap DUPLICATE.
+
+20
+00:01:10,067 --> 00:01:14,733
+The copy is cut to 24 characters too: two cards, one name.
+
+21
+00:01:14,733 --> 00:01:16,967
+STEP 10
+Tap RENAME.
+
+22
+00:01:16,967 --> 00:01:21,033
+STEP 11
+Tap backspace ten times.
+
+23
+00:01:21,033 --> 00:01:23,367
+STEP 12
+Tap DONE.
+
+24
+00:01:23,367 --> 00:01:25,533
+The copy now reads Saturday night.
+
+25
+00:01:25,533 --> 00:01:27,767
+STEP 13
+Tap RENAME.
+
+26
+00:01:27,767 --> 00:01:30,900
+STEP 14
+Type oops.
+
+27
+00:01:30,900 --> 00:01:32,900
+The box reads "Saturday nightoops".
+
+28
+00:01:32,900 --> 00:01:35,333
+STEP 15
+Tap CANCEL.
+
+29
+00:01:35,333 --> 00:01:37,367
+CANCEL keeps the old name.
+
+30
+00:01:37,367 --> 00:01:39,600
+STEP 16
+Tap RENAME.
+
+31
+00:01:39,600 --> 00:01:41,833
+STEP 17
+Tap CLEAR.
+
+32
+00:01:41,833 --> 00:01:44,033
+STEP 18
+Tap DONE.
+
+33
+00:01:44,033 --> 00:01:47,333
+An empty name is ignored: the old one stays.
+
+34
+00:01:47,333 --> 00:01:52,367
+Recap: NEW makes and loads an empty show; RENAME names the picked card.
+
+35
+00:01:52,367 --> 00:01:55,267
+Next: 13d, DUPLICATE and DELETE.

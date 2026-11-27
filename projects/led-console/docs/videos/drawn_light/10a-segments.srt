@@ -1,0 +1,122 @@
+1
+00:00:02,800 --> 00:00:07,333
+A segment is a stretch of the strip with its own drawing and mode.
+
+2
+00:00:07,333 --> 00:00:09,600
+STEP 1
+Tap STRIP.
+
+3
+00:00:09,600 --> 00:00:12,967
+The bar is the strip, cut into segments.
+
+4
+00:00:12,967 --> 00:00:15,433
+The amber block is the selected segment.
+
+5
+00:00:15,433 --> 00:00:18,467
+The thin line above it shows the strip live.
+
+6
+00:00:18,467 --> 00:00:20,800
+STEP 2
+Tap block 2.
+
+7
+00:00:20,800 --> 00:00:24,400
+Segment 2 is selected: the canvas shows its drawing.
+
+8
+00:00:24,400 --> 00:00:27,267
+Its mode lights on the rail: RIPPLES.
+
+9
+00:00:27,267 --> 00:00:29,467
+STEP 3
+Tap + SPLIT.
+
+10
+00:00:29,467 --> 00:00:34,200
+Segment 2 splits in half. The new half starts with one ripple.
+
+11
+00:00:34,200 --> 00:00:36,067
+STEP 4
+Tap − REMOVE.
+
+12
+00:00:36,067 --> 00:00:38,067
+The first tap only asks.
+
+13
+00:00:38,067 --> 00:00:40,067
+STEP 5
+Tap CONFIRM.
+
+14
+00:00:40,067 --> 00:00:44,600
+Removed. Its LEDs join segment 2, and its drawing is gone.
+
+15
+00:00:44,600 --> 00:00:48,200
+STEP 6
+Tap + SPLIT six times.
+
+16
+00:00:48,200 --> 00:00:50,333
+Refused: eight is the most.
+
+17
+00:00:50,333 --> 00:00:57,333
+STEP 7
+Tap REMOVE and CONFIRM six times.
+
+18
+00:00:57,333 --> 00:00:59,333
+Two segments left.
+
+19
+00:00:59,333 --> 00:01:01,667
+STEP 8
+Tap block 1.
+
+20
+00:01:01,667 --> 00:01:03,567
+STEP 9
+Tap − REMOVE.
+
+21
+00:01:03,567 --> 00:01:05,567
+Segment 1 asks too.
+
+22
+00:01:05,567 --> 00:01:07,567
+STEP 10
+Tap CONFIRM.
+
+23
+00:01:07,567 --> 00:01:11,600
+The one segment left takes the whole strip, with its own drawing.
+
+24
+00:01:11,600 --> 00:01:13,667
+STEP 11
+Tap − REMOVE.
+
+25
+00:01:13,667 --> 00:01:15,667
+Refused: one always remains.
+
+26
+00:01:15,667 --> 00:01:20,200
+Use segments to give each part of a room its own kind of light.
+
+27
+00:01:20,200 --> 00:01:25,433
+Recap: tap a block to select it; SPLIT adds, REMOVE asks, then removes.
+
+28
+00:01:25,433 --> 00:01:28,833
+Next: video 10b, where segments start and stop.

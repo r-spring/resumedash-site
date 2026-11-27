@@ -1,0 +1,103 @@
+1
+00:00:02,800 --> 00:00:05,767
+BRIGHTNESS sets how bright the whole strip is.
+
+2
+00:00:05,767 --> 00:00:10,100
+Left end 0, right end 255. The number is the level.
+
+3
+00:00:10,100 --> 00:00:12,600
+STEP 1
+Tap the right end.
+
+4
+00:00:12,600 --> 00:00:16,500
+255, full: the strip draws 5.0 A.
+
+5
+00:00:16,500 --> 00:00:18,900
+STEP 2
+Tap the middle.
+
+6
+00:00:18,900 --> 00:00:23,100
+Half the level, about half the current: 2.5 A.
+
+7
+00:00:23,100 --> 00:00:29,300
+STEP 3
+Drag slowly left, then right.
+
+8
+00:00:29,300 --> 00:00:32,633
+The strip follows the finger and stays where it lifts.
+
+9
+00:00:32,633 --> 00:00:36,333
+STEP 4
+Drag right, past the end.
+
+10
+00:00:36,333 --> 00:00:38,800
+Past the end is still 255.
+
+11
+00:00:38,800 --> 00:00:41,367
+STEP 5
+Tap the left end.
+
+12
+00:00:41,367 --> 00:00:44,533
+0 is off: the button reads OFF.
+
+13
+00:00:44,533 --> 00:00:48,733
+STEP 6
+Drag from the left end to the middle.
+
+14
+00:00:48,733 --> 00:00:52,067
+Any level above 0 turns the strip back on.
+
+15
+00:00:52,067 --> 00:00:56,933
+Cut: Warm lamp is back to its own orange, as on a new kiosk.
+
+16
+00:00:56,933 --> 00:00:59,400
+STEP 7
+Tap a little right of the middle.
+
+17
+00:00:59,400 --> 00:01:03,400
+140: 5.2 A, already all this supply allows.
+
+18
+00:01:03,400 --> 00:01:05,900
+STEP 8
+Tap the right end.
+
+19
+00:01:05,900 --> 00:01:09,800
+255, yet still 5.2 A: no brighter.
+
+20
+00:01:09,800 --> 00:01:13,967
+Amber label: Studio holds the strip back to protect the power supply.
+
+21
+00:01:13,967 --> 00:01:18,300
+With this show and supply, nothing above about 130 changes the strip.
+
+22
+00:01:18,300 --> 00:01:22,633
+Low for a quiet evening, high for a party. Lower draws less power.
+
+23
+00:01:22,633 --> 00:01:27,433
+Recap: tap or drag for 0 to 255. 0 is off.
+
+24
+00:01:27,433 --> 00:01:31,233
+Next: video 4a, PLAY, STOP and the ruler.

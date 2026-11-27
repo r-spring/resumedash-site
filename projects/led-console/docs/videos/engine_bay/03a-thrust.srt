@@ -1,0 +1,95 @@
+1
+00:00:02,800 --> 00:00:06,000
+The THRUST lever sets how bright the strip is.
+
+2
+00:00:06,000 --> 00:00:09,967
+STEP 1
+Drag the lever down.
+
+3
+00:00:09,967 --> 00:00:12,733
+The strip dims to a fifth.
+
+4
+00:00:12,733 --> 00:00:16,733
+Master level: what the console asks for, before the power limit.
+
+5
+00:00:16,733 --> 00:00:19,433
+STEP 2
+Tap the top of the lever three times.
+
+6
+00:00:19,433 --> 00:00:23,633
+Each tap is one step brighter: 33 % now.
+
+7
+00:00:23,633 --> 00:00:26,333
+STEP 3
+Tap the bottom of the lever three times.
+
+8
+00:00:26,333 --> 00:00:31,133
+Each tap down is one step dimmer: back to 20 %.
+
+9
+00:00:31,133 --> 00:00:35,333
+STEP 4
+Drag the lever to the top.
+
+10
+00:00:35,333 --> 00:00:40,467
+100 % asked for. The strip is brighter, but held to about half.
+
+11
+00:00:40,467 --> 00:00:45,033
+Amber label: the supply cannot give more, so the console holds it back.
+
+12
+00:00:45,033 --> 00:00:49,633
+STEP 5
+Drag the lever to the bottom.
+
+13
+00:00:49,633 --> 00:00:53,733
+Strip dark, and the MAINS switch flips off by itself.
+
+14
+00:00:53,733 --> 00:00:56,033
+STEP 6
+Tap MAINS.
+
+15
+00:00:56,033 --> 00:01:00,167
+MAINS stays off: thrust is at zero. Raise it first.
+
+16
+00:01:00,167 --> 00:01:04,533
+STEP 7
+Drag the lever back up.
+
+17
+00:01:04,533 --> 00:01:07,967
+Nothing lights: the lever cannot turn MAINS back on.
+
+18
+00:01:07,967 --> 00:01:10,233
+STEP 8
+Tap MAINS.
+
+19
+00:01:10,233 --> 00:01:13,000
+Light back, at the lever's level.
+
+20
+00:01:13,000 --> 00:01:17,100
+The lever sets brightness; at the bottom it turns MAINS off.
+
+21
+00:01:17,100 --> 00:01:19,800
+To turn the strip off, use MAINS.
+
+22
+00:01:19,800 --> 00:01:22,900
+Next: video 3b, MAINS and LIMITER.

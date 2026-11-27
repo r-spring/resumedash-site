@@ -1,0 +1,162 @@
+1
+00:00:02,800 --> 00:00:07,133
+Four brushes, four kinds of mark. The chosen one has an orange edge.
+
+2
+00:00:07,133 --> 00:00:11,233
+STEP 1
+Draw with the round brush.
+
+3
+00:00:11,233 --> 00:00:13,467
+Round: a smooth, solid line.
+
+4
+00:00:13,467 --> 00:00:15,800
+STEP 2
+Tap the crayon.
+
+5
+00:00:15,800 --> 00:00:19,667
+STEP 3
+Draw.
+
+6
+00:00:19,667 --> 00:00:22,667
+Crayon: waxy, with paper showing through.
+
+7
+00:00:22,667 --> 00:00:25,033
+STEP 4
+Tap the spray can.
+
+8
+00:00:25,033 --> 00:00:28,933
+STEP 5
+Draw.
+
+9
+00:00:28,933 --> 00:00:31,067
+Spray: a mist of dots.
+
+10
+00:00:31,067 --> 00:00:35,033
+STEP 6
+Press and hold the finger still.
+
+11
+00:00:35,033 --> 00:00:38,733
+Held still, the spray keeps spraying: the spot fills in.
+
+12
+00:00:38,733 --> 00:00:41,067
+STEP 7
+Tap the rainbow.
+
+13
+00:00:41,067 --> 00:00:45,400
+STEP 8
+Draw.
+
+14
+00:00:45,400 --> 00:00:48,900
+Rainbow: the colour changes as the finger travels.
+
+15
+00:00:48,900 --> 00:00:52,233
+It ignores the colour wheel. The other three use it.
+
+16
+00:00:52,233 --> 00:00:54,167
+STEP 9
+Tap CLEAR.
+
+17
+00:00:54,167 --> 00:00:56,500
+STEP 10
+Tap the round brush.
+
+18
+00:00:56,500 --> 00:01:00,833
+The size knob is the brush at its real size, in its colour.
+
+19
+00:01:00,833 --> 00:01:04,100
+STEP 11
+Drag the knob right.
+
+20
+00:01:04,100 --> 00:01:08,200
+While the finger is down, the page shows that size.
+
+21
+00:01:08,200 --> 00:01:12,133
+STEP 12
+Draw.
+
+22
+00:01:12,133 --> 00:01:15,133
+The biggest brush: for filling big shapes fast.
+
+23
+00:01:15,133 --> 00:01:18,867
+STEP 13
+Drag the knob all the way left.
+
+24
+00:01:18,867 --> 00:01:22,800
+STEP 14
+Draw.
+
+25
+00:01:22,800 --> 00:01:25,200
+The smallest: for faces and details.
+
+26
+00:01:25,200 --> 00:01:28,933
+STEP 15
+Drag the knob to a small size.
+
+27
+00:01:28,933 --> 00:01:31,267
+STEP 16
+Tap ERASER.
+
+28
+00:01:31,267 --> 00:01:35,900
+The knob turns white and jumps bigger: the ERASER has its own size.
+
+29
+00:01:35,900 --> 00:01:39,600
+STEP 17
+Rub across both lines.
+
+30
+00:01:39,600 --> 00:01:41,600
+It paints white paper back.
+
+31
+00:01:41,600 --> 00:01:44,867
+STEP 18
+Drag the knob right.
+
+32
+00:01:44,867 --> 00:01:49,333
+The ERASER's size shows in white while the finger is down.
+
+33
+00:01:49,333 --> 00:01:51,433
+STEP 19
+Tap the round brush.
+
+34
+00:01:51,433 --> 00:01:55,600
+Back to the small brush it had: each keeps its own size.
+
+35
+00:01:55,600 --> 00:02:00,133
+Recap: tap a brush, drag the knob for size, ERASER rubs out.
+
+36
+00:02:00,133 --> 00:02:02,667
+Next: video 3, choosing colours.

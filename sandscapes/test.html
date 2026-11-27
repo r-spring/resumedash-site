@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandscapes test</title>
+<!-- data.js uses paths relative to the site root ("sandscapes/img/..."), so resolve from one level up -->
+<base href="../">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --ink: #1b1d22;
+  --ink-2: #4a4f59;
+  --ink-3: #7a808b;
+  --line: #e1ddd2;
+  --accent: #c2542d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121317;
+    --surface: #1a1c21;
+    --surface-2: #23262c;
+    --ink: #ecebe6;
+    --ink-2: #b4b6bc;
+    --ink-3: #868a93;
+    --line: #2d3037;
+    --accent: #ef8a5f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121317;
+  --surface: #1a1c21;
+  --surface-2: #23262c;
+  --ink: #ecebe6;
+  --ink-2: #b4b6bc;
+  --ink-3: #868a93;
+  --line: #2d3037;
+  --accent: #ef8a5f;
+  color-scheme: dark;
+}
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 6px; }
+.lede { margin: 0 0 24px; color: var(--ink-2); }
+.theme { font: inherit; font-size: .85rem; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; float: right; }
+</style>
+</head>
+<body>
+<main>
+  <button class="theme" type="button" id="theme">Toggle theme</button>
+  <h1>Sandscapes</h1>
+  <p class="lede">AR sandbox worlds, creatures and builds.</p>
+  <div id="sandscapes"></div>
+</main>
+<script src="sandscapes/data.js"></script>
+<script src="sandscapes/section.js"></script>
+<script>
+  window.ResumeDash.renderSandscapes(document.getElementById("sandscapes"));
+  document.getElementById("theme").addEventListener("click", function () {
+    var r = document.documentElement;
+    r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+  });
+</script>
+</body>
+</html>

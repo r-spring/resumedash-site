@@ -1,0 +1,125 @@
+1
+00:00:02,800 --> 00:00:06,000
+EFFECTS plays ready-made moving light instead of the drawing.
+
+2
+00:00:06,000 --> 00:00:08,167
+STEP 1
+Tap EFFECTS.
+
+3
+00:00:08,167 --> 00:00:10,167
+Ten effects cover the drawing.
+
+4
+00:00:10,167 --> 00:00:13,500
+The strip still shows the drawing until you pick one.
+
+5
+00:00:13,500 --> 00:00:15,900
+STEP 2
+Tap RAINBOW.
+
+6
+00:00:15,900 --> 00:00:19,067
+The whole strip plays a rainbow.
+
+7
+00:00:19,067 --> 00:00:21,200
+New title: Enjoy the light!
+
+8
+00:00:21,200 --> 00:00:24,500
+The colours, UNDO and START OVER are gone.
+
+9
+00:00:24,500 --> 00:00:27,100
+STEP 3
+Tap LIGHT ON.
+
+10
+00:00:27,100 --> 00:00:29,233
+The rainbow stops: strip dark.
+
+11
+00:00:29,233 --> 00:00:31,467
+STEP 4
+Tap LIGHT OFF.
+
+12
+00:00:31,467 --> 00:00:33,467
+The rainbow is back.
+
+13
+00:00:33,467 --> 00:00:38,900
+Here the power is cut while the rainbow plays.
+
+14
+00:00:38,900 --> 00:00:41,300
+Power back: the rainbow plays again.
+
+15
+00:00:41,300 --> 00:00:43,733
+STEP 5
+Tap DRAW AGAIN.
+
+16
+00:00:43,733 --> 00:00:48,267
+The drawing is back, as it was, even after the power cut.
+
+17
+00:00:48,267 --> 00:00:51,133
+UNDO is grey: nothing to undo yet.
+
+18
+00:00:51,133 --> 00:00:53,300
+Some effects use the picked colour.
+
+19
+00:00:53,300 --> 00:00:55,367
+STEP 6
+Tap BLUE.
+
+20
+00:00:55,367 --> 00:00:57,467
+STEP 7
+Tap EFFECTS.
+
+21
+00:00:57,467 --> 00:01:00,000
+STEP 8
+Tap SOLID.
+
+22
+00:01:00,000 --> 00:01:02,600
+The whole strip turns blue.
+
+23
+00:01:02,600 --> 00:01:04,667
+STEP 9
+Tap EFFECTS.
+
+24
+00:01:04,667 --> 00:01:07,133
+The current effect has a white frame.
+
+25
+00:01:07,133 --> 00:01:09,300
+STEP 10
+Tap EFFECTS again.
+
+26
+00:01:09,300 --> 00:01:11,300
+The list closes. Nothing changed.
+
+27
+00:01:11,300 --> 00:01:14,600
+GROWN-UPS has the same list: video 5a.
+
+28
+00:01:14,600 --> 00:01:18,900
+Recap: EFFECTS plays light; DRAW AGAIN brings the drawing back.
+
+29
+00:01:18,900 --> 00:01:22,600
+Next: video 4b, the effects that use your colour.

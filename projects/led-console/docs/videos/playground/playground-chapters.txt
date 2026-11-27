@@ -1,0 +1,15 @@
+0:00 1  A tour
+1:10 2  Drawing with colour
+2:27 3  Undo, Start over, Light on
+3:33 4a  Effects and Draw again
+4:56 4b  Solid, Chase, Meteor, Sparkle
+6:03 4c  Six more effects
+8:01 5a  Grown-ups and Brightness
+9:51 5b  When the strip stays dark
+10:44 6a  Shape presets
+12:35 6b  Drawing a shape
+13:59 6c  Points and Undo shape
+15:34 7a  Saving a drawing
+16:52 7b  Loading and replacing
+18:20 7c  Many drawings, and what a load brings back
+19:32 8  Flip screen and Other consoles

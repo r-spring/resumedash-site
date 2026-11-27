@@ -1,0 +1,141 @@
+1
+00:00:02,800 --> 00:00:07,800
+The Cockpit's buttons: mute and solo, the transport, and tempo tools.
+
+2
+00:00:07,800 --> 00:00:12,433
+When this label turns amber, the console is dimming the strip to protect it.
+
+3
+00:00:12,433 --> 00:00:16,867
+TRK 1 is chosen: Track 1, the violet Nebula Swell.
+
+4
+00:00:16,867 --> 00:00:19,333
+STEP 1
+Tap MUTE TRACK.
+
+5
+00:00:19,333 --> 00:00:23,233
+Track 1 is muted: violet leaves the strip.
+
+6
+00:00:23,233 --> 00:00:25,267
+STEP 2
+Tap MUTE TRACK again.
+
+7
+00:00:25,267 --> 00:00:27,500
+STEP 3
+Tap SOLO TRACK.
+
+8
+00:00:27,500 --> 00:00:31,100
+Soloed: Track 1 alone lights the strip.
+
+9
+00:00:31,100 --> 00:00:33,133
+STEP 4
+Tap SOLO TRACK again.
+
+10
+00:00:33,133 --> 00:00:35,667
+STEP 5
+Tap PLAY.
+
+11
+00:00:35,667 --> 00:00:40,000
+PLAY goes dark: the clock and the lights stand still.
+
+12
+00:00:40,000 --> 00:00:42,433
+STEP 6
+Tap PLAY again.
+
+13
+00:00:42,433 --> 00:00:44,600
+STEP 7
+Tap STOP.
+
+14
+00:00:44,600 --> 00:00:47,800
+STOP stops and rewinds the clock to the start.
+
+15
+00:00:47,800 --> 00:00:49,967
+STEP 8
+Tap PLAY.
+
+16
+00:00:49,967 --> 00:00:52,267
+STEP 9
+Tap CLEAR.
+
+17
+00:00:52,267 --> 00:00:57,500
+CLEAR empties only the chosen track: Track 1. The others play on.
+
+18
+00:00:57,500 --> 00:01:01,433
+TAP BPM takes the tempo from the time between two taps.
+
+19
+00:01:01,433 --> 00:01:04,333
+STEP 10
+Tap TAP BPM twice, 0.4 seconds apart.
+
+20
+00:01:04,333 --> 00:01:07,200
+150 BPM: every loop laps faster.
+
+21
+00:01:07,200 --> 00:01:09,433
+STEP 11
+Tap REVERSE.
+
+22
+00:01:09,433 --> 00:01:13,467
+Every loop runs backwards, each at its own speed.
+
+23
+00:01:13,467 --> 00:01:15,600
+STEP 12
+Tap REVERSE again.
+
+24
+00:01:15,600 --> 00:01:20,233
+QUANT names the grid every track plays on: 1/16 at start.
+
+25
+00:01:20,233 --> 00:01:24,233
+STEP 13
+Tap QUANT three times.
+
+26
+00:01:24,233 --> 00:01:30,600
+QUANT 1 BAR: each loop holds still for a bar, then jumps.
+
+27
+00:01:30,600 --> 00:01:34,100
+The Looper's QUANTIZE button shows and sets the same grid.
+
+28
+00:01:34,100 --> 00:01:37,167
+STEP 14
+Tap QUANT twice.
+
+29
+00:01:37,167 --> 00:01:39,900
+FREE, then back to 1/16.
+
+30
+00:01:39,900 --> 00:01:45,000
+The display's GOV is the power limit: under 100%, the strip is dimmed.
+
+31
+00:01:45,000 --> 00:01:51,633
+Recap: MUTE and SOLO TRACK, PLAY, STOP, CLEAR; TAP BPM, REVERSE and QUANT.
+
+32
+00:01:51,633 --> 00:01:55,433
+Next: video 12, factory presets, SAVE and LOAD.

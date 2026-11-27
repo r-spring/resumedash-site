@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio</title>
+<style>
+  html, body { margin: 0; background: #020304; color: #c9d0dc; overflow-x: hidden; }
+  body { font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #portbar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; gap: 14px; align-items: center;
+    padding: 6px 12px; background: rgba(2,3,4,.92); border-bottom: 1px solid #1b2130; flex-wrap: wrap; }
+  #portbar a { color: #ffb24a; text-decoration: none; font-weight: 600; white-space: nowrap; }
+  #portbar a:hover { text-decoration: underline; }
+  #portbar span { color: #8f98ac; }
+  #rot { display: none; color: #5fd3ff; }
+  @media (orientation: portrait) and (max-width: 700px) { #rot { display: inline; } }
+  #stage { position: absolute; transform-origin: 0 0; }
+  #stage canvas { display: block; }
+  #screen { touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+</style>
+</head>
+<body>
+<div id="portbar"><a href="../../index.html">&larr; Back to projects</a><span>Browser port of the Pygame console; the LED strip is simulated.</span><span id="rot">Turn the phone sideways for a bigger console.</span></div>
+<div id="spacer"></div>
+<div id="stage"><canvas id="screen"></canvas><canvas id="strip"></canvas></div>
+<script src="fonts.js"></script>
+<script src="shell.js"></script>
+<script src="noise.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

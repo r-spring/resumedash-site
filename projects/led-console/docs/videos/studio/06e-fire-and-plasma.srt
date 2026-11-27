@@ -1,0 +1,121 @@
+1
+00:00:02,800 --> 00:00:07,133
+Fire and Plasma: restless light for a fireplace or a calm background.
+
+2
+00:00:07,133 --> 00:00:10,367
+One block, dimmed for now, lights the whole strip.
+
+3
+00:00:10,367 --> 00:00:12,567
+STEP 1
+Tap the block.
+
+4
+00:00:12,567 --> 00:00:14,567
+The block editor opens.
+
+5
+00:00:14,567 --> 00:00:16,800
+STEP 2
+Tap Fire.
+
+6
+00:00:16,800 --> 00:00:22,100
+Fire: flickering flame colours. At INTENSITY 0, dim red embers.
+
+7
+00:00:22,100 --> 00:00:26,267
+STEP 3
+Drag INTENSITY to 255.
+
+8
+00:00:26,267 --> 00:00:30,167
+Amber label: the console dims the strip to protect the supply.
+
+9
+00:00:30,167 --> 00:00:35,667
+INTENSITY is the heat: yellow and white, hottest in the far half.
+
+10
+00:00:35,667 --> 00:00:39,867
+STEP 4
+Drag SPEED to 255.
+
+11
+00:00:39,867 --> 00:00:43,933
+SPEED is the flicker: now fast.
+
+12
+00:00:43,933 --> 00:00:47,933
+STEP 5
+Drag SPEED to 0.
+
+13
+00:00:47,933 --> 00:00:52,000
+Slow at 0, but never still.
+
+14
+00:00:52,000 --> 00:00:55,633
+Use Fire for a fireplace: low SPEED, middling heat.
+
+15
+00:00:55,633 --> 00:00:57,667
+STEP 6
+Tap Plasma.
+
+16
+00:00:57,667 --> 00:01:02,167
+Plasma: patches of colour, slowly drifting.
+
+17
+00:01:02,167 --> 00:01:06,167
+STEP 7
+Drag SPEED to 255.
+
+18
+00:01:06,167 --> 00:01:10,933
+Above 128 it drifts toward the start.
+
+19
+00:01:10,933 --> 00:01:14,933
+STEP 8
+Drag SPEED to 128.
+
+20
+00:01:14,933 --> 00:01:16,933
+Still at 128.
+
+21
+00:01:16,933 --> 00:01:21,000
+STEP 9
+Drag INTENSITY to 0.
+
+22
+00:01:21,000 --> 00:01:25,833
+INTENSITY is the patch size: now a few large patches.
+
+23
+00:01:25,833 --> 00:01:29,833
+STEP 10
+Drag INTENSITY to 255.
+
+24
+00:01:29,833 --> 00:01:32,833
+Back to small, busy patches.
+
+25
+00:01:32,833 --> 00:01:36,433
+Its colours come from the palette chips: video 7b.
+
+26
+00:01:36,433 --> 00:01:41,333
+Use Plasma for a slow, calm background: large patches, SPEED near 128.
+
+27
+00:01:41,333 --> 00:01:46,133
+Fire: INTENSITY heat, SPEED flicker. Plasma: SPEED drifts, INTENSITY sizes.
+
+28
+00:01:46,133 --> 00:01:48,933
+Next: video 7a, the twelve palettes.

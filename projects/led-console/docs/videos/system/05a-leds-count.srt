@@ -1,0 +1,103 @@
+1
+00:00:02,800 --> 00:00:06,967
+LEDS sets the strip for Engine Bay and Gestural, without opening them.
+
+2
+00:00:06,967 --> 00:00:09,233
+STEP 1
+Tap LEDS.
+
+3
+00:00:09,233 --> 00:00:12,533
+Engine Bay is not set up yet: defaults shown.
+
+4
+00:00:12,533 --> 00:00:16,367
+Gestural has no brightness here: its MASTER fader sets it.
+
+5
+00:00:16,367 --> 00:00:18,600
+STEP 2
+Tap Engine Bay's LED COUNT.
+
+6
+00:00:18,600 --> 00:00:20,600
+The first change asks first.
+
+7
+00:00:20,600 --> 00:00:25,667
+CONTINUE saves every default with it, and Engine Bay skips its own LED SETUP.
+
+8
+00:00:25,667 --> 00:00:27,800
+STEP 3
+Tap CONTINUE.
+
+9
+00:00:27,800 --> 00:00:31,200
+A keypad: the value now, and what is allowed.
+
+10
+00:00:31,200 --> 00:00:36,800
+STEP 4
+Type 3000, then DONE.
+
+11
+00:00:36,800 --> 00:00:40,200
+Out of range: refused, and the keypad stays open.
+
+12
+00:00:40,200 --> 00:00:42,567
+STEP 5
+Tap CLEAR.
+
+13
+00:00:42,567 --> 00:00:44,567
+Emptied in one tap.
+
+14
+00:00:44,567 --> 00:00:49,400
+STEP 6
+Type 300, then DONE.
+
+15
+00:00:49,400 --> 00:00:53,100
+Saved at once: 300 LEDs, and SAVED SETTINGS.
+
+16
+00:00:53,100 --> 00:00:55,867
+Engine Bay reads it when it next starts.
+
+17
+00:00:55,867 --> 00:00:58,267
+STEP 7
+Tap BACK.
+
+18
+00:00:58,267 --> 00:01:00,367
+STEP 8
+Tap EXIT TO ENGINE BAY.
+
+19
+00:01:00,367 --> 00:01:05,067
+Engine Bay starts straight away: no LED SETUP of its own.
+
+20
+00:01:05,067 --> 00:01:09,000
+This strip has 565 LEDs. Only the first 300 light.
+
+21
+00:01:09,000 --> 00:01:12,733
+The other 265 are not driven, so they stay dark.
+
+22
+00:01:12,733 --> 00:01:16,967
+Set LED COUNT to the number of LEDs your strip really has.
+
+23
+00:01:16,967 --> 00:01:22,300
+Recap: LEDS, tap a value, type, DONE; it applies at the next start.
+
+24
+00:01:22,300 --> 00:01:26,367
+Next: video 5b, MAX BRIGHTNESS and SUPPLY LIMIT.

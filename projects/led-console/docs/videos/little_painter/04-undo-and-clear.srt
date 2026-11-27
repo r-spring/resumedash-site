@@ -1,0 +1,134 @@
+1
+00:00:02,800 --> 00:00:07,333
+UNDO takes back one step at a time. CLEAR starts a fresh page.
+
+2
+00:00:07,333 --> 00:00:18,967
+STEP 1
+Draw three lines, three colours.
+
+3
+00:00:18,967 --> 00:00:21,267
+STEP 2
+Tap UNDO.
+
+4
+00:00:21,267 --> 00:00:24,233
+The last line, the blue one, is gone.
+
+5
+00:00:24,233 --> 00:00:26,533
+STEP 3
+Tap UNDO again.
+
+6
+00:00:26,533 --> 00:00:30,167
+Then the green one. Each tap goes one stroke further back.
+
+7
+00:00:30,167 --> 00:00:32,200
+STEP 4
+Tap CLEAR.
+
+8
+00:00:32,200 --> 00:00:35,233
+A blank page. There is no "are you sure?"
+
+9
+00:00:35,233 --> 00:00:37,533
+STEP 5
+Tap UNDO.
+
+10
+00:00:37,533 --> 00:00:40,967
+The red line is back: CLEAR can be undone.
+
+11
+00:00:40,967 --> 00:00:43,267
+STEP 6
+Tap UNDO once more.
+
+12
+00:00:43,267 --> 00:00:47,167
+The red line goes too: the page is as it began.
+
+13
+00:00:47,167 --> 00:00:49,467
+STEP 7
+Tap UNDO again.
+
+14
+00:00:49,467 --> 00:00:52,167
+Nothing left to take back: nothing happens.
+
+15
+00:00:52,167 --> 00:00:56,567
+UNDO goes back up to 15 steps; older ones are forgotten.
+
+16
+00:00:56,567 --> 00:01:00,167
+STEP 8
+Draw a line.
+
+17
+00:01:00,167 --> 00:01:02,367
+STEP 9
+Tap CLEAR.
+
+18
+00:01:02,367 --> 00:01:04,400
+STEP 10
+Tap CLEAR again.
+
+19
+00:01:04,400 --> 00:01:06,667
+STEP 11
+Tap UNDO.
+
+20
+00:01:06,667 --> 00:01:10,267
+Still blank: that UNDO took back the second CLEAR.
+
+21
+00:01:10,267 --> 00:01:12,567
+STEP 12
+Tap UNDO again.
+
+22
+00:01:12,567 --> 00:01:16,367
+Now the line is back. Every CLEAR counts as a step.
+
+23
+00:01:16,367 --> 00:01:18,667
+STEP 13
+Tap EASY.
+
+24
+00:01:18,667 --> 00:01:21,000
+A colouring page, partly coloured in.
+
+25
+00:01:21,000 --> 00:01:23,033
+STEP 14
+Tap CLEAR.
+
+26
+00:01:23,033 --> 00:01:27,067
+The paint goes; the lines stay. CLEAR never removes the picture.
+
+27
+00:01:27,067 --> 00:01:29,367
+STEP 15
+Tap UNDO.
+
+28
+00:01:29,367 --> 00:01:33,533
+Her colouring is back. A toddler pressing CLEAR is never a disaster.
+
+29
+00:01:33,533 --> 00:01:37,933
+Recap: UNDO steps back; CLEAR empties; UNDO undoes CLEAR.
+
+30
+00:01:37,933 --> 00:01:40,533
+Next: video 5a, colouring pages.

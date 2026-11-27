@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ossuary console — three rooms</title>
+<style>
+  @font-face { font-family: "Cormorant"; src: url("fonts/CormorantGaramond-Variable.woff") format("woff"); font-weight: 400 700; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0c0a09; color: #f4efe4; }
+  body { font-family: "Cormorant", Georgia, serif; }
+  main { max-width: 1140px; margin: 0 auto; padding: 36px 22px 80px; }
+  h1 { font-family: "Fell", Georgia, serif; font-size: 46px; font-weight: 400; margin: 0 0 8px; }
+  p { font-size: 21px; line-height: 1.35; }
+  .lede { max-width: 70ch; }
+  nav { display: flex; gap: 18px; margin: 8px 0 28px; }
+  nav a, .open { color: #e0c48a; font-size: 20px; }
+  section { margin: 0 0 40px; }
+  h2 { font-family: "Fell", Georgia, serif; font-size: 30px; font-weight: 400; margin: 0; }
+  .frame { width: 100%; aspect-ratio: 1920 / 720; border-radius: 12px; overflow: hidden; border: 1px solid rgba(244,239,228,.16); background: #000; }
+  iframe { width: 100%; height: 100%; border: 0; }
+  .note { font-size: 16px; color: #cbbba4; }
+  .studies { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .studies figure { margin: 0; }
+  .studies img { width: 100%; display: block; border-radius: 12px; }
+  .studies figcaption { font-size: 16px; color: #cbbba4; margin-top: 4px; }
+  #rdBack { position: fixed; z-index: 10; right: 12px; bottom: 12px; font: 13px/1.3 system-ui, sans-serif; color: #fff; text-decoration: none;
+    background: rgba(12, 10, 9, 0.88); border: 1px solid rgba(224, 196, 138, 0.55); border-radius: 8px; padding: 6px 12px; }
+  .rd-note { font: 14px/1.45 system-ui, sans-serif; color: #cbbba4; border-left: 2px solid #e0c48a; padding-left: 10px; }
+  @media (max-width: 600px) { h1 { font-size: 34px; } p { font-size: 18px; } nav { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<a id="rdBack" href="../../index.html">&larr; Back to projects</a>
+<main>
+  <p class="rd-note">Ossuary console: browser mockups of three themed rooms for the LED console, built as interactive studies. Each board works; its glowing bone strip simulates the LEDs. Open a room full size for touch. (The 3D welcome scene and photo studies from the original folder are left out.)</p>
+  <h1>Three ossuary rooms</h1>
+  <p class="lede">The console still does one job: see the lights, change the motion, pick a color, set brightness and pace, hold, and recall a setup. Each board is built on a generated study of a real ossuary, and the room decides where your hand goes. These are not photographs of the chapels.</p>
+  <nav>
+    <a href="#sedlec">Sedlec</a>
+    <a href="#catacombs">Catacombs</a>
+    <a href="#evora">Évora</a>
+  </nav>
+
+  <section id="sedlec">
+    <h2>Sedlec</h2>
+    <p>After the ossuary under the Cemetery Church of All Saints in Kutná Hora. A pipe organ of bone stands in the aisle: Bourdon, Principal, Octave, and Mixture, played from the manual or the letter on a key. The chandelier is the strip, and it follows the lowest note you are holding. Wake, Dirge, Rites, Wisp, and Vault recall a setup.</p>
+    <div class="frame"><iframe src="sedlec.html" title="Sedlec ossuary console"></iframe></div>
+    <a class="open" href="sedlec.html">Open Sedlec full size</a>
+  </section>
+
+  <section id="catacombs">
+    <h2>Catacombs</h2>
+    <p>After the municipal ossuary in the Paris Catacombs, where femurs are courses and skulls face out of the wall. The flat stone on the left is the list of motions. The bone wall is what the strip is doing. Brightness and pace sit on the path.</p>
+    <div class="frame"><iframe src="catacombs.html" title="Catacombs console"></iframe></div>
+    <a class="open" href="catacombs.html">Open the catacombs full size</a>
+  </section>
+
+  <section id="evora">
+    <h2>Évora</h2>
+    <p>After the Capela dos Ossos, the bone chapel beside St. Francis. The walls stay untouched. The empty aisle is the desk, and the altar lamp is power.</p>
+    <div class="frame"><iframe src="evora.html" title="Évora chapel console"></iframe></div>
+    <a class="open" href="evora.html">Open Évora full size</a>
+  </section>
+  <p class="note">The real rooms are the Sedlec Ossuary in Kutná Hora, the ossuary gallery of the Paris Catacombs, and the Capela dos Ossos in Évora. These plates are generated studies for layout, not records of those places.</p>
+</main>
+</body>
+</html>

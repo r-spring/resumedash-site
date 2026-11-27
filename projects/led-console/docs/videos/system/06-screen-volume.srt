@@ -1,0 +1,100 @@
+1
+00:00:02,800 --> 00:00:06,767
+Two settings for the kiosk itself: screen brightness and sound volume.
+
+2
+00:00:06,767 --> 00:00:09,333
+STEP 1
+Tap SCREEN + VOLUME.
+
+3
+00:00:09,333 --> 00:00:13,467
+STEP 2
+Tap - three times.
+
+4
+00:00:13,467 --> 00:00:17,700
+The whole screen dims at once, 10 % a tap.
+
+5
+00:00:17,700 --> 00:00:24,733
+STEP 3
+Keep tapping -.
+
+6
+00:00:24,733 --> 00:00:29,133
+It stops at 20%: the screen never goes fully dark.
+
+7
+00:00:29,133 --> 00:00:38,400
+STEP 4
+Tap + until it stops.
+
+8
+00:00:38,400 --> 00:00:41,033
+It stops at 100%, full brightness.
+
+9
+00:00:41,033 --> 00:00:46,767
+STEP 5
+Tap - five times.
+
+10
+00:00:46,767 --> 00:00:49,033
+Saved at once, at 50%.
+
+11
+00:00:49,033 --> 00:00:52,633
+Dim it for a dark room; brighten it in daylight.
+
+12
+00:00:52,633 --> 00:00:56,167
+VOLUME: the Pi's sound output, which games play through.
+
+13
+00:00:56,167 --> 00:01:00,500
+The sound here is a stand-in Pi's, set to 90% to start.
+
+14
+00:01:00,500 --> 00:01:04,533
+STEP 6
+Tap + three times.
+
+15
+00:01:04,533 --> 00:01:08,567
+Up in steps of 5, to 100% and no further.
+
+16
+00:01:08,567 --> 00:01:10,800
+STEP 7
+Tap - once.
+
+17
+00:01:10,800 --> 00:01:13,833
+Each tap is sent to the Pi at once.
+
+18
+00:01:13,833 --> 00:01:16,233
+STEP 8
+Tap BACK.
+
+19
+00:01:16,233 --> 00:01:18,333
+STEP 9
+Tap EXIT TO STUDIO.
+
+20
+00:01:18,333 --> 00:01:21,967
+Studio starts at the same 50% screen brightness.
+
+21
+00:01:21,967 --> 00:01:24,733
+So do the picker and every other console.
+
+22
+00:01:24,733 --> 00:01:31,433
+Recap: - and + for brightness, 20 to 100 %; volume 0 to 100 %.
+
+23
+00:01:31,433 --> 00:01:33,667
+Next: video 7a, games.

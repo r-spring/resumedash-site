@@ -1,0 +1,100 @@
+1
+00:00:02,800 --> 00:00:06,933
+FRAMES is a flip book: six pictures, shown one after another.
+
+2
+00:00:06,933 --> 00:00:09,167
+STEP 1
+Tap MORE.
+
+3
+00:00:09,167 --> 00:00:12,500
+FRAMES appears. The button below it now reads LESS.
+
+4
+00:00:12,500 --> 00:00:14,767
+STEP 2
+Tap FRAMES.
+
+5
+00:00:14,767 --> 00:00:19,367
+Six frames, all empty, playing. Cyan edge: the frame showing now.
+
+6
+00:00:19,367 --> 00:00:21,333
+STEP 3
+Tap frame 1.
+
+7
+00:00:21,333 --> 00:00:23,333
+Playing stops, with a message.
+
+8
+00:00:23,333 --> 00:00:25,733
+Amber edge: the frame you paint.
+
+9
+00:00:25,733 --> 00:00:29,967
+STEP 4
+Paint along the strip.
+
+10
+00:00:29,967 --> 00:00:34,200
+Painted cells light the LEDs under them, and stay lit.
+
+11
+00:00:34,200 --> 00:00:37,600
+Whole squares, no glow: this mode paints grid cells.
+
+12
+00:00:37,600 --> 00:00:39,833
+STEP 5
+Tap frame 2.
+
+13
+00:00:39,833 --> 00:00:45,400
+Frame 2 is empty. Frame 1 shows as faint outlines: the onion skin.
+
+14
+00:00:45,400 --> 00:00:47,633
+STEP 6
+Tap ICE.
+
+15
+00:00:47,633 --> 00:00:51,433
+STEP 7
+Paint further on.
+
+16
+00:00:51,433 --> 00:00:55,100
+Frame 2 lights the next stretch, in ice.
+
+17
+00:00:55,100 --> 00:00:58,567
+STEP 8
+Paint again, starting on the ice.
+
+18
+00:00:58,567 --> 00:01:03,000
+Start on a cell of the same colour and you erase instead.
+
+19
+00:01:03,000 --> 00:01:05,200
+STEP 9
+Tap PLAY FRAMES.
+
+20
+00:01:05,200 --> 00:01:11,300
+The frames take turns: the light jumps along the strip.
+
+21
+00:01:11,300 --> 00:01:16,933
+Frames 3 to 6 are empty, so the strip goes dark between.
+
+22
+00:01:16,933 --> 00:01:22,733
+Recap: pick a frame, paint it, then play; each frame a step further moves the light.
+
+23
+00:01:22,733 --> 00:01:25,267
+Next: video 6b, playing frames.

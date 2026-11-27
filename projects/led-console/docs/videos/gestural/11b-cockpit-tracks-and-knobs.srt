@@ -1,0 +1,121 @@
+1
+00:00:02,800 --> 00:00:07,800
+Choose a track with TRK, then shape the loops with faders and knobs.
+
+2
+00:00:07,800 --> 00:00:12,433
+When this label turns amber, the console is dimming the strip to protect it.
+
+3
+00:00:12,433 --> 00:00:17,367
+TRK 1-4 choose the track for RECORD, the ribbon and two knobs.
+
+4
+00:00:17,367 --> 00:00:19,733
+STEP 1
+Tap TRK 2.
+
+5
+00:00:19,733 --> 00:00:23,433
+The display names it: Track 2, Astral Cyan Stream.
+
+6
+00:00:23,433 --> 00:00:26,967
+Each fader sets one track's level, whichever track is chosen.
+
+7
+00:00:26,967 --> 00:00:30,700
+STEP 2
+Drag the TRK 3 fader to the bottom.
+
+8
+00:00:30,700 --> 00:00:34,800
+Magenta leaves the strip; its lane keeps the drawing.
+
+9
+00:00:34,800 --> 00:00:38,533
+TRACK LEVEL is the chosen track's level, on a knob.
+
+10
+00:00:38,533 --> 00:00:42,533
+STEP 3
+Turn TRACK LEVEL down.
+
+11
+00:00:42,533 --> 00:00:47,067
+Track 2's cyan fades, and its fader follows the knob.
+
+12
+00:00:47,067 --> 00:00:53,933
+LOOP LENGTH sets the chosen track's length: 1, 2, 4, 8 or 16 bars.
+
+13
+00:00:53,933 --> 00:00:57,533
+STEP 4
+Turn LOOP LENGTH all the way up.
+
+14
+00:00:57,533 --> 00:01:02,033
+16 bars: Track 2 now takes 32 seconds a lap.
+
+15
+00:01:02,033 --> 00:01:05,867
+DECAY TAIL acts on all four tracks at once.
+
+16
+00:01:05,867 --> 00:01:10,200
+STEP 5
+Turn DECAY TAIL all the way up.
+
+17
+00:01:10,200 --> 00:01:13,867
+Every light now leaves a long, slow-fading wake.
+
+18
+00:01:13,867 --> 00:01:17,200
+INPUT GAIN sets how wide your next strokes draw.
+
+19
+00:01:17,200 --> 00:01:20,700
+STEP 6
+Turn INPUT GAIN up.
+
+20
+00:01:20,700 --> 00:01:23,133
+STEP 7
+Tap TRK 4.
+
+21
+00:01:23,133 --> 00:01:25,567
+STEP 8
+Tap RECORD.
+
+22
+00:01:25,567 --> 00:01:29,767
+STEP 9
+Draw low across the ribbon.
+
+23
+00:01:29,767 --> 00:01:35,733
+Drawn low, yet wide: INPUT GAIN made the gold light over twice as wide.
+
+24
+00:01:35,733 --> 00:01:39,933
+MASTER BPM sets the tempo, 60 to 180 BPM.
+
+25
+00:01:39,933 --> 00:01:43,933
+STEP 10
+Turn MASTER BPM all the way up.
+
+26
+00:01:43,933 --> 00:01:46,800
+180 BPM: every loop laps faster.
+
+27
+00:01:46,800 --> 00:01:52,233
+Recap: TRK chooses; faders and TRACK LEVEL set levels; knobs shape every loop.
+
+28
+00:01:52,233 --> 00:01:57,233
+Next: video 11c, transport, TAP, REVERSE and QUANTIZE in the Cockpit.

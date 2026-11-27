@@ -1,0 +1,94 @@
+1
+00:00:02,800 --> 00:00:06,967
+A starship bridge whose levers, dials and jacks drive your LED strip.
+
+2
+00:00:06,967 --> 00:00:10,867
+This band is your real LED strip, as it looks now.
+
+3
+00:00:10,867 --> 00:00:15,767
+Amber label: the strip is dimmed a little to protect the LEDs and supply.
+
+4
+00:00:15,767 --> 00:00:19,100
+The glass conduits and the capsule show the same light.
+
+5
+00:00:19,100 --> 00:00:22,567
+The thrust lever sets brightness; the helm wheel, colour.
+
+6
+00:00:22,567 --> 00:00:26,567
+The centre stick sets speed; the right stick, how many bands.
+
+7
+00:00:26,567 --> 00:00:29,333
+Ten toggle levers turn effects on and off.
+
+8
+00:00:29,333 --> 00:00:32,100
+Patch jacks and glass domes pick the colours.
+
+9
+00:00:32,100 --> 00:00:34,267
+Dials and gauges shape the light.
+
+10
+00:00:34,267 --> 00:00:37,967
+STEP 1
+Drag the thrust lever down.
+
+11
+00:00:37,967 --> 00:00:40,567
+The strip dims.
+
+12
+00:00:40,567 --> 00:00:42,533
+STEP 2
+Tap this lever.
+
+13
+00:00:42,533 --> 00:00:45,800
+The first third of the strip goes dark.
+
+14
+00:00:45,800 --> 00:00:48,333
+Two jellyfish jars breathe with the light.
+
+15
+00:00:48,333 --> 00:00:51,467
+Three quick taps on the left jar reset everything.
+
+16
+00:00:51,467 --> 00:00:55,367
+Stop at three: a fourth tap here opens the system menu.
+
+17
+00:00:55,367 --> 00:00:57,867
+STEP 3
+Tap the left jar three times.
+
+18
+00:00:57,867 --> 00:01:01,100
+Full brightness and all three thirds are back.
+
+19
+00:01:01,100 --> 00:01:05,000
+Tap this glass to look out into space (video 11).
+
+20
+00:01:05,000 --> 00:01:08,900
+SETUP sets up the strip; CONSOLES switches to another console.
+
+21
+00:01:08,900 --> 00:01:12,600
+Changes save by themselves half a second after you let go.
+
+22
+00:01:12,600 --> 00:01:16,433
+Levers set the light, dials shape it, three taps reset it.
+
+23
+00:01:16,433 --> 00:01:20,133
+Next: video 2a, first start and LED COUNT.

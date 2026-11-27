@@ -1,0 +1,19 @@
+0:00 1  A tour of the console
+1:34 2a  First start and LED COUNT
+3:14 2b  SUPPLY
+4:42 2c  COLOR ORDER
+5:47 3  Loop mode
+7:11 4  Path mode
+8:50 5  Ripples mode
+10:32 6a  Frames, painting
+11:58 6b  Frames, playing
+13:41 7a  COLOUR and BRUSH
+15:06 7b  FADE and SPEED
+16:17 8  MIRROR
+17:39 9  SCAN
+19:11 10a  Segments
+20:39 10b  START, STOP and free LEDs
+22:30 11  STRIP SHAPE
+23:44 12a  EFFECT, LEVEL and BLEND
+25:27 12b  GRID and BRIGHTNESS
+26:51 13  Pause all, Clear and saving

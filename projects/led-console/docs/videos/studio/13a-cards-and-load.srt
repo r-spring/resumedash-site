@@ -1,0 +1,132 @@
+1
+00:00:02,800 --> 00:00:07,167
+LOAD chooses which show the strip plays. Each saved show is a card.
+
+2
+00:00:07,167 --> 00:00:11,700
+An amber label means Studio is dimming the strip to stay within the supply.
+
+3
+00:00:11,700 --> 00:00:14,000
+STEP 1
+Tap SHOWS.
+
+4
+00:00:14,000 --> 00:00:17,933
+Four ready-made shows to start with. Up to 24 fit here.
+
+5
+00:00:17,933 --> 00:00:20,733
+Each card: the name, then three numbers.
+
+6
+00:00:20,733 --> 00:00:23,300
+Three zones is 40 s long,
+
+7
+00:00:23,300 --> 00:00:26,500
+with 3 lanes: stretches of the strip,
+
+8
+00:00:26,500 --> 00:00:29,500
+and 5 blocks: effects placed in time.
+
+9
+00:00:29,500 --> 00:00:32,600
+Blue: the loaded show, playing on the strip.
+
+10
+00:00:32,600 --> 00:00:34,967
+STEP 2
+Tap Three zones.
+
+11
+00:00:34,967 --> 00:00:37,100
+White outline: the picked card.
+
+12
+00:00:37,100 --> 00:00:41,333
+LOAD, DUPLICATE, RENAME and DELETE act on the picked card.
+
+13
+00:00:41,333 --> 00:00:43,833
+Strip unchanged: picking alone plays nothing.
+
+14
+00:00:43,833 --> 00:00:46,100
+STEP 3
+Tap LOAD.
+
+15
+00:00:46,100 --> 00:00:48,100
+Strip changes at once.
+
+16
+00:00:48,100 --> 00:00:50,267
+STEP 4
+Tap SHOW.
+
+17
+00:00:50,267 --> 00:00:54,000
+The clock has counted up from 0:00 since LOAD.
+
+18
+00:00:54,000 --> 00:00:58,567
+As the card said, 3 lanes: one per third of the strip.
+
+19
+00:00:58,567 --> 00:01:01,333
+Each third plays the block under the playhead.
+
+20
+00:01:01,333 --> 00:01:03,533
+STEP 5
+Tap the ruler at 18 s.
+
+21
+00:01:03,533 --> 00:01:07,500
+At 20 s Left turns from fire to ocean blue.
+
+22
+00:01:07,500 --> 00:01:12,500
+At 25 s Right turns to white twinkles.
+
+23
+00:01:12,500 --> 00:01:16,533
+Each lane changes on its own, on its own stretch of LEDs.
+
+24
+00:01:16,533 --> 00:01:18,833
+STEP 6
+Tap SHOWS.
+
+25
+00:01:18,833 --> 00:01:21,000
+STEP 7
+Tap Warm lamp.
+
+26
+00:01:21,000 --> 00:01:23,167
+STEP 8
+Tap LOAD.
+
+27
+00:01:23,167 --> 00:01:25,333
+STEP 9
+Tap SHOW.
+
+28
+00:01:25,333 --> 00:01:30,067
+Warm lamp is back: one block on the ALL lane, the whole strip.
+
+29
+00:01:30,067 --> 00:01:35,367
+Use LOAD to switch the room: a steady lamp for reading, a show for guests.
+
+30
+00:01:35,367 --> 00:01:40,000
+Recap: pick a card, tap LOAD; it plays from 0:00.
+
+31
+00:01:40,000 --> 00:01:42,800
+Next: 13b, the four ready-made shows.

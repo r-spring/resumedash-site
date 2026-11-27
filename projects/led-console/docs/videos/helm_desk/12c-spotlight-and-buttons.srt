@@ -1,0 +1,220 @@
+1
+00:00:02,800 --> 00:00:06,067
+SPOTLIGHT puts movable spots of light on the strip.
+
+2
+00:00:06,067 --> 00:00:08,767
+STEP 1
+Press 11 and 12 together.
+
+3
+00:00:08,767 --> 00:00:12,067
+One cyan spot; the bands behind it are dimmed.
+
+4
+00:00:12,067 --> 00:00:14,067
+STEP 2
+Push the stick right.
+
+5
+00:00:14,067 --> 00:00:17,100
+Left and right move the spot along the strip.
+
+6
+00:00:17,100 --> 00:00:18,933
+STEP 3
+Press the thumb button.
+
+7
+00:00:18,933 --> 00:00:21,700
+Thumb adds a mirrored twin of the spot.
+
+8
+00:00:21,700 --> 00:00:23,533
+STEP 4
+Press it again.
+
+9
+00:00:23,533 --> 00:00:25,533
+The twin goes.
+
+10
+00:00:25,533 --> 00:00:27,533
+STEP 5
+Pull the stick back as well.
+
+11
+00:00:27,533 --> 00:00:29,533
+Back widens the spot.
+
+12
+00:00:29,533 --> 00:00:31,733
+STEP 6
+Push it forward.
+
+13
+00:00:31,733 --> 00:00:33,900
+Forward shrinks it to a pinpoint.
+
+14
+00:00:33,900 --> 00:00:35,900
+STEP 7
+Let the stick go.
+
+15
+00:00:35,900 --> 00:00:38,900
+Centred: the spot is back in the middle.
+
+16
+00:00:38,900 --> 00:00:40,900
+STEP 8
+Twist the stick.
+
+17
+00:00:40,900 --> 00:00:42,900
+Twist changes the spot colour.
+
+18
+00:00:42,900 --> 00:00:45,167
+STEP 9
+Press the hat up twice.
+
+19
+00:00:45,167 --> 00:00:48,767
+Hat up and down: one to four spots. Three now.
+
+20
+00:00:48,767 --> 00:00:50,967
+STEP 10
+Pull the lever right back.
+
+21
+00:00:50,967 --> 00:00:54,567
+The lever sets how much pattern shows behind: none now.
+
+22
+00:00:54,567 --> 00:00:56,267
+STEP 11
+Hold the trigger.
+
+23
+00:00:56,267 --> 00:00:58,667
+Held: the spots throw white sparks.
+
+24
+00:00:58,667 --> 00:01:02,833
+Amber label: bright sparks are dimmed a little to protect the LEDs.
+
+25
+00:01:02,833 --> 00:01:06,267
+STEP 12
+Press 11 and 12 again: one blink, PILOT.
+
+26
+00:01:06,267 --> 00:01:08,467
+STEP 13
+Push the lever fully forward.
+
+27
+00:01:08,467 --> 00:01:12,800
+In every profile, buttons 3 to 12 do the same jobs.
+
+28
+00:01:12,800 --> 00:01:14,633
+STEP 14
+Press button 5.
+
+29
+00:01:14,633 --> 00:01:19,700
+Buttons 3 to 6: four colour pairs. 5 is violet to rose.
+
+30
+00:01:19,700 --> 00:01:21,533
+STEP 15
+Press button 8.
+
+31
+00:01:21,533 --> 00:01:26,800
+Buttons 7 to 10: motion, spectrum, mirror and pulse. 8 is spectrum.
+
+32
+00:01:26,800 --> 00:01:28,633
+STEP 16
+Press 8 again.
+
+33
+00:01:28,633 --> 00:01:30,567
+STEP 17
+Press button 12.
+
+34
+00:01:30,567 --> 00:01:33,633
+Button 12 steps through which thirds are lit.
+
+35
+00:01:33,633 --> 00:01:37,067
+STEP 18
+Press 12 four more times.
+
+36
+00:01:37,067 --> 00:01:39,067
+All three lit again.
+
+37
+00:01:39,067 --> 00:01:41,100
+STEP 19
+Press button 11.
+
+38
+00:01:41,100 --> 00:01:44,400
+Button 11 alone is wash: the colours warm.
+
+39
+00:01:44,400 --> 00:01:46,433
+STEP 20
+Press 11 again.
+
+40
+00:01:46,433 --> 00:01:50,700
+Mains and the limiter are never on the stick: no bumped blackouts.
+
+41
+00:01:50,700 --> 00:01:53,700
+STEP 21
+Hold the wheel; twist the stick.
+
+42
+00:01:53,700 --> 00:01:57,533
+A finger always wins: the wheel does not move.
+
+43
+00:01:57,533 --> 00:02:01,033
+STEP 22
+Tap the glass at the top.
+
+44
+00:02:01,033 --> 00:02:07,633
+STEP 23
+Tap the glass to jump.
+
+45
+00:02:07,633 --> 00:02:09,733
+STEP 24
+Push the stick right during lightspeed.
+
+46
+00:02:09,733 --> 00:02:12,700
+The stick steers the view of the jump.
+
+47
+00:02:12,700 --> 00:02:15,633
+STEP 25
+Tap the bottom edge.
+
+48
+00:02:15,633 --> 00:02:20,633
+SPOTLIGHT for movable spots; buttons 3 to 12 work in every profile.
+
+49
+00:02:20,633 --> 00:02:25,233
+That completes the Helm Desk guide. Back to video 1 for the tour.
