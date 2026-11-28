@@ -284,7 +284,7 @@
     if (switchDown[id]) {
       if (type === "up" || type === "cancel") {
         delete switchDown[id];
-        if (type === "up" && sw.contains(pos)) window.location.href = "../../index.html";
+        if (type === "up" && sw.contains(pos)) window.location.href = "../../dashboard.html";
       }
       return;
     }

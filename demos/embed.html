@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Frame for one demo inside the story page (index.html). Same token names as harness.html,
+   with the story's palette. Reports its height to the parent so the iframe fits the demo. */
+:root {
+  --bg: #eef2f4; --surface: #ffffff; --surface-2: #e3e9ed;
+  --ink: #0f1d28; --ink-2: #3d4f5d; --ink-3: #66788a; --line: #cdd7de;
+  --accent: #9a6a12;
+  --shadow: 0 1px 2px rgba(10, 30, 45, .06), 0 8px 24px rgba(10, 30, 45, .08);
+  --c-hw: #b8512f; --c-cloud: #1f6aa8; --c-data: #1f6aa8; --c-tools: #9a6a12;
+  --c-3d: #17857b; --c-sec: #5a54b0; --c-creative: #4f8a33;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1620; --surface: #11202c; --surface-2: #182a38;
+    --ink: #e8eef2; --ink-2: #a9b8c3; --ink-3: #7a8b98; --line: #23394a;
+    --accent: #e0b25a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+    --c-hw: #e8826a; --c-cloud: #5aa6e6; --c-data: #5aa6e6; --c-tools: #e0b25a;
+    --c-3d: #4cc3b6; --c-sec: #a6a2ee; --c-creative: #93cc6e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1620; --surface: #11202c; --surface-2: #182a38;
+  --ink: #e8eef2; --ink-2: #a9b8c3; --ink-3: #7a8b98; --line: #23394a;
+  --accent: #e0b25a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
+  --c-hw: #e8826a; --c-cloud: #5aa6e6; --c-data: #5aa6e6; --c-tools: #e0b25a;
+  --c-3d: #4cc3b6; --c-sec: #a6a2ee; --c-creative: #93cc6e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--surface); color: var(--ink);
+  font: 15px/1.55 "IBM Plex Sans", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: "Space Grotesk", system-ui, sans-serif; letter-spacing: -.01em; margin: 0; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+#mount { padding: 14px; --c: var(--c-tools); }
+.err { padding: 24px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div id="mount"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const slug = (q.get("d") || "").replace(/[^a-z0-9-]/g, "");
+const color = q.get("c");
+if (q.get("theme") === "dark" || q.get("theme") === "light") document.documentElement.dataset.theme = q.get("theme");
+const mount = document.getElementById("mount");
+if (color && /^c-[a-z0-9]+$/.test(color)) mount.style.setProperty("--c", "var(--" + color + ")");
+const base = slug + "/";
+const loadScript = (src) => new Promise((ok, no) => {
+  const el = document.createElement("script");
+  el.src = src; el.onload = ok; el.onerror = () => no(new Error("load failed: " + src));
+  document.head.appendChild(el);
+});
+function report() {
+  const h = Math.ceil(document.body.offsetHeight);
+  try { parent.postMessage({ type: "rd-demo-height", slug, h }, "*"); } catch (e) {}
+}
+new ResizeObserver(report).observe(document.body);
+window.ResumeDash = {
+  demos: {},
+  registerDemo(r, def) {
+    this.demos[r] = def;
+    document.title = def.title + " (live demo)";
+    window.__cleanup = def.mount(mount, { base, loadScript: (f) => loadScript(base + f) });
+    report();
+  }
+};
+if (!slug) { mount.innerHTML = '<p class="err">No demo was named.</p>'; }
+else loadScript(base + "demo.js").catch(() => {
+  mount.innerHTML = '<p class="err">This demo could not be loaded. Reload the page to try again.</p>';
+  report();
+});
+</script>
+</body>
+</html>
