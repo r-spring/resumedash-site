@@ -263,7 +263,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
       <div class="stat"><b id="statCommits">16,375</b><span>commits since October 2024</span></div>
       <div class="stat"><b id="statRepos">60</b><span>of my own repositories</span></div>
       <div class="stat"><b>1,250+</b><span>lessons logged and turned into rules</span></div>
-      <div class="stat"><b>12</b><span>live demos on this page</span></div>
+      <div class="stat"><b>11</b><span>live demos on this page</span></div>
     </div>
     <div class="hero-cta">
       <a class="btn primary" href="#ch0">Start the story</a>
@@ -407,6 +407,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         </article>
       </div>
       <div class="extras reveal">
+        <a class="chip" href="dashboard.html#project-12">Read: accurate 3D models from photos</a>
         <a class="chip" href="iterate/index.html">Open: the render review site</a>
         <a class="chip" href="sitework/motion-studio/index.html">Open: Salt &amp; Sauna site work</a>
       </div>
@@ -513,7 +514,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
       </div>
       <div class="story reveal">
         <p>On 13 October I started Entomatical: a board in VS Code where every task is its own agent session in its own git worktree, so parallel agents can't touch each other's work. It caps how hard an agent can run, gates every merge and push on my word, and within weeks it was building itself.</p>
-        <p>Around it I added guard hooks for commit authors, secrets, where finished work lands and how long replies run, plus a secrets store no agent can print from. Then three ways to see what agents are doing: AgentViz follows one session, and Wyarden shows every session in every window in 3D. When 412 tool calls failed in two days, I counted them, fixed the biggest pattern first, and watched refusals drop from 91 to zero.</p>
+        <p>Around it I added guard hooks for commit authors, secrets, where finished work lands and how long replies run, plus a secrets store no agent can print from. Then a way to see what agents are doing: Wyarden shows every session in every window in 3D. When 412 tool calls failed in two days, I counted them, fixed the biggest pattern first, and watched refusals drop from 91 to zero.</p>
       </div>
       <div class="turn reveal">
         <div><h3>The challenge</h3><p>Even the tool-building had mistakes: an untested migration, feature numbers taken twice, rules that went unread.</p></div>
@@ -526,18 +527,11 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
             <p>A browser copy of Entomatical's board, using its real card markup, styles and columns. In the extension each card is a live Claude Code, Codex, Grok or Antigravity session in its own worktree. Here the sessions are simulated.</p>
           </div>
         </article>
-        <article class="demo" data-slug="wyarden" data-rank="2" data-c="c-tools" data-shot="assets/shots/wyarden-live-session.jpg" data-tag="Wyarden" data-project="2">
+        <article class="demo wide" data-slug="wyarden" data-rank="2" data-c="c-tools" data-shot="assets/shots/wyarden-live-session.jpg" data-tag="Wyarden" data-project="2">
           <div class="demo-body">
             <h3>Explore the 3D agent monitor</h3>
             <p>Wyarden's real layout, event model and 3D engine, driven by its seeded simulator. Click any shape to inspect it, drag to orbit, switch the look.</p>
             <div class="demo-links"><a href="https://github.com/r-spring/wyarden">Wyarden on GitHub</a></div>
-          </div>
-        </article>
-        <article class="demo" data-slug="agentviz" data-rank="12" data-c="c-tools" data-tag="AgentViz" data-project="12">
-          <div class="demo-body">
-            <h3>Watch an agent session draw itself</h3>
-            <p>The AgentViz extension's own view code, replaying a made-up Claude Code session: where the work went, which subagents ran, and which files they touched.</p>
-            <div class="demo-links"><a href="https://github.com/r-spring/AgentViz">AgentViz on GitHub</a></div>
           </div>
         </article>
       </div>

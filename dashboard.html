@@ -307,7 +307,7 @@ dialog::backdrop { background: rgba(10, 10, 15, .55); }
     <div class="section-head">
       <div>
         <h2 id="suiteTitle">The agent tools</h2>
-        <p>Three tools I built for working with many AI coding agents at once. Each answers a different question.</p>
+        <p>Two tools I built for working with many AI coding agents at once. Each answers a different question.</p>
       </div>
     </div>
     <div class="suite" id="suite"></div>
@@ -368,7 +368,7 @@ dialog::backdrop { background: rgba(10, 10, 15, .55); }
 </main>
 
 <footer>
-  <div class="wrap">Figures from each repository's default branch as of 8 November 2026; AgentViz as of 15 November 2026; Wyarden as of 27 November 2026; LED Console as of 17 November 2026. Private repositories are described here rather than linked.</div>
+  <div class="wrap">Figures from each repository's default branch as of 8 November 2026; Wyarden as of 27 November 2026; LED Console as of 17 November 2026. Private repositories are described here rather than linked.</div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
@@ -612,22 +612,22 @@ const PROJECTS = [
     ]
   },
   {
-    rank: 12, domain: "tools", short: "AgentViz",
-    title: "AgentViz",
-    repo: "AgentViz",
-    pitch: "A live picture of one Claude Code or Codex session in a VS Code tab: where the work went, agent lanes, task progress and file footprint.",
-    tags: ["JavaScript", "VS Code API", "SVG", "Transcript parsing", "No dependencies"],
-    commits: 37, commitsLabel: "37", active: "Nov 2026",
-    state: "Local development build",
-    what: "A VS Code extension that follows one local Claude Code or Codex session and draws what it is doing, read straight from the session transcript. Version 0.1.0, verified on Windows 11 and not yet published.",
+    rank: 12, domain: "3d", short: "3D Site Viewer",
+    title: "3D site viewer: accurate models from photos",
+    repo: "FloatingSaunaRenders (viewer and measurement tools)",
+    pitch: "It began with working out that a competitor's floating-sauna visuals were not accurate. It became a pipeline that builds accurate 3D models of almost anything from photos and drawings, and places them on Google's curved 3D globe.",
+    tags: ["Python", "Blender", "Cesium", "glTF / Draco", "pyproj", "Geodesy", "Cloud Run"],
+    commits: 214, commitsLabel: "200+ viewer commits", active: "Apr – Nov 2026",
+    state: "In use for site proposals (private viewer)",
+    what: "A web viewer and model pipeline that rebuilds real objects from their photos and published drawings, scales them from reference objects whose size is known, and seats them on Google's photorealistic 3D tiles, where the surface is curved.",
     highlights: [
-      "A map of six stations (files, edits, shell, network, agents, memory), agent lanes with subagents on one time axis, task-list progress, a file footprint and a 30-minute activity strip.",
-      "Reads the followed transcript incrementally about once a second, and filters across every transcript by project, saved name or session ID.",
-      "Private by design: the live view receives only categories, short labels and timings. Prompts, code and tool output are read only when you open one call.",
-      "No network requests, no hooks, no server and no runtime dependencies. The view is plain SVG, CSS and JavaScript under a nonce-only content security policy.",
-      "A strict openSession command lets another extension open the view on a session by ID."
+      "Disassembling published visuals: measuring a competitor's 1:100 elevation drawings pixel by pixel against their own stated deck heights showed each deck band drawn at a different vertical scale (4.2% to 12.1% within one drawing), and a plan sketch stretched 4.6% along its length.",
+      "Measuring from photos: a reference object of known size sets the scale. A published 50 m swim lane gave 20.38 pixels per metre, and the 2.5 m gaps between lane ropes confirmed it to within 1%. Every number is tagged as published, measured or derived.",
+      "Rebuilding better than the original: the rebuilt vessel matches its own published dimensions to 0.2 mm. It is placed from a 7.5 cm per pixel city orthophoto through pyproj, checked square on the ellipsoid with Vincenty geodesics, and set to sea level with the Canadian geoid model.",
+      "Working with the curved earth: a site plan pasted onto a Google Maps 3D screenshot cannot be measured, because a tilted camera over a curved globe changes the scale across the frame. The fix is a real 3D model in a local east-north-up frame, with metres per degree worked out for the latitude. Google's flat Web Mercator map stretches distances by 1 / cos(latitude), about 1.53 times at Vancouver.",
+      "From model to browser: headless Blender builders read one canon, bake materials, convert units and Draco-compress each GLB; a manifest versioned by file hash; clip rings and masks that cut the real structures out of Google's tiles; a prewarmed loading screen and cached start-up models."
     ],
-    ai: "Showing what an agent is doing without claiming more than the transcript records. Progress comes only from the agent's own task list and is never estimated, \"quiet\" means no records for thirty seconds and not a health check, and a lane shows an end only where the source recorded one.",
+    ai: "Recreating a physical object from its photos alone, using the reference objects in those photos, is hard to do by hand and easy for an AI to get confidently wrong. AI made it fast: agents traced edges, ran the scale maths and built the models. A measurement protocol kept it accurate: every edge confirmed one at a time, every new method calibrated against a known reference first, and every number tied to its source.",
     links: []
   }
 ];
@@ -635,8 +635,7 @@ const PROJECTS = [
 // The agent tools line: which question each tool answers
 const SUITE = [
   { rank: 1,  role: "Run",     q: "How do I run many agents without collisions?", form: "VS Code extension", agents: "Claude, Codex, Grok, Antigravity" },
-  { rank: 2,  role: "Watch",   q: "What are all my sessions doing right now?",  form: "VS Code extension", agents: "Claude Code; more planned" },
-  { rank: 12, role: "Inspect", q: "What is this one session actually doing?",     form: "VS Code editor tab", agents: "Claude Code, Codex" }
+  { rank: 2,  role: "Watch",   q: "What are all my sessions doing right now?",  form: "VS Code extension", agents: "Claude Code; more planned" }
 ];
 
 // Screenshots and architecture diagrams, keyed by project rank.
@@ -835,17 +834,25 @@ const MEDIA = {
     ]
   },
   12: {
-    shots: [],
-    caption: "The live view only ever receives labels and timings. Full text leaves the transcript once, for the one call you open.",
+    shots: [
+      ["viewer-drawing-audit.jpg", 1400, 796, "Disassembling a published elevation: each deck band measured against the drawing's own stated heights, then rescaled to one true scale."],
+      ["viewer-metre-grid.jpg", 1400, 1129, "Plan and elevations aligned on one metre grid before the model was rebuilt."],
+      ["viewer-true-scale.jpg", 1264, 843, "The rebuilt model at true scale, rendered from a public dock."]
+    ],
+    caption: "Photos and drawings become measured models, and the models are seated on the curved globe at their true size.",
     nodes: [
-      ["files", 0, 0, "Session transcripts", "Claude Code, Codex"],
-      ["host", 1, 0, "Extension host", "incremental read, ~1/s", 1],
-      ["view", 2, 0, "Live view", "SVG in an editor tab"],
-      ["detail", 2, 1, "Details panel", "one call"]
+      ["src", 0, 1, "Photos + drawings", "with reference objects", 1],
+      ["measure", 1, 0, "Measure", "known-size references"],
+      ["canon", 1, 1, "Canon", "published / measured / derived"],
+      ["build", 2, 1, "Blender builder", "GLB, Draco"],
+      ["place", 2, 0, "Place on earth", "east-north-up, geoid"],
+      ["viewer", 3, 1, "3D site viewer", "Google 3D tiles"],
+      ["qa", 3, 0, "QA", "headless checks, owner sign-off"]
     ],
     edges: [
-      ["files", "host", "new records"], ["host", "view", "labels only"],
-      ["view", "detail", "you open a call"], ["host", "detail", "that call's text, once", "vh"]
+      ["src", "measure", "pixels", "vh"], ["measure", "canon", "scale", "vh"], ["canon", "build", "geometry"],
+      ["build", "viewer", "GLB"], ["canon", "place", "footprint", "vh"], ["place", "viewer", "lat, lon, height", "vh"],
+      ["viewer", "qa", "screenshots", "vh"]
     ]
   }
 };
@@ -894,8 +901,8 @@ function diagramSvg(m, label) {
 }
 
 // Interactive demos: one folder per project under demos/, loaded when its panel opens.
-const DEMO_SLUGS = { 1: "entomatical", 2: "wyarden", 3: "floating-sauna", 4: "booking-trackers", 5: "touch-light", 6: "led-console", 7: "ar-sandbox", 8: "quest-card", 9: "marrowmere", 10: "netsec", 11: "mcp-servers", 12: "agentviz" };
-const DEMOS_READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const DEMO_SLUGS = { 1: "entomatical", 2: "wyarden", 3: "floating-sauna", 4: "booking-trackers", 5: "touch-light", 6: "led-console", 7: "ar-sandbox", 8: "quest-card", 9: "marrowmere", 10: "netsec", 11: "mcp-servers" };
+const DEMOS_READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 // Extra sections inside a project panel: [heading, scripts to load, render function on window.ResumeDash].
 const EXTRAS = { 7: ["Worlds and builds", ["sandscapes/data.js", "sandscapes/section.js"], "renderSandscapes"] };
 const loadScript = (src) => new Promise((ok, no) => {
@@ -1079,7 +1086,7 @@ $("#suite").addEventListener("click", (e) => {
 const SPANS = {
   1: [["2026-10", "2026-11"]], 2: [["2026-11", "2026-11"]], 3: [["2026-04", "2026-11"]], 4: [["2026-03", "2026-10"]],
   5: [["2026-09", "2026-11"]], 6: [["2026-05", "2026-11"]], 7: [["2026-04", "2026-07"]], 8: [["2026-03", "2026-10"]],
-  9: [["2026-09", "2026-10"]], 10: [["2026-05", "2026-11"]], 11: [["2025-07", "2025-08"], ["2026-02", "2026-06"]], 12: [["2026-11", "2026-11"]]
+  9: [["2026-09", "2026-10"]], 10: [["2026-05", "2026-11"]], 11: [["2025-07", "2025-08"], ["2026-02", "2026-06"]], 12: [["2026-04", "2026-11"]]
 };
 (function renderTimeline() {
   const T0 = [2025, 7], MONTHS = 17;                       // July 2025 to November 2026
