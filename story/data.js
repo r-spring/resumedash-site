@@ -6,7 +6,7 @@ window.RD_STORY = {
     {
       when: "2016 on",
       title: "A sandbox every summer, built by a crew",
-      text: "Every summer since 2016 I have produced an AR sandbox for Bass Coast music festival. The first year I taught myself enough Linux to install the software and relied on a friend to change it. Later builds added a grant, a cabinet, screens in the trees and a floating second unit; the Sandbox Lounge took a crew of 12 hundreds of hours.",
+      text: "Every summer since 2016 I have produced an AR sandbox for Bass Coast music festival. The first year I taught myself enough Linux to install the software; my creative partner, Patrick Fletcher, developed the modifications we used for many years. Later builds added a grant, a cabinet, screens in the trees and a floating second unit; the Sandbox Lounge took a crew of 12 hundreds of hours.",
       source: "Robert's own account (November 2026); not from a repository"
     },
     {
