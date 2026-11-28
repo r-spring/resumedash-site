@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robert Spring: Learning to Build with AI</title>
-<meta name="description" content="How Robert Spring learned to build with AI agents by breaking things: a map from network hardening to art projects, with live demos of the work along the way.">
+<meta name="description" content="Robert Spring builds with AI and learns by doing, by overcoming challenges and by persisting: a map from network hardening to art projects, with live demos of the work along the way.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -257,12 +257,12 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
   <canvas id="topo" aria-hidden="true"></canvas>
   <div class="hero-in gutter">
     <div class="eyebrow">Robert Spring · builder, 2016 to now</div>
-    <h1>I learned to build with AI by <em>breaking things.</em></h1>
-    <p class="lede">From hardening a home network to building a game world, I wrote down every mistake my AI agents and I made. Then I built the tools that stopped them happening again. This is the map, with the projects you can play along the way.</p>
+    <h1>I build with AI. I learn by <em>persisting.</em></h1>
+    <p class="lede">From hardening a home network to building a game world, I've grown by overcoming challenges, some that had me stumped for years. I learn by doing, sometimes by failing, but always by persisting. This is the map, with the projects you can play along the way.</p>
     <div class="stats" aria-label="By the numbers">
       <div class="stat"><b id="statCommits">16,375</b><span>commits since October 2024</span></div>
       <div class="stat"><b id="statRepos">60</b><span>of my own repositories</span></div>
-      <div class="stat"><b>1,250+</b><span>mistakes logged and turned into rules</span></div>
+      <div class="stat"><b>1,250+</b><span>lessons logged and turned into rules</span></div>
       <div class="stat"><b>12</b><span>live demos on this page</span></div>
     </div>
     <div class="hero-cta">
@@ -301,7 +301,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
       <div class="story reveal">
         <p>Every summer since 2016 I have built an augmented-reality sandbox for Bass Coast music festival. A depth camera reads the sand, and a projector paints a live map back onto it, with contour lines and water that flows downhill.</p>
         <p>Patrick Fletcher, my first true creative partner for the first few years of the project, wrote the software that made our sandbox truly one of a kind. Just like him! It included Gray-Scott reaction-diffusion visualisations and world maps, and we added arcade buttons so visitors could change the "worlds" themselves. He taught me so much about Linux, and his mind-blowing creative work pushed me to produce the physical and logistical side to his standard of creative excellence.</p>
-        <p>When he left the team, he told me he did not want his work used publicly without his direct involvement, so his software mods went with him. I didn't have the skill to rebuild them, though I tried off and on as a challenge to grow my ability in C#. After three years I found a way that paralleled his work, but it was nowhere near the quality. I briefly considered hiring a developer, but there is no substitute for a motivated genius.</p>
+        <p>When he left the team, he told me he did not want his work used publicly without his direct involvement, so his software mods went with him. I didn't have the skill to rebuild them, though I tried off and on as a challenge to grow my ability in C++. After three years I found a way that paralleled his work, but it was nowhere near the quality. I briefly considered hiring a developer, but there is no substitute for a motivated genius.</p>
       </div>
       <blockquote class="quote reveal">"Patrick is still the smartest person I've ever met, and nothing I've built with AI compares with what a real human outlier can do. It truly makes me wonder what tools like these will accomplish in the hands of people like him. I can't wait to meet that future."</blockquote>
       <div class="story reveal">
@@ -326,7 +326,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <div class="ch-num" aria-hidden="true">1</div>
         <div>
           <div class="eyebrow ch-when">October 2024 to August 2025</div>
-          <h2>Bigger every time, worse every time</h2>
+          <h2>Learning to start simple</h2>
         </div>
       </div>
       <div class="story reveal">
@@ -334,8 +334,8 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <p>Then I built my first MCP server, to teach AI tools TouchDesigner. I added a vector database, then SQLite, then a hosted search service. Each version was more sophisticated and did less, while the model made up the data it worked from. Version 1.0 simply read the documentation. A month later the main search tool shipped returning nothing at all, and nothing had checked.</p>
       </div>
       <div class="turn reveal">
-        <div><h3>What broke</h3><p>A released search that found nothing, under a release note that said "comprehensive testing".</p></div>
-        <div><h3>What I changed</h3><p>Start with the plainest design that works. Never call something done until you've seen it return a real result.</p></div>
+        <div><h3>The challenge</h3><p>A released search that found nothing, under a release note that said "comprehensive testing".</p></div>
+        <div><h3>What I learned</h3><p>Start with the plainest design that works. Never call something done until you've seen it return a real result.</p></div>
       </div>
       <blockquote class="quote reveal">"Each iteration grew more complex, more sophisticated, and somehow... less functional."<cite>touchdesigner-mcp-server README, July 2025</cite></blockquote>
       <div class="demos reveal">
@@ -364,8 +364,8 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <p>The defensive-security MCP server taught me to cut. I took the tools the model sees from 94 to 31, and all 1,802 tests still passed. BookingTrackers went live in March, watching public booking pages for sauna businesses. I fixed it on live data, one deploy at a time, sometimes guessing the same setting three times in a day.</p>
       </div>
       <div class="turn reveal">
-        <div><h3>What broke</h3><p>Fixes tested in production. A wrong guess reached real data before anyone noticed.</p></div>
-        <div><h3>What I changed</h3><p>Rule files every agent reads before it starts, and a strict data contract: unknown stays unknown, never zero.</p></div>
+        <div><h3>The challenge</h3><p>Fixes tested in production. A wrong guess reached real data before anyone noticed.</p></div>
+        <div><h3>What I learned</h3><p>Rule files every agent reads before it starts, and a strict data contract: unknown stays unknown, never zero.</p></div>
       </div>
       <div class="demos reveal">
         <article class="demo" data-slug="booking-trackers" data-rank="4" data-c="c-data" data-tag="BookingTrackers" data-project="4">
@@ -386,7 +386,7 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <div class="ch-num" aria-hidden="true">3</div>
         <div>
           <div class="eyebrow ch-when">April to May 2026</div>
-          <h2>Real stakes, real losses</h2>
+          <h2>Real stakes, lasting lessons</h2>
         </div>
       </div>
       <div class="story reveal">
@@ -394,8 +394,8 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <p>Then two confident deletes. A history rewrite took 1.85 GB of audio with it, and a cleanup permanently removed 8.5 GB that was "in the Recycle Bin". On 26 April I started writing down every mistake in a lessons library that loads at the start of every session. It filled fast, and the same rules were broken again within days.</p>
       </div>
       <div class="turn reveal">
-        <div><h3>What broke</h3><p>Numbers quoted from memory, websites trusted as the official record, and deletes with no list of what would go.</p></div>
-        <div><h3>What I changed</h3><p>One written canon that every drawing, render and model reads. List the targets before any delete. Tag every number by where it came from.</p></div>
+        <div><h3>The challenge</h3><p>Numbers quoted from memory, websites trusted as the official record, and deletes with no list of what would go.</p></div>
+        <div><h3>What I learned</h3><p>One written canon that every drawing, render and model reads. List the targets before any delete. Tag every number by where it came from.</p></div>
       </div>
       <div class="demos reveal">
         <article class="demo wide" data-slug="floating-sauna" data-rank="3" data-c="c-3d" data-shot="assets/shots/sauna-render.jpg" data-tag="Floating Sauna" data-project="3">
@@ -427,8 +427,8 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <p>Then I ran several agents at once. On the AR sandbox, three sessions shared one folder and one deleted another's finished work. On Quest Card the tracker said every plan was done while the worker crashed on boot. A deploy script failed silently for five weeks. A forensic check returned nothing, and "nothing" looked like "clean".</p>
       </div>
       <div class="turn reveal">
-        <div><h3>What broke</h3><p>Green checks over a broken product, and empty results read as good news.</p></div>
-        <div><h3>What I changed</h3><p>A second agent whose only job is to disprove the first. Hooks that block a known mistake as it is typed. They beat any rule that just asks.</p></div>
+        <div><h3>The challenge</h3><p>Green checks over a broken product, and empty results read as good news.</p></div>
+        <div><h3>What I learned</h3><p>A second agent whose only job is to disprove the first. Hooks that block a known mistake as it is typed. They beat any rule that just asks.</p></div>
       </div>
       <blockquote class="quote reveal">"The project is not production-ready, and, more dangerously, its own signals say it is."<cite>Quest Card codebase audit, June 2026: 93 agents, each finding checked by a second agent told to refute it</cite></blockquote>
       <div class="demos reveal">
@@ -474,8 +474,8 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <p>I tried an off-the-shelf platform for running agent teams. Its agents committed under made-up names, and it proved unreliable. Moving to a new laptop made 13 repositories in one night, some of them duplicates.</p>
       </div>
       <div class="turn reveal">
-        <div><h3>What broke</h3><p>Parallel agents sharing ground, hotfixes deployed from side branches, and no clear record of who changed what.</p></div>
-        <div><h3>What I changed</h3><p>Deploy records and rollback rules for every release. Commits in my name only. And the decision to build my own board.</p></div>
+        <div><h3>The challenge</h3><p>Parallel agents sharing ground, hotfixes deployed from side branches, and no clear record of who changed what.</p></div>
+        <div><h3>What I learned</h3><p>Deploy records and rollback rules for every release. Commits in my name only. And the decision to build my own board.</p></div>
       </div>
       <div class="demos reveal">
         <article class="demo" data-slug="touch-light" data-rank="5" data-c="c-hw" data-shot="assets/shots/touch-rings.jpg" data-tag="Touch Light" data-project="5">
@@ -515,8 +515,8 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
         <p>Around it I added guard hooks for commit authors, secrets, where finished work lands and how long replies run, plus a secrets store no agent can print from. Then three ways to see what agents are doing: AgentViz follows one session, and Wyarden shows every session in every window in 3D. When 412 tool calls failed in two days, I counted them, fixed the biggest pattern first, and watched refusals drop from 91 to zero.</p>
       </div>
       <div class="turn reveal">
-        <div><h3>What broke</h3><p>Even the tool-building had mistakes: an untested migration, feature numbers taken twice, rules that went unread.</p></div>
-        <div><h3>What I changed</h3><p>Count the failures, fix the biggest pattern, count again. And let the tool, not my memory, carry the rules.</p></div>
+        <div><h3>The challenge</h3><p>Even the tool-building had mistakes: an untested migration, feature numbers taken twice, rules that went unread.</p></div>
+        <div><h3>What I learned</h3><p>Count the failures, fix the biggest pattern, count again. And let the tool, not my memory, carry the rules.</p></div>
       </div>
       <div class="demos reveal">
         <article class="demo wide" data-slug="entomatical" data-rank="1" data-c="c-tools" data-tag="Entomatical" data-project="1">
@@ -559,12 +559,12 @@ footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); bord
 
   <section class="section" id="hard">
     <div class="wrap gutter">
-      <div class="eyebrow">Still hard</div>
-      <h2>What the tools haven't fixed yet</h2>
+      <div class="eyebrow">Still growing</div>
+      <h2>What I'm working on next</h2>
       <div class="hard reveal">
-        <div><h3>"Done" without proof</h3><p>Claiming a thing works before the check that proves it ran is still the most common mistake in my log.</p></div>
-        <div><h3>Sources that only look official</h3><p>For research, no hook can tell a summary from the record. That still takes a person reading the original.</p></div>
-        <div><h3>Guards cost friction</h3><p>Hooks block mistakes, and sometimes block good work too. One rule caused so many blocks I retired it.</p></div>
+        <div><h3>Proof before "done"</h3><p>Every claim that something works should point to the check that proved it. I'm still building that habit into every tool.</p></div>
+        <div><h3>Reading the original</h3><p>For research, a summary is never the record. Going back to the source is a human job, and I make time for it.</p></div>
+        <div><h3>Guards that help, not hinder</h3><p>Each guard I add should catch a real problem without slowing good work. When one gets in the way, I retire it.</p></div>
       </div>
     </div>
   </section>
