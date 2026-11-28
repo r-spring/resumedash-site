@@ -11,7 +11,7 @@
  *   bin/electric-storm.sh, emerald-circuit.sh,
  *   abyss.sh, vanilla-default.sh                     per-world contour spacing + water colours
  *   tools/make-palettes.py water_colors()            water colours for the three worlds with no script
- *   tools/synth-kinect.cpp "islands" scene            the starting terrain (example data)
+ *   tools/synth-kinect.cpp "islands" scene            elevation range of the starting terrain (now random noise; example data)
  *   etc/SARndbox.cfg sandBrushRadius/Rate             brush size 6 cm, 10 cm/s
  * Simplified: the water is a small "virtual pipes" flow on the CPU, not SARndbox's GPU
  * shallow-water (Saint-Venant) solver; the fish are simple drawn stand-ins for the
@@ -105,11 +105,32 @@
     if (r < floorR) return hermite((r - roundStart) / ROUND, F + SLOPE * ROUND, -SLOPE * ROUND, F, 0);
     return F;
   }
+  // Irregular hand-shaped terrain instead of the synth scene's three identical islands: fractal value
+  // noise with a little domain warp, reseeded on every reset, in the same -10..14 cm range.
+  // (islandElevation above is kept for reference to tools/synth-kinect.cpp.)
+  var terrainSeed = (Math.random() * 4294967296) >>> 0;
+  function hash2(ix, iy) {
+    var h = (ix * 374761393 + iy * 668265263 + terrainSeed * 2246822519) >>> 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  function vnoise(x, y) {
+    var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+    var u = smootherStep(fx), v = smootherStep(fy);
+    var a = hash2(ix, iy), b = hash2(ix + 1, iy), c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function fbm(x, y) {
+    var s = 0, amp = 0.5, f = 1;
+    for (var o = 0; o < 3; o++) { s += amp * vnoise(x * f, y * f); f *= 2.03; amp *= 0.5; }
+    return s / 0.875;
+  }
   function islandsElevation(xc, yc) {
-    var e = -10, halfW = BOX_W / 2, halfD = BOX_D / 2;
-    e = Math.max(e, islandElevation(xc, yc, -27, 12));
-    e = Math.max(e, islandElevation(xc, yc, 27, 12));
-    e = Math.max(e, islandElevation(xc, yc, 0, -19));
+    var halfW = BOX_W / 2, halfD = BOX_D / 2;
+    var px = xc / 34, py = yc / 34;
+    var wx = px + 0.8 * (fbm(px + 5.2, py + 1.3) - 0.5), wy = py + 0.8 * (fbm(px - 3.7, py + 8.1) - 0.5);
+    var n = Math.min(1, Math.max(0, (fbm(wx, wy) - 0.28) / 0.5));
+    var e = -10 + 23 * Math.pow(n, 1.25);
     var edge = Math.min(halfW - Math.abs(xc), halfD - Math.abs(yc));
     if (edge < 6) e = Math.max(e, edge < 1 ? 14 : 14 + (-10 - 14) * ((edge - 1) / 5));
     return e;
@@ -207,6 +228,7 @@
     var drops = [];
 
     function resetSand() {
+      terrainSeed = (Math.random() * 4294967296) >>> 0;
       for (var y = 0; y < GH; y++) for (var x = 0; x < GW; x++) {
         var xc = ((x + 0.5) / GW - 0.5) * BOX_W, yc = (0.5 - (y + 0.5) / GH) * BOX_D;
         B[y * GW + x] = islandsElevation(xc, yc);
@@ -493,7 +515,7 @@
       pill.textContent = raw ? "Raw height map (what the depth camera sees)" : world.label + (world.abyss ? " · abyss world" : "");
       note.textContent = "Colour map etc/" + world.id + ".cpt, contour every " + world.contour + " cm" +
         (world.id === "CrimsonEclipse" || world.id === "ObsidianGold" || world.id === "PrismShock" ? " (no world script in the repo; 5 cm assumed)" : "") +
-        ". Starting terrain: the repo's synthetic depth-camera “islands” test scene (example data, not a scan). " +
+        ". Starting terrain: random hills and hollows, new on every reset (example data, not a scan). " +
         "Water flow is simplified; fish are drawn stand-ins for the AI-generated creatures. Built on Oliver Kreylos's SARndbox.";
     }
 
