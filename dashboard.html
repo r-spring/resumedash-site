@@ -901,8 +901,8 @@ function diagramSvg(m, label) {
 }
 
 // Interactive demos: one folder per project under demos/, loaded when its panel opens.
-const DEMO_SLUGS = { 1: "entomatical", 2: "wyarden", 3: "floating-sauna", 4: "booking-trackers", 5: "touch-light", 6: "led-console", 7: "ar-sandbox", 8: "quest-card", 9: "marrowmere", 10: "netsec", 11: "mcp-servers" };
-const DEMOS_READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+const DEMO_SLUGS = { 1: "entomatical", 2: "wyarden", 3: "floating-sauna", 4: "booking-trackers", 5: "touch-light", 6: "led-console", 7: "ar-sandbox", 8: "quest-card", 9: "marrowmere", 10: "netsec", 11: "mcp-servers", 12: "sunborn" };
+const DEMOS_READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 // Extra sections inside a project panel: [heading, scripts to load, render function on window.ResumeDash].
 const EXTRAS = { 7: ["Worlds and builds", ["sandscapes/data.js", "sandscapes/section.js"], "renderSandscapes"] };
 const loadScript = (src) => new Promise((ok, no) => {
